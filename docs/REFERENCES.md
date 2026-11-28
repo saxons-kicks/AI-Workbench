@@ -30,7 +30,7 @@ Areas: `ai-automation`
 | [browserable/browserable](https://github.com/browserable/browserable) | repository | ai-automation, qa-testing | tos-check, experimental | 2026-11-28 |
 | [browseros-ai/BrowserOS](https://github.com/browseros-ai/BrowserOS) | repository | ai-automation, desktop | experimental | 2026-11-28 |
 | [ccusage/ccusage](https://github.com/ccusage/ccusage) | repository | ai-automation | - | 2026-11-28 ([MIT](https://github.com/ccusage/ccusage/blob/main/LICENSE)) |
-| [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | repository | ai-automation | - | 2026-11-24 |
+| [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | repository | ai-automation | - | 2026-11-28 ([MIT](https://github.com/colbymchenry/codegraph/blob/main/LICENSE)) |
 | [CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot) | repository | ai-automation, fullstack | experimental | 2026-11-28 |
 | [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) | repository | ai-automation, backend | experimental | 2026-11-23 |
 | [EL4CTEO/shrink-anything](https://github.com/EL4CTEO/shrink-anything) | repository | qa-testing, ai-automation | experimental | 2026-11-24 |
@@ -94,9 +94,9 @@ Areas: `ai-automation`
 | Harnesses: [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | repository | ai-automation | - | - |
 | Harnesses: [hermes-agent](https://github.com/NousResearch/hermes-agent) | repository | ai-automation | - | - |
 | Harnesses: [jcode](https://github.com/1jehuang/jcode) | repository | ai-automation | - | - |
-| Harnesses: [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | repository | ai-automation, backend | - | - |
+| Harnesses: [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | repository | ai-automation, backend | - | 2026-11-28 ([MIT](https://github.com/langchain-ai/langchain/blob/master/LICENSE)) |
 | Harnesses: [langchain-ai/social-media-agent](https://github.com/langchain-ai/social-media-agent) | repository | ai-automation, marketing, content-creation | tos-check | - |
-| Harnesses: [opencode](https://github.com/anomalyco/opencode) | repository | ai-automation | - | - |
+| Harnesses: [opencode](https://github.com/anomalyco/opencode) | repository | ai-automation | - | 2026-11-28 ([MIT \(OpenCode 1.19.6\)](https://github.com/anomalyco/opencode/blob/v1.19.6/LICENSE)) |
 | Motion and video generation: [cth9191/animate](https://github.com/cth9191/animate) | repository | ux-design, content-creation | - | - |
 | Motion and video generation: [studioigor/3d-animator-skill](https://github.com/studioigor/3d-animator-skill) | repository | ux-design, content-creation | - | - |
 | Research skills: [dansugc/reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | repository | marketing, ai-automation | tos-check | - |
@@ -444,7 +444,7 @@ Areas: `ai-automation`
 | Chat UIs and routers: [Grok](https://grok.com/) | site | ai-automation | - | - |
 | Chat UIs and routers: [LarpRouter](https://larprouter.com/) | site | ai-automation | tos-check, experimental | - |
 | Chat UIs and routers: [Microsoft 365 Copilot Chat](https://m365.cloud.microsoft/chat) | site | ai-automation | - | - |
-| Chat UIs and routers: [open-webui/open-webui](https://github.com/open-webui/open-webui) | repository | ai-automation | - | - |
+| Chat UIs and routers: [open-webui/open-webui](https://github.com/open-webui/open-webui) | repository | ai-automation | - | 2026-11-28 ([Open WebUI License with branding restrictions from v0.6.6. Earlier code through v0.6.5 retains BSD-3-Clause.](https://github.com/open-webui/open-webui/blob/main/LICENSE)) |
 | Free LLM API lists: [awesome-freellm-apis](https://github.com/open-free-llm-api/awesome-freellm-apis) | list | ai-automation, api-integration | tos-check, experimental | - |
 | Free LLM API lists: [BitLLM (P2P inference)](https://bitllm.org/) | site | ai-automation | experimental | - |
 | Local inference: [LibreTranslate/LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) | repository | api-integration, content-creation | - | - |
@@ -800,6 +800,7 @@ These requirements come from upstream documentation. Local runtime verification 
 
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
 - ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
+- colbymchenry/codegraph — Upstream documentation checked 2026-11-28 — Release bundles include a Node.js runtime and support x64 and ARM64 on Windows, macOS and Linux. ([source](https://github.com/colbymchenry/codegraph/blob/main/README.md#supported-platforms))
 - docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
 - exa-labs/exa-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 20 or newer. ([source](https://github.com/exa-labs/exa-mcp-server/blob/main/package.json))
 - executeautomation/mcp-playwright — Upstream documentation checked 2026-11-28 — The upstream stdio setup uses npx with an MCP client. Missing Chromium, Firefox, or WebKit binaries are installed on first use. ([source](https://github.com/executeautomation/mcp-playwright#browser-installation))
@@ -807,8 +808,11 @@ These requirements come from upstream documentation. Local runtime verification 
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
 - github/github-mcp-server — Upstream documentation checked 2026-11-28 — The documented local setup uses a running Docker engine and GitHub authentication. ([source](https://github.com/github/github-mcp-server#local-github-mcp-server))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
+- langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
 - microsoft/playwright-mcp — Upstream documentation checked 2026-11-28 — Requires Node.js 20 or newer and an MCP client. ([source](https://github.com/microsoft/playwright-mcp#requirements))
+- open-webui/open-webui — Upstream documentation checked 2026-11-28 — Upstream documents Python 3.11 and 3.12 for local installs and recommends Linux for production. ([source](https://docs.openwebui.com/getting-started/quick-start/))
+- opencode — Upstream documentation checked 2026-11-28 — OpenCode 1 documents native Windows installs via Chocolatey, Scoop and npm. Upstream recommends WSL for full feature compatibility. ([source](https://opencode.ai/v1/docs/))
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
 - promptfoo/promptfoo — Upstream documentation checked 2026-11-28 — The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS. ([source](https://www.promptfoo.dev/docs/installation/))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))

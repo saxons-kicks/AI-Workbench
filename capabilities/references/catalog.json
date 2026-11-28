@@ -276,7 +276,15 @@
       ],
       "risk": [],
       "group": "Harnesses",
-      "description": "The open source coding agent."
+      "description": "The open source coding agent.",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "OpenCode 1 documents native Windows installs via Chocolatey, Scoop and npm. Upstream recommends WSL for full feature compatibility.",
+        "source": "https://opencode.ai/v1/docs/",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT (OpenCode 1.19.6)",
+      "license_source": "https://github.com/anomalyco/opencode/blob/v1.19.6/LICENSE"
     },
     "nousresearch-hermes-agent": {
       "title": "hermes-agent",
@@ -3904,7 +3912,15 @@
       ],
       "risk": [],
       "group": "Chat UIs and routers",
-      "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)"
+      "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "Upstream documents Python 3.11 and 3.12 for local installs and recommends Linux for production.",
+        "source": "https://docs.openwebui.com/getting-started/quick-start/",
+        "checked": "2026-11-28"
+      },
+      "license": "Open WebUI License with branding restrictions from v0.6.6. Earlier code through v0.6.5 retains BSD-3-Clause.",
+      "license_source": "https://github.com/open-webui/open-webui/blob/main/LICENSE"
     },
     "libretranslate": {
       "title": "LibreTranslate/LibreTranslate",
@@ -6059,7 +6075,15 @@
       ],
       "risk": [],
       "group": "Harnesses",
-      "description": "The agent engineering platform."
+      "description": "The agent engineering platform.",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0.",
+        "source": "https://pypi.org/project/langchain/1.5.2/",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT",
+      "license_source": "https://github.com/langchain-ai/langchain/blob/master/LICENSE"
     },
     "langchain-ai-social-media-agent": {
       "title": "langchain-ai/social-media-agent",
@@ -7739,8 +7763,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-24",
-      "description": "Local pre-indexed SQLite code knowledge graph kept in sync for Claude Code, Cursor and Codex; review hooks before install."
+      "reviewed": "2026-11-28",
+      "description": "Local pre-indexed SQLite code knowledge graph kept in sync for Claude Code, Cursor and Codex; review hooks before install.",
+      "compatibility": {
+        "claim": "Release bundles include a Node.js runtime and support x64 and ARM64 on Windows, macOS and Linux.",
+        "source": "https://github.com/colbymchenry/codegraph/blob/main/README.md#supported-platforms",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT",
+      "license_source": "https://github.com/colbymchenry/codegraph/blob/main/LICENSE"
     },
     "toon-format-toon": {
       "title": "toon-format/toon",
