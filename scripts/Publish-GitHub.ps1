@@ -1,42 +1,55 @@
-# Run from the root of the extracted AI Workbench repository.
-param([string]$Repository = "saxons-kicks/AI-Workbench")
-$version = (Select-String -Path pyproject.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
-if ($version -match '[a-z]') { throw "Refusing to tag pre-release version $version; bump pyproject.toml first" }
+# Run from the root of the reviewed AI Workbench checkout.
+param(
+  [Parameter(Mandatory)]
+  [ValidatePattern('^[0-9a-fA-F]{40}$')]
+  [string]$ReviewedCommit,
+  [switch]$CheckOnly
+)
 $ErrorActionPreference = 'Stop'
-if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw 'Install GitHub CLI (gh) and run gh auth login' }
-if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'Install Git for Windows' }
-py -m unittest discover -s tests -v
-if ($LASTEXITCODE -ne 0) { throw 'Tests failed; refusing publication' }
-gh auth status
-if ($LASTEXITCODE -ne 0) { throw 'GitHub authentication is required' }
-if (-not (Test-Path .git)) { git init; git branch -M main }
-git add .github .gitignore LICENSE README.md AGENTS.md CODEX_START_HERE.md CONTRIBUTING.md SECURITY.md CHANGELOG.md pyproject.toml src tests capabilities config docs scripts
-if ($LASTEXITCODE -ne 0) { throw 'Git staging failed' }
-git diff --cached --check
-if ($LASTEXITCODE -ne 0) { throw 'Whitespace or conflict markers detected' }
-git status --short
-Write-Host 'Review staged files before running this publisher. No secrets or private catalogs should be committed.'
-if ((git diff --cached --name-only).Count -gt 0) { git commit -m 'feat: AI Workbench universal domain registry and project continuity' }
-if ($LASTEXITCODE -ne 0) { throw 'Git commit failed' }
-gh repo view $Repository *> $null
-if ($LASTEXITCODE -ne 0) {
-  gh repo create $Repository --public --source . --remote origin --push
-  if ($LASTEXITCODE -ne 0) { throw 'Repository creation failed' }
-} else {
-  if (-not (git remote)) { git remote add origin "https://github.com/$Repository.git" }
-  git push -u origin main
-  if ($LASTEXITCODE -ne 0) { throw 'Push failed' }
+$branch = git symbolic-ref --quiet --short HEAD
+if ($LASTEXITCODE -ne 0 -or $branch -cne 'main') { throw 'Check out main before reviewing a publication commit' }
+$head = git rev-parse --verify HEAD
+if ($LASTEXITCODE -ne 0 -or $head -ne $ReviewedCommit) { throw 'Local main differs from the reviewed commit' }
+$remoteMain = git ls-remote --exit-code origin refs/heads/main
+if ($LASTEXITCODE -ne 0 -or ($remoteMain -split '\s+')[0] -ne $ReviewedCommit) {
+  throw 'The live origin/main differs from the reviewed commit or is unavailable'
 }
-Write-Host "Pushed: https://github.com/$Repository"
-$tag = "v$version"
-# Tag only the exact verified local main commit. GitHub Actions re-verifies
-# this tag and creates the release; this script never bypasses CI.
-git rev-parse -q --verify "refs/tags/$tag" *> $null
-if ($LASTEXITCODE -ne 0) {
-  git tag -a $tag -m "AI Workbench $tag"
-  if ($LASTEXITCODE -ne 0) { throw 'Unable to create release tag' }
-}
-git push origin $tag
-if ($LASTEXITCODE -ne 0) { throw 'Tag push failed; source on main may already be published' }
-Write-Host "Release workflow triggered for $tag. Verify https://github.com/$Repository/actions"
 
+$project = git show "${ReviewedCommit}:pyproject.toml"
+if ($LASTEXITCODE -ne 0) { throw 'Cannot read pyproject.toml from the reviewed commit' }
+$versionMatch = [regex]::Match(($project -join "`n"), '(?m)^version\s*=\s*"([^"\r\n]+)"[ \t]*$')
+if (-not $versionMatch.Success) { throw 'Missing package version in reviewed pyproject.toml' }
+$version = $versionMatch.Groups[1].Value
+$tag = "v$version"
+$stable = $version -cmatch '^\d+\.\d+\.\d+$'
+$tagRef = "refs/tags/$tag"
+if ($stable) {
+  git show-ref --verify --quiet $tagRef
+  if ($LASTEXITCODE -eq 0) {
+    $localTag = git rev-parse --quiet --verify "${tagRef}^{commit}"
+    if ($LASTEXITCODE -ne 0 -or $localTag -ne $ReviewedCommit) { throw "$tag does not point to the reviewed local commit" }
+  } elseif ($LASTEXITCODE -ne 1) { throw "Cannot check the local tag $tag" }
+  $remoteTags = @(git ls-remote origin $tagRef "${tagRef}^{}")
+  if ($LASTEXITCODE -ne 0) { throw "Cannot check $tag on origin" }
+  # An annotated tag has a second entry for its peeled commit.
+  $remoteTag = $remoteTags | Where-Object { $_ -match '\^\{\}$' } | Select-Object -First 1
+  if (-not $remoteTag -and $remoteTags.Count) { $remoteTag = $remoteTags[0] }
+  if ($remoteTag -and (([string]$remoteTag -split '\s+')[0] -ne $ReviewedCommit)) {
+    throw "$tag already points to a different commit on origin"
+  }
+}
+
+if ($CheckOnly) {
+  [pscustomobject]@{ ReviewedCommit = $head; PackageVersion = $version; StableTagEligible = $stable }
+  return
+}
+if (-not $stable) { throw "Refusing to tag prerelease version $version" }
+$changes = git status --porcelain
+if ($LASTEXITCODE -ne 0 -or $changes) { throw 'Publication requires a clean checkout' }
+if ($remoteTag) { Write-Host "$tag already points to $head on origin"; return }
+if (-not $localTag) {
+  git tag -a $tag $ReviewedCommit -m "AI Workbench $tag"
+  if ($LASTEXITCODE -ne 0) { throw "Unable to create $tag" }
+}
+git -c push.followTags=false push origin "${tagRef}:${tagRef}"
+if ($LASTEXITCODE -ne 0) { throw "Unable to push $tag" }

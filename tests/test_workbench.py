@@ -21,6 +21,13 @@ class PackageVerificationTests(unittest.TestCase):
         self.source = Path(__file__).resolve().parents[1]
         self.verifier = runpy.run_path(str(self.source / 'scripts/Verify-Package.py'))
 
+    def test_rejects_installed_version_that_differs_from_source(self):
+        smoke_install = self.verifier['smoke_install']
+        with (patch('venv.EnvBuilder'),
+              patch.dict(smoke_install.__globals__, {'run': lambda *_: '{"workbench": "0.4.0rc1"}'}),
+              self.assertRaisesRegex(ValueError, r'Installed version 0\.4\.0rc1 differs from pyproject\.toml')):
+            smoke_install(Path('candidate.whl'), '0.4.0')
+
     def test_rejects_unsafe_and_private_archive_paths(self):
         for name in ('../catalog.json', 'C:/catalog.json', 'root\\catalog.json',
                      'root/.ai-workbench/CONTEXT.md', 'root/.git/config'):

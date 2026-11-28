@@ -15,7 +15,7 @@ python scripts/Verify-Package.py --wheel $wheel --sdist $sdist --wheelhouse .pac
 Get-FileHash -Algorithm SHA256 -LiteralPath $wheel, $sdist
 ```
 
-Use a fresh output directory with one artifact per format. The verifier checks allowed archive members against source bytes and runs an offline installation in a temporary environment outside the checkout. The review bundle contains the wheel, the source distribution, the dependency wheels for the target Windows and Python versions, and SHA-256 checksums. Include the interpreter version and the verifier result in the review notes.
+Use a fresh output directory with one artifact per format. The verifier checks allowed archive members against source bytes, runs an offline installation outside the checkout, and compares the installed distribution version with `[project].version` in `pyproject.toml`. The review bundle contains the wheel, the source distribution, the dependency wheels for the target Windows and Python versions, and SHA-256 checksums. Record the reviewed commit, the interpreter version and the verifier result.
 
 ## Install offline
 
@@ -45,10 +45,21 @@ After an interrupted managed write, rerun the intended mutating command to trigg
 - [x] Record the candidate version in `pyproject.toml` and `CHANGELOG.md`.
 - [x] Verify the candidate wheel, source archive, checksums and installed lifecycle on Windows with Python 3.10, 3.12 and 3.14. See the [compatibility matrix](COMPATIBILITY.md#windows-candidate-matrix).
 - [x] Verify the release workflow rejects prerelease tags and stable tags that disagree with the package version. A stable matching tag passes the local gate test.
-- [ ] Review the candidate and resolve or explicitly defer the open pilot and adapter checks. Verify hosted CI for the intended release revision.
-- [ ] Compare the installed package version with the version declared in the reviewed `pyproject.toml`.
-- [ ] Select the stable release version, align `pyproject.toml` and `CHANGELOG.md`, rebuild artifacts and repeat verification on that revision.
-- [ ] Verify that the stable tag points to the reviewed commit on `main` before pushing it, including when reusing an existing local tag.
-- [ ] Obtain explicit authorization, review the staged allowlist, and create the publication commit and tag.
+- [ ] Resolve or explicitly defer the open pilot and adapter checks.
+- [x] Verify hosted CI for the reviewed candidate on `main`. All six jobs passed for [`58c8e2f`](https://github.com/saxons-kicks/AI-Workbench/actions/runs/46167996170).
+- [x] Compare the installed package version with the version declared in the reviewed `pyproject.toml`. A fresh wheel built from `58c8e2f86085dfd603a7a33f6c258388c1233b02` reported `0.4.0rc1` after offline installation on Windows with Python 3.10.22, 3.12.10 and 3.14.6.
+- [x] Verify the candidate commit. The full hash matched local `main`, live `origin/main` and the successful GitHub Actions run. The check returned `StableTagEligible = False` for `0.4.0rc1`.
 
-`scripts/Publish-GitHub.ps1` performs the authorized repository push and tag. The GitHub release workflow checks the tag and verifies packages before creating a release. Candidate review uses local files and requires no tag.
+### Stable publication checklist
+
+- [ ] Select the stable release version, align `pyproject.toml` and `CHANGELOG.md`, rebuild artifacts and repeat verification on that revision.
+- [ ] Verify hosted CI for the exact stable commit and run the tag preflight below, including when reusing an existing tag.
+- [ ] Obtain explicit authorization before creating or pushing the stable tag.
+
+Copy the full commit SHA from the successful CI run for the revision under review. From the repository root, run the check without changing any Git refs.
+
+```powershell
+.\scripts\Publish-GitHub.ps1 -CheckOnly -ReviewedCommit $reviewedCommit
+```
+
+The check compares this SHA with the checked-out `main` and the live `main` on `origin`. For a stable version, it rejects a conflicting local or remote tag. After publication is authorized, the same command without `-CheckOnly` requires a clean checkout and tags only that verified commit. The GitHub release workflow verifies the tag and packages before creating a release.

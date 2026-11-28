@@ -66,8 +66,9 @@ def inspect_distributions(wheel, sdist, source):
                 raise ValueError('Expected a single sdist root')
             root = next(iter(roots))
             allowed = {path.relative_to(source).as_posix() for path in expected.values()}
-            support_files = [source / 'config/taxonomy.json', source / 'scripts/Verify-Package.py']
-            allowed.update({'pyproject.toml', 'README.md', 'LICENSE', 'PKG-INFO', 'setup.cfg', 'MANIFEST.in'})
+            support_files = [source / 'config/taxonomy.json', source / 'scripts/Verify-Package.py',
+                             source / 'pyproject.toml']
+            allowed.update({'README.md', 'LICENSE', 'PKG-INFO', 'setup.cfg', 'MANIFEST.in'})
             allowed.update(path.relative_to(source).as_posix() for path in support_files)
             allowed.update(path.relative_to(source).as_posix() for path in (source / 'tests').glob('test_*.py'))
             allowed.update(f'src/ai_workbench.egg-info/{name}' for name in
@@ -104,7 +105,7 @@ def run(command, directory):
     return result.stdout
 
 
-def smoke_install(wheel, wheelhouse=None, reuse_dependencies=False):
+def smoke_install(wheel, expected_version, wheelhouse=None, reuse_dependencies=False):
     with tempfile.TemporaryDirectory(prefix='aiwh-package-') as temporary:
         directory = Path(temporary)
         runtime = directory / 'runtime'
@@ -124,8 +125,10 @@ def smoke_install(wheel, wheelhouse=None, reuse_dependencies=False):
                  'assert load_taxonomy(); '
                  'assert aiwh.__version__ == version("ai-workbench"); '
                  'print(json.dumps({"python":sys.version.split()[0], "pyyaml":yaml.__version__, '
-                 '"workbench":aiwh.__version__}))')
+                 '"workbench":version("ai-workbench")}))')
         evidence = json.loads(run([executable, '-I', '-c', probe], directory))
+        if evidence['workbench'] != expected_version:
+            raise ValueError(f'Installed version {evidence["workbench"]} differs from pyproject.toml ({expected_version})')
         private = directory / 'private'
         cli = [executable, '-I', '-m', 'aiwh', '--home', private]
         for command in ('init', 'managed', 'resume', 'audit', 'profiles', 'areas', 'recommend',
@@ -228,11 +231,17 @@ def main():
                         help='reuse host dependencies; does not certify a clean dependency install')
     args = parser.parse_args()
     source = Path(__file__).resolve().parents[1]
+    try:
+        import tomllib
+    except ModuleNotFoundError:
+        import tomli as tomllib  # Python 3.10 uses the parser installed by build.
+    with (source / 'pyproject.toml').open('rb') as project_file:
+        expected_version = tomllib.load(project_file)['project']['version']
     payload_count = inspect_distributions(args.wheel, args.sdist, source)
-    evidence = smoke_install(args.wheel.resolve(),
+    evidence = smoke_install(args.wheel.resolve(), expected_version,
                              args.wheelhouse.resolve() if args.wheelhouse else None,
                              args.reuse_installed_dependencies)
-    evidence.update({'payload_files': payload_count, 'sdist_checked': bool(args.sdist),
+    evidence.update({'expected_version': expected_version, 'payload_files': payload_count, 'sdist_checked': bool(args.sdist),
                      'status': 'passed'})
     print(json.dumps(evidence, indent=2))
 

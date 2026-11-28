@@ -162,6 +162,7 @@ To repeat the comparison, make a disposable repository with `src/codes.py` retur
 - [x] RM-023 Verify bootstrap, continuity, profile update and managed removal on Windows 11 using Python 3.10, 3.12 and 3.14. Record the matrix and optional runtime limitations in `docs/COMPATIBILITY.md`.
 - [ ] RM-024 Complete the release checklist and obtain explicit approval for commits, tags and publication; release only after all mandatory gates are evidenced.
 - [x] RM-024a Record the local candidate evidence in the publication checklist and verify the release workflow refuses prerelease or mismatched tags.
+- [x] RM-024b Confirm the installed candidate version and the reviewed `main` commit with successful hosted CI. Record the checks in [PUBLISHING.md](PUBLISHING.md) and add a read-only tag preflight for the future stable revision.
 
 Acceptance: reliable core workflows, reproducible installation, documented migrations, no known destructive overwrite/privacy failures and no unsupported compatibility claims. Optional semantic models, recurring monitoring and native hooks are not prerequisites for 1.0.
 
