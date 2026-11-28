@@ -6163,7 +6163,15 @@
       ],
       "risk": [],
       "group": "Media and file utilities",
-      "description": "Convert documents to structured data effortlessly. Unstructured is open-source ETL solution for transforming complex documents into clean, structured formats for language models. Visit our website to learn more about our enterprise grade Platform product for production grade workflows, partitioning,"
+      "description": "Convert documents to structured data effortlessly. Unstructured is open-source ETL solution for transforming complex documents into clean, structured formats for language models. Visit our website to learn more about our enterprise grade Platform product for production grade workflows, partitioning,",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility.",
+        "source": "https://docs.unstructured.io/open-source/installation/full-installation",
+        "checked": "2026-11-28"
+      },
+      "license": "Apache-2.0 (local Python library)",
+      "license_source": "https://github.com/Unstructured-IO/unstructured/blob/main/LICENSE.md"
     },
     "allenai-olmocr": {
       "title": "allenai/olmocr",
@@ -6176,7 +6184,15 @@
       ],
       "risk": [],
       "group": "Media and scientific libraries",
-      "description": "Toolkit for linearizing PDFs for LLM datasets/training"
+      "description": "Toolkit for linearizing PDFs for LLM datasets/training",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server.",
+        "source": "https://github.com/allenai/olmocr#installation",
+        "checked": "2026-11-28"
+      },
+      "license": "Apache-2.0 (toolkit)",
+      "license_source": "https://github.com/allenai/olmocr/blob/main/LICENSE"
     },
     "facebookresearch-nougat": {
       "title": "facebookresearch/nougat",
@@ -6234,7 +6250,15 @@
       ],
       "risk": [],
       "group": "Media and scientific libraries",
-      "description": "Turn any PDF or image document into structured data for your AI. A powerful, lightweight OCR toolkit that bridges the gap between images/PDFs and LLMs. Supports 100+ languages."
+      "description": "Turn any PDF or image document into structured data for your AI. A powerful, lightweight OCR toolkit that bridges the gap between images/PDFs and LLMs. Supports 100+ languages.",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra.",
+        "source": "https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html",
+        "checked": "2026-11-28"
+      },
+      "license": "Apache-2.0 (repository code)",
+      "license_source": "https://github.com/PaddlePaddle/PaddleOCR/blob/v3.5.0/LICENSE"
     },
     "docling-project-docling": {
       "title": "docling-project/docling",
@@ -6268,7 +6292,15 @@
       ],
       "risk": [],
       "group": "Media and file utilities",
-      "description": "OCRmyPDF adds an OCR text layer to scanned PDF files, allowing them to be searched"
+      "description": "OCRmyPDF adds an OCR text layer to scanned PDF files, allowing them to be searched",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "OCRmyPDF 17.14.2 requires Python 3.11 or newer, Tesseract 4.1.1 or newer for the default OCR engine, and either pypdfium2 or Ghostscript 9.54 or newer for rasterization.",
+        "source": "https://github.com/ocrmypdf/OCRmyPDF/blob/v17.14.2/docs/installation.md#requirements-for-uv-and-source-installs",
+        "checked": "2026-11-28"
+      },
+      "license": "MPL-2.0 (core program)",
+      "license_source": "https://github.com/ocrmypdf/OCRmyPDF/blob/v17.14.2/LICENSES/MPL-2.0.txt"
     },
     "jsvine-pdfplumber": {
       "title": "jsvine/pdfplumber",

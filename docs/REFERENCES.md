@@ -241,17 +241,17 @@ Areas: `content-creation`, `marketing`
 | Media and file utilities: [jsvine/pdfplumber](https://github.com/jsvine/pdfplumber) | repository | data-engineering, data-analytics | - | 2026-11-28 ([MIT](https://github.com/jsvine/pdfplumber/blob/stable/LICENSE.txt)) |
 | Media and file utilities: [MP3Cut](https://mp3cut.net/) | site | content-creation | - | - |
 | Media and file utilities: [Myinstants](https://www.myinstants.com/) | site | content-creation | - | - |
-| Media and file utilities: [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) | repository | content-creation, data-engineering | - | - |
+| Media and file utilities: [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) | repository | content-creation, data-engineering | - | 2026-11-28 ([MPL-2.0 \(core program\)](https://github.com/ocrmypdf/OCRmyPDF/blob/v17.14.2/LICENSES/MPL-2.0.txt)) |
 | Media and file utilities: [Rasterbator](https://posterizer.online/rasterbator/) | site | content-creation | - | - |
 | Media and file utilities: [Remove.bg](https://www.remove.bg/) | site | content-creation | - | - |
 | Media and file utilities: [Scribd Downloader](https://scribd.vdownloaders.com/) | site | content-creation | tos-check | - |
 | Media and file utilities: [SlideSaver](https://slidesaver.app/) | site | content-creation | tos-check | - |
 | Media and file utilities: [Smallpdf](https://smallpdf.com/) | site | content-creation | - | - |
-| Media and file utilities: [Unstructured-IO/unstructured](https://github.com/Unstructured-IO/unstructured) | repository | data-engineering, ai-automation | - | - |
+| Media and file utilities: [Unstructured-IO/unstructured](https://github.com/Unstructured-IO/unstructured) | repository | data-engineering, ai-automation | - | 2026-11-28 ([Apache-2.0 \(local Python library\)](https://github.com/Unstructured-IO/unstructured/blob/main/LICENSE.md)) |
 | Media and file utilities: [upscayl/upscayl](https://github.com/upscayl/upscayl) | repository | content-creation | - | - |
 | Media and file utilities: [Watch2Gether](https://w2g.tv/) | site | content-creation | - | - |
 | Media and file utilities: [Y2meta](https://y2meta.is/) | site | content-creation | tos-check | - |
-| Media and scientific libraries: [allenai/olmocr](https://github.com/allenai/olmocr) | repository | data-engineering, ai-automation | - | - |
+| Media and scientific libraries: [allenai/olmocr](https://github.com/allenai/olmocr) | repository | data-engineering, ai-automation | - | 2026-11-28 ([Apache-2.0 \(toolkit\)](https://github.com/allenai/olmocr/blob/main/LICENSE)) |
 | Media and scientific libraries: [datalab-to/surya](https://github.com/datalab-to/surya) | repository | data-engineering, ai-automation | licensing-check | - |
 | Media and scientific libraries: [docling-project/docling](https://github.com/docling-project/docling) | repository | data-engineering, ai-automation | - | 2026-11-28 ([MIT \(codebase\). Individual models have their own licenses.](https://github.com/docling-project/docling/blob/main/LICENSE)) |
 | Media and scientific libraries: [facebookresearch/nougat](https://github.com/facebookresearch/nougat) | repository | data-engineering, content-creation | licensing-check | - |
@@ -260,7 +260,7 @@ Areas: `content-creation`, `marketing`
 | Media and scientific libraries: [numpy/numpy](https://github.com/numpy/numpy) | repository | content-creation | - | - |
 | Media and scientific libraries: [opencv/opencv](https://github.com/opencv/opencv) | repository | content-creation | - | - |
 | Media and scientific libraries: [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | repository | data-engineering, ai-automation | licensing-check | - |
-| Media and scientific libraries: [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | repository | data-engineering, ai-automation | - | - |
+| Media and scientific libraries: [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | repository | data-engineering, ai-automation | - | 2026-11-28 ([Apache-2.0 \(repository code\)](https://github.com/PaddlePaddle/PaddleOCR/blob/v3.5.0/LICENSE)) |
 | Media and scientific libraries: [python-pillow/Pillow](https://github.com/python-pillow/Pillow) | repository | content-creation | - | - |
 | Media and scientific libraries: [scipy/scipy](https://github.com/scipy/scipy) | repository | content-creation | - | - |
 | Motion and video generation: [Build your own AI production studio (X thread)](https://x.com/francescoinweb3/status/2108882188624121896) | guide | content-creation, ai-automation | - | - |
@@ -798,6 +798,7 @@ Areas: `game-modding`, `mobile-app`, `content-creation`
 
 These requirements come from upstream documentation. Local runtime verification is tracked separately.
 
+- allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
 - ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
 - colbymchenry/codegraph — Upstream documentation checked 2026-11-28 — Release bundles include a Node.js runtime and support x64 and ARM64 on Windows, macOS and Linux. ([source](https://github.com/colbymchenry/codegraph/blob/main/README.md#supported-platforms))
@@ -811,10 +812,13 @@ These requirements come from upstream documentation. Local runtime verification 
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
 - microsoft/playwright-mcp — Upstream documentation checked 2026-11-28 — Requires Node.js 20 or newer and an MCP client. ([source](https://github.com/microsoft/playwright-mcp#requirements))
+- ocrmypdf/OCRmyPDF — Upstream documentation checked 2026-11-28 — OCRmyPDF 17.14.2 requires Python 3.11 or newer, Tesseract 4.1.1 or newer for the default OCR engine, and either pypdfium2 or Ghostscript 9.54 or newer for rasterization. ([source](https://github.com/ocrmypdf/OCRmyPDF/blob/v17.14.2/docs/installation.md#requirements-for-uv-and-source-installs))
 - open-webui/open-webui — Upstream documentation checked 2026-11-28 — Upstream documents Python 3.11 and 3.12 for local installs and recommends Linux for production. ([source](https://docs.openwebui.com/getting-started/quick-start/))
 - opencode — Upstream documentation checked 2026-11-28 — OpenCode 1 documents native Windows installs via Chocolatey, Scoop and npm. Upstream recommends WSL for full feature compatibility. ([source](https://opencode.ai/v1/docs/))
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
+- PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
 - promptfoo/promptfoo — Upstream documentation checked 2026-11-28 — The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS. ([source](https://www.promptfoo.dev/docs/installation/))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
+- Unstructured-IO/unstructured — Upstream documentation checked 2026-11-28 — For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility. ([source](https://docs.unstructured.io/open-source/installation/full-installation))
 - upstash/context7 — Upstream documentation checked 2026-11-28 — The local Context7 MCP npm package declares Node.js 20.18.1 or newer. ([source](https://github.com/upstash/context7/blob/master/packages/mcp/package.json))
