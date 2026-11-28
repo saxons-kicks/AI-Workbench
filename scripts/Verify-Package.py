@@ -118,10 +118,13 @@ def smoke_install(wheel, wheelhouse=None, reuse_dependencies=False):
             install.extend(['--find-links', wheelhouse])
         run([*install, wheel], directory)
         probe = ('import json, sys, aiwh, yaml; from pathlib import Path; '
+                 'from importlib.metadata import version; '
                  'from aiwh.core import load_taxonomy; '
                  'assert Path(aiwh.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()); '
                  'assert load_taxonomy(); '
-                 'print(json.dumps({"python":sys.version.split()[0], "pyyaml":yaml.__version__}))')
+                 'assert aiwh.__version__ == version("ai-workbench"); '
+                 'print(json.dumps({"python":sys.version.split()[0], "pyyaml":yaml.__version__, '
+                 '"workbench":aiwh.__version__}))')
         evidence = json.loads(run([executable, '-I', '-c', probe], directory))
         private = directory / 'private'
         cli = [executable, '-I', '-m', 'aiwh', '--home', private]
@@ -141,6 +144,8 @@ def smoke_install(wheel, wheelhouse=None, reuse_dependencies=False):
             for skill in first['skills']:
                 if not (project / location / skill / 'SKILL.md').is_file():
                     raise ValueError(f'Missing installed skill: {location}/{skill}')
+        if '@AGENTS.md' not in (project / 'CLAUDE.md').read_text(encoding='utf-8').splitlines():
+            raise ValueError('Claude project instructions did not import AGENTS.md')
         again = json.loads(run([*cli, *options], directory))
         if any(operation['action'] in ('create', 'update', 'copy') for operation in again['operations']):
             raise ValueError('Repeated bootstrap changed managed files')
@@ -155,7 +160,61 @@ def smoke_install(wheel, wheelhouse=None, reuse_dependencies=False):
         run([*cli, 'resume', project], directory)
         if not (project / '.ai-workbench/CONTEXT.md').is_file():
             raise ValueError('Resume did not write a handoff')
+        stars = directory / 'stars.json'
+        stars.write_text(json.dumps([
+            {'html_url': 'https://github.com/example/alpha', 'full_name': 'Alpha Playwright'},
+            {'html_url': 'https://github.com/example/zeta', 'full_name': 'Zeta Playwright'},
+        ]), encoding='utf-8')
+        run([launcher, '--home', private, 'sync', '--stars-json', stars], directory)
+        task_command = [launcher, '--home', private, 'recommend', project, '--goal',
+                        'Investigate Playwright screenshot differences', '--json']
+        baseline = json.loads(run([*task_command, '--no-feedback'], directory))['task_resources']
+        if [item['title'] for item in baseline] != ['Alpha Playwright', 'Zeta Playwright']:
+            raise ValueError('Recommendation baseline did not match the saved resources')
+        run([launcher, '--home', private, 'handoff', 'feedback', project, '--id', baseline[1]['id'],
+             '--selection', 'selected', '--usefulness', 'useful', '--goal', 'Compare Playwright screenshots',
+             '--rationale', 'Helped compare screenshot differences'], directory)
+        state_file = project / '.ai-workbench/state.json'
+        catalog_file = private / 'catalog.json'
+        before = state_file.read_bytes(), catalog_file.read_bytes()
+        ranked = json.loads(run(task_command, directory))['task_resources']
+        feedback = ranked[0].get('feedback', {})
+        if (ranked[0]['id'], feedback.get('base_rank'), feedback.get('rank')) != (baseline[1]['id'], 2, 1):
+            raise ValueError('Useful feedback did not promote the saved resource')
+        if json.loads(run([*task_command, '--no-feedback'], directory))['task_resources'] != baseline:
+            raise ValueError('Relevance-only ranking changed after recording feedback')
+        if before != (state_file.read_bytes(), catalog_file.read_bytes()):
+            raise ValueError('Recommendation wrote to private state or the catalog')
+        evidence['recommendation_feedback'] = {'base_rank': 2, 'rank': 1}
         run([*cli, 'attach', '--project', project, '--dry-run'], directory)
+        handoff = project / '.ai-workbench/CONTEXT.md'
+        private_before = (state_file.read_bytes(), handoff.read_bytes(), catalog_file.read_bytes())
+        update = [*options, '--profile', 'backend']
+        preview = json.loads(run([*cli, *update, '--dry-run'], directory))
+        added = preview['managed_files']['added']
+        if not added or any((project / name).exists() for name in added):
+            raise ValueError('Profile update preview wrote files or found no additions')
+        updated = json.loads(run([*cli, *update], directory))
+        if updated['managed_files'] != preview['managed_files'] or any(not (project / name).is_file() for name in added):
+            raise ValueError('Profile update did not match its preview')
+        modified = next(name for name in added if name.endswith('/SKILL.md'))
+        customized = project / modified
+        customized.write_bytes(customized.read_bytes() + b'\nLocal customization.\n')
+        custom_bytes = customized.read_bytes()
+        removal = [*cli, 'managed', 'remove', project]
+        preview = json.loads(run([*removal, '--dry-run'], directory))
+        if not preview['removed'] or modified not in preview['conflicting']:
+            raise ValueError('Removal preview did not distinguish owned and modified files')
+        if any(not (project / name).is_file() for name in preview['removed']):
+            raise ValueError('Removal preview removed a file')
+        removed = json.loads(run(removal, directory))
+        if removed['removed'] != preview['removed'] or any((project / name).exists() for name in removed['removed']):
+            raise ValueError('Managed removal did not match its preview')
+        if modified not in removed['conflicting'] or customized.read_bytes() != custom_bytes:
+            raise ValueError('Managed removal did not preserve the customized skill')
+        if (state_file.read_bytes(), handoff.read_bytes(), catalog_file.read_bytes()) != private_before:
+            raise ValueError('The managed lifecycle changed private state or catalog data')
+        evidence['managed_lifecycle'] = 'passed'
         evidence['dependency_mode'] = 'host reuse' if reuse_dependencies else 'isolated wheelhouse'
         return evidence
 

@@ -8,12 +8,17 @@ Safety properties:
 """
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
+import tempfile
+import unicodedata
+from collections import Counter
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
 PKG_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_HOME = Path(os.environ.get('AIWH_HOME', str(Path.home() / '.ai-workbench-hub'))).expanduser()
@@ -144,6 +149,8 @@ def md_target(url):
 
 def chromelike_bookmarks(path, browser='chromium', profile='Default'):
     raw = json_read(path)
+    if not isinstance(raw, dict) or not isinstance(raw.get('roots'), dict):
+        raise ValueError(f'Invalid Chromium bookmark roots: {path}')
     resources = []
     def visit(node, folders):
         if not isinstance(node, dict):
@@ -153,7 +160,10 @@ def chromelike_bookmarks(path, browser='chromium', profile='Default'):
             resources.append({'url': node['url'], 'title': node.get('name', ''),
                               'description': '', 'topics': [], 'folder': '/'.join(folders),
                               'source': f'browser:{browser}:{profile}', 'date_added': node.get('date_added', '')})
-        for child in node.get('children', []):
+        children = node.get('children', [])
+        if not isinstance(children, list):
+            raise ValueError(f'Invalid Chromium bookmark children: {path}')
+        for child in children:
             if isinstance(child, dict):
                 visit(child, folders + ([node.get('name', '')] if typ == 'folder' and node.get('name') else []))
     for root_name, node in raw.get('roots', {}).items():
@@ -184,13 +194,20 @@ def detect_browser_files():
 def github_stars(items):
     # `gh api --paginate --slurp` returns a list of pages (each page a list).
     if isinstance(items, dict):
-        items = items.get('items', [])
-    pages = [r for page in items for r in page] if items and isinstance(items[0], list) else items
+        items = items.get('items')
+    if not isinstance(items, list):
+        raise ValueError('Invalid GitHub stars data: expected a list of repositories or pages')
+    if items and isinstance(items[0], list):
+        if not all(isinstance(page, list) for page in items):
+            raise ValueError('Invalid GitHub stars pages')
+        items = [repo for page in items for repo in page]
     resources = []
-    for item in pages:
+    for item in items:
         if not isinstance(item, dict):
             continue
         repo = item.get('repo', item)
+        if not isinstance(repo, dict):
+            continue
         url = repo.get('html_url') or repo.get('url')
         if not url:
             continue
@@ -330,18 +347,49 @@ def last_new_batch(items, meta):
     return since, batch
 
 
-def save_catalog(items, home=DEFAULT_HOME, last_sync=None, sync_history=None):
+@contextmanager
+def catalog_write_lock(home):
+    """Serialize the catalog read/merge/write. The OS releases the lock on exit."""
+    home = Path(home)
+    home.mkdir(parents=True, exist_ok=True)
+    with (home / 'catalog.lock').open('a+b') as stream:
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            raise RuntimeError('Cannot lock the private catalog. If another sync is running, retry after it finishes.') from error
+        yield
+
+
+def save_catalog(items, home=DEFAULT_HOME, last_sync=None, sync_history=None, sync_sources=None):
     home = Path(home)
     home.mkdir(parents=True, exist_ok=True)
     path = home / 'catalog.json'
-    tmp = home / 'catalog.json.tmp'
     payload = {'version': 1, 'updated_at': now(), 'items': items}
     if last_sync:
         payload['last_sync'] = last_sync
     if sync_history:
         payload['sync_history'] = sync_history[-SYNC_HISTORY_LIMIT:]
-    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
-    tmp.replace(path)
+    if sync_sources:
+        payload['sync_sources'] = sync_sources
+    descriptor, temporary = tempfile.mkstemp(prefix='.catalog-', suffix='.tmp', dir=home)
+    try:
+        with os.fdopen(descriptor, 'w', encoding='utf-8', newline='\n') as stream:
+            json.dump(payload, stream, ensure_ascii=False, indent=2)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            Path(temporary).unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
     return path
 
 
@@ -399,6 +447,138 @@ def recommendations(items, profiles, limit=25):
         ranked.append((score, item.get('title', ''), item))
     ranked.sort(key=lambda it: (-it[0], it[1].lower()))
     return [v[2] for v in ranked[:limit]]
+
+
+_TASK_STOP_WORDS = set('''a ao aos as com como da das de do dos e em na nas no nos o os ou para pela pelas
+                          pelo pelos por que se sem um uma usar quero preciso criar fazer adicionar
+                          melhorar configurar desenvolver implementar an and are at be build create
+                          improve configure develop implement for from how in is it of on or the to use
+                          using want with without would'''.split())
+_TASK_CONTEXT_WORDS = set('''app application aplicacao code codigo interface local project projeto
+                             test tests teste testes testing c++ c# java javascript php python ruby
+                             rust typescript'''.split())
+_TASK_FIELD_WEIGHTS = {'title': 4, 'topics': 3, 'url_path': 2, 'description': 1}
+_CONTROL_CHARS = re.compile(r'[\x00-\x1f\x7f-\x9f]+')
+_TASK_TOKENS = re.compile(r'(?P<screenshot>\b(?:screenshots?|capturas?\s+de\s+tela)\b)|[^\W_]+(?:\+\+|#)?')
+
+
+def _task_terms(text):
+    normalized = unicodedata.normalize('NFKD', text.casefold())
+    plain = ''.join(char for char in normalized if not unicodedata.combining(char))
+    evidence = {}
+    for match in _TASK_TOKENS.finditer(plain):
+        term = ' '.join(match[0].split())
+        if len(term) > 1 and term not in _TASK_STOP_WORDS:
+            evidence.setdefault(match.lastgroup or term, term)
+    return evidence
+
+
+def _feedback_key(identifier):
+    value = identifier.strip()
+    if value.casefold().startswith('repo:'):
+        return value.casefold().rstrip('/').removesuffix('.git')
+    return canonical_url(value)
+
+
+def _useful_feedback_scope(records, query, matched_terms):
+    if not records or any(r['selection'] != 'selected' or r.get('usefulness') != 'useful' for r in records):
+        return None
+    for record in records:
+        if record.get('goal'):
+            previous = set(_task_terms(record['goal']))
+            shared = previous & matched_terms
+            specific = (query | previous) - _TASK_CONTEXT_WORDS
+            if shared and (not specific or shared & specific):
+                return 'similar-goal'
+    if any(not record.get('goal') for record in records):
+        return 'resource-match'
+    return None
+
+
+def task_recommendations(items, goal, limit=5, *, feedback=()):
+    """Rank saved HTTP(S) resources by direct task terms and applicable project feedback."""
+    query = set(_task_terms(goal))
+    if not query:
+        return []
+    specific_terms = query - _TASK_CONTEXT_WORDS
+    feedback_by_id = {}
+    for record in feedback:
+        feedback_by_id.setdefault(_feedback_key(record['id']), []).append(record)
+
+    frequencies = Counter()
+    evidence_rows = []
+    for item in items:
+        url = item.get('url') or ''
+        if _CONTROL_CHARS.search(url) or any(char.isspace() or char in '<>' for char in url):
+            continue
+        try:
+            parsed = urlsplit(url)
+            if parsed.scheme not in {'http', 'https'} or not parsed.hostname or parsed.username is not None:
+                continue
+        except ValueError:
+            continue
+
+        title = _CONTROL_CHARS.sub(' ', item.get('title') or '').strip()
+        fields = {'title': title, 'topics': ' '.join(item.get('topics') or ()),
+                  'url_path': unquote(parsed.path), 'description': item.get('description') or ''}
+        matches = {}
+        weighted_terms = []
+        remaining = query.copy()
+        for field, value in fields.items():
+            evidence = _task_terms(value)
+            found = remaining & evidence.keys()
+            if found:
+                matches[field] = sorted(evidence[term] for term in found)
+                weighted_terms.extend((term, _TASK_FIELD_WEIGHTS[field]) for term in sorted(found))
+                remaining -= found
+        matched_terms = query - remaining
+        if not matched_terms or (specific_terms and not specific_terms & matched_terms):
+            continue
+        frequencies.update(matched_terms)
+        candidate = {'id': item.get('id'), 'title': title or url, 'url': url,
+                     'archived': bool(item.get('archived')), 'matches': matches}
+        if feedback_by_id:
+            records = feedback_by_id.get(candidate['id']) or feedback_by_id.get(canonical_url(url))
+            if (not records and parsed.hostname in {'github.com', 'www.github.com'}
+                    and parsed.path.strip('/').count('/') == 1):
+                records = feedback_by_id.get('repo:' + repo_key(url).removeprefix('github.com/'))
+            scope = _useful_feedback_scope(records, query, matched_terms)
+            if scope:
+                candidate['feedback'] = {'scope': scope}
+        evidence_rows.append((candidate, weighted_terms))
+
+    term_weights = {term: (1 + math.log((1 + len(items)) / (1 + count))) *
+                          (0.25 if term in _TASK_CONTEXT_WORDS else 1)
+                    for term, count in frequencies.items()}
+    candidates = []
+    for candidate, weighted_terms in evidence_rows:
+        matches = candidate['matches']
+        score = sum(weight * term_weights[term] for term, weight in weighted_terms)
+        candidate['score'] = round(score * (0.5 if candidate['archived'] else 1), 3)
+        candidate['why'] = ', '.join(f'{field.replace("_", " ")} ({", ".join(terms)})'
+                                     for field, terms in matches.items())
+        candidates.append(candidate)
+    def rank_key(item):
+        return (-item['score'], item['title'].casefold(), item['url'])
+
+    candidates.sort(key=rank_key)
+    for base_rank, candidate in enumerate(candidates, 1):
+        if 'feedback' in candidate:
+            bonus = round(0.20 * candidate['score'], 3)
+            candidate['feedback'].update(bonus=bonus, base_rank=base_rank)
+            candidate['score'] = round(candidate['score'] + bonus, 3)
+
+    candidates.sort(key=rank_key)
+    shortlist = candidates[:limit]
+    for rank, candidate in enumerate(shortlist, 1):
+        if 'feedback' in candidate:
+            info = candidate['feedback']
+            info['rank'] = rank
+            scope = ' for a similar task' if info['scope'] == 'similar-goal' else ''
+            movement = (f", rank #{info['base_rank']} to #{rank}" if rank != info['base_rank']
+                        else ', rank unchanged')
+            candidate['why'] += f". Marked useful{scope} in this project (+{info['bonus']:g} points{movement})"
+    return shortlist
 
 
 def _read_text_raw(path):

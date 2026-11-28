@@ -1,3 +1,5 @@
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 import json
 import sys
 import tempfile
@@ -35,6 +37,133 @@ class IntelligenceTests(unittest.TestCase):
                 self.assertIn('limits', item)
             self.assertTrue(rec['mcp_advisor'])
             self.assertTrue(all(m['enabled_by_default'] is False for m in rec['mcp_advisor']))
+
+    def test_cli_ranks_private_task_resources_and_explains_the_matches(self):
+        with tempfile.TemporaryDirectory() as d:
+            project, home = Path(d) / 'project', Path(d) / 'hub'
+            project.mkdir()
+            good = 'https://example.test/guia-playwright'
+            archived = 'https://example.test/antigo'
+            rows = [
+                {'url': good, 'title': 'Automatização React\x1b<Docs>', 'topics': ['snapshot'],
+                 'description': 'Automatização React Playwright com relatórios', 'source': 'github:starred'},
+                {'url': archived, 'title': 'Automatização React Playwright Snapshot Relatorios', 'archived': True},
+                {'url': 'https://example.test/generic', 'title': 'Testes de interface locais'},
+                {'url': 'https://example.test/unrelated?q=playwright', 'title': 'Cooking', 'folder': 'React'},
+                {'url': 'javascript:Playwright', 'title': 'React Playwright'},
+                {'url': 'https://user:password@example.test/react', 'title': 'React Playwright'},
+            ]
+            path = save_catalog(merged_index([], rows), home=home)
+            before = path.read_bytes()
+            args = ['--home', str(home), 'recommend', str(project), '--goal',
+                    'Quero automatizacao React com Playwright, snapshot e relatorios de testes de interface']
+            output = StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(main([*args, '--json']), 0)
+            plan = json.loads(output.getvalue())
+            matches = plan['task_resources']
+            self.assertEqual([item['url'] for item in matches], [good, archived])
+            self.assertEqual(matches[0]['matches'], {'title': ['automatizacao', 'react'], 'topics': ['snapshot'],
+                                                   'url_path': ['playwright'], 'description': ['relatorios']})
+            self.assertIn('title (automatizacao, react)', matches[0]['why'])
+            self.assertTrue(matches[1]['archived'])
+            self.assertGreater(matches[0]['score'], matches[1]['score'])
+
+            output = StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(main(args), 0)
+            self.assertIn('Automatização React &lt;Docs&gt;', output.getvalue())
+            self.assertIn(matches[0]['why'], output.getvalue())
+            self.assertIn('(archived)', output.getvalue())
+            self.assertEqual(path.read_bytes(), before)
+            self.assertEqual(list(home.iterdir()), [path])
+            self.assertEqual(list(project.iterdir()), [])
+
+    def test_task_recommendations_report_no_match_and_limit_results(self):
+        with tempfile.TemporaryDirectory() as d:
+            rows = [{'url': f'https://example.test/{number}', 'title': f'Guide {number}', 'topics': ['C++']}
+                    for number in range(7)]
+            result = recommend(d, goal='Criar testes C++', catalog_items=list(reversed(rows)))
+            self.assertEqual([r['title'] for r in result['task_resources']], [f'Guide {n}' for n in range(5)])
+            self.assertEqual(result['task_resources'][0]['matches'], {'topics': ['c++']})
+            self.assertEqual(recommend(d, goal='GoogleTest C++', catalog_items=rows)['task_resources'], [])
+            self.assertEqual(recommend(d, goal='Kubernetes', catalog_items=rows)['task_resources'], [])
+            self.assertNotIn('task_resources', recommend(d, goal='Kubernetes'))
+
+    def test_handoff_feedback_promotes_only_matching_tasks_in_the_same_project(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            project, other = root / 'project', root / 'other'
+            project.mkdir()
+            other.mkdir()
+            catalog = merged_index([], [
+                {'url': f'https://example.test/{name}', 'title': f'{name} Playwright', 'topics': ['webkit']}
+                for name in ('Alpha', 'Zeta')
+            ])
+            catalog_file = save_catalog(catalog, home=root / 'hub')
+            catalog_before = catalog_file.read_bytes()
+            resume(project)
+            state = project / '.ai-workbench' / 'state.json'
+            resource_id = catalog[1]['id']
+
+            def run(argv):
+                output = StringIO()
+                with redirect_stdout(output):
+                    self.assertEqual(main(argv), 0)
+                return output.getvalue()
+
+            def recommend_for(path, goal, extra=('--json',)):
+                return run(['--home', str(catalog_file.parent), 'recommend', str(path), '--goal', goal, *extra])
+
+            goal = 'Criar testes de interface com Playwright'
+            before = json.loads(recommend_for(project, goal))['task_resources']
+            self.assertEqual(before[1]['id'], resource_id)
+            feedback = ['handoff', 'feedback', str(project), '--id', resource_id, '--selection', 'selected',
+                        '--rationale', 'Private rationale', '--goal', 'Validar snapshots no Playwright']
+            run([*feedback, '--usefulness', 'useful'])
+            saved_state = state.read_bytes()
+            top = json.loads(recommend_for(project, goal))['task_resources'][0]
+            self.assertEqual(top['id'], resource_id)
+            self.assertEqual(top['feedback'], {'scope': 'similar-goal', 'base_rank': 2, 'rank': 1,
+                                               'bonus': round(before[1]['score'] * 0.20, 3)})
+            text = recommend_for(project, goal, extra=())
+            self.assertIn('Marked useful for a similar task', text)
+            self.assertIn('rank #2 to #1', text)
+            self.assertNotIn('Private rationale', text)
+            self.assertNotIn('Validar snapshots', text)
+            baseline = json.loads(recommend_for(project, goal, extra=('--json', '--no-feedback')))
+            self.assertEqual(baseline['task_resources'], before)
+            different = json.loads(recommend_for(project, 'Criar testes com WebKit'))['task_resources']
+            self.assertTrue(different)
+            self.assertTrue(all('feedback' not in row for row in different))
+            self.assertEqual(json.loads(recommend_for(other, goal))['task_resources'], before)
+            self.assertEqual(catalog_file.read_bytes(), catalog_before)
+            self.assertEqual(state.read_bytes(), saved_state)
+
+            resume(project)
+            run([*feedback, '--usefulness', 'not_useful'])
+            self.assertEqual(json.loads(recommend_for(project, goal))['task_resources'], before)
+            state.write_text('{broken', encoding='utf-8')
+            error = StringIO()
+            with redirect_stderr(error):
+                self.assertEqual(json.loads(recommend_for(project, goal))['task_resources'], before)
+            self.assertIn('skipping project feedback', error.getvalue())
+
+    def test_legacy_useful_feedback_supports_repo_ids_and_keeps_exact_feedback_authoritative(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = 'https://github.com/example/tool'
+            rows = merged_index([], [
+                {'url': root, 'title': 'Playwright tool'},
+                {'url': f'{root}/wiki', 'title': 'Playwright wiki'},
+            ])
+            legacy = {'id': 'repo:Example/Tool', 'selection': 'selected', 'usefulness': 'useful', 'rationale': 'Fits'}
+            result = recommend(d, goal='Playwright', catalog_items=rows, resource_feedback=[legacy])['task_resources']
+            self.assertEqual(result[0]['feedback']['scope'], 'resource-match')
+            self.assertNotIn('feedback', result[1])
+            exact = {**legacy, 'id': rows[0]['id'], 'usefulness': 'not_useful'}
+            result = recommend(d, goal='Playwright', catalog_items=rows,
+                               resource_feedback=[legacy, exact])['task_resources']
+            self.assertTrue(all('feedback' not in row for row in result))
 
     def test_hardware_probe_and_semantic_fts5_fallback(self):
         hw = probe_hardware()

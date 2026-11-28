@@ -30,12 +30,15 @@ from .continuity import (  # noqa: F401
 )
 from .core import attach, project_profile, read_catalog
 from .manifest import (  # noqa: F401
+    APPENDED,
     BEGIN,
     END,
     ManagedFilePlan,
     ManagedFileTransaction,
     Operation,
     _unique_json_object,
+    line_ending,
+    managed_ignore_text,
     remove_managed,
 )
 
@@ -195,16 +198,23 @@ def skill_paths(agent):
     raise ValueError(f'Unsupported agent: {agent}')
 
 
-def managed_text(original: str, body: str) -> str:
+def managed_text(original: str, body: str, *, preserve_original=False) -> str:
     """Idempotent replacement restricted to Workbench's own marked section."""
     if (BEGIN in original) != (END in original):
         raise ValueError('Incomplete existing AI Workbench markers; refusing to modify instructions')
-    block = BEGIN + '\n' + body.rstrip() + '\n' + END
+    eol = line_ending(original) if preserve_original else '\n'
+    content = body.rstrip().replace('\n', eol)
     if BEGIN in original:
         if original.count(BEGIN) != 1 or original.count(END) != 1:
             raise ValueError('Ambiguous AI Workbench managed sections')
         start, end = original.index(BEGIN), original.index(END) + len(END)
+        if original.startswith(BEGIN + eol + APPENDED + eol, start):
+            content = APPENDED + eol + content
+        block = eol.join((BEGIN, content, END))
         return original[:start] + block + original[end:]
+    if preserve_original and original:
+        return original + eol.join(('', '', BEGIN, APPENDED, content, END, ''))
+    block = eol.join((BEGIN, content, END))
     return original.rstrip() + ('\n\n' if original.strip() else '') + block + '\n'
 
 
@@ -303,16 +313,19 @@ def bootstrap(project, *, agent='codex', profiles=None, areas=None, goal='', aut
         instruction_files.append('CLAUDE.md')
     for filename in instruction_files:
         path = project / filename
-        original = path.read_text(encoding='utf-8') if path.exists() else ''
+        original = path.read_bytes().decode('utf-8') if path.exists() else ''
         allow_merge = BEGIN not in original and END not in original
-        file_plan.write(path, managed_text(original, managed), allow_unowned_merge=allow_merge)
+        instructions = managed
+        if filename == 'CLAUDE.md':
+            instructions = ('@AGENTS.md\n\nFollow Claude-specific project instructions when they differ '
+                            'from shared rules.\n\n' + managed)
+        file_plan.write(path, managed_text(original, instructions, preserve_original=True), allow_unowned_merge=allow_merge)
     # Private catalog attachments are intentionally not git tracked. Keep the
     # existing .gitignore entries verbatim and append only if needed.
     ignore = project / '.gitignore'
-    old_ignore = ignore.read_text(encoding='utf-8') if ignore.exists() else ''
+    old_ignore = ignore.read_bytes().decode('utf-8') if ignore.exists() else ''
     if '.ai-workbench/' not in old_ignore.splitlines():
-        file_plan.write(ignore, old_ignore.rstrip() + '\n\n# AI Workbench private local context\n.ai-workbench/\n',
-                        allow_unowned_merge=True)
+        file_plan.write(ignore, managed_ignore_text(old_ignore), allow_unowned_merge=True)
     # Existing bookmarks and GitHub starred resources remain read-only, local.
     if home is not None or not dry_run:
         items = read_catalog(home) if home else read_catalog()

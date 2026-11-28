@@ -44,12 +44,22 @@ The Python floor remains 3.10. CI is configured for Windows and Ubuntu with Pyth
 
 Optional: `browser bookmarks / GitHub stars -> private catalog -> ranked reference list -> local project attachment`.
 
+`aiwh recommend --goal` reads the private catalog directly and prints up to five task matches. Each goal term contributes once per resource, from its strongest matching field (title, topic, URL path, then description). Rarer terms contribute more and archived entries score lower. With specific terms in the goal, broad terms like `testing` contribute less and cannot qualify a resource on their own. The command reuses known public risk labels and does not fetch links or write recommendations to the project.
+
+Screenshot terms in Portuguese and English share a scoring key. The result records the matching text from the catalog so the explanation can be checked against the saved metadata. The equivalence excludes DOM snapshots. Reproduce the labeled benchmark with `python -m unittest discover -s tests -p test_task_ranking.py -v`.
+
+The CLI reads current `resources` records from the requested project's `.ai-workbench/state.json`. Explicit `selected` and `useful` feedback adds 20% after the task relevance score is calculated. A stored feedback goal must share a specific term with the current task and the resource metadata. When both goals contain only broad terms, a shared broad term is enough. For older feedback without a goal, the resource's current task match is sufficient. Catalog IDs take precedence over URL and GitHub repository aliases. Explanations expose the bonus and positions compared with the relevance-only order. The recorded goal and rationale remain in private state. Missing feedback uses the relevance-only order. An unreadable or unsupported state produces a warning and the same baseline list. Use `--no-feedback` for an explicit comparison.
+
+Public references can record optional `compatibility` evidence with a `claim`, a public HTTPS `source` and the `checked` date. `aiwh curate --review` can also pair a license note with its own public HTTPS `license_source`. The curated shortlist and generated references document link to each source. The requirements reflect upstream documentation as of the checked date. `aiwh references --missing-evidence` lists items missing either type of evidence.
+
 ## Storage and identity
 
 - Portable configuration: checked-in files `AGENTS.md`, `CLAUDE.md`, `AI-WORKBENCH.md` and skill directories.
 - Private handoff: project `.ai-workbench/` (added to `.gitignore`).
 - Private resource catalog: `~/.ai-workbench-hub/catalog.json` or `--home` override.
 - No token stores, global hooks, background daemons, network calls, or automatic execution during bootstrap or resume.
+
+Catalog version 1 accepts optional `sync_sources` records with `last_success`, `seen` and `new` counts. Automatic browser profiles receive separate entries. Manual exports are grouped by input option. Each source counts distinct URLs it supplied after filtering, compared with the catalog at the start of the merge. A URL supplied by several sources can count as new in each and appears once in the catalog. Successful imports and their source records are written together using an atomic replace under a per-catalog lock. A failed source retains its previous success record. Dry runs produce the same diagnostics without saving them.
 
 `state.json` schema version 2 wraps the latest observation in `observed` and retains user-maintained `tasks`, `decisions` and `resources`, plus the latest comparison in `latest_delta`. Up to 10 snapshots retain their observations and explicit records. Deltas compare Git-status paths, documented pending items, task blockers/status, approved decisions and resource records. Resource outcomes without an explicit usefulness value are labeled unknown; selection does not imply use or success. Tasks have stable IDs, status, blockers, risks and milestone outcomes; checklist IDs are reused when present, otherwise IDs derive deterministically from source path and title. Decisions must be explicitly approved and include rationale. Resources record a selected/rejected choice and rationale; `usefulness` accepts only explicit `useful`/`not_useful` feedback. Migration from unversioned state or schema v1 preserves legacy data under `legacy_observation`. Corrupt or unsupported schemas fail before either handoff file is written, and state replacement uses a same-directory atomic replace. Resume remains non-executing and does not access agent chat history.
 

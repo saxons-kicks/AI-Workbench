@@ -12,6 +12,8 @@ sys.path.insert(0, str(ROOT / 'src'))
 
 from aiwh.cli import _utf8_stdout, main  # noqa: E402
 from aiwh import references as refs  # noqa: E402
+from aiwh.areas import markdown_plan, recommend  # noqa: E402
+from aiwh.core import catalog_write_lock, merged_index, save_catalog  # noqa: E402
 from aiwh.references import (CATALOG_PATH, DESCRIPTION_LIMIT, document_is_current, reference_catalog,  # noqa: E402
                              references_markdown, validate_references, write_document)
 
@@ -29,6 +31,81 @@ def _run(argv):
     with contextlib.redirect_stdout(output):
         code = main(argv)
     return code, output.getvalue()
+
+
+class CatalogWorkflowTests(unittest.TestCase):
+    def test_sync_without_detected_profiles_does_not_write(self):
+        with tempfile.TemporaryDirectory() as home, mock.patch('aiwh.cli.detect_browser_files', return_value=[]):
+            error = io.StringIO()
+            with contextlib.redirect_stderr(error):
+                code, _ = _run(['--home', home, 'sync', '--browser-auto'])
+            self.assertEqual(code, 2)
+            self.assertIn('--html', error.getvalue())
+            self.assertFalse((Path(home) / 'catalog.json').exists())
+
+    def test_sync_keeps_last_success_and_saves_other_sources_on_failure(self):
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            home = root / 'private'
+            catalog = home / 'catalog.json'
+            html = root / 'bookmarks.html'
+            html.write_text('<DL><DT><A HREF="https://example.test/page">Page</A></DL>', encoding='utf-8')
+            args = ['--home', str(home), 'sync']
+            star = {'url': 'https://github.com/example/tool', 'source': 'github:starred'}
+            with mock.patch('aiwh.cli.github_from_gh', return_value=[star]):
+                self.assertEqual(_run([*args, '--github'])[0], 0)
+            old = json.loads(catalog.read_bytes())['sync_sources']['github']
+            err = io.StringIO()
+            with (mock.patch('aiwh.cli.github_from_gh', side_effect=RuntimeError('unreachable')),
+                  contextlib.redirect_stderr(err)):
+                code, output = _run([*args, '--github', '--html', str(html)])
+            self.assertEqual(code, 1)
+            self.assertIn('github: failed: unreachable', err.getvalue())
+            self.assertIn('html: 1 seen, 1 new', output)
+            current = json.loads(catalog.read_bytes())
+            self.assertEqual(current['sync_sources']['github'], old)
+            self.assertEqual(len(current['items']), 2)
+            with mock.patch('aiwh.cli.github_from_gh', return_value=[]) as github:
+                self.assertIn('github: 0 seen, 0 new', _run([*args, '--github'])[1])
+                code, status = _run([*args, '--status'])
+                self.assertEqual(code, 0)
+                self.assertIn('(0 seen, 0 new)', status)
+                self.assertEqual(github.call_count, 1)
+            self.assertEqual(len(json.loads(catalog.read_bytes())['items']), 2)
+
+    def test_interrupted_catalog_save_preserves_bytes_and_allows_retry(self):
+        with tempfile.TemporaryDirectory() as home:
+            path = save_catalog([], home)
+            before = path.read_bytes()
+            args = ['--home', home, 'sync', '--github']
+            star = {'url': 'https://github.com/example/tool', 'source': 'github:starred'}
+            with mock.patch('aiwh.cli.github_from_gh', return_value=[star]), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(_run([*args, '--dry-run'])[0], 0)
+                self.assertEqual(list(Path(home).iterdir()), [path])
+                with catalog_write_lock(home):
+                    self.assertEqual(_run(args)[0], 2)
+                with mock.patch('aiwh.core.os.replace', side_effect=OSError('interrupted')):
+                    self.assertEqual(_run(args)[0], 2)
+                self.assertEqual(path.read_bytes(), before)
+                self.assertFalse(list(Path(home).glob('.catalog-*.tmp')))
+                self.assertEqual(_run(args)[0], 0)
+            self.assertEqual(len(json.loads(path.read_bytes())['items']), 1)
+
+    def test_curate_reads_latest_batch_that_added_items(self):
+        first, latest, empty = '2026-01-01', '2026-01-02', '2026-01-03'
+        old_url, new_url = 'https://example.test/old', 'https://example.test/new'
+        old = merged_index([], [{'url': old_url}], seen_at=first)
+        items = merged_index(old, [{'url': new_url, 'source': 'github:starred'}], seen_at=latest)
+        history = [{'at': first, 'new_count': 1}, {'at': latest, 'new_count': 1},
+                   {'at': empty, 'new_count': 0}]
+        with tempfile.TemporaryDirectory() as home, mock.patch('aiwh.cli.github_from_gh') as github:
+            path = save_catalog(items, home, last_sync=empty, sync_history=history)
+            before = path.read_bytes()
+            code, output = _run(['--home', home, 'curate', '--last-new', '--json'])
+            self.assertEqual(code, 0)
+            self.assertEqual([item['url'] for item in json.loads(output)], [new_url])
+            self.assertEqual(path.read_bytes(), before)
+            github.assert_not_called()
 
 
 class ValidateReferencesTests(unittest.TestCase):
@@ -148,6 +225,75 @@ def _entry(**changes):
     category = next(iter(data['categories']))
     area = data['categories'][category]['areas'][0]
     return {'url': 'https://github.com/Some-Owner/New-Repo', 'category': category, 'areas': [area], **changes}
+
+
+class ReviewReferenceTests(unittest.TestCase):
+    def test_reviewer_updates_one_reference_and_renders_the_evidence(self):
+        path = _tmp_catalog(self)
+        key = refs.accept_reference(_entry(), catalog_path=path, today='2026-01-02')
+        before = json.loads(path.read_bytes())['references'][key]
+        source = 'https://example.org/tool#requirements'
+        license_source = 'https://example.org/tool/LICENSE'
+        with (mock.patch.object(refs, 'CATALOG_PATH', path),
+              mock.patch.object(refs, '_today', return_value='2026-02-03'),
+              mock.patch.object(refs, 'write_document') as write):
+            query = ['references', '--missing-evidence', '--json']
+            self.assertIn(key, [row['id'] for row in json.loads(_run(query)[1])])
+            code, _ = _run(['curate', '--review', key, '--compatibility', 'Runtime < 3',
+                            '--compatibility-source', source, '--license', 'MIT', '--license-source', license_source])
+            self.assertEqual(code, 0)
+            write.assert_called_once()
+            current = refs.reference_catalog()['references'][key]
+            self.assertEqual(current, {**before, 'reviewed': '2026-02-03', 'license': 'MIT',
+                                       'license_source': license_source,
+                                       'compatibility': {'claim': 'Runtime < 3', 'source': source,
+                                                         'checked': '2026-02-03'}})
+            document = refs.references_markdown()
+            self.assertIn('Runtime &lt; 3', document)
+            self.assertIn(f'[source]({source})', document)
+            self.assertIn(f'[MIT]({license_source})', document)
+            self.assertNotIn(key, [row['id'] for row in json.loads(_run(query)[1])])
+            with tempfile.TemporaryDirectory() as project, mock.patch.object(
+                    refs, 'references_for', return_value=[{'id': key, **current}]):
+                plan = recommend(project, selected=current['areas'])
+                self.assertEqual(plan['shortlist'][0]['compatibility'], current['compatibility'])
+                rendered = markdown_plan(plan)
+                self.assertIn(f'[source]({source})', rendered)
+                self.assertIn(f'[MIT]({license_source})', rendered)
+
+    def test_invalid_or_private_compatibility_sources_preserve_the_catalog(self):
+        path = _tmp_catalog(self)
+        key = refs.accept_reference(_entry(), catalog_path=path)
+        before = path.read_bytes()
+        for source in ('http://example.org/docs', 'https://user:secret@example.org/docs',
+                       'https://example.org/docs?token=secret', 'https://accounts.google.com/portal'):
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, 'public HTTPS URL'):
+                refs.review_reference(key, claim='Supported on Windows', source=source, catalog_path=path)
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_license_source_requires_a_license_and_is_not_reused_after_a_license_change(self):
+        path = _tmp_catalog(self)
+        key = refs.accept_reference(_entry(), catalog_path=path)
+        options = {'claim': 'Runtime 2', 'source': 'https://example.org/docs', 'catalog_path': path}
+        source = 'https://example.org/LICENSE'
+        before = path.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'license source requires a license note'):
+            refs.review_reference(key, **options, license_source=source)
+        with self.assertRaisesRegex(ValueError, 'license source must be a public HTTPS URL'):
+            refs.review_reference(key, **options, license_note='MIT', license_source='https://example.org?token=secret')
+        self.assertEqual(path.read_bytes(), before)
+        refs.review_reference(key, **options, license_note='MIT', license_source=source)
+        refs.review_reference(key, **options, license_note='Apache-2.0')
+        self.assertNotIn('license_source', json.loads(path.read_bytes())['references'][key])
+
+    def test_new_reference_can_include_structured_evidence(self):
+        path = _tmp_catalog(self)
+        evidence = {'claim': 'Requires Runtime 2', 'source': 'https://example.org/docs', 'checked': '2026-02-03'}
+        key = refs.accept_reference(_entry(compatibility=evidence), catalog_path=path)
+        self.assertEqual(json.loads(path.read_bytes())['references'][key]['compatibility'], evidence)
+        with self.assertRaisesRegex(ValueError, 'checked date'):
+            refs.accept_reference(_entry(url='https://example.org/other', compatibility={**evidence, 'checked': 'unknown'}),
+                                  catalog_path=path)
 
 
 class AcceptReferenceTests(unittest.TestCase):

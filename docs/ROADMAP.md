@@ -6,7 +6,7 @@ Make AI Workbench the portable, local-first preparation and continuity layer for
 
 Prioritize trustworthy bootstrap and handoffs over catalog size, autonomous orchestration, or a graphical interface. Success means less repeated setup, fewer lost decisions, and explainable recommendations, not more installed tools.
 
-This is the canonical development queue, not a claim that future features exist. The delivered historical baseline is v0.3.0; current `pyproject.toml` declares v0.4.0.dev0, an unreleased development version. Target versions below are provisional release boundaries, not calendar promises or published releases. Reconcile the milestone table with package metadata before tagging. Work proceeds during explicitly requested sessions; this document does not start unattended development.
+This is the canonical development queue. The historical baseline is v0.3.0. The current package declaration, `0.4.0rc1`, is a candidate for local review. Target versions below are provisional release boundaries. Reconcile them with package metadata before tagging.
 
 ## Delivered baseline: v0.3.0
 
@@ -88,9 +88,33 @@ Acceptance: no validation runs without explicit approval; nonzero exit and timeo
 
 Scope: src/aiwh/areas.py, src/aiwh/core.py, canonical capabilities and tests/test_areas.py/test_core.py. Build on existing read-only bookmark/HTML/GitHub-star imports, project profiles and deterministic category heuristics; do not add another importer as a substitute for recommendation quality. Curate existing entries before expanding them.
 
-- [ ] RM-013 Track public capability provenance, review dates, compatibility claims and licensing notes; keep personal bookmarks, stars and catalog data outside the repository. Partial: the curated reference catalog, risk labels and `aiwh catalog check` (B2-B4) exist; optional per-entry `reviewed` dates and `license` notes are validated and rendered (D8) and recorded for 26 of 498 entries (`aiwh references --unreviewed`); compatibility claims remain.
+- [ ] RM-013 Expand dated compatibility and license evidence for public references as they are reviewed. Use `aiwh references --missing-evidence` for items that still need a requirement or a license source. Keep private catalog data outside the repository.
+- [x] RM-013a Add sourced compatibility records to the curated catalog and surface them in the reference document and recommendations. Review Playwright MCP as a pilot against its upstream documentation.
+- [x] RM-013b Review ten public references prioritized by representative recommendation shortlists and the document tools already integrated with Workbench. Record official requirements and separate license sources. The selection uses recommendation visibility and integration relevance as proxies for usage.
+- [x] RM-013c Add official compatibility and license sources for Promptfoo, Docling, Context7, Serena, TOON CLI and ccusage. Record the scope of separate editions and components where upstream distinguishes them.
 - [x] RM-014 Add synthetic labeled project scenarios and measure relevant-area hits, false positives and scan limits; improve ranking with explainable positive and negative signals. (`negative_keywords` in `areas.py` + `AreaBenchmarkTests` in `tests/test_areas.py`).
 - [x] RM-015 Deliver deterministic Contextual Resource Intelligence: rank a small shortlist (target 3-5) of relevant references/tools using project evidence, detected profiles and the user's stated task; explain why each item was selected, known compatibility, limits and a sensible first consultation/action. Add a Skill & MCP Advisor that compares relevant alternatives and flags likely redundancy or scope/approval requirements; suggestions never install or activate anything. (`shortlist`, `mcp_advisor`, `skill_advisor` in `src/aiwh/areas.py`).
+
+### Recommendation and catalog backlog
+
+- [x] RM-025 Use explicit project feedback to prioritize relevant private resources. Record optional task context, keep old feedback readable, and explain score and position changes. Document the feedback loop in the README and compatibility contract.
+- [x] RM-026 Measure task ranking quality on a labeled synthetic catalog. Compare top-five precision, first relevant result and unrelated promotions with and without feedback. Cover Portuguese and English goals, ties, sparse metadata and out-of-topic reviews. See the benchmark below.
+- [x] RM-026a Provide a relevance-only comparison with `recommend --no-feedback`. Cover promotion, unrelated tasks, project isolation, older records and changed feedback in the CLI regression tests.
+- [x] RM-027 Track successful imports by source and distinguish an unavailable browser, failed request, and successful import with zero additions. Tests cover partial success, competing writers, interrupted saves and retry. Removals remain outside this task.
+- [x] RM-028 Evaluate terminology matching after RM-026. Add equivalent terms for screenshot tasks in Portuguese and English, keep catalog wording in explanations, and check that DOM snapshots stay distinct.
+- [x] RM-029 Verify the recommendation workflow on Windows with Python 3.10.22 and an isolated dependency wheelhouse. With PyYAML 6.0.4 installed offline from that wheelhouse, the installed package promoted a rated resource from second to first and preserved both private files during ranking.
+- [x] RM-029a Extend the installed-package smoke test with the README's recommendation workflow. Build a temporary project and catalog, record a rating, compare both rankings and verify that ranking writes neither file. Passed on Windows/Python 3.14.6 using the host's PyYAML 6.0.4.
+
+Run `python -m unittest discover -s tests -p test_task_ranking.py -v` to reproduce the comparison on the synthetic catalog. Four scenarios have one labeled relevant resource each and one scenario expects an empty result. Precision@5 uses five slots per labeled scenario. A mean reciprocal rank of 1 means the relevant resource always appears first.
+
+| Ranking on the same fixtures | Precision@5 | Mean reciprocal rank | Unrelated feedback bonuses |
+| --- | ---: | ---: | ---: |
+| Exact terms, no feedback | 0.150 | 0.458 | 0 |
+| Exact terms, useful feedback | 0.150 | 0.625 | 0 |
+| Screenshot equivalence, no feedback | 0.200 | 0.708 | 0 |
+| Screenshot equivalence, useful feedback | 0.200 | 0.875 | 0 |
+
+All four configurations correctly left the empty control without suggestions. These fixtures check known cases and do not estimate quality across the full private catalog.
 
 Acceptance: publish reproducible fixture metrics before and after ranking changes; cover mixed-domain and ambiguous projects, explicit goals, irrelevant results and redundant alternatives; preserve explicit overrides; produce explainable reasons and a bounded shortlist; keep unknown maintenance/compatibility/limits unknown. Deterministic results remain available offline; user-selected resource sources and catalog data stay private. External metadata refresh requires authorization and provenance. References are untrusted data; no automatic fetch, install, connection or execution.
 
@@ -100,6 +124,9 @@ Scope: existing agent paths, scripts/Install-Windows.ps1, scripts/New-Project.ps
 
 - [x] RM-016 Maintain an adapter compatibility matrix with runtime version, documented paths, synthetic checks and separately recorded real-runtime evidence for all five adapters. (Dated CLI/version matrix recorded in `docs/AGENTS.md`).
 - [ ] RM-017 Rehearse init, resume, update and removal on representative user-approved Windows projects; compare handoff facts across agents without claiming identical model behavior.
+- [x] RM-017a Rehearse the file lifecycle for all five adapters on disposable frontend and Python backend projects. Fix the observed Windows line-ending normalization and confirm the original instruction and ignore files, plus private handoff files, survive removal.
+- [x] RM-017b Verify Codex instruction adherence and skill invocation in a hosted Windows turn, and Claude Code native skill discovery and prompt assembly on Windows. Fix Claude's managed `AGENTS.md` import and recheck the request sent by Claude Code.
+- [ ] RM-017c Verify Claude Code instruction adherence and skill use with its hosted model. The Windows probe on 2026-11-28 reached the account's usage limit. Repeat with isolated project fixtures when the account can run a model turn.
 - [x] RM-018 Refine explicit Windows onboarding and reversible global instructions; offer minimal/composed presets without granting native tool access or silently installing hooks. (`aiwh init --preset minimal|standard|cleanroom`).
 
 Acceptance: every advertised support level has dated evidence or is marked unverified; custom instructions survive the lifecycle; users can reproduce setup and removal. Missing runtimes are recorded as validation blockers, not simulated successes.
@@ -109,16 +136,32 @@ Acceptance: every advertised support level has dated evidence or is marked unver
 Scope: packaging, security boundaries, user documentation and docs/PUBLISHING.md. Repository creation and publishing require separate authorization.
 
 - [x] RM-019 Test upgrades from retained baseline fixtures through current schemas and managed-file versions; rehearse interruption and recovery without private production projects. (`UpgradeRehearsalTests` in `tests/test_handoff.py`).
-- [ ] RM-020 Audit release contents for private data and document installation, migration, rollback and known limitations; build an offline-reviewable release candidate.
+- [x] RM-020 Audit and verify the `0.4.0rc1` review bundle offline, including the wheel, source archive, Windows runtime dependencies and SHA-256 checksums. Record installation, migration and rollback in `docs/PUBLISHING.md`.
+- [x] RM-020a Document offline install, migration and rollback and verify a local review bundle built from the current development version. The publication version remains a separate release gate.
 - [ ] RM-021 Record a real-user pilot of setup and cross-session continuation; resolve core failures and measure friction before authorizing any release publication.
+- [x] RM-021a Run a controlled continuation pilot with fresh agent sessions from the same synthetic Git revision. Compare the first successful validation, task result and observed friction with and without a Workbench handoff.
 
 Acceptance: candidate artifacts install cleanly, contain required assets and no private catalogs/handoffs; migration fixtures pass; no unresolved core data-loss or privacy defects. First GitHub release can occur earlier once its version's gates pass and publishing is explicitly authorized.
+
+### Controlled continuation pilot
+
+On 2026-11-28, two independent hosted Codex CLI 0.172.0 sessions resumed the same disposable Python project on Windows with Python 3.14.6. Both started at the same Git commit with the Workbench core profile. The project contained a duplicate-code function that sorted its results, a pending task to preserve first-seen order, and a documented decision to keep comparisons case-sensitive. The handoff scenario also contained a Workbench context snapshot, the approved decision, successful baseline evidence and a task plan. The control had the same project documents and Git history.
+
+| Scenario | Time to first passing validation | Completed commands through first pass | Total turn time | Result |
+| --- | ---: | ---: | ---: | --- |
+| With Workbench handoff | 15.1 s | 4 | 33.6 s | Passed before and after the change |
+| Without handoff | 16.4 s | 7 | 33.9 s | Passed before and after the change |
+
+Both runs added a failing regression test before fixing the implementation. Independent checks verified first-seen order, case sensitivity and passing tests. Each run changed only the implementation and test. The first launcher inherited desktop session settings and could neither read nor edit the fixture. The measured runs used a fresh launcher with its own project-scoped Windows sandbox. The results describe one pair of synthetic runs. Network and model variability can affect timing, and RM-021 still needs a real-user pilot.
+
+To repeat the comparison, make a disposable repository with `src/codes.py` returning `sorted(set(codes))` from `unique_codes(codes)`, and a `unittest` suite covering empty input and exact duplicates. Record the pending first-seen-order task in `docs/ROADMAP.md`, its case-sensitivity decision in `docs/DECISIONS.md`, and `python -m unittest discover -s tests -v` in `README.md`. Initialize the core profile and copy the same fixture revision into two projects. In one copy, run `resume`, record the decision with `handoff decide`, run `validate --approve` and save a `handoff plan` under `.ai-workbench/`. In two fresh sessions, use the same prompt asking the agent to run the documented baseline before editing, implement the first pending task, add a targeted test and rerun validation. Record the first successful validation completion, command count and total turn time from the CLI event stream. Check the final behavior and diff independently.
 
 ## 1.0.0: Stabilize the core contract
 
 - [x] RM-022 Document supported CLI, schema and managed-file compatibility guarantees, deprecation policy and upgrade behavior in public documentation. (`docs/COMPATIBILITY.md`).
-- [ ] RM-023 Confirm bootstrap, continuity and capability lifecycle gates on supported Windows/Python versions; disclose optional adapter or integration limitations.
+- [x] RM-023 Verify bootstrap, continuity, profile update and managed removal on Windows 11 using Python 3.10, 3.12 and 3.14. Record the matrix and optional runtime limitations in `docs/COMPATIBILITY.md`.
 - [ ] RM-024 Complete the release checklist and obtain explicit approval for commits, tags and publication; release only after all mandatory gates are evidenced.
+- [x] RM-024a Record the local candidate evidence in the publication checklist and verify the release workflow refuses prerelease or mismatched tags.
 
 Acceptance: reliable core workflows, reproducible installation, documented migrations, no known destructive overwrite/privacy failures and no unsupported compatibility claims. Optional semantic models, recurring monitoring and native hooks are not prerequisites for 1.0.
 
@@ -226,11 +269,11 @@ Documentation-only planning does not increment the product version. Release gate
 
 1. Read AGENTS.md, README.md, docs/ARCHITECTURE.md and this roadmap.
 2. Run `aiwh resume . --dry-run`, inspect Git status and review the latest completion note.
-3. Choose the earliest incomplete, unblocked task in the execution order. Current next task: RM-009 task-ready handoffs with dependencies, resources and validation evidence; hosted CI for RM-003 remains unverified.
+3. Run `aiwh handoff plan .` to identify the next eligible task, then check its dependencies and acceptance criteria here.
 4. Confirm the task's local behavior and baseline checks; implement and validate only that scope.
 5. Update this queue and the completion note before ending. Suggest the next eligible task and leave version control actions pending unless authorized.
 
-The current resume scan reports at most 60 pending checklist items (`PENDING_SCAN_LIMIT`) and flags truncation in the handoff. This roadmap currently has 78 top-level checklist items, of which 16 are pending; preserve headroom or raise the tested scan limit before adding enough open tasks to truncate the next-step queue. Agents must still read the complete document for dependencies and acceptance criteria.
+The resume scan reports at most 60 pending checklist items (`PENDING_SCAN_LIMIT`) and flags truncation in the handoff. Read the complete roadmap for dependencies and acceptance criteria.
 
 ## Completion notes
 
@@ -253,6 +296,18 @@ Roadmap proposal incorporated: user-provided analysis identifies the next produc
 
 D1-D12 completed (2026-11-10): applied ideas from seven curated references to the continuity core; see the backlog section for the item list. Evidence: 18 new tests in `tests/test_handoff.py`; all 125 repository tests passed on Windows/Python 3.14; `aiwh doctor` passed; `aiwh handoff plan .` selected RM-009 at `docs/ROADMAP.md:69`. Only the READMEs of the references were read; licenses are as stated there. Risk/limit: state records are still edited by hand except for claims; plans recommend model routing but no runtime was launched to confirm a cheaper model can execute one; RM-009 and RM-013 remain partial. Release status: Unreleased v0.4.0.dev0; no commit, tag or publication. Next: RM-009 remainder (task dependencies) or RM-010.
 
+RM-025 and RM-026a delivered in the working tree. CLI regression checks verify that useful feedback can move a resource from second to first for a similar task, stays scoped to the project, and stops boosting after a `not_useful` rating. The ranking comparison is available via `--no-feedback`. RM-026 tracks the wider quality baseline. Release status remains Unreleased.
+
+RM-026, RM-027, RM-028 and RM-029a delivered in the working tree. All 234 tests passed on Windows. The offline ranking benchmark covers the screenshot terminology change and feedback comparison. Sync tests confirm preservation after a failed source and an interrupted catalog replacement. The wheel and source archive passed the payload checks, and the installed wheel verified a feedback promotion from second to first. Release status remains Unreleased.
+
+RM-029 and RM-013a completed on 2026-11-28. All 237 tests passed on Windows/Python 3.10.22 with PyYAML 6.0.4. The wheel and source distribution passed the 169-file payload check. In a second isolated environment, the wheel installed offline from the local wheelhouse, and a useful rating promoted a resource from second to first. The Playwright MCP pilot records dated upstream requirements and a license in the curated catalog. Local execution of the server was outside this review. Next, expand compatibility evidence in RM-013. Release status remains Unreleased.
+
+RM-013b and RM-017a completed on 2026-11-28. Ten curated references now link to official requirements and license evidence. The evidence queue remains available for the rest of the catalog. Windows lifecycle rehearsal passed all ten adapter/scenario combinations in disposable projects on Python 3.10.22. Repeated previews kept files intact, and removal preserved original instructions, ignore entries and private handoffs. All 238 tests passed. The wheel and source archive passed verification from the isolated wheelhouse. Runtime discovery in user projects remains RM-017. Release status remains Unreleased.
+
+RM-017b and RM-020a completed on 2026-11-28. Codex returned the project instruction marker and skill receipt in separate hosted turns. The control project without the probe skill reported it unavailable. Claude Code startup listed the probe skill, and the real CLI loaded it against a loopback endpoint. After the managed `CLAUDE.md` import fix, the request included both instruction files. Hosted Claude testing remains RM-017c due to the account usage limit. All 238 tests passed on Windows/Python 3.10.22. The `0.4.0.dev0` wheel and source archive passed the 169-file payload check and offline install from a Windows x64 Python 3.10 wheelhouse. The local review bundle includes checksums. Release status remains Unreleased.
+
+RM-013c, RM-020, RM-023 and RM-024a completed on 2026-11-28. The catalog now contains sixteen references with official evidence for both compatibility and licensing. The same `0.4.0rc1` archives passed payload verification and offline installation on Windows 11 x64 with Python 3.10.22, 3.12.10 and 3.14.6. Each ran all 238 unit tests and verified the installed lifecycle, including preservation of a customized skill and private files. All eight review-bundle checksums matched. The stable tag guard was exercised locally with matching, mismatched and candidate versions. Stable release, hosted CI and publication authorization remain open.
+
 When completing implementation work, append a short sanitized entry using: task ID; implemented behavior; checks and observed outcome; release status; blockers/risks; next task. Do not store raw private handoffs here.
 
 ## Deferred opportunities
@@ -260,7 +315,6 @@ When completing implementation work, append a short sanitized entry using: task 
 Reassess these after the core pilot, rather than automatically adding them to the critical path:
 
 - P2 Project Knowledge Packs: generate a small, user-approved project-local collection of relevant references and approved skills after RM-015 ranking and RM-007/RM-009 state/ownership contracts are stable. Keep it private, inspectable, refreshable and removable; never copy external repository code or silently install MCPs.
-- P2 Knowledge Feedback: let users record whether a recommendation was selected, used, useful or rejected and why. Persist only explicit feedback, keep it local and reversible, and measure recommendation changes against RM-014 fixtures before allowing it to affect rankings.
 - P3 Local Semantic Search: evaluate an optional local/custom embedding or model only after deterministic Resource Intelligence has measured baselines and a defined privacy/resource budget. Maintain offline deterministic fallback; no mandatory paid provider.
 - Explicit native MCP/plugin configuration with plan, approval, health check and reversible ownership; no automatic credential management.
 - Optional recurring audits and native startup hooks, disabled by default, with cancellation and uninstall tests.

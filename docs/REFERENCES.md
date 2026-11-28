@@ -4,7 +4,7 @@
 
 Public references curated from reviewed sources. They are evaluation candidates, not endorsements;
 nothing is installed, cloned or executed by AI Workbench. Descriptions are self-reported by authors.
-Reviewed is the date the entry was last read by a maintainer, with the license its README stated then;
+Reviewed shows the last recorded review date and any recorded license. Linked licenses point to their source.
 `-` means no review date is recorded.
 
 ## Risk labels
@@ -22,29 +22,45 @@ Areas: `ai-automation`
 
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
-| [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) | repository | devops, qa-testing | - | 2026-11-23 |
+| [AgentsORG/design-engineering](https://github.com/AgentsORG/design-engineering) | repository | ux-design, frontend, ai-automation | experimental | 2026-11-28 |
+| [alibaba/page-agent](https://github.com/alibaba/page-agent) | repository | ai-automation, frontend | experimental | 2026-11-28 |
+| [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) | repository | devops, qa-testing | - | 2026-11-28 ([MIT](https://github.com/anthropics/claude-code-action/blob/main/LICENSE)) |
 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | repository | ai-automation | - | 2026-11-23 |
-| [ccusage/ccusage](https://github.com/ccusage/ccusage) | repository | ai-automation | - | 2026-11-24 |
+| [browser-use/browser-use](https://github.com/browser-use/browser-use) | repository | ai-automation, qa-testing | tos-check | 2026-11-28 |
+| [browserable/browserable](https://github.com/browserable/browserable) | repository | ai-automation, qa-testing | tos-check, experimental | 2026-11-28 |
+| [browseros-ai/BrowserOS](https://github.com/browseros-ai/BrowserOS) | repository | ai-automation, desktop | experimental | 2026-11-28 |
+| [ccusage/ccusage](https://github.com/ccusage/ccusage) | repository | ai-automation | - | 2026-11-28 ([MIT](https://github.com/ccusage/ccusage/blob/main/LICENSE)) |
 | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | repository | ai-automation | - | 2026-11-24 |
+| [CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot) | repository | ai-automation, fullstack | experimental | 2026-11-28 |
 | [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) | repository | ai-automation, backend | experimental | 2026-11-23 |
 | [EL4CTEO/shrink-anything](https://github.com/EL4CTEO/shrink-anything) | repository | qa-testing, ai-automation | experimental | 2026-11-24 |
-| [exa-labs/exa-mcp-server](https://github.com/exa-labs/exa-mcp-server) | repository | ai-automation | - | 2026-11-23 |
-| [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) | repository | ai-automation, data-engineering | tos-check | 2026-11-23 |
-| [getsentry/sentry-mcp](https://github.com/getsentry/sentry-mcp) | repository | qa-testing, devops | - | 2026-11-23 |
-| [github/github-mcp-server](https://github.com/github/github-mcp-server) | repository | ai-automation, devops | - | 2026-11-23 |
+| [exa-labs/exa-mcp-server](https://github.com/exa-labs/exa-mcp-server) | repository | ai-automation | - | 2026-11-28 ([MIT](https://github.com/exa-labs/exa-mcp-server/blob/main/LICENSE)) |
+| [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) | repository | ai-automation, data-engineering | tos-check | 2026-11-28 ([MIT](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/LICENSE)) |
+| [getsentry/sentry-mcp](https://github.com/getsentry/sentry-mcp) | repository | qa-testing, devops | - | 2026-11-28 ([FSL-1.1-ALv2](https://github.com/getsentry/toolkit/blob/main/LICENSE.md)) |
+| [github/github-mcp-server](https://github.com/github/github-mcp-server) | repository | ai-automation, devops | - | 2026-11-28 ([MIT](https://github.com/github/github-mcp-server/blob/main/LICENSE)) |
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | repository | ai-automation, data-engineering | - | 2026-11-17 |
 | [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) | repository | ai-automation | - | 2026-11-24 |
+| [jackwener/OpenCLI](https://github.com/jackwener/OpenCLI) | repository | ai-automation, browser-extension | tos-check, authorized-only, experimental | 2026-11-28 |
 | [JetBrains/mcpProxy](https://github.com/JetBrains/mcpProxy) | repository | ai-automation | - | 2026-11-23 |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | repository | ai-automation | experimental | 2026-11-24 |
-| [microsoft/markitdown](https://github.com/microsoft/markitdown) | repository | ai-automation, content-creation | - | 2026-11-24 |
+| [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | repository | ai-automation, frontend, game-port | experimental | 2026-11-28 |
+| [mem0ai/mem0](https://github.com/mem0ai/mem0) | repository | ai-automation, backend | - | 2026-11-28 |
+| [microsoft/markitdown](https://github.com/microsoft/markitdown) | repository | ai-automation, content-creation | - | 2026-11-28 ([MIT](https://github.com/microsoft/markitdown/blob/main/LICENSE)) |
+| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | repository | ai-automation, api-integration | - | 2026-11-28 |
+| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | repository | ai-automation | - | 2026-11-28 |
 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | repository | ai-automation, api-integration | - | 2026-11-23 |
-| [oraios/serena](https://github.com/oraios/serena) | repository | ai-automation | - | 2026-11-23 |
+| [nanobrowser/nanobrowser](https://github.com/nanobrowser/nanobrowser) | repository | ai-automation, browser-extension | tos-check, authorized-only | 2026-11-28 |
+| [nexu-io/opengame](https://github.com/nexu-io/opengame) | repository | ai-automation, game-port | experimental | 2026-11-28 |
+| [obra/superpowers](https://github.com/obra/superpowers) | repository | ai-automation, qa-testing | - | 2026-11-28 |
+| [oraios/serena](https://github.com/oraios/serena) | repository | ai-automation | - | 2026-11-28 ([GPL-3.0-or-later \(Serena v2 and combined package\). MIT \(SolidLSP\).](https://github.com/oraios/serena/blob/main/LICENSE)) |
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | repository | ai-automation | - | 2026-11-23 |
-| [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | repository | ai-automation, devops | licensing-check | 2026-11-24 |
+| [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | repository | ai-automation, devops | licensing-check | 2026-11-28 ([Default build bundles Apache-2.0 and BUSL-1.1 components. The rtk-oss edition is Apache-2.0.](https://www.rtk-ai.app/docs/resources/editions/#licence-terms)) |
 | [shashankss1205/CodeGraphContext](https://github.com/shashankss1205/CodeGraphContext) | repository | ai-automation | - | 2026-11-23 |
+| [stanfordnlp/dspy](https://github.com/stanfordnlp/dspy) | repository | ai-automation, backend | - | 2026-11-28 |
 | [supabase-community/supabase-mcp](https://github.com/supabase-community/supabase-mcp) | repository | backend, data-engineering | - | 2026-11-23 |
-| [toon-format/toon](https://github.com/toon-format/toon) | repository | ai-automation, data-engineering | - | 2026-11-24 |
-| [upstash/context7](https://github.com/upstash/context7) | repository | ai-automation | - | 2026-11-23 |
+| [toon-format/toon](https://github.com/toon-format/toon) | repository | ai-automation, data-engineering | - | 2026-11-28 ([MIT](https://github.com/toon-format/toon/blob/main/LICENSE)) |
+| [upstash/context7](https://github.com/upstash/context7) | repository | ai-automation | - | 2026-11-28 ([MIT \(MCP package\)](https://github.com/upstash/context7/blob/master/packages/mcp/LICENSE)) |
+| [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | repository | qa-testing, ai-automation, frontend | - | 2026-11-28 |
 | Code understanding: [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | list | ai-automation | - | - |
 | Code understanding: [craft-anything](https://github.com/storytold/craft-anything) | repository | ai-automation | - | - |
 | Code understanding: [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | repository | ai-automation | - | - |
@@ -144,6 +160,8 @@ Areas: `ai-automation`
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
 | [agents-towards-production](https://github.com/NirDiamant/agents-towards-production) | repository | ai-automation | - | - |
+| [alesha-pro/tools](https://github.com/alesha-pro/tools) | repository | ai-automation, operations | experimental | 2026-11-28 |
+| [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) | guide | ai-automation | - | 2026-11-28 |
 | Courses: [ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) | list | ai-automation | - | - |
 | Courses: [llm-course](https://github.com/mlabonne/llm-course) | list | ai-automation | - | - |
 | Courses: [RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) | list | ai-automation | - | - |
@@ -158,18 +176,35 @@ Areas: `content-creation`, `marketing`
 
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
+| [AbubakrChan/product-launch-motion](https://github.com/AbubakrChan/product-launch-motion) | repository | content-creation, marketing, ai-automation | experimental | 2026-11-28 |
+| [berlinify/motion-lab](https://github.com/berlinify/motion-lab) | repository | content-creation, frontend, ai-automation | experimental | 2026-11-28 |
 | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) | repository | content-creation, ai-automation | experimental | 2026-11-17 |
 | [browser-use/video-use](https://github.com/browser-use/video-use) | repository | content-creation, ai-automation | experimental | 2026-11-17 |
 | [clonechat](https://github.com/felipeadeildo/clonechat) | repository | content-creation | tos-check, licensing-check | - |
+| [cobalt](https://cobalt.tools/) | tool | content-creation | licensing-check, tos-check | 2026-11-28 |
+| [cryomon/hyperframes-student-kit](https://github.com/cryomon/hyperframes-student-kit) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
 | [deenukhan/animation-styles](https://github.com/deenukhan/animation-styles) | repository | content-creation, frontend | - | 2026-11-23 |
 | [GLips/Figma-Context-MCP](https://github.com/GLips/Figma-Context-MCP) | repository | ux-design, frontend | - | 2026-11-23 |
+| [gongnyang/reelforge](https://github.com/gongnyang/reelforge) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
 | [gradium-ai/xn-ptts](https://github.com/gradium-ai/xn-ptts) | repository | content-creation, ai-automation | experimental | 2026-11-17 |
 | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) | repository | content-creation, operations | - | 2026-11-17 |
+| [kiselas/every-frame-is-code](https://github.com/kiselas/every-frame-is-code) | repository | content-creation, frontend, ai-automation | experimental | 2026-11-28 |
 | [kyutai-labs/pocket-tts](https://github.com/kyutai-labs/pocket-tts) | repository | content-creation, ai-automation | - | 2026-11-17 |
+| [Leonxlnx/escapement](https://github.com/Leonxlnx/escapement) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
 | [lllyasviel/Fooocus](https://github.com/lllyasviel/Fooocus) | repository | content-creation | licensing-check | 2026-11-23 |
+| [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | repository | content-creation, data-analytics | - | 2026-11-28 |
+| [mir-ashiq/canvix](https://github.com/mir-ashiq/canvix) | repository | content-creation, ux-design, frontend | experimental | 2026-11-28 |
+| [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas) | repository | content-creation, frontend | - | 2026-11-28 |
+| [mylxsw/cinematic-video-skill](https://github.com/mylxsw/cinematic-video-skill) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
+| [nutllwhy/hyperframes-motion-library](https://github.com/nutllwhy/hyperframes-motion-library) | repository | content-creation, frontend | experimental | 2026-11-28 |
+| [omkamal/animated-diagrams-skill](https://github.com/omkamal/animated-diagrams-skill) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
+| [Photopea](https://www.photopea.com/) | tool | content-creation, ux-design | - | 2026-11-28 |
 | [plusxbt: Motion design workflow (X post)](https://x.com/plusxbt/status/2119418263029297167) | guide | content-creation, frontend, ux-design | - | 2026-11-17 |
+| [sarpstar/cinecode](https://github.com/sarpstar/cinecode) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
 | [shinyobjectz/raea](https://github.com/shinyobjectz/raea) | repository | content-creation, ai-automation | experimental | 2026-11-23 |
+| [sub-level/marketing-videos](https://github.com/sub-level/marketing-videos) | repository | content-creation, marketing, ai-automation | experimental | 2026-11-28 |
 | [TubeLabHQ/youtube-research-skills](https://github.com/TubeLabHQ/youtube-research-skills) | repository | content-creation, marketing | tos-check | 2026-11-23 |
+| [tugrawork-creator/saas-motion-kit](https://github.com/tugrawork-creator/saas-motion-kit) | repository | content-creation, marketing, ai-automation | experimental | 2026-11-28 |
 | [vivekVells/mcp-pandoc](https://github.com/vivekVells/mcp-pandoc) | repository | content-creation | - | 2026-11-23 |
 | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | repository | frontend, content-creation | - | 2026-11-17 |
 | [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) | repository | content-creation, ai-automation | - | 2026-11-23 |
@@ -203,7 +238,7 @@ Areas: `content-creation`, `marketing`
 | Media and file utilities: [danielgatis/rembg](https://github.com/danielgatis/rembg) | repository | content-creation, ux-design | - | - |
 | Media and file utilities: [fknt-dev/zimatise_docs](https://github.com/fknt-dev/zimatise_docs) | repository | content-creation | - | - |
 | Media and file utilities: [Imagy poster print](https://imagy.app/pt/print-image-on-multiple-pages/) | site | content-creation | - | - |
-| Media and file utilities: [jsvine/pdfplumber](https://github.com/jsvine/pdfplumber) | repository | data-engineering, data-analytics | - | - |
+| Media and file utilities: [jsvine/pdfplumber](https://github.com/jsvine/pdfplumber) | repository | data-engineering, data-analytics | - | 2026-11-28 ([MIT](https://github.com/jsvine/pdfplumber/blob/stable/LICENSE.txt)) |
 | Media and file utilities: [MP3Cut](https://mp3cut.net/) | site | content-creation | - | - |
 | Media and file utilities: [Myinstants](https://www.myinstants.com/) | site | content-creation | - | - |
 | Media and file utilities: [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) | repository | content-creation, data-engineering | - | - |
@@ -218,7 +253,7 @@ Areas: `content-creation`, `marketing`
 | Media and file utilities: [Y2meta](https://y2meta.is/) | site | content-creation | tos-check | - |
 | Media and scientific libraries: [allenai/olmocr](https://github.com/allenai/olmocr) | repository | data-engineering, ai-automation | - | - |
 | Media and scientific libraries: [datalab-to/surya](https://github.com/datalab-to/surya) | repository | data-engineering, ai-automation | licensing-check | - |
-| Media and scientific libraries: [docling-project/docling](https://github.com/docling-project/docling) | repository | data-engineering, ai-automation | - | - |
+| Media and scientific libraries: [docling-project/docling](https://github.com/docling-project/docling) | repository | data-engineering, ai-automation | - | 2026-11-28 ([MIT \(codebase\). Individual models have their own licenses.](https://github.com/docling-project/docling/blob/main/LICENSE)) |
 | Media and scientific libraries: [facebookresearch/nougat](https://github.com/facebookresearch/nougat) | repository | data-engineering, content-creation | licensing-check | - |
 | Media and scientific libraries: [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | repository | content-creation | - | - |
 | Media and scientific libraries: [numba/numba](https://github.com/numba/numba) | repository | content-creation | - | - |
@@ -309,9 +344,9 @@ Areas: `qa-testing`
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
 | [api-clientes-exemplo-microservico](https://github.com/vinnypessoni/api-clientes-exemplo-microservico) | repository | qa-testing | - | - |
-| [executeautomation/mcp-playwright](https://github.com/executeautomation/mcp-playwright) | repository | qa-testing, ai-automation | - | 2026-11-23 |
+| [executeautomation/mcp-playwright](https://github.com/executeautomation/mcp-playwright) | repository | qa-testing, ai-automation | - | 2026-11-28 ([MIT](https://github.com/executeautomation/mcp-playwright/blob/main/LICENSE)) |
 | [gen-ai-para-produtividade-em-testes](https://github.com/juliodelimas/gen-ai-para-produtividade-em-testes) | repository | qa-testing | - | - |
-| [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | repository | qa-testing, ai-automation | - | 2026-11-23 |
+| [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | repository | qa-testing, ai-automation | - | 2026-11-28 ([Apache-2.0](https://github.com/microsoft/playwright-mcp/blob/main/LICENSE)) |
 | [mobile-next/mobile-mcp](https://github.com/mobile-next/mobile-mcp) | repository | qa-testing, mobile-app | - | 2026-11-23 |
 | [QAInsights/k6-mcp-server](https://github.com/QAInsights/k6-mcp-server) | repository | qa-testing | - | 2026-11-23 |
 | QA tools: [4Devs test data](https://www.4devs.com.br/) | site | qa-testing | - | - |
@@ -329,7 +364,7 @@ Areas: `qa-testing`
 | QA tools: [OWASP ZAP](https://www.zaproxy.org/) | site | qa-testing | authorized-only | - |
 | QA tools: [PageSpeed Insights](https://pagespeed.web.dev/) | site | qa-testing | - | - |
 | QA tools: [Pairwise testing tools](https://www.pairwise.org/tools.html) | site | qa-testing | - | - |
-| QA tools: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | repository | qa-testing, security, ai-automation | - | - |
+| QA tools: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | repository | qa-testing, security, ai-automation | - | 2026-11-28 ([MIT \(open-source toolkit\)](https://github.com/promptfoo/promptfoo/blob/main/LICENSE)) |
 | QA tools: [puppeteer/puppeteer](https://github.com/puppeteer/puppeteer) | repository | qa-testing, frontend | - | - |
 | QA tools: [SonarQube](https://www.sonarqube.org/) | site | qa-testing | - | - |
 | QA tools: [T-PAIN Android test heuristic](https://medium.com/revista-tspi/t-pain-heur%C3%ADstica-de-testes-para-aplica%C3%A7%C3%B5es-android-11260f9f98c1) | site | qa-testing | - | - |
@@ -344,6 +379,7 @@ Areas: `security`
 |---|---|---|---|---|
 | [Armur-Ai/Pentest-Swarm-AI](https://github.com/Armur-Ai/Pentest-Swarm-AI) | repository | security, ai-automation | authorized-only | 2026-11-17 |
 | [capture0x/Bug-Hunter](https://github.com/capture0x/Bug-Hunter) | tool | security | authorized-only | 2026-11-23 |
+| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | repository | security, ai-automation | authorized-only, experimental | 2026-11-28 |
 | [MSNightmare/FastUnlock](https://github.com/MSNightmare/FastUnlock) | repository | security | authorized-only, experimental | 2026-11-23 |
 | [unvoiddd/Dolphy-App](https://github.com/unvoiddd/Dolphy-App) | repository | security, mobile-app | authorized-only, experimental | 2026-11-23 |
 | [usestrix/strix](https://github.com/usestrix/strix) | repository | security, ai-automation | authorized-only | 2026-11-17 |
@@ -399,6 +435,7 @@ Areas: `ai-automation`
 | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | repository | ai-automation | tos-check | - |
 | [openclaude](https://github.com/Twigpine/openclaude) | repository | ai-automation | tos-check, experimental | - |
 | [Vyce AI](https://vyceai.com) | site | ai-automation | tos-check | - |
+| [wanghuayu666/Web-AI-Router](https://github.com/wanghuayu666/Web-AI-Router) | repository | ai-automation, browser-extension | tos-check, experimental | 2026-11-28 |
 | [ZenMux](https://zenmux.ai) | site | ai-automation | tos-check | - |
 | Chat UIs and routers: [ChatGPT](https://chatgpt.com/) | site | ai-automation | - | - |
 | Chat UIs and routers: [DeepSeek Chat](https://chat.deepseek.com/) | site | ai-automation | - | - |
@@ -418,6 +455,8 @@ Areas: `desktop`, `mobile-app`
 
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
+| [FortoGraphy/prism-download-manager](https://github.com/FortoGraphy/prism-download-manager) | repository | desktop | experimental | 2026-11-28 |
+| [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | repository | mobile-app, desktop | - | 2026-11-28 |
 | [renanleonel/windows-taskbar-battery](https://github.com/renanleonel/windows-taskbar-battery) | tool | desktop | - | 2026-11-17 |
 | [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | repository | desktop, content-creation | - | 2026-11-24 |
 | [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) | tool | desktop | licensing-check | 2026-11-23 |
@@ -457,12 +496,15 @@ Areas: `game-modding`, `game-port`
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
 | [boykopovar/AnyBox](https://github.com/boykopovar/AnyBox) | repository | game-port, reverse-engineering | experimental, licensing-check | 2026-11-24 |
+| [Grimkaaah/Victory-Grimkaaah](https://github.com/Grimkaaah/Victory-Grimkaaah) | repository | recompilation, game-port | licensing-check, experimental | 2026-11-28 |
 | [ItsNotRexed/Leonida](https://github.com/ItsNotRexed/Leonida) | repository | game-port, decompilation | experimental, licensing-check | 2026-11-23 |
 | [Lucas-blip-png/dkb-pc-recomp](https://github.com/Lucas-blip-png/dkb-pc-recomp) | repository | game-port, decompilation | experimental, licensing-check | 2026-11-23 |
 | [Marvisak/VIctory](https://github.com/Marvisak/VIctory) | repository | game-port, recompilation | experimental, licensing-check | 2026-11-24 |
 | [R0Y00/Xbox2Windows](https://github.com/R0Y00/Xbox2Windows) | repository | game-port, decompilation | experimental, licensing-check | 2026-11-23 |
 | [sammwyy/xvalkyrie](https://github.com/sammwyy/xvalkyrie) | repository | game-port | experimental, licensing-check | 2026-11-23 |
 | [smoovplay/smoovplay](https://github.com/smoovplay/smoovplay) | repository | game-port, game-modding | experimental | 2026-11-17 |
+| [ZigZagBoi1/ScarlettPort](https://github.com/ZigZagBoi1/ScarlettPort) | repository | recompilation, game-port | licensing-check, experimental | 2026-11-28 |
+| [zortos293/XSEmu](https://github.com/zortos293/XSEmu) | repository | recompilation, game-port | licensing-check, experimental | 2026-11-28 |
 | 3D and game-engine agents: [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | repository | game-modding, ai-automation | - | - |
 | 3D and game-engine agents: [blender/blender](https://github.com/blender/blender) | repository | game-modding, ai-automation | - | - |
 | 3D and game-engine agents: [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) | repository | game-modding, ai-automation | - | - |
@@ -504,6 +546,7 @@ Areas: `operations`
 | [hydra-ecosystem/hydra](https://github.com/hydra-ecosystem/hydra) | repository | backend | - | 2026-11-23 |
 | [JenkinWoo/sheeridVerify](https://github.com/JenkinWoo/sheeridVerify) | tool | ai-automation | tos-check, experimental | 2026-11-23 |
 | [louvorja/desktop](https://github.com/louvorja/desktop) | repository | operations | - | - |
+| [matheusmongarde/pega-oferta](https://github.com/matheusmongarde/pega-oferta) | repository | ecommerce, marketing, fullstack | tos-check | 2026-11-28 |
 | [penpot/penpot](https://github.com/penpot/penpot) | repository | ux-design, frontend | - | 2026-11-23 |
 | [stanlll-cloud/edu-verify-workbench](https://github.com/stanlll-cloud/edu-verify-workbench) | tool | ai-automation | tos-check, experimental | 2026-11-23 |
 | General utilities: [Cambridge Dictionary](https://dictionary.cambridge.org/) | site | content-creation | - | - |
@@ -567,13 +610,19 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
+| [alirezamika/autoscraper](https://github.com/alirezamika/autoscraper) | repository | data-engineering | tos-check | 2026-11-28 |
+| [apify/crawlee](https://github.com/apify/crawlee) | repository | data-engineering, qa-testing, ai-automation | tos-check | 2026-11-28 |
 | [asar](https://github.com/electron/asar) | tool | reverse-engineering, api-integration, security | - | - |
 | [calcom/cal.diy](https://github.com/calcom/cal.diy) | repository | backend, api-integration | - | 2026-11-23 |
+| [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | repository | ai-automation, data-engineering, api-integration | tos-check | 2026-11-28 |
 | [kadykov/mcp-openapi-schema-explorer](https://github.com/kadykov/mcp-openapi-schema-explorer) | repository | api-integration | - | 2026-11-23 |
 | [mitmproxy](https://github.com/mitmproxy/mitmproxy) | tool | reverse-engineering, api-integration, security | - | - |
 | [mitmproxy2swagger](https://github.com/alufers/mitmproxy2swagger) | tool | reverse-engineering, api-integration, security | - | - |
+| [NaiboWang/EasySpider](https://github.com/NaiboWang/EasySpider) | repository | data-engineering, qa-testing | tos-check | 2026-11-28 |
 | [plausible/analytics](https://github.com/plausible/analytics) | repository | data-analytics, marketing | - | 2026-11-23 |
 | [Scrapling](https://github.com/D4Vinci/Scrapling) | tool | reverse-engineering, api-integration, security | - | - |
+| [scrapy/scrapy](https://github.com/scrapy/scrapy) | repository | data-engineering, backend | tos-check | 2026-11-28 |
+| [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) | repository | ai-automation, data-engineering | tos-check | 2026-11-28 |
 | [webcrack](https://github.com/j4k0xb/webcrack) | tool | reverse-engineering, api-integration, security | - | - |
 | Dev utilities: [ARM converter](https://armconverter.com/) | site | reverse-engineering | - | - |
 | Dev utilities: [Base64 decode](https://www.base64decode.org/) | site | api-integration, frontend | - | - |
@@ -597,6 +646,7 @@ Areas: `game-port`
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
 | [bluewake](https://github.com/chrissotraidis/bluewake) | repository | game-port, reverse-engineering | licensing-check, experimental | - |
+| [dazacode/vilauncher](https://github.com/dazacode/vilauncher) | repository | desktop, game-port | licensing-check, experimental | 2026-11-28 |
 | [PS-Game-Patch](https://github.com/illusionyy/PS-Game-Patch) | repository | game-modding | licensing-check | - |
 | [SCSKiller](https://github.com/BlueHeisenberg/SCSKiller) | tool | game-port | - | - |
 | [shadPS4 (AYOUB1080p fork)](https://github.com/weshayoub92/shadPS4-AYOUB1080p) | repository | game-port | licensing-check, experimental | - |
@@ -659,7 +709,17 @@ Areas: `content-creation`, `frontend`, `ux-design`
 |---|---|---|---|---|
 | [apex-compute/ANR](https://github.com/apex-compute/ANR) | repository | ai-automation | experimental | - |
 | [apex-compute/unified-engine](https://github.com/apex-compute/unified-engine) | repository | ai-automation | experimental | - |
+| [BabylonJS/Babylon.js](https://github.com/BabylonJS/Babylon.js) | repository | frontend, game-port | - | 2026-11-28 |
+| [CreateJS/TweenJS](https://github.com/CreateJS/TweenJS) | repository | frontend | - | 2026-11-28 |
+| [drawcall/Proton](https://github.com/drawcall/Proton) | repository | frontend | - | 2026-11-28 |
 | [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | repository | ai-automation, reverse-engineering, backend | experimental | 2026-11-17 |
+| [franciscop/ola](https://github.com/franciscop/ola) | repository | frontend | - | 2026-11-28 |
+| [gkurt/tegaki](https://github.com/gkurt/tegaki) | repository | frontend, content-creation | - | 2026-11-28 |
+| [godotengine/godot](https://github.com/godotengine/godot) | repository | game-port, desktop | - | 2026-11-28 |
+| [jeremyckahn/shifty](https://github.com/jeremyckahn/shifty) | repository | frontend | - | 2026-11-28 |
+| [juliangarnier/anime](https://github.com/juliangarnier/anime) | repository | frontend, ux-design | - | 2026-11-28 |
+| [lume/lume](https://github.com/lume/lume) | repository | frontend | - | 2026-11-28 |
+| [motiondivision/motion](https://github.com/motiondivision/motion) | repository | frontend, ux-design | - | 2026-11-28 |
 | Clean-room examples: [Dolly (screen recorder rebuilt from a spec)](https://github.com/percyitchy/dolly) | repository | content-creation, desktop | - | - |
 | Clean-room examples: [FilmCraft](https://github.com/storytold/filmcraft) | repository | content-creation | - | - |
 | Clean-room examples: [LightCraft](https://github.com/storytold/lightcraft) | repository | content-creation | - | - |
@@ -733,3 +793,24 @@ Areas: `game-modding`, `mobile-app`, `content-creation`
 | Piracy · Unofficial streaming and IPTV: [Multicanais — unofficial live TV](https://multicanaisk.com/) | site | content-creation | piracy, licensing-check, tos-check | - |
 | Piracy · Unofficial streaming and IPTV: [Portal RMC — unofficial live football](https://portaldarmc.com.br/futebol-ao-vivo-online/) | site | content-creation | piracy, licensing-check, tos-check | - |
 | Piracy · Unofficial streaming and IPTV: [TopFlix — unofficial movie/series streaming](https://topflix.fm/) | site | content-creation | piracy, licensing-check, tos-check | - |
+
+## Upstream compatibility evidence
+
+These requirements come from upstream documentation. Local runtime verification is tracked separately.
+
+- anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
+- ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
+- docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
+- exa-labs/exa-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 20 or newer. ([source](https://github.com/exa-labs/exa-mcp-server/blob/main/package.json))
+- executeautomation/mcp-playwright — Upstream documentation checked 2026-11-28 — The upstream stdio setup uses npx with an MCP client. Missing Chromium, Firefox, or WebKit binaries are installed on first use. ([source](https://github.com/executeautomation/mcp-playwright#browser-installation))
+- firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
+- getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
+- github/github-mcp-server — Upstream documentation checked 2026-11-28 — The documented local setup uses a running Docker engine and GitHub authentication. ([source](https://github.com/github/github-mcp-server#local-github-mcp-server))
+- jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
+- microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
+- microsoft/playwright-mcp — Upstream documentation checked 2026-11-28 — Requires Node.js 20 or newer and an MCP client. ([source](https://github.com/microsoft/playwright-mcp#requirements))
+- oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
+- promptfoo/promptfoo — Upstream documentation checked 2026-11-28 — The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS. ([source](https://www.promptfoo.dev/docs/installation/))
+- rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
+- toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
+- upstash/context7 — Upstream documentation checked 2026-11-28 — The local Context7 MCP npm package declares Node.js 20.18.1 or newer. ([source](https://github.com/upstash/context7/blob/master/packages/mcp/package.json))

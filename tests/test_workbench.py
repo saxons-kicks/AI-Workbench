@@ -510,12 +510,17 @@ class BootstrapTests(unittest.TestCase):
             project.mkdir()
             (project / 'App.csproj').write_text('<Project/>', encoding='utf-8')
             (project / 'AGENTS.md').write_text('# User rules\n\nKeep tests green.\n', encoding='utf-8')
+            claude = project / 'CLAUDE.md'
+            claude_original = b'# Claude rules\r\nKeep the response concise.\r\n'
+            claude.write_bytes(claude_original)
             first = bootstrap(project, agent='all', home=Path(d)/'private-catalog')
             self.assertIn('qa-dotnet', first['profiles'])
             self.assertTrue((project / '.agents/skills/wb-api-contract-qa/SKILL.md').exists())
             self.assertTrue((project / '.claude/skills/wb-api-contract-qa/SKILL.md').exists())
             self.assertTrue((project / '.openclaude/skills/wb-api-contract-qa/SKILL.md').exists())
-            self.assertTrue((project / 'CLAUDE.md').exists())
+            claude_content = claude.read_bytes()
+            self.assertTrue(claude_content.startswith(claude_original))
+            self.assertEqual(claude_content.count(b'@AGENTS.md\r\n'), 1)
             guide = (project / 'AI-WORKBENCH.md').read_text(encoding='utf-8')
             self.assertIn('`aiwh resume .`', guide)
             self.assertNotIn('aiwh resume --project', guide)
@@ -526,6 +531,9 @@ class BootstrapTests(unittest.TestCase):
             self.assertFalse([op for op in again['operations'] if op['action'] in ('create','update','copy')])
             self.assertIn('.ai-workbench/', (project / '.gitignore').read_text(encoding='utf-8'))
             self.assertEqual((project / 'AGENTS.md').read_text(encoding='utf-8'), content)
+            self.assertEqual(claude.read_bytes(), claude_content)
+            remove_managed(project)
+            self.assertEqual(claude.read_bytes(), claude_original)
 
     def test_never_overwrites_modified_skill(self):
         with tempfile.TemporaryDirectory() as d:

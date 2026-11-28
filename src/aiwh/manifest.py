@@ -10,6 +10,18 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 BEGIN, END = '<!-- AIWH:BEGIN -->', '<!-- AIWH:END -->'
+APPENDED = '<!-- AIWH:APPENDED -->'
+IGNORE_NOTE = '# AI Workbench private local context'
+APPENDED_IGNORE_NOTE = IGNORE_NOTE + ' (appended)'
+
+
+def line_ending(content):
+    return '\r\n' if '\r\n' in content else '\n'
+
+
+def managed_ignore_text(original):
+    eol = line_ending(original)
+    return original + eol.join(('', '', APPENDED_IGNORE_NOTE, '.ai-workbench/', ''))
 
 
 @dataclass
@@ -532,6 +544,12 @@ def _remove_managed_instruction_block(content):
     start = content.index(BEGIN)
     end = content.index(END) + len(END)
     prefix, suffix = content[:start], content[end:]
+    eol = '\r\n' if content.startswith(BEGIN + '\r\n', start) else '\n'
+    if content.startswith(BEGIN + eol + APPENDED + eol, start):
+        separator = eol * 2
+        if suffix == eol and prefix.endswith(separator):
+            return prefix[:-len(separator)]
+        return None
     if not suffix.strip('\n'):
         # Appended block: init wrote original.rstrip() + blank line + block + newline.
         stripped = prefix.rstrip('\n')
@@ -546,7 +564,11 @@ def _remove_managed_instruction_block(content):
 
 
 def _remove_managed_ignore_block(content):
-    suffix = '\n\n# AI Workbench private local context\n.ai-workbench/\n'
+    for eol in ('\r\n', '\n'):
+        suffix = eol.join(('', '', APPENDED_IGNORE_NOTE, '.ai-workbench/', ''))
+        if content.endswith(suffix):
+            return content[:-len(suffix)]
+    suffix = '\n\n' + IGNORE_NOTE + '\n.ai-workbench/\n'
     if not content.endswith(suffix):
         return None
     prefix = content[:-len(suffix)]

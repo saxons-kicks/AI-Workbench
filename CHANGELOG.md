@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 0.4.0rc1 — 2026-11-28
+
+Candidate for offline review.
+
+- Workbench-generated `CLAUDE.md` now imports the shared project `AGENTS.md` while retaining Claude-specific instructions.
+- Public reference reviews can link separately to the official license. `aiwh references --missing-evidence` lists remaining items. Recorded compatibility and license sources for ten public references.
+- Project bootstrap and skill import preserve existing instruction and ignore file bytes when appending managed blocks. Removal restores the original content, including Windows line endings.
+- Curated references can include a dated compatibility claim with a public upstream source. `aiwh curate --review` records it and the curated recommendation shortlist displays it.
+- `aiwh sync --status` shows successful import counts by source. Mixed-source syncs save successful imports when another source is unavailable and report a partial exit status. Catalog writes now use atomic replacement under a per-catalog lock.
+- Task ranking recognizes `capturas de tela` and `screenshots` as equivalent, while keeping the catalog wording in the explanation. Added a reproducible offline ranking benchmark and a recommendation-feedback smoke check for the installed package.
+- `aiwh recommend --goal` ranks saved catalog resources for a task and explains the matched metadata. Explicit useful project feedback can raise a matching resource's score, with its original and new rank shown in the explanation. `aiwh handoff feedback --goal` records optional task context, and `aiwh recommend --no-feedback` shows the relevance-only ranking.
+
 - Token economy (ideas from curated markitdown, toon, caveman/rtk/headroom, ccusage, codegraph/serena): optional `[ingest]` extra adds a `markitdown` backend to `aiwh docs`/`search`; `aiwh handoff export --format toon` writes `handoff.toon` with a stdlib TOON encoder (`toon.py`, ~20% smaller than JSON); new canonical skill `wb-concise-output`; `aiwh doctor --usage [--since] [--usage-root]` aggregates token counts from local Claude Code transcripts offline (`usage.py`, no message content, no network) and compares them with installed skill cost; `codegraph` and `serena` added to the MCP catalog and the `ai-automation` area (preview only; setup notes flag agent-config hooks and GPL-3.0).
 - Architecture & Quality: modularized `src/aiwh/workbench.py` into `manifest.py` (SHA-256 transactions) and `continuity.py` (state schema v2 & snapshots) with full re-export compatibility; unified `core.project_profile()` with `areas.resolve_areas()` and standardized `attach()` `RESOURCES.md` in English; refactored 22 generic skills so `aiwh skills lint --strict` passes with 0 findings across all 54 skills (including the new `inflated-prose` check).
 - Roadmap RM-009 to RM-012, RM-014 to RM-016, RM-018, RM-019, RM-022: added `depends_on` task dependencies, `aiwh handoff decide|reject|feedback|task|hypothesis` CLI state commands, `aiwh validate` (`--approve`, secret redaction, timeout, revision-bound stale detection), `shortlist` + `mcp_advisor` + `skill_advisor` + `negative_keywords` + `AreaBenchmarkTests` in `areas.py`, `aiwh init --preset minimal|standard|cleanroom`, dated adapter matrix in `docs/AGENTS.md`, `UpgradeRehearsalTests`, and `docs/COMPATIBILITY.md`.

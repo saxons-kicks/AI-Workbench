@@ -4,8 +4,10 @@ from __future__ import annotations
 import fnmatch
 import json
 import re
+from html import escape
 from pathlib import Path
 
+from .core import canonical_url, md_target, md_text, task_recommendations
 from .workbench import CAPABILITIES, registry
 
 IGNORED = {'.git', '.venv', 'venv', 'node_modules', 'dist', 'build', 'coverage',
@@ -127,7 +129,7 @@ def resolve_areas(project, *, goal='', selected=None, max_auto=4):
             'ranked':results,'limited_scan':len(paths)>=MAX_FILES,'files_examined':len(paths)}
 
 
-def recommend(project, *, goal='', selected=None, max_auto=4):
+def recommend(project, *, goal='', selected=None, max_auto=4, catalog_items=None, resource_feedback=()):
     match=resolve_areas(project,goal=goal,selected=selected,max_auto=max_auto)
     areas=catalog()
     def union(field):
@@ -166,7 +168,17 @@ def recommend(project, *, goal='', selected=None, max_auto=4):
             'limits': '; '.join(limits) or f'reviewed {r["reviewed"]}',
             'license': r.get('license', 'unknown'),
         })
+        if 'compatibility' in r:
+            shortlist[-1]['compatibility'] = r['compatibility']
+        if 'license_source' in r:
+            shortlist[-1]['license_source'] = r['license_source']
     result['shortlist'] = shortlist
+    if catalog_items is not None:
+        from .references import risk_index
+        risks = risk_index()
+        result['task_resources'] = task_recommendations(catalog_items, goal, feedback=resource_feedback)
+        for item in result['task_resources']:
+            item['risk'] = risks.get(canonical_url(item['url']), [])
     mcp_catalog = registry()['mcps']
     overlap_pairs = []
     if 'playwright' in result['mcps'] and 'chrome-devtools' in result['mcps']:
@@ -217,6 +229,17 @@ def markdown_plan(result):
         lines.append(f"- {r['id']} ({r['score']} points): "+('; '.join(why) or 'explicit selection'))
     for field in ('profiles','skills','agents','mcps','plugins','utilities'):
         lines.extend(['',field.title()+': '+(', '.join(result[field]) if result[field] else '(none)')])
+    if 'task_resources' in result:
+        lines.extend(['', 'Private catalog matches for this task (up to 5):'])
+        for item in result['task_resources']:
+            title = md_text(escape(item['title']))
+            notes = ['archived'] if item['archived'] else []
+            if item['risk']:
+                notes.append('risk: ' + ', '.join(item['risk']))
+            suffix = f' ({", ".join(notes)})' if notes else ''
+            lines.append(f"- [{title}]({md_target(item['url'])}) — {item['why']}{suffix}")
+        if not result['task_resources']:
+            lines.append('- No saved resources matched the task terms.')
     if result.get('references'):
         lines.extend(['',f"References ({len(result['references'])} of {result['references_total']}; suggestions, never installed):"])
         for ref in result['references']:
@@ -226,6 +249,12 @@ def markdown_plan(result):
         lines.extend(['', 'Contextual shortlist (top 5):'])
         for item in result['shortlist']:
             lines.append(f"- [{item['title']}]({item['url']}) — {item['why']} (limits: {item['limits']})")
+            if 'compatibility' in item:
+                from .references import compatibility_markdown
+                lines.append(f"  - {compatibility_markdown(item['compatibility'])}")
+            if 'license_source' in item:
+                from .references import license_markdown
+                lines.append(f'  - License — {license_markdown(item)}')
     if result.get('mcp_advisor'):
         lines.extend(['', 'MCP advisor (opt-in only):'])
         for mcp in result['mcp_advisor']:

@@ -467,20 +467,24 @@ class PendingLimitTests(unittest.TestCase):
             self.assertEqual(texts, ['1. Retest the fixed build', '2. Write results'])
 
     def test_managed_remove_restores_original_bytes(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            project = Path(temporary)
-            original = b'# Rules\n\nKeep it small.\n'
-            (project / 'AGENTS.md').write_bytes(original)
-            (project / '.gitignore').write_bytes(b'out/\n')
-            bootstrap(project, agent='claude', profiles=['core'])
-            self.assertTrue((project / 'CLAUDE.md').is_file())
-            result = remove_managed(project)
-            self.assertEqual((project / 'AGENTS.md').read_bytes(), original)
-            self.assertEqual((project / '.gitignore').read_bytes(), b'out/\n')
-            self.assertFalse((project / 'CLAUDE.md').exists())
-            self.assertIn('CLAUDE.md', result['removed'])
-            self.assertFalse((project / '.claude' / 'skills').exists())
-            self.assertTrue((project / '.ai-workbench' / 'managed-files.json').is_file())
+        for original, ignored in ((b'# Rules\n\nKeep it small.\n', b'out/\n'),
+                                  (b'# Rules\r\n\r\nKeep it small.  \n\r\n', b'out/\r\n.cache/')):
+            with self.subTest(original=original), tempfile.TemporaryDirectory() as temporary:
+                project = Path(temporary)
+                (project / 'AGENTS.md').write_bytes(original)
+                (project / '.gitignore').write_bytes(ignored)
+                bootstrap(project, agent='claude', profiles=['core'])
+                self.assertTrue((project / 'CLAUDE.md').is_file())
+                self.assertTrue((project / 'AGENTS.md').read_bytes().startswith(original))
+                self.assertTrue((project / '.gitignore').read_bytes().startswith(ignored))
+                bootstrap(project, agent='claude', profiles=['core', 'frontend'])
+                result = remove_managed(project)
+                self.assertEqual((project / 'AGENTS.md').read_bytes(), original)
+                self.assertEqual((project / '.gitignore').read_bytes(), ignored)
+                self.assertFalse((project / 'CLAUDE.md').exists())
+                self.assertIn('CLAUDE.md', result['removed'])
+                self.assertFalse((project / '.claude' / 'skills').exists())
+                self.assertTrue((project / '.ai-workbench' / 'managed-files.json').is_file())
 
     def test_init_exclude_skill(self):
         with tempfile.TemporaryDirectory() as temporary:

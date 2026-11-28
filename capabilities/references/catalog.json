@@ -3884,7 +3884,15 @@
       ],
       "risk": [],
       "group": "QA tools",
-      "description": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration. Used by OpenAI and Anthropic."
+      "description": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration. Used by OpenAI and Anthropic.",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS.",
+        "source": "https://www.promptfoo.dev/docs/installation/",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT (open-source toolkit)",
+      "license_source": "https://github.com/promptfoo/promptfoo/blob/main/LICENSE"
     },
     "open-webui": {
       "title": "open-webui/open-webui",
@@ -6215,7 +6223,15 @@
       ],
       "risk": [],
       "group": "Media and scientific libraries",
-      "description": "Get your documents ready for gen AI"
+      "description": "Get your documents ready for gen AI",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "The Docling package declares Python 3.10 or newer, below 4.0.",
+        "source": "https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT (codebase). Individual models have their own licenses.",
+      "license_source": "https://github.com/docling-project/docling/blob/main/LICENSE"
     },
     "ocrmypdf-ocrmypdf": {
       "title": "ocrmypdf/OCRmyPDF",
@@ -6241,7 +6257,15 @@
       ],
       "risk": [],
       "group": "Media and file utilities",
-      "description": "Plumb a PDF for detailed information about each char, rectangle, line, et cetera — and easily extract text and tables."
+      "description": "Plumb a PDF for detailed information about each char, rectangle, line, et cetera — and easily extract text and tables.",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "The upstream README lists Python 3.10 through 3.14 as tested versions.",
+        "source": "https://github.com/jsvine/pdfplumber/blob/stable/README.md",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT",
+      "license_source": "https://github.com/jsvine/pdfplumber/blob/stable/LICENSE.txt"
     },
     "krillinai-awesome-opus-animation": {
       "title": "krillinai/awesome-opus-animation",
@@ -7178,8 +7202,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Official Microsoft Playwright MCP server: lets LLMs interact with web pages through structured accessibility snapshots."
+      "reviewed": "2026-11-28",
+      "description": "Official Microsoft Playwright MCP server: lets LLMs interact with web pages through structured accessibility snapshots.",
+      "compatibility": {
+        "claim": "Requires Node.js 20 or newer and an MCP client.",
+        "source": "https://github.com/microsoft/playwright-mcp#requirements",
+        "checked": "2026-11-28"
+      },
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/microsoft/playwright-mcp/blob/main/LICENSE"
     },
     "executeautomation-mcp-playwright": {
       "title": "executeautomation/mcp-playwright",
@@ -7191,8 +7222,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "MCP server using Playwright for browser automation and web scraping."
+      "reviewed": "2026-11-28",
+      "description": "MCP server using Playwright for browser automation and web scraping.",
+      "compatibility": {
+        "claim": "The upstream stdio setup uses npx with an MCP client. Missing Chromium, Firefox, or WebKit binaries are installed on first use.",
+        "source": "https://github.com/executeautomation/mcp-playwright#browser-installation",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT",
+      "license_source": "https://github.com/executeautomation/mcp-playwright/blob/main/LICENSE"
     },
     "upstash-context7": {
       "title": "upstash/context7",
@@ -7203,8 +7241,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Up-to-date code documentation for LLMs and AI code editors, served over MCP."
+      "reviewed": "2026-11-28",
+      "description": "Up-to-date code documentation for LLMs and AI code editors, served over MCP.",
+      "compatibility": {
+        "claim": "The local Context7 MCP npm package declares Node.js 20.18.1 or newer.",
+        "source": "https://github.com/upstash/context7/blob/master/packages/mcp/package.json",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT (MCP package)",
+      "license_source": "https://github.com/upstash/context7/blob/master/packages/mcp/LICENSE"
     },
     "github-github-mcp-server": {
       "title": "github/github-mcp-server",
@@ -7216,8 +7261,15 @@
         "devops"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Official GitHub MCP server for repository management, pull requests, issues and more."
+      "reviewed": "2026-11-28",
+      "description": "Official GitHub MCP server for repository management, pull requests, issues and more.",
+      "compatibility": {
+        "claim": "The documented local setup uses a running Docker engine and GitHub authentication.",
+        "source": "https://github.com/github/github-mcp-server#local-github-mcp-server",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT",
+      "license_source": "https://github.com/github/github-mcp-server/blob/main/LICENSE"
     },
     "getsentry-sentry-mcp": {
       "title": "getsentry/sentry-mcp",
@@ -7229,8 +7281,15 @@
         "devops"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Sentry MCP integration for error tracking and performance monitoring."
+      "reviewed": "2026-11-28",
+      "description": "Sentry MCP integration for error tracking and performance monitoring.",
+      "compatibility": {
+        "claim": "The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository.",
+        "source": "https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json",
+        "checked": "2026-11-28"
+      },
+      "license": "FSL-1.1-ALv2",
+      "license_source": "https://github.com/getsentry/toolkit/blob/main/LICENSE.md"
     },
     "oraios-serena": {
       "title": "oraios/serena",
@@ -7241,8 +7300,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Coding agent toolkit that uses language servers for symbolic code operations."
+      "reviewed": "2026-11-28",
+      "description": "Coding agent toolkit that uses language servers for symbolic code operations.",
+      "compatibility": {
+        "claim": "The current Serena package metadata declares Python 3.11 through 3.14.",
+        "source": "https://github.com/oraios/serena/blob/main/pyproject.toml",
+        "checked": "2026-11-28"
+      },
+      "license": "GPL-3.0-or-later (Serena v2 and combined package). MIT (SolidLSP).",
+      "license_source": "https://github.com/oraios/serena/blob/main/LICENSE"
     },
     "shashankss1205-codegraphcontext": {
       "title": "shashankss1205/CodeGraphContext",
@@ -7280,8 +7346,15 @@
       "risk": [
         "tos-check"
       ],
-      "reviewed": "2026-11-23",
-      "description": "Firecrawl web scraping MCP: search, scrape, crawl, map and extract structured data. Check target site terms before scraping."
+      "reviewed": "2026-11-28",
+      "description": "Firecrawl web scraping MCP: search, scrape, crawl, map and extract structured data. Check target site terms before scraping.",
+      "compatibility": {
+        "claim": "The local npm package declares Node.js 22 or newer.",
+        "source": "https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT",
+      "license_source": "https://github.com/firecrawl/firecrawl-mcp-server/blob/main/LICENSE"
     },
     "exa-labs-exa-mcp-server": {
       "title": "exa-labs/exa-mcp-server",
@@ -7292,8 +7365,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Official Exa MCP server giving assistants real-time web search through the Exa AI Search API."
+      "reviewed": "2026-11-28",
+      "description": "Official Exa MCP server giving assistants real-time web search through the Exa AI Search API.",
+      "compatibility": {
+        "claim": "The local npm package declares Node.js 20 or newer.",
+        "source": "https://github.com/exa-labs/exa-mcp-server/blob/main/package.json",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT",
+      "license_source": "https://github.com/exa-labs/exa-mcp-server/blob/main/LICENSE"
     },
     "vivekvells-mcp-pandoc": {
       "title": "vivekVells/mcp-pandoc",
@@ -7430,8 +7510,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Official GitHub Action to run Claude Code in CI: mention @claude in issues and PRs to delegate changes and reviews."
+      "reviewed": "2026-11-28",
+      "description": "Official GitHub Action to run Claude Code in CI: mention @claude in issues and PRs to delegate changes and reviews.",
+      "compatibility": {
+        "claim": "Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token.",
+        "source": "https://code.claude.com/docs/en/github-actions#setup",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT",
+      "license_source": "https://github.com/anthropics/claude-code-action/blob/main/LICENSE"
     },
     "anthropics-claude-plugins-official": {
       "title": "anthropics/claude-plugins-official",
@@ -7621,8 +7708,15 @@
       "risk": [
         "licensing-check"
       ],
-      "reviewed": "2026-11-24",
-      "description": "CLI proxy compressing dev-command output before it reaches the LLM; optional global hook rewrites shell commands (Apache-2.0/BUSL-1.1)."
+      "reviewed": "2026-11-28",
+      "description": "CLI proxy compressing dev-command output before it reaches the LLM; optional global hook rewrites shell commands (Apache-2.0/BUSL-1.1).",
+      "compatibility": {
+        "claim": "Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH.",
+        "source": "https://www.rtk-ai.app/docs/getting-started/installation/",
+        "checked": "2026-11-28"
+      },
+      "license": "Default build bundles Apache-2.0 and BUSL-1.1 components. The rtk-oss edition is Apache-2.0.",
+      "license_source": "https://www.rtk-ai.app/docs/resources/editions/#licence-terms"
     },
     "headroomlabs-ai-headroom": {
       "title": "headroomlabs-ai/headroom",
@@ -7658,8 +7752,15 @@
         "data-engineering"
       ],
       "risk": [],
-      "reviewed": "2026-11-24",
-      "description": "Token-Oriented Object Notation: compact JSON encoding for LLM prompts (SDK and CLI)."
+      "reviewed": "2026-11-28",
+      "description": "Token-Oriented Object Notation: compact JSON encoding for LLM prompts (SDK and CLI).",
+      "compatibility": {
+        "claim": "The upstream npm CLI declares Node.js 24 or newer.",
+        "source": "https://github.com/toon-format/toon/blob/main/packages/cli/package.json",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT",
+      "license_source": "https://github.com/toon-format/toon/blob/main/LICENSE"
     },
     "microsoft-markitdown": {
       "title": "microsoft/markitdown",
@@ -7671,8 +7772,15 @@
         "content-creation"
       ],
       "risk": [],
-      "reviewed": "2026-11-24",
-      "description": "Python tool converting PDF, Office, HTML, images and more into Markdown for LLM ingestion."
+      "reviewed": "2026-11-28",
+      "description": "Python tool converting PDF, Office, HTML, images and more into Markdown for LLM ingestion.",
+      "compatibility": {
+        "claim": "Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats.",
+        "source": "https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT",
+      "license_source": "https://github.com/microsoft/markitdown/blob/main/LICENSE"
     },
     "ccusage-ccusage": {
       "title": "ccusage/ccusage",
@@ -7683,8 +7791,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-24",
-      "description": "Token and cost reports for Claude Code/Codex from local logs; has --offline mode and opt-out telemetry."
+      "reviewed": "2026-11-28",
+      "description": "Token and cost reports for Claude Code/Codex from local logs; has --offline mode and opt-out telemetry.",
+      "compatibility": {
+        "claim": "The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64.",
+        "source": "https://ccusage.com/guide/installation#runtime-requirements",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT",
+      "license_source": "https://github.com/ccusage/ccusage/blob/main/LICENSE"
     },
     "el4cteo-shrink-anything": {
       "title": "EL4CTEO/shrink-anything",
@@ -7745,6 +7860,877 @@
       ],
       "reviewed": "2026-11-24",
       "description": "Early-stage compatibility layer for running Xbox Series apps on Windows."
+    },
+    "abubakrchan-product-launch-motion": {
+      "title": "AbubakrChan/product-launch-motion",
+      "url": "https://github.com/AbubakrChan/product-launch-motion",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "marketing",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Claude Code skill for generating 60 fps product launch videos from code with spring motion and beat-synced SFX."
+    },
+    "agentsorg-design-engineering": {
+      "title": "AgentsORG/design-engineering",
+      "url": "https://github.com/AgentsORG/design-engineering",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ux-design",
+        "frontend",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Design engineering skill graph, multi-agent critique loop, taste forks and local benchmarks for coding agents."
+    },
+    "berlinify-motion-lab": {
+      "title": "berlinify/motion-lab",
+      "url": "https://github.com/berlinify/motion-lab",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "frontend",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Code-based video lab combining three rendering pipelines with agent skills for analyzing, transcribing and editing footage."
+    },
+    "cryomon-hyperframes-student-kit": {
+      "title": "cryomon/hyperframes-student-kit",
+      "url": "https://github.com/cryomon/hyperframes-student-kit",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "HyperFrames templates, motion-graphics cards and 14 agent skills for editing videos, reels and shorts with coding agents."
+    },
+    "dair-ai-prompt-engineering-guide": {
+      "title": "dair-ai/Prompt-Engineering-Guide",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "category": "llm-learning",
+      "kind": "guide",
+      "areas": [
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Guides, papers, lessons and notebooks for prompt engineering, context engineering, RAG and AI agents."
+    },
+    "gkurt-tegaki": {
+      "title": "gkurt/tegaki",
+      "url": "https://github.com/gkurt/tegaki",
+      "category": "rebuild-stack",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "content-creation"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Handwriting animation library for the web supporting any font or text."
+    },
+    "gongnyang-reelforge": {
+      "title": "gongnyang/reelforge",
+      "url": "https://github.com/gongnyang/reelforge",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Agent-native AI video pipeline turning a brief into narrated, subtitled, scene-editable videos via deterministic HTML rendering."
+    },
+    "kiselas-every-frame-is-code": {
+      "title": "kiselas/every-frame-is-code",
+      "url": "https://github.com/kiselas/every-frame-is-code",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "frontend",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Agent skill for building motion graphics, 3D scenes and games in HTML/JS rendered frame-by-frame to MP4."
+    },
+    "leonxlnx-escapement": {
+      "title": "Leonxlnx/escapement",
+      "url": "https://github.com/Leonxlnx/escapement",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Example short film produced by a coding agent driving headless Blender from Python."
+    },
+    "mem0ai-mem0": {
+      "title": "mem0ai/mem0",
+      "url": "https://github.com/mem0ai/mem0",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "backend"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Persistent memory layer and infrastructure for AI agents and LLM applications."
+    },
+    "modelcontextprotocol-servers": {
+      "title": "modelcontextprotocol/servers",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "api-integration"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Official Model Context Protocol (MCP) reference server implementations."
+    },
+    "multica-ai-andrej-karpathy-skills": {
+      "title": "multica-ai/andrej-karpathy-skills",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Single CLAUDE.md instruction set derived from Andrej Karpathy's observations on LLM coding pitfalls."
+    },
+    "mylxsw-cinematic-video-skill": {
+      "title": "mylxsw/cinematic-video-skill",
+      "url": "https://github.com/mylxsw/cinematic-video-skill",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Agent skill turning a brief into a cinematic motion-graphics video in Remotion with generated audio and layout QA."
+    },
+    "nutllwhy-hyperframes-motion-library": {
+      "title": "nutllwhy/hyperframes-motion-library",
+      "url": "https://github.com/nutllwhy/hyperframes-motion-library",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "frontend"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Reusable motion-graphics component library for HyperFrames video projects."
+    },
+    "obra-superpowers": {
+      "title": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "qa-testing"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Agentic skills framework and structured software development methodology for coding agents."
+    },
+    "omkamal-animated-diagrams-skill": {
+      "title": "omkamal/animated-diagrams-skill",
+      "url": "https://github.com/omkamal/animated-diagrams-skill",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Coding agent skill for generating animated technical diagrams."
+    },
+    "sarpstar-cinecode": {
+      "title": "sarpstar/cinecode",
+      "url": "https://github.com/sarpstar/cinecode",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Code-driven video and film production workflow where an AI coding agent scripts, renders frames and mixes sound to MP4."
+    },
+    "stanfordnlp-dspy": {
+      "title": "stanfordnlp/dspy",
+      "url": "https://github.com/stanfordnlp/dspy",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "backend"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Framework for programming and optimizing language model pipelines systematically rather than hand-tuning prompts."
+    },
+    "sub-level-marketing-videos": {
+      "title": "sub-level/marketing-videos",
+      "url": "https://github.com/sub-level/marketing-videos",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "marketing",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Marketing video workflow combining Remotion, coding agent skills and an AI footage pipeline."
+    },
+    "tugrawork-creator-saas-motion-kit": {
+      "title": "tugrawork-creator/saas-motion-kit",
+      "url": "https://github.com/tugrawork-creator/saas-motion-kit",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "marketing",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "HyperFrames promo and motion video kit with tone matrix, variety audit, transition atlas and storyboard themes."
+    },
+    "wanghuayu666-web-ai-router": {
+      "title": "wanghuayu666/Web-AI-Router",
+      "url": "https://github.com/wanghuayu666/Web-AI-Router",
+      "category": "llm-gateways",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "browser-extension"
+      ],
+      "risk": [
+        "tos-check",
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Local-first multi-browser Web AI router and multi-agent orchestrator."
+    },
+    "apify-crawlee": {
+      "title": "apify/crawlee",
+      "url": "https://github.com/apify/crawlee",
+      "category": "web-api",
+      "kind": "repository",
+      "areas": [
+        "data-engineering",
+        "qa-testing",
+        "ai-automation"
+      ],
+      "risk": [
+        "tos-check"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Node.js and TypeScript web scraping and browser automation library for reliable crawlers and AI data extraction."
+    },
+    "browser-use-browser-use": {
+      "title": "browser-use/browser-use",
+      "url": "https://github.com/browser-use/browser-use",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "qa-testing"
+      ],
+      "risk": [
+        "tos-check"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Open-source Python library for AI browser agents automating web tasks."
+    },
+    "browserable-browserable": {
+      "title": "browserable/browserable",
+      "url": "https://github.com/browserable/browserable",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "qa-testing"
+      ],
+      "risk": [
+        "tos-check",
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Open-source self-hostable browser automation library for AI agents."
+    },
+    "browseros-ai-browseros": {
+      "title": "browseros-ai/BrowserOS",
+      "url": "https://github.com/browseros-ai/BrowserOS",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "desktop"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Open-source browser built specifically for local and cloud AI agents."
+    },
+    "firecrawl-firecrawl": {
+      "title": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "category": "web-api",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "data-engineering",
+        "api-integration"
+      ],
+      "risk": [
+        "tos-check"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Web crawling, scraping and structured extraction API for LLM and AI agent workflows."
+    },
+    "jackwener-opencli": {
+      "title": "jackwener/OpenCLI",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "browser-extension"
+      ],
+      "risk": [
+        "tos-check",
+        "authorized-only",
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Turns websites into CLIs so AI agents can interact through a logged-in browser session."
+    },
+    "nanobrowser-nanobrowser": {
+      "title": "nanobrowser/nanobrowser",
+      "url": "https://github.com/nanobrowser/nanobrowser",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "browser-extension"
+      ],
+      "risk": [
+        "tos-check",
+        "authorized-only"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Open-source browser extension AI agent for automating web tasks in a real browser."
+    },
+    "unclecode-crawl4ai": {
+      "title": "unclecode/crawl4ai",
+      "url": "https://github.com/unclecode/crawl4ai",
+      "category": "web-api",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "data-engineering"
+      ],
+      "risk": [
+        "tos-check"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Open-source Apache-2.0 web crawler and markdown extraction library tailored for LLMs and RAG."
+    },
+    "fortography-prism-download-manager": {
+      "title": "FortoGraphy/prism-download-manager",
+      "url": "https://github.com/FortoGraphy/prism-download-manager",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "desktop"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Open-source cross-platform download manager with multi-connection resume, browser integration and torrent support."
+    },
+    "dazacode-vilauncher": {
+      "title": "dazacode/vilauncher",
+      "url": "https://github.com/dazacode/vilauncher",
+      "category": "pc-gaming",
+      "kind": "repository",
+      "areas": [
+        "desktop",
+        "game-port"
+      ],
+      "risk": [
+        "licensing-check",
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Desktop launcher for installing and updating community game port projects (bring your own game files)."
+    },
+    "matheusmongarde-pega-oferta": {
+      "title": "matheusmongarde/pega-oferta",
+      "url": "https://github.com/matheusmongarde/pega-oferta",
+      "category": "other",
+      "kind": "repository",
+      "areas": [
+        "ecommerce",
+        "marketing",
+        "fullstack"
+      ],
+      "risk": [
+        "tos-check"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Open-source affiliate deals engine with automated link tagging and WhatsApp, Telegram and web storefront distribution."
+    },
+    "mir-ashiq-canvix": {
+      "title": "mir-ashiq/canvix",
+      "url": "https://github.com/mir-ashiq/canvix",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ux-design",
+        "frontend"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Open-source drag-and-drop graphic design editor and Canva alternative built with React and Next.js."
+    },
+    "motiondivision-motion": {
+      "title": "motiondivision/motion",
+      "url": "https://github.com/motiondivision/motion",
+      "category": "rebuild-stack",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "ux-design"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Modern animation library for React and JavaScript (formerly Framer Motion)."
+    },
+    "naibowang-easyspider": {
+      "title": "NaiboWang/EasySpider",
+      "url": "https://github.com/NaiboWang/EasySpider",
+      "category": "web-api",
+      "kind": "repository",
+      "areas": [
+        "data-engineering",
+        "qa-testing"
+      ],
+      "risk": [
+        "tos-check"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Visual no-code browser automation and web crawling tool."
+    },
+    "genymobile-scrcpy": {
+      "title": "Genymobile/scrcpy",
+      "url": "https://github.com/Genymobile/scrcpy",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "mobile-app",
+        "desktop"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Lightweight open-source tool to display and control Android devices over USB or TCP/IP."
+    },
+    "zigzagboi1-scarlettport": {
+      "title": "ZigZagBoi1/ScarlettPort",
+      "url": "https://github.com/ZigZagBoi1/ScarlettPort",
+      "category": "gaming",
+      "kind": "repository",
+      "areas": [
+        "recompilation",
+        "game-port"
+      ],
+      "risk": [
+        "licensing-check",
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Native PC port layer for an Xbox Series X|S title recompiling RDNA2 GPU code (bring your own game files)."
+    },
+    "zortos293-xsemu": {
+      "title": "zortos293/XSEmu",
+      "url": "https://github.com/zortos293/XSEmu",
+      "category": "gaming",
+      "kind": "repository",
+      "areas": [
+        "recompilation",
+        "game-port"
+      ],
+      "risk": [
+        "licensing-check",
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Experimental Xbox Series X|S (GDK) title runner for Windows translating D3D12.X and RDNA2 shaders to DXIL."
+    },
+    "alesha-pro-tools": {
+      "title": "alesha-pro/tools",
+      "url": "https://github.com/alesha-pro/tools",
+      "category": "llm-learning",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "operations"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Local-inference benchmark configs, ComfyUI workflows and multi-GPU tooling."
+    },
+    "alibaba-page-agent": {
+      "title": "alibaba/page-agent",
+      "url": "https://github.com/alibaba/page-agent",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "frontend"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "JavaScript in-page GUI agent for controlling web interfaces with natural language."
+    },
+    "alirezamika-autoscraper": {
+      "title": "alirezamika/autoscraper",
+      "url": "https://github.com/alirezamika/autoscraper",
+      "category": "web-api",
+      "kind": "repository",
+      "areas": [
+        "data-engineering"
+      ],
+      "risk": [
+        "tos-check"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Lightweight Python library that learns web scraping rules from example outputs."
+    },
+    "babylonjs-babylon-js": {
+      "title": "BabylonJS/Babylon.js",
+      "url": "https://github.com/BabylonJS/Babylon.js",
+      "category": "rebuild-stack",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "game-port"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Open-source WebGL and WebGPU 3D game and rendering engine for JavaScript and TypeScript."
+    },
+    "cobalt-tools": {
+      "title": "cobalt",
+      "url": "https://cobalt.tools/",
+      "category": "content-media",
+      "kind": "tool",
+      "areas": [
+        "content-creation"
+      ],
+      "risk": [
+        "licensing-check",
+        "tos-check"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Web utility for saving public media without ads or trackers."
+    },
+    "copilotkit-openbot": {
+      "title": "CopilotKit/OpenBot",
+      "url": "https://github.com/CopilotKit/OpenBot",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "fullstack"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Open, self-hostable AI bot platform pluggable across agents, models and tools."
+    },
+    "createjs-tweenjs": {
+      "title": "CreateJS/TweenJS",
+      "url": "https://github.com/CreateJS/TweenJS",
+      "category": "rebuild-stack",
+      "kind": "repository",
+      "areas": [
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "JavaScript tweening and animation library from the CreateJS suite."
+    },
+    "drawcall-proton": {
+      "title": "drawcall/Proton",
+      "url": "https://github.com/drawcall/Proton",
+      "category": "rebuild-stack",
+      "kind": "repository",
+      "areas": [
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Lightweight JavaScript particle animation engine."
+    },
+    "elementalsouls-claude-bughunter": {
+      "title": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "category": "red-team",
+      "kind": "repository",
+      "areas": [
+        "security",
+        "ai-automation"
+      ],
+      "risk": [
+        "authorized-only",
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Claude Code skill bundle for authorized bug bounty and external red-team security workflows."
+    },
+    "franciscop-ola": {
+      "title": "franciscop/ola",
+      "url": "https://github.com/franciscop/ola",
+      "category": "rebuild-stack",
+      "kind": "repository",
+      "areas": [
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Smooth JavaScript animation library for interpolating numbers."
+    },
+    "godotengine-godot": {
+      "title": "godotengine/godot",
+      "url": "https://github.com/godotengine/godot",
+      "category": "rebuild-stack",
+      "kind": "repository",
+      "areas": [
+        "game-port",
+        "desktop"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Open-source multi-platform 2D and 3D game engine."
+    },
+    "grimkaaah-victory-grimkaaah": {
+      "title": "Grimkaaah/Victory-Grimkaaah",
+      "url": "https://github.com/Grimkaaah/Victory-Grimkaaah",
+      "category": "gaming",
+      "kind": "repository",
+      "areas": [
+        "recompilation",
+        "game-port"
+      ],
+      "risk": [
+        "licensing-check",
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "AMD Radeon build of the Victory Xbox Series X compatibility layer on Windows."
+    },
+    "jeremyckahn-shifty": {
+      "title": "jeremyckahn/shifty",
+      "url": "https://github.com/jeremyckahn/shifty",
+      "category": "rebuild-stack",
+      "kind": "repository",
+      "areas": [
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Fast TypeScript and JavaScript tweening and animation engine."
+    },
+    "juliangarnier-anime": {
+      "title": "juliangarnier/anime",
+      "url": "https://github.com/juliangarnier/anime",
+      "category": "rebuild-stack",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "ux-design"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Anime.js lightweight JavaScript animation engine for CSS, SVG, DOM and JS objects."
+    },
+    "lume-lume": {
+      "title": "lume/lume",
+      "url": "https://github.com/lume/lume",
+      "category": "rebuild-stack",
+      "kind": "repository",
+      "areas": [
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "GPU-powered 3D HTML custom elements and scene graph."
+    },
+    "majidmanzarpour-threejs-game-skills": {
+      "title": "majidmanzarpour/threejs-game-skills",
+      "url": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "frontend",
+        "game-port"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Agent skills for building polished Three.js browser games with gameplay, UI, QA and asset pipelines."
+    },
+    "manimcommunity-manim": {
+      "title": "ManimCommunity/manim",
+      "url": "https://github.com/ManimCommunity/manim",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "data-analytics"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Community-maintained Python animation engine for programmatic mathematical and explanatory videos."
+    },
+    "motion-canvas-motion-canvas": {
+      "title": "motion-canvas/motion-canvas",
+      "url": "https://github.com/motion-canvas/motion-canvas",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "TypeScript library and real-time editor for programmatic vector animations and technical explainers."
+    },
+    "nexu-io-opengame": {
+      "title": "nexu-io/opengame",
+      "url": "https://github.com/nexu-io/opengame",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "game-port"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Agent-driven game creation workspace turning coding agents into a browser game studio."
+    },
+    "www-photopea-com": {
+      "title": "Photopea",
+      "url": "https://www.photopea.com/",
+      "category": "content-media",
+      "kind": "tool",
+      "areas": [
+        "content-creation",
+        "ux-design"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Browser-based raster and vector image editor supporting PSD, AI, XD, Sketch and Figma files."
+    },
+    "scrapy-scrapy": {
+      "title": "scrapy/scrapy",
+      "url": "https://github.com/scrapy/scrapy",
+      "category": "web-api",
+      "kind": "repository",
+      "areas": [
+        "data-engineering",
+        "backend"
+      ],
+      "risk": [
+        "tos-check"
+      ],
+      "reviewed": "2026-11-28",
+      "description": "Fast high-level web crawling and scraping framework for Python."
+    },
+    "web-infra-dev-midscene": {
+      "title": "web-infra-dev/midscene",
+      "url": "https://github.com/web-infra-dev/midscene",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "qa-testing",
+        "ai-automation",
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-11-28",
+      "description": "Vision-driven AI UI automation and E2E testing framework using natural language."
     }
   }
 }

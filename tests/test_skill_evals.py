@@ -36,7 +36,8 @@ class ConfigTests(unittest.TestCase):
         self.assertIn('skill | dump', cfg['prompts'][0])
 
     def test_env_provider_is_used(self):
-        with mock.patch.dict('os.environ', {'AIWH_EVAL_PROVIDER': 'ollama:chat:env'}):
+        # Restoring the real environment can drop empty variables on Windows.
+        with mock.patch.object(skill_evals, 'os', mock.Mock(environ={'AIWH_EVAL_PROVIDER': 'ollama:chat:env'})):
             self.assertEqual(build_promptfoo_config(['wb-pr-release'])['providers'], ['ollama:chat:env'])
 
     def test_skills_without_evals_are_skipped_and_listed(self):

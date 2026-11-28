@@ -407,6 +407,8 @@ def _validate_records(records, kind):
             if 'usefulness' in record and (not isinstance(record['usefulness'], str)
                                            or record['usefulness'] not in ('useful', 'not_useful')):
                 raise ValueError(f'Invalid user-confirmed usefulness for {record["id"]}')
+            if 'goal' in record and (not isinstance(record['goal'], str) or not record['goal'].strip()):
+                raise ValueError(f'State resource {record["id"]} goal must be a non-empty string')
 
 
 def _documented_tasks(data):

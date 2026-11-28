@@ -4,9 +4,10 @@ import json
 import shutil
 import sys
 from collections import Counter
+from contextlib import nullcontext
 from pathlib import Path
 
-from .core import (DEFAULT_HOME, attach, browser_html_export, catalog_metadata,
+from .core import (DEFAULT_HOME, attach, browser_html_export, canonical_url, catalog_metadata, catalog_write_lock,
                    chromelike_bookmarks, detect_browser_files, github_from_gh, github_stars,
                    json_read, last_new_batch, merged_index, new_since, record_sync, now, project_profile, read_catalog,
                    sanitize_resources, save_catalog)
@@ -29,11 +30,14 @@ def get_parser():
     s.add_argument('--github', action='store_true')
     s.add_argument('--dry-run', action='store_true')
     s.add_argument('--show-new', action='store_true', help='list resources not seen in earlier syncs')
+    s.add_argument('--status', action='store_true', help='show the last successful import for each source')
     cu = sub.add_parser('curate', help='read-only: list new reference candidates not yet in the repository')
     cu.add_argument('--github', action='store_true', help='read starred repositories through gh')
     cu.add_argument('--stars-json', type=Path, action='append', default=[])
     cu.add_argument('--html', type=Path, action='append', default=[], help='bookmark export to scan')
     cu.add_argument('--browser-json', type=Path, action='append', default=[])
+    cu.add_argument('--last-new', action='store_true',
+                    help='review the latest batch that added resources to the private catalog')
     cu.add_argument('--baseline-html', type=Path, action='append', default=[],
                     help='older bookmark export; links already in it are skipped')
     cu.add_argument('--json', action='store_true')
@@ -42,6 +46,11 @@ def get_parser():
     cu.add_argument('--output', type=Path, help='write the Markdown/JSON report to this file')
     cu.add_argument('--include-rejected', action='store_true', help='also list privately rejected URLs')
     cu.add_argument('--accept', metavar='URL', help='add a reviewed URL to capabilities/references/catalog.json')
+    cu.add_argument('--review', metavar='ID', help='record upstream compatibility for an existing public reference')
+    cu.add_argument('--compatibility', metavar='CLAIM', help='documented requirement for --review')
+    cu.add_argument('--compatibility-source', metavar='URL', help='public upstream source for --review')
+    cu.add_argument('--license', metavar='LICENSE', help='optional license note for --review')
+    cu.add_argument('--license-source', metavar='URL', help='official license source for --review')
     cu.add_argument('--reject', metavar='URL', help='record a private rejection so curate stops listing URL')
     cu.add_argument('--decisions', type=Path, metavar='FILE',
                     help='apply a JSON/YAML file of accept/reject decisions')
@@ -58,6 +67,7 @@ def get_parser():
     rf.add_argument('--risk', help='only references carrying this risk label')
     rf.add_argument('--json', action='store_true')
     rf.add_argument('--unreviewed', action='store_true', help='only references without a recorded review date')
+    rf.add_argument('--missing-evidence', action='store_true', help='only references missing compatibility or a license source')
     rf.add_argument('--markdown', action='store_true', help='print the generated docs/REFERENCES.md')
     rf.add_argument('--write', nargs='?', type=Path, const=True, default=None, metavar='PATH',
                     help='regenerate docs/REFERENCES.md (or PATH) with LF line endings')
@@ -139,10 +149,11 @@ def get_parser():
     hr.add_argument('--dry-run', action='store_true')
     hf = ho_sub.add_parser('feedback', help='record resource selection and optional usefulness feedback')
     hf.add_argument('path', nargs='?', type=Path, default=Path.cwd())
-    hf.add_argument('--id', required=True)
+    hf.add_argument('--id', required=True, help='resource ID from recommend --json')
     hf.add_argument('--selection', choices=['selected', 'rejected'], required=True)
     hf.add_argument('--rationale', required=True)
     hf.add_argument('--usefulness', choices=['useful', 'not_useful'])
+    hf.add_argument('--goal', help='task description for which the resource was useful')
     hf.add_argument('--dry-run', action='store_true')
     ht = ho_sub.add_parser('task', help='update task status, blockers or dependencies in private state')
     ht.add_argument('path', nargs='?', type=Path, default=Path.cwd())
@@ -225,10 +236,11 @@ def get_parser():
     gi.add_argument('--disable', action='store_true', help='remove only AI Workbench managed block')
     sub.add_parser('profiles', help='list supported profiles')
     sub.add_parser('areas', help='list cross-domain, composable capability areas')
-    rec = sub.add_parser('recommend', help='read-only, explainable skill/MCP/plugin plan for project')
+    rec = sub.add_parser('recommend', help='explainable project plan and private catalog matches for a task')
     rec.add_argument('path', nargs='?', type=Path, default=Path.cwd())
-    rec.add_argument('--goal', default='', help='describe the intended project')
+    rec.add_argument('--goal', default='', help='describe the task to rank saved resources for it')
     rec.add_argument('--area', action='append', default=[], help='explicitly select one or more areas')
+    rec.add_argument('--no-feedback', action='store_true', help='rank by task relevance only')
     rec.add_argument('--json', action='store_true', help='machine-readable plan')
     gp = sub.add_parser('game-port', help='read-only console/binary and porting workflow triage')
     gp.add_argument('path', nargs='?', type=Path, default=Path.cwd())
@@ -291,16 +303,107 @@ def _utf8_stdout():
 def main(argv=None):
     _utf8_stdout()
     args = get_parser().parse_args(argv)
-    if args.command in {'sync', 'curate'}:
+    if args.command in {'sync', 'curate', 'recommend'}:
         try:
             return _main(args)
         except FileNotFoundError as error:
             print(f'aiwh {args.command}: file not found: {error.filename or error}', file=sys.stderr)
             return 2
-        except (ValueError, RuntimeError) as error:
+        except (OSError, ValueError, RuntimeError) as error:
             print(f'aiwh {args.command}: {error}', file=sys.stderr)
             return 2
     return _main(args)
+
+
+def _sync(args, home):
+    has_source = bool(args.browser_auto or args.browser_json or args.html or args.stars_json or args.github)
+    if args.status:
+        if has_source or args.show_new or args.dry_run:
+            raise ValueError('--status runs on its own')
+        records = catalog_metadata(home).get('sync_sources', {})
+        for name, stats in sorted(records.items()):
+            print(f"{name}: last successful import {stats['last_success']} ({stats['seen']} seen, {stats['new']} new)")
+        if not records:
+            print('No recorded source status. Run a sync to populate it.')
+        return 0
+    if not has_source:
+        if args.show_new:
+            since, batch = last_new_batch(read_catalog(home), catalog_metadata(home))
+            if not batch:
+                print('No new resources recorded in any earlier sync.')
+                return 0
+            for item in batch:
+                print(f'+ {item.get("title") or item["url"]} <{item["url"]}>')
+            print(f'{len(batch)} resources added in the most recent sync that added items ({since})')
+            return 0
+        print('Specify a source: aiwh sync --browser-auto --github (or --show-new to list the last batch)')
+        return 2
+
+    loaded = {}
+    incomplete = False
+
+    def load(name, reader, *reader_args):
+        nonlocal incomplete
+        try:
+            loaded[name] = sanitize_resources(reader(*reader_args))
+        except (OSError, ValueError, RuntimeError) as error:
+            incomplete = True
+            print(f'{name}: failed: {error}', file=sys.stderr)
+
+    if args.browser_auto:
+        try:
+            sources = detect_browser_files()
+        except OSError as error:
+            incomplete = True
+            sources = []
+            print(f'browser-auto: failed: {error}', file=sys.stderr)
+        else:
+            print(f'Browser profiles found: {len(sources)}')
+            if not sources:
+                incomplete = True
+                print('browser-auto: unavailable. Supply --browser-json or an HTML export with --html.', file=sys.stderr)
+        for browser, profile, path in sources:
+            load(f'browser:{browser}:{profile}', chromelike_bookmarks, path, browser, profile)
+    if args.browser_json:
+        load('browser-json', lambda: [item for path in args.browser_json
+                                     for item in chromelike_bookmarks(path, 'manual', path.parent.name)])
+    if args.html:
+        load('html', lambda: [item for path in args.html for item in browser_html_export(path)])
+    if args.stars_json:
+        load('stars-json', lambda: [item for path in args.stars_json for item in github_stars(json_read(path))])
+    if args.github:
+        load('github', github_from_gh)
+    if not loaded:
+        return 2
+
+    with (nullcontext() if args.dry_run else catalog_write_lock(home)):
+        old = read_catalog(home)
+        meta = catalog_metadata(home)
+        old_urls = {canonical_url(item['url']) for item in old}
+        incoming, source_stats = [], dict(meta.get('sync_sources', {}))
+        stamp = now()
+        for name, (items, dropped) in loaded.items():
+            incoming.extend(items)
+            urls = {canonical_url(item['url']) for item in items} - {''}
+            source_stats[name] = {'last_success': stamp, 'seen': len(urls), 'new': len(urls - old_urls)}
+            print(f'{name}: {len(urls)} seen, {source_stats[name]["new"]} new')
+            if dropped:
+                print(f'{name}: skipped {dropped} account-specific or oversized URLs')
+        merged = merged_index(old, incoming, seen_at=stamp)
+        fresh = [item for item in merged if item.get('canonical_url') not in old_urls]
+        print(f'Imported {len(incoming)} resources, {len(merged)} unique ({len(fresh)} new)')
+        if args.show_new:
+            for item in fresh:
+                print(f'+ {item.get("title") or item["url"]} <{item["url"]}>')
+            if not fresh:
+                print('No new resources in this sync; run aiwh sync --show-new without sources to list the previous batch.')
+        if args.dry_run:
+            print('Preview only.')
+        else:
+            history = record_sync(meta, stamp, len(fresh))
+            path = save_catalog(merged, home, last_sync=stamp, sync_history=history, sync_sources=source_stats)
+            print(f'Private catalog saved: {path}')
+    return 1 if incomplete else 0
 
 
 def _main(args):
@@ -386,7 +489,16 @@ def _main(args):
         return 0
     if args.command == 'recommend':
         validate_catalog()
-        result = recommend(args.path,goal=args.goal,selected=args.area)
+        items = read_catalog(home) if args.goal.strip() else None
+        feedback = []
+        if items and not args.no_feedback:
+            from .handoff_plan import read_resource_feedback
+            try:
+                feedback = read_resource_feedback(args.path)
+            except ValueError as error:
+                print(f'aiwh recommend: skipping project feedback: {error}', file=sys.stderr)
+        result = recommend(args.path, goal=args.goal, selected=args.area, catalog_items=items,
+                           resource_feedback=feedback)
         print(json.dumps(result,indent=2,ensure_ascii=False) if args.json else markdown_plan(result))
         return 0
     if args.command == 'game-port':
@@ -404,53 +516,7 @@ def _main(args):
         print('Agents:', ', '.join(sorted(reg['agents'])))
         return 0
     if args.command == 'sync':
-        incoming = []
-        if args.browser_auto:
-            sources = detect_browser_files()
-            print(f'Browser profiles found: {len(sources)}')
-            for browser, profile, path in sources:
-                incoming += chromelike_bookmarks(path, browser, profile)
-        for path in args.browser_json:
-            incoming += chromelike_bookmarks(path, 'manual', path.parent.name)
-        for path in args.html:
-            incoming += browser_html_export(path)
-        for path in args.stars_json:
-            incoming += github_stars(json_read(path))
-        if args.github:
-            incoming += github_from_gh()
-        has_source = bool(args.browser_auto or args.browser_json or args.html or args.stars_json or args.github)
-        if not has_source and args.show_new:
-            since, batch = last_new_batch(read_catalog(home), catalog_metadata(home))
-            if not batch:
-                print('No new resources recorded in any earlier sync.')
-                return 0
-            for item in batch:
-                print(f'+ {item.get("title") or item["url"]} <{item["url"]}>')
-            print(f'{len(batch)} resources added in the most recent sync that added items ({since})')
-            return 0
-        if not has_source:
-            print('Specify a source: aiwh sync --browser-auto --github (or --show-new to list the last batch)')
-            return 2
-        incoming, dropped = sanitize_resources(incoming)
-        if dropped:
-            print(f'Skipped {dropped} account-specific or oversized URLs (not stored).')
-        old = read_catalog(home)
-        stamp = now()
-        merged = merged_index(old, incoming, seen_at=stamp)
-        old_ids = {str(x['id']) for x in old}
-        fresh = [x for x in merged if str(x['id']) not in old_ids]
-        print(f'Imported {len(incoming)} resources, {len(merged)} unique ({len(fresh)} new)')
-        if args.show_new:
-            for item in fresh:
-                print(f'+ {item.get("title") or item["url"]} <{item["url"]}>')
-            if not fresh:
-                print('No new resources in this sync; run aiwh sync --show-new without sources to list the previous batch.')
-        if args.dry_run:
-            print('Preview only.')
-        else:
-            history = record_sync(catalog_metadata(home), stamp, len(fresh))
-            print(f'Private catalog saved: {save_catalog(merged, home, last_sync=stamp, sync_history=history)}')
-        return 0
+        return _sync(args, home)
     if args.command == 'inspect':
         from .artifact import inspect_artifact, inspect_markdown
         result = inspect_artifact(args.target)
@@ -475,7 +541,20 @@ def _main(args):
         return 0
     if args.command == 'curate':
         from .references import (accept_reference, curate, curate_markdown, load_decisions, read_rejections,
-                                 reject_reference, write_document, write_readme_counts)
+                                 reject_reference, review_reference, write_document, write_readme_counts)
+        if args.review:
+            if args.accept or args.reject or args.decisions:
+                raise ValueError('--review cannot be combined with --accept, --reject or --decisions')
+            if not args.compatibility or not args.compatibility_source:
+                raise ValueError('--review requires --compatibility and --compatibility-source')
+            key = review_reference(args.review, claim=args.compatibility, source=args.compatibility_source,
+                                   license_note=args.license, license_source=args.license_source)
+            print(f'Reviewed: {key}')
+            print(f'Written: {write_document()}')
+            return 0
+        if any(value is not None for value in (args.compatibility, args.compatibility_source,
+                                               args.license, args.license_source)):
+            raise ValueError('Compatibility and license review options require --review')
         if args.accept or args.reject or args.decisions:
             accepts, rejects = [], []
             if args.accept:
@@ -511,8 +590,11 @@ def _main(args):
             incoming += github_stars(json_read(path))
         if args.github:
             incoming += github_from_gh()
-        if not (args.github or args.html or args.browser_json or args.stars_json):
-            print('Specify a source: aiwh curate --github --html bookmarks.html')
+        if args.last_new:
+            _, batch = last_new_batch(read_catalog(home), catalog_metadata(home))
+            incoming += batch
+        if not (args.github or args.html or args.browser_json or args.stars_json or args.last_new):
+            print('Specify a source: aiwh curate --last-new (or supply --github or --html bookmarks.html)')
             return 2
         if not incoming:
             print('The specified sources yielded 0 items.')
@@ -559,6 +641,8 @@ def _main(args):
         rows = references_for(args.area or None, risk=args.risk)
         if args.unreviewed:
             rows = [row for row in rows if not row.get('reviewed')]
+        if args.missing_evidence:
+            rows = [row for row in rows if not (row.get('compatibility') and row.get('license_source'))]
         if args.json:
             print(json.dumps(rows, indent=2, ensure_ascii=False))
         else:
@@ -700,7 +784,7 @@ def _main(args):
         from .handoff_plan import record_resource_feedback
         result = record_resource_feedback(args.path, args.id, selection=args.selection,
                                           rationale=args.rationale, usefulness=args.usefulness,
-                                          dry_run=args.dry_run)
+                                          goal=args.goal, dry_run=args.dry_run)
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
     if args.command == 'handoff' and args.handoff_action == 'task':

@@ -317,6 +317,19 @@ def _require_current_state(project):
     return path, state
 
 
+def read_resource_feedback(project):
+    """Read only the current resource records, including legacy projects."""
+    _, state = _read_state(project)
+    if state is None:
+        return []
+    if 'schema_version' in state and (type(state['schema_version']) is not int
+                                     or state['schema_version'] not in (1, _STATE_SCHEMA_VERSION)):
+        raise ValueError('Unsupported private state schema for resource feedback')
+    resources = state.get('resources', [])
+    _validate_records(resources, 'resources')
+    return resources
+
+
 def record_decision(project, decision_id, *, text=None, rationale=None, source=None,
                     confidence=None, last_verified=None, retract_reason=None, dry_run=False):
     """Add, update, or retract an approved decision in private state."""
@@ -364,13 +377,15 @@ def record_rejection(project, rejection_id, *, text, rationale, dry_run=False):
     return {'id': rejection_id, 'action': 'updated' if existing else 'added', 'written': not dry_run}
 
 
-def record_resource_feedback(project, resource_id, *, selection, rationale, usefulness=None, dry_run=False):
+def record_resource_feedback(project, resource_id, *, selection, rationale, usefulness=None, goal=None, dry_run=False):
     """Record a resource selection and optional user-confirmed usefulness in private state."""
     path, state = _require_current_state(project)
     resources = list(state.get('resources', []))
     entry = {'id': resource_id, 'selection': selection, 'rationale': rationale}
     if usefulness is not None:
         entry['usefulness'] = usefulness
+    if goal is not None:
+        entry['goal'] = goal
     existing = any(r.get('id') == resource_id for r in resources)
     resources = [entry if r.get('id') == resource_id else r for r in resources] if existing else [*resources, entry]
     _validate_records(resources, 'resources')

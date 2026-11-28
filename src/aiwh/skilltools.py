@@ -13,6 +13,7 @@ from itertools import combinations
 from pathlib import Path
 
 from .core import now
+from .manifest import managed_ignore_text
 from .workbench import (AGENTS, ManagedFilePlan, _validate_skill, registry, skill_paths)
 
 TEXT_SUFFIXES = {'.md', '.txt', '.json', '.yaml', '.yml', '.csv', '.toml', '.xml', '.html', '.css'}
@@ -232,10 +233,9 @@ def import_skills(source, project, *, agent='claude', allow_scripts=False, dry_r
         payload = {'schema_version': 1, 'skills': dict(sorted(provenance.items()))}
         plan.write(provenance_path, json.dumps(payload, indent=2, ensure_ascii=False) + '\n')
         gitignore = project / '.gitignore'
-        current = gitignore.read_text(encoding='utf-8') if gitignore.exists() else ''
+        current = gitignore.read_bytes().decode('utf-8') if gitignore.exists() else ''
         if '.ai-workbench/' not in current.splitlines():
-            plan.write(gitignore, current.rstrip() + '\n\n# AI Workbench private local context\n.ai-workbench/\n',
-                       allow_unowned_merge=True)
+            plan.write(gitignore, managed_ignore_text(current), allow_unowned_merge=True)
     managed = plan.finish()
     return {'source': str(source), 'project': str(project), 'agent': agent, 'dry_run': dry_run,
             'imported': imported, 'rejected': rejected, 'managed_files': managed,

@@ -12,8 +12,8 @@ AI Workbench (`aiwh`) is an independent, offline-capable CLI and curated capabil
 - **Durable Cross-Session Continuity (`aiwh resume`, `aiwh handoff ...`):** Scans local Git state, recent commits, test indicators, and up to 60 documented pending items without executing project code. Maintains `.ai-workbench/state.json` (schema v2, up to 10 snapshots with session deltas), `depends_on` task dependencies, single-owner claims (`handoff claim`), drift checks (`handoff check`), state linting (`handoff lint`), self-contained execution plans (`handoff plan`), and exports (`json`, compact `toon`, `markdown`, `claude-memory`, `wiki`, `slides`).
 - **Explicit CLI State Management (`aiwh handoff decide | reject | feedback | task`):** Record approved or retracted decisions, rejected findings, resource usefulness feedback, and task status/blockers/dependencies directly from the CLI without hand-editing JSON.
 - **Supervised Validation Evidence (`aiwh validate`):** Previews the validation command, working directory, timeout, and revision by default; executes only with `--approve`, redacts common credential patterns, bounds output, and marks evidence `stale` when `HEAD` moves or the working tree changes.
-- **Contextual Resource Intelligence (`aiwh recommend`, `aiwh game-port`):** Ranks **27** composable capability areas from bounded project evidence and stated goals, producing a **top-5 contextual shortlist** with reasons/limits, an **MCP Advisor**, and specialized triage across **16** game-porting platforms.
-- **Curated Reference & Private Resource Hub (`aiwh sync`, `aiwh curate`, `aiwh search`, `aiwh report`):** Indexes GitHub stars (`gh` CLI), Chromium bookmarks, and Netscape HTML into a private home catalog (`~/.ai-workbench-hub`). Includes **578** curated public references with risk labels, **SQLite FTS5** local search (upgradable to hybrid vector + BM25 RRF via `.[semantic]`), and a paginated offline HTML explorer (`report --html`).
+- **Contextual Resource Intelligence (`aiwh recommend`, `aiwh game-port`):** Routes across **27** capability areas, ranks saved resources for the current task, and explains how project feedback affected the ranking. Includes a curated shortlist, an MCP Advisor, and triage across **16** game-porting platforms.
+- **Curated Reference & Private Resource Hub (`aiwh sync`, `aiwh curate`, `aiwh search`, `aiwh report`):** Indexes GitHub stars (`gh` CLI), Chromium bookmarks, and Netscape HTML into a private home catalog (`~/.ai-workbench-hub`). Includes **638** curated public references with risk labels, **SQLite FTS5** local search (upgradable to hybrid vector + BM25 RRF via `.[semantic]`), and a paginated offline HTML explorer (`report --html`).
 - **Clean-Room & Artifact Triage (`aiwh inspect`, `aiwh spec check`, `aiwh cleanroom init`):** Identifies native/managed/Electron/Web/APK/game binaries, checks behavior-only specs for decompiler/address leaks, and scaffolds a two-room (`lab/` + `clean/`) workspace with firewalled devcontainer templates.
 - **Skill Quality & Imports (`aiwh skills lint`, `aiwh skills import`):** Validates **55** canonical skills (passing `--strict` with 0 findings), estimates context-token cost on `init`, and imports local third-party skills with provenance tracking and script exclusion by default.
 
@@ -61,6 +61,44 @@ aiwh validate . --approve
 aiwh search "clean room" --source references
 ```
 
+### Improve task recommendations with feedback
+
+Describe the task and name any tools it uses. Workbench shows up to five matches from the private catalog, with the terms that matched each resource. After using a suggestion, copy its `id` from `task_resources` in the JSON output and record whether it helped.
+
+For screenshot tasks, either `capturas de tela` or `screenshots` can find the same resources. Explanations show the wording found in the catalog.
+
+```powershell
+# Create private project state if this is the first handoff
+aiwh resume .
+
+# Find the resource ID, then record the outcome after trying it
+aiwh recommend . --goal "Compare Playwright screenshots" --json
+aiwh handoff feedback . --id RESOURCE_ID --selection selected --usefulness useful --rationale "Helped isolate screenshot differences" --goal "Compare Playwright screenshots"
+
+# Compare the feedback-aware and relevance-only rankings
+aiwh recommend . --goal "Investigate Playwright screenshot differences"
+aiwh recommend . --goal "Investigate Playwright screenshot differences" --no-feedback
+```
+
+Useful feedback from this project adds a 20% score bonus to relevant resources for similar tasks. Older records without a saved goal still work when the resource matches the current task. The explanation shows the bonus and positions before and after feedback. The `feedback` object in `--json` provides the same comparison. Re-record the same resource ID as `not_useful` to remove its bonus. Keep `.ai-workbench/` and redirected recommendation output out of Git.
+
+### Refresh the private resource catalog
+
+```powershell
+aiwh sync --github --browser-auto --dry-run
+aiwh sync --github --browser-auto
+aiwh sync --status
+aiwh curate --last-new
+```
+
+`--browser-auto` checks standard Chrome, Edge, and Brave profiles on Windows.
+For another browser or a custom profile, pass `--html PATH` with an exported bookmarks file, or `--browser-json PATH` with a Chromium `Bookmarks` file.
+`curate --last-new` reads the most recent batch that added entries and filters out known references and private rejections. Review candidates individually before adding them to the public reference catalog. Keep exports and curation reports outside Git.
+
+`sync --status` shows the last successful import and unique counts by source. A dry run leaves that history intact. If some sources fail, the command saves successful imports and exits with code `1`. If no requested source succeeds, it exits with code `2`. Previously imported resources are retained, including when a source returns an empty list. Older catalogs start collecting source history on their next saved import.
+
+For public references, `aiwh references --json` includes compatibility evidence and license sources where available. Use `aiwh references --missing-evidence` for the review queue. Maintainers can record a requirement with `aiwh curate --review ID --compatibility CLAIM --compatibility-source URL` and attach the official license using `--license NAME --license-source URL`. The [reference catalog](docs/REFERENCES.md#upstream-compatibility-evidence) distinguishes documented requirements from local runtime verification.
+
 ---
 
 ## CLI Reference
@@ -77,10 +115,10 @@ Global option: `--home PATH` (overrides `~/.ai-workbench-hub`) precedes the subc
 | `handoff plan \| check \| lint \| claim \| export` | Execution plans (`depends_on`-aware), HEAD drift checks, state lint, task claims, and exports (`json`, compact `toon`, `markdown`, `claude-memory`, `wiki`, `slides`) |
 | `handoff decide \| reject \| feedback \| task` | Record approved/retracted decisions, rejected findings, resource feedback, and task status/blockers/dependencies |
 | `areas` / `profiles` / `capabilities` | List the 27 composable areas, 29 technical profiles, 55 skills, and 21 agent role templates |
-| `recommend` | Explainable area/skill/MCP/plugin plan with top-5 contextual shortlist and MCP Advisor (`--json`) |
+| `recommend` | Project plan, curated shortlist and MCP Advisor. `--goal` adds private catalog matches with project feedback. Use `--no-feedback` to compare and `--json` for scores and IDs. |
 | `search` | Local SQLite FTS5 (or hybrid `sqlite-vec` + `fastembed` RRF) search across private catalog and public references |
 | `sync` / `curate` / `attach` / `report` | Read-only ingestion (`gh` stars, Chromium/HTML bookmarks; account-specific and credential-bearing URLs are dropped or redacted), candidate triage with `curate --accept`/`--reject`/`--decisions` (rejections stay private), project attachment, and offline HTML view (`--html`) |
-| `references` / `catalog check` | Filter 578 curated public references (`--area`, `--risk`, `--unreviewed`), regenerate `docs/REFERENCES.md` (`--write`/`--check`), or check GitHub freshness |
+| `references` / `catalog check` | Filter 638 curated public references (`--area`, `--risk`, `--unreviewed`), regenerate `docs/REFERENCES.md` (`--write`/`--check`), or check GitHub freshness |
 | `skills lint \| import` | Lint skills (`--strict` exits 1 on findings) or import local skills with provenance (`--dry-run`) |
 | `mcp plan` | Preview MCP config for `claude`, `codex`, `hermes`, or `generic` (`--apply` writes manifest-owned Claude `.mcp.json`) |
 | `inspect` / `spec check` / `cleanroom init` | Binary/app identification, behavior-only spec leak check, and two-room clean-room scaffolding |
@@ -100,7 +138,7 @@ Global option: `--home PATH` (overrides `~/.ai-workbench-hub`) precedes the subc
 | Hermes Agent | `AGENTS.md` | `.agents/skills/` | Requires explicit repo trust in Hermes |
 | OpenClaude | `AGENTS.md` | `.openclaude/skills/` | Role templates remain reference-only |
 
-> All five skill-path mappings have synthetic contract tests. Real-runtime skill discovery and instruction precedence across external agent CLIs are tracked in RM-016/RM-017.
+> All five skill-path mappings have file-level checks. Codex followed project rules and loaded a project skill in a hosted Windows test. Claude Code discovery and prompt assembly were verified locally. See the [adapter evidence](docs/AGENTS.md#evidence-levels) for versions and remaining checks.
 
 ---
 
@@ -116,7 +154,7 @@ Global option: `--home PATH` (overrides `~/.ai-workbench-hub`) precedes the subc
 ## Validation & Distribution Checks
 
 ```powershell
-# Run the full test suite (157 unit tests)
+# Run the full test suite
 python -m unittest discover -s tests -v
 
 # Strict quality & consistency checks
