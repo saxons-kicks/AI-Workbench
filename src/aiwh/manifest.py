@@ -482,9 +482,8 @@ class ManagedFilePlan:
                 self.operations.append(Operation('skip-conflict', str(target), 'Content hash differs from manifest'))
                 continue
 
-            text = content.decode('utf-8') if name in ('AGENTS.md', 'CLAUDE.md', '.gitignore') else None
             if name in ('AGENTS.md', 'CLAUDE.md'):
-                cleaned = _remove_managed_instruction_block(text)
+                cleaned = _remove_managed_instruction_block(content.decode('utf-8'))
                 if cleaned is None:
                     conflicting.append(name)
                     self.operations.append(Operation('skip-conflict', str(target), 'Managed instruction markers are missing or ambiguous'))
@@ -498,14 +497,7 @@ class ManagedFilePlan:
                     planned.append(('write', target, cleaned.encode('utf-8')))
                     self.operations.append(Operation('update', str(target), 'Removed only the managed instruction block'))
             elif name == '.gitignore':
-                cleaned = _remove_managed_ignore_block(text)
-                if cleaned is None:
-                    conflicting.append(name)
-                    self.operations.append(Operation('skip-conflict', str(target), 'Managed ignore entry is missing'))
-                    continue
-                updated.append(name)
-                planned.append(('write', target, cleaned.encode('utf-8')))
-                self.operations.append(Operation('update', str(target), 'Removed only the managed ignore entry'))
+                self.operations.append(Operation('preserve', str(target), 'Private Workbench files remain on disk'))
             else:
                 removed.append(name)
                 planned.append(('remove', target, None))
@@ -561,18 +553,6 @@ def _remove_managed_instruction_block(content):
     if suffix.startswith('\n'):
         suffix = suffix[1:]
     return prefix + suffix
-
-
-def _remove_managed_ignore_block(content):
-    for eol in ('\r\n', '\n'):
-        suffix = eol.join(('', '', APPENDED_IGNORE_NOTE, '.ai-workbench/', ''))
-        if content.endswith(suffix):
-            return content[:-len(suffix)]
-    suffix = '\n\n' + IGNORE_NOTE + '\n.ai-workbench/\n'
-    if not content.endswith(suffix):
-        return None
-    prefix = content[:-len(suffix)]
-    return prefix + '\n' if prefix else ''
 
 
 def remove_managed(project, *, dry_run=False):

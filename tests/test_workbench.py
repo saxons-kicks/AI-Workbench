@@ -296,13 +296,14 @@ class ManagedManifestTests(unittest.TestCase):
             agents.write_text('# User rules\n\nPreserve these.\n', encoding='utf-8')
             ignore.write_text('# User ignores\n*.cache\n', encoding='utf-8')
             bootstrap(project, agent='claude', profiles=['devops'], home=private)
+            original_ignore = ignore.read_bytes()
 
             preview = remove_managed(project, dry_run=True)
 
             self.assertTrue(preview['removed'])
             self.assertEqual(preview['manifest'], 'update')
             self.assertIn('AGENTS.md', preview['updated'])
-            self.assertIn('.gitignore', preview['updated'])
+            self.assertNotIn('.gitignore', preview['updated'])
             self.assertTrue((project / 'AI-WORKBENCH.md').is_file())
             self.assertIn('AIWH:BEGIN', agents.read_text(encoding='utf-8'))
 
@@ -315,8 +316,10 @@ class ManagedManifestTests(unittest.TestCase):
             self.assertTrue((project / '.agents/skills/wb-project-bootstrap/SKILL.md').is_file() is False)
             self.assertIn('# User rules', agents.read_text(encoding='utf-8'))
             self.assertNotIn('AIWH:BEGIN', agents.read_text(encoding='utf-8'))
-            self.assertIn('*.cache', ignore.read_text(encoding='utf-8'))
-            self.assertNotIn('.ai-workbench/', ignore.read_text(encoding='utf-8'))
+            self.assertEqual(ignore.read_bytes(), original_ignore)
+            subprocess.run(['git', 'init', '-q', str(project)], check=True)
+            subprocess.run(['git', '-C', str(project), 'check-ignore', '-q', '.ai-workbench/managed-files.json'],
+                           check=True)
             manifest = json.loads((project / '.ai-workbench/managed-files.json').read_text(encoding='utf-8'))
             self.assertEqual(manifest['files'], {})
 
@@ -465,7 +468,7 @@ class BootstrapTests(unittest.TestCase):
                       'sys.path.insert(0, sys.argv[1]); '
                       'from aiwh.workbench import CAPABILITIES, registry; '
                       'from aiwh.areas import validate_catalog; '
-                      'assert CAPABILITIES == Path(sys.argv[1]) / "aiwh" / "capabilities"; '
+                      'assert CAPABILITIES == (Path(sys.argv[1]) / "aiwh" / "capabilities").resolve(); '
                       'assert len(registry()["skills"]) == 55; '
                       'assert validate_catalog()["areas"] == 27')
             result = subprocess.run([sys.executable, '-I', '-c', script, str(installed)],

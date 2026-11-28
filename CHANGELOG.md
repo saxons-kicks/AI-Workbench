@@ -8,9 +8,9 @@ Candidate for offline review.
 
 - Workbench-generated `CLAUDE.md` now imports the shared project `AGENTS.md` while retaining Claude-specific instructions.
 - Public reference reviews can link separately to the official license. `aiwh references --missing-evidence` lists remaining items. Recorded compatibility and license sources for ten public references.
-- Project bootstrap and skill import preserve existing instruction and ignore file bytes when appending managed blocks. Removal restores the original content, including Windows line endings.
+- Project bootstrap and skill import preserve existing instruction and ignore file bytes when appending managed blocks. Removal restores the original instruction content, including Windows line endings, and keeps the Git ignore rule for private handoffs and state.
 - Curated references can include a dated compatibility claim with a public upstream source. `aiwh curate --review` records it and the curated recommendation shortlist displays it.
-- `aiwh sync --status` shows successful import counts by source. Mixed-source syncs save successful imports when another source is unavailable and report a partial exit status. Catalog writes now use atomic replacement under a per-catalog lock.
+- `aiwh sync --status` shows successful import counts by source. Sync saves successful imports when another file or source is unavailable and reports a partial exit status. Catalog writes now use atomic replacement under a per-catalog lock.
 - Task ranking recognizes `capturas de tela` and `screenshots` as equivalent, while keeping the catalog wording in the explanation. Added a reproducible offline ranking benchmark and a recommendation-feedback smoke check for the installed package.
 - `aiwh recommend --goal` ranks saved catalog resources for a task and explains the matched metadata. Explicit useful project feedback can raise a matching resource's score, with its original and new rank shown in the explanation. `aiwh handoff feedback --goal` records optional task context, and `aiwh recommend --no-feedback` shows the relevance-only ranking.
 

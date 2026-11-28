@@ -466,7 +466,7 @@ class PendingLimitTests(unittest.TestCase):
             texts = [item['text'] for item in inspect_project(project)['pending_documented']]
             self.assertEqual(texts, ['1. Retest the fixed build', '2. Write results'])
 
-    def test_managed_remove_restores_original_bytes(self):
+    def test_managed_remove_restores_instructions_and_keeps_private_ignore(self):
         for original, ignored in ((b'# Rules\n\nKeep it small.\n', b'out/\n'),
                                   (b'# Rules\r\n\r\nKeep it small.  \n\r\n', b'out/\r\n.cache/')):
             with self.subTest(original=original), tempfile.TemporaryDirectory() as temporary:
@@ -477,10 +477,11 @@ class PendingLimitTests(unittest.TestCase):
                 self.assertTrue((project / 'CLAUDE.md').is_file())
                 self.assertTrue((project / 'AGENTS.md').read_bytes().startswith(original))
                 self.assertTrue((project / '.gitignore').read_bytes().startswith(ignored))
+                bootstrap_ignore = (project / '.gitignore').read_bytes()
                 bootstrap(project, agent='claude', profiles=['core', 'frontend'])
                 result = remove_managed(project)
                 self.assertEqual((project / 'AGENTS.md').read_bytes(), original)
-                self.assertEqual((project / '.gitignore').read_bytes(), ignored)
+                self.assertEqual((project / '.gitignore').read_bytes(), bootstrap_ignore)
                 self.assertFalse((project / 'CLAUDE.md').exists())
                 self.assertIn('CLAUDE.md', result['removed'])
                 self.assertFalse((project / '.claude' / 'skills').exists())

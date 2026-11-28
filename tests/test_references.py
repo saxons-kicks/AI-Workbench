@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 from aiwh.cli import _utf8_stdout, main  # noqa: E402
 from aiwh import references as refs  # noqa: E402
 from aiwh.areas import markdown_plan, recommend  # noqa: E402
-from aiwh.core import catalog_write_lock, merged_index, save_catalog  # noqa: E402
+from aiwh.core import catalog_write_lock, merged_index, read_catalog, save_catalog  # noqa: E402
 from aiwh.references import (CATALOG_PATH, DESCRIPTION_LIMIT, document_is_current, reference_catalog,  # noqa: E402
                              references_markdown, validate_references, write_document)
 
@@ -72,6 +72,20 @@ class CatalogWorkflowTests(unittest.TestCase):
                 self.assertIn('(0 seen, 0 new)', status)
                 self.assertEqual(github.call_count, 1)
             self.assertEqual(len(json.loads(catalog.read_bytes())['items']), 2)
+
+    def test_sync_preserves_successful_files_of_the_same_source(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            first, second = root / 'first.html', root / 'second.html'
+            first.write_text('<A HREF="https://example.test/first">First</A>', encoding='utf-8')
+            second.write_text('<A HREF="https://example.test/second">Second</A>', encoding='utf-8')
+            with contextlib.redirect_stderr(io.StringIO()):
+                code, output = _run(['--home', temporary, 'sync', '--html', str(first),
+                                     '--html', str(root / 'missing.html'), '--html', str(second)])
+            self.assertEqual(code, 1)
+            self.assertIn('html: 2 seen, 2 new', output)
+            self.assertEqual({item['url'] for item in read_catalog(root)},
+                             {'https://example.test/first', 'https://example.test/second'})
 
     def test_interrupted_catalog_save_preserves_bytes_and_allows_retry(self):
         with tempfile.TemporaryDirectory() as home:

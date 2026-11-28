@@ -46,7 +46,9 @@ After an interrupted managed write, rerun the intended mutating command to trigg
 - [x] Verify the candidate wheel, source archive, checksums and installed lifecycle on Windows with Python 3.10, 3.12 and 3.14. See the [compatibility matrix](COMPATIBILITY.md#windows-candidate-matrix).
 - [x] Verify the release workflow rejects prerelease tags and stable tags that disagree with the package version. A stable matching tag passes the local gate test.
 - [ ] Review the candidate and resolve or explicitly defer the open pilot and adapter checks. Verify hosted CI for the intended release revision.
+- [ ] Compare the installed package version with the version declared in the reviewed `pyproject.toml`.
 - [ ] Select the stable release version, align `pyproject.toml` and `CHANGELOG.md`, rebuild artifacts and repeat verification on that revision.
+- [ ] Verify that the stable tag points to the reviewed commit on `main` before pushing it, including when reusing an existing local tag.
 - [ ] Obtain explicit authorization, review the staged allowlist, and create the publication commit and tag.
 
 `scripts/Publish-GitHub.ps1` performs the authorized repository push and tag. The GitHub release workflow checks the tag and verifies packages before creating a release. Candidate review uses local files and requires no tag.

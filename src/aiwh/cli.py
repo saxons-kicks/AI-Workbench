@@ -345,10 +345,14 @@ def _sync(args, home):
     def load(name, reader, *reader_args):
         nonlocal incomplete
         try:
-            loaded[name] = sanitize_resources(reader(*reader_args))
+            items, dropped = sanitize_resources(reader(*reader_args))
         except (OSError, ValueError, RuntimeError) as error:
             incomplete = True
             print(f'{name}: failed: {error}', file=sys.stderr)
+        else:
+            previous, previous_dropped = loaded.get(name, ([], 0))
+            previous.extend(items)
+            loaded[name] = previous, previous_dropped + dropped
 
     if args.browser_auto:
         try:
@@ -364,13 +368,12 @@ def _sync(args, home):
                 print('browser-auto: unavailable. Supply --browser-json or an HTML export with --html.', file=sys.stderr)
         for browser, profile, path in sources:
             load(f'browser:{browser}:{profile}', chromelike_bookmarks, path, browser, profile)
-    if args.browser_json:
-        load('browser-json', lambda: [item for path in args.browser_json
-                                     for item in chromelike_bookmarks(path, 'manual', path.parent.name)])
-    if args.html:
-        load('html', lambda: [item for path in args.html for item in browser_html_export(path)])
-    if args.stars_json:
-        load('stars-json', lambda: [item for path in args.stars_json for item in github_stars(json_read(path))])
+    for path in args.browser_json:
+        load('browser-json', chromelike_bookmarks, path, 'manual', path.parent.name)
+    for path in args.html:
+        load('html', browser_html_export, path)
+    for path in args.stars_json:
+        load('stars-json', lambda path: github_stars(json_read(path)), path)
     if args.github:
         load('github', github_from_gh)
     if not loaded:
