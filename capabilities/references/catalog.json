@@ -10554,8 +10554,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Open, self-hostable AI bot platform pluggable across agents, models and tools."
+      "reviewed": "2026-11-29",
+      "description": "Open, self-hostable AI bot platform pluggable across agents, models and tools.",
+      "compatibility": {
+        "claim": "OpenBot documents desktop installers for Apple Silicon and Intel Macs and for Windows x64.",
+        "source": "https://github.com/CopilotKit/OpenBot/blob/fb597a1e4504d8a8a9c4c3731fc205bde2a8f355/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/CopilotKit/OpenBot/blob/fb597a1e4504d8a8a9c4c3731fc205bde2a8f355/LICENSE"
     },
     "createjs-tweenjs": {
       "title": "CreateJS/TweenJS",
