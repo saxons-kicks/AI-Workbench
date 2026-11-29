@@ -9785,8 +9785,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Marketing video workflow combining Remotion, coding agent skills and an AI footage pipeline."
+      "reviewed": "2026-11-29",
+      "description": "Marketing video workflow combining Remotion, coding agent skills and an AI footage pipeline.",
+      "compatibility": {
+        "claim": "The Marketing Videos package declares Node.js 18 or newer.",
+        "source": "https://github.com/sub-level/marketing-videos/blob/main/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the repository source.",
+      "license_source": "https://github.com/sub-level/marketing-videos/blob/main/LICENSE"
     },
     "tugrawork-creator-saas-motion-kit": {
       "title": "tugrawork-creator/saas-motion-kit",
