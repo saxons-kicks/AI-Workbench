@@ -621,7 +621,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | [NaiboWang/EasySpider](https://github.com/NaiboWang/EasySpider) | repository | data-engineering, qa-testing | tos-check | 2026-11-28 |
 | [plausible/analytics](https://github.com/plausible/analytics) | repository | data-analytics, marketing | - | 2026-11-29 ([AGPL-3.0 for the Plausible Analytics application.](https://github.com/plausible/analytics/blob/master/LICENSE.md)) |
 | [Scrapling](https://github.com/D4Vinci/Scrapling) | tool | reverse-engineering, api-integration, security | - | - |
-| [scrapy/scrapy](https://github.com/scrapy/scrapy) | repository | data-engineering, backend | tos-check | 2026-11-28 |
+| [scrapy/scrapy](https://github.com/scrapy/scrapy) | repository | data-engineering, backend | tos-check | 2026-11-29 ([BSD-3-Clause.](https://github.com/scrapy/scrapy/blob/master/LICENSE)) |
 | [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) | repository | ai-automation, data-engineering | tos-check | 2026-11-28 |
 | [webcrack](https://github.com/j4k0xb/webcrack) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([MIT.](https://github.com/j4k0xb/webcrack/blob/master/LICENSE)) |
 | Dev utilities: [ARM converter](https://armconverter.com/) | site | reverse-engineering | - | - |
@@ -968,6 +968,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - renanleonel/windows-taskbar-battery — Upstream documentation checked 2026-11-29 — Taskbar Battery targets Windows 11 and ships a standalone executable without a separate Visual C++ runtime dependency. ([source](https://github.com/renanleonel/windows-taskbar-battery/blob/main/README.md))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
 - scipy/scipy — Upstream documentation checked 2026-11-29 — SciPy 1.18.1 declares Python 3.12 or newer and NumPy 2.0 or newer, below 2.8. ([source](https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml))
+- scrapy/scrapy — Upstream documentation checked 2026-11-29 — Scrapy 2.20.0 declares Python 3.11 or newer. ([source](https://pypi.org/project/Scrapy/2.20.0/))
 - semgrep/semgrep — Upstream documentation checked 2026-11-29 — The Semgrep 1.187.0 Python package requires Python 3.10 or later. ([source](https://pypi.org/project/semgrep/1.187.0/))
 - shashankss1205/CodeGraphContext — Upstream documentation checked 2026-11-29 — CodeGraphContext 0.5.7 declares Python 3.10 or newer. ([source](https://github.com/CodeGraphContext/CodeGraphContext/blob/v0.5.7/pyproject.toml))
 - SonarQube — Upstream documentation checked 2026-11-29 — The SonarQube Community Build ZIP server installation requires JDK 21 or 25. ([source](https://docs.sonarsource.com/sonarqube-community-build/server-installation/server-host-requirements))

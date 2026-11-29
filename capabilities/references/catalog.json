@@ -10180,8 +10180,15 @@
       "risk": [
         "tos-check"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Fast high-level web crawling and scraping framework for Python."
+      "reviewed": "2026-11-29",
+      "description": "Fast high-level web crawling and scraping framework for Python.",
+      "compatibility": {
+        "claim": "Scrapy 2.20.0 declares Python 3.11 or newer.",
+        "source": "https://pypi.org/project/Scrapy/2.20.0/",
+        "checked": "2026-11-29"
+      },
+      "license": "BSD-3-Clause.",
+      "license_source": "https://github.com/scrapy/scrapy/blob/master/LICENSE"
     },
     "web-infra-dev-midscene": {
       "title": "web-infra-dev/midscene",
