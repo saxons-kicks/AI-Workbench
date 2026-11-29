@@ -194,7 +194,7 @@ Areas: `content-creation`, `marketing`
 | [lllyasviel/Fooocus](https://github.com/lllyasviel/Fooocus) | repository | content-creation | licensing-check | 2026-11-23 |
 | [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | repository | content-creation, data-analytics | - | 2026-11-29 ([MIT \(Manim Community 0.22.1\)](https://github.com/ManimCommunity/manim/blob/v0.22.1/LICENSE)) |
 | [mir-ashiq/canvix](https://github.com/mir-ashiq/canvix) | repository | content-creation, ux-design, frontend | experimental | 2026-11-28 |
-| [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas) | repository | content-creation, frontend | - | 2026-11-28 |
+| [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas) | repository | content-creation, frontend | - | 2026-11-29 ([MIT \(Motion Canvas 3.17.2 repository code\).](https://github.com/motion-canvas/motion-canvas/blob/v3.17.2/LICENSE)) |
 | [mylxsw/cinematic-video-skill](https://github.com/mylxsw/cinematic-video-skill) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
 | [nutllwhy/hyperframes-motion-library](https://github.com/nutllwhy/hyperframes-motion-library) | repository | content-creation, frontend | experimental | 2026-11-28 |
 | [omkamal/animated-diagrams-skill](https://github.com/omkamal/animated-diagrams-skill) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
@@ -229,7 +229,7 @@ Areas: `content-creation`, `marketing`
 | Audio and speech: [spotify/pedalboard](https://github.com/spotify/pedalboard) | repository | content-creation | - | - |
 | Audio and speech: [suno-ai/bark](https://github.com/suno-ai/bark) | repository | content-creation | - | 2026-11-29 ([MIT \(code and released Bark model weights\)](https://huggingface.co/suno/bark)) |
 | Audio and speech: [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | repository | content-creation | - | 2026-11-28 ([MIT \(repository code\)](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/LICENSE)) |
-| Audio and speech: [Tonejs/Tone.js](https://github.com/Tonejs/Tone.js) | repository | content-creation | - | - |
+| Audio and speech: [Tonejs/Tone.js](https://github.com/Tonejs/Tone.js) | repository | content-creation | - | 2026-11-29 ([MIT \(Tone.js 15.1.22 repository code\).](https://github.com/Tonejs/Tone.js/blob/15.1.22/LICENSE.md)) |
 | Downloads/media: [OpenSelena/libreget](https://github.com/OpenSelena/libreget) | repository | content-creation | tos-check, licensing-check | - |
 | Media and file utilities: [AnyConv](https://anyconv.com/) | site | content-creation | - | - |
 | Media and file utilities: [chidiwilliams/buzz](https://github.com/chidiwilliams/buzz) | repository | content-creation | - | - |
@@ -314,7 +314,7 @@ Areas: `content-creation`, `marketing`
 | Web 3D and graphics libraries: [elalish/manifold](https://github.com/elalish/manifold) | repository | frontend, content-creation | - | - |
 | Web 3D and graphics libraries: [finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx) | repository | frontend, ux-design | - | - |
 | Web 3D and graphics libraries: [kripken/ammo.js](https://github.com/kripken/ammo.js) | repository | frontend, content-creation | - | - |
-| Web 3D and graphics libraries: [metafizzy/zdog](https://github.com/metafizzy/zdog) | repository | frontend, content-creation | - | - |
+| Web 3D and graphics libraries: [metafizzy/zdog](https://github.com/metafizzy/zdog) | repository | frontend, content-creation | - | 2026-11-29 ([MIT \(Zdog 1.1.3 package\).](https://github.com/metafizzy/zdog/blob/v1.1.3/package.json)) |
 | Web 3D and graphics libraries: [mkkellogg/GaussianSplats3D](https://github.com/mkkellogg/GaussianSplats3D) | repository | frontend, content-creation | - | - |
 | Web 3D and graphics libraries: [N8python/n8ao](https://github.com/N8python/n8ao) | repository | frontend, content-creation | - | - |
 | Web 3D and graphics libraries: [veltman/flubber](https://github.com/veltman/flubber) | repository | frontend, content-creation | - | - |
@@ -710,16 +710,16 @@ Areas: `content-creation`, `frontend`, `ux-design`
 | [apex-compute/ANR](https://github.com/apex-compute/ANR) | repository | ai-automation | experimental | - |
 | [apex-compute/unified-engine](https://github.com/apex-compute/unified-engine) | repository | ai-automation | experimental | - |
 | [BabylonJS/Babylon.js](https://github.com/BabylonJS/Babylon.js) | repository | frontend, game-port | - | 2026-11-29 ([Apache-2.0 \(engine code\)](https://github.com/BabylonJS/Babylon.js/blob/master/license.md)) |
-| [CreateJS/TweenJS](https://github.com/CreateJS/TweenJS) | repository | frontend | - | 2026-11-28 |
+| [CreateJS/TweenJS](https://github.com/CreateJS/TweenJS) | repository | frontend | - | 2026-11-29 ([MIT \(TweenJS 1.0.0 library code\).](https://github.com/CreateJS/TweenJS/blob/1.0.0/LICENSE.txt)) |
 | [drawcall/Proton](https://github.com/drawcall/Proton) | repository | frontend | - | 2026-11-28 |
 | [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | repository | ai-automation, reverse-engineering, backend | experimental | 2026-11-17 |
 | [franciscop/ola](https://github.com/franciscop/ola) | repository | frontend | - | 2026-11-28 |
 | [gkurt/tegaki](https://github.com/gkurt/tegaki) | repository | frontend, content-creation | - | 2026-11-28 |
 | [godotengine/godot](https://github.com/godotengine/godot) | repository | game-port, desktop | - | 2026-11-29 ([MIT \(engine\). Bundled third-party components have separate license notices.](https://godotengine.org/license/)) |
 | [jeremyckahn/shifty](https://github.com/jeremyckahn/shifty) | repository | frontend | - | 2026-11-28 |
-| [juliangarnier/anime](https://github.com/juliangarnier/anime) | repository | frontend, ux-design | - | 2026-11-28 |
+| [juliangarnier/anime](https://github.com/juliangarnier/anime) | repository | frontend, ux-design | - | 2026-11-29 ([MIT \(Anime.js 4.5.0 library code\).](https://github.com/juliangarnier/anime/blob/v4.5.0/LICENSE.md)) |
 | [lume/lume](https://github.com/lume/lume) | repository | frontend | - | 2026-11-28 |
-| [motiondivision/motion](https://github.com/motiondivision/motion) | repository | frontend, ux-design | - | 2026-11-28 |
+| [motiondivision/motion](https://github.com/motiondivision/motion) | repository | frontend, ux-design | - | 2026-11-29 ([MIT \(Motion 14.14.0 library code\).](https://github.com/motiondivision/motion/blob/v14.14.0/LICENSE.md)) |
 | Clean-room examples: [Dolly (screen recorder rebuilt from a spec)](https://github.com/percyitchy/dolly) | repository | content-creation, desktop | - | - |
 | Clean-room examples: [FilmCraft](https://github.com/storytold/filmcraft) | repository | content-creation | - | - |
 | Clean-room examples: [LightCraft](https://github.com/storytold/lightcraft) | repository | content-creation | - | - |
@@ -807,6 +807,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
 - colbymchenry/codegraph — Upstream documentation checked 2026-11-28 — Release bundles include a Node.js runtime and support x64 and ARM64 on Windows, macOS and Linux. ([source](https://github.com/colbymchenry/codegraph/blob/main/README.md#supported-platforms))
 - Comfy-Org/ComfyUI — Upstream documentation checked 2026-11-29 — ComfyUI Portable for Windows bundles Python. Upstream documents a CPU-only launcher and separate GPU builds. ([source](https://docs.comfy.org/installation/comfyui_portable_windows))
+- CreateJS/TweenJS — Upstream documentation checked 2026-11-29 — TweenJS 1.0.0 documents browser JavaScript animation of numeric object properties and CSS styles. ([source](https://createjs.com/docs/tweenjs/modules/TweenJS.html))
 - csteinmetz1/pyloudnorm — Upstream documentation checked 2026-11-29 — The published pyloudnorm 0.2.0 package declares Python 3.9 or newer. ([source](https://pypi.org/project/pyloudnorm/0.2.0/))
 - DLR-RM/BlenderProc — Upstream documentation checked 2026-11-29 — The BlenderProc 2.8.0 automatic installer targets Blender 4.2.1 and selects its x64 build on Windows. ([source](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/blenderproc/python/utility/InstallUtility.py))
 - docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
@@ -823,6 +824,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - hermes-agent — Upstream documentation checked 2026-11-29 — The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer. ([source](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows))
 - hugohe3/ppt-master — Upstream documentation checked 2026-11-29 — The PPT Master 6.10.0 Windows setup guide lists Python 3.10 through 3.14. ([source](https://github.com/hugohe3/ppt-master/blob/v6.10.0/docs/windows-installation.md))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
+- juliangarnier/anime — Upstream documentation checked 2026-11-29 — Anime.js provides ES module and CommonJS entry points and a UMD bundle for loading in a browser. ([source](https://animejs.com/documentation/getting-started/installation))
 - kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))
 - kyutai-labs/pocket-tts — Upstream documentation checked 2026-11-29 — The Pocket TTS 4.0.1 Python package supports Python 3.10 through 3.14 and requires PyTorch 2.5 or newer. CPU inference is supported. ([source](https://pypi.org/project/pocket-tts/4.0.1/))
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
@@ -830,9 +832,12 @@ These requirements come from upstream documentation. Local runtime verification 
 - Lightpanda — Upstream documentation checked 2026-11-29 — The Lightpanda 1.0.6 guide lists Linux and macOS nightly builds for x64 and ARM64. On Windows, it uses WSL2 for the browser. ([source](https://github.com/lightpanda-io/browser/blob/1.0.6/README.md#install))
 - ManimCommunity/manim — Upstream documentation checked 2026-11-29 — The published Manim Community 0.22.1 package declares Python 3.11 or newer. ([source](https://pypi.org/project/manim/0.22.1/))
 - mem0ai/mem0 — Upstream documentation checked 2026-11-29 — The published mem0ai 2.2.1 Python package declares Python 3.10 or newer, below 4.0. ([source](https://pypi.org/project/mem0ai/2.2.1/))
+- metafizzy/zdog — Upstream documentation checked 2026-11-29 — Zdog runs in a browser and renders through HTML canvas or SVG. ([source](https://zzz.dog/))
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
 - microsoft/playwright-mcp — Upstream documentation checked 2026-11-28 — Requires Node.js 20 or newer and an MCP client. ([source](https://github.com/microsoft/playwright-mcp#requirements))
 - mobile-next/mobile-mcp — Upstream documentation checked 2026-11-29 — Mobile MCP 1.0.20 requires Node.js 20 or newer. Android targets need Android Platform Tools. iOS targets need macOS and Xcode command-line tools. ([source](https://github.com/mobile-next/mobile-mcp/blob/1.0.20/llms-install.md#prerequisites))
+- motion-canvas/motion-canvas — Upstream documentation checked 2026-11-29 — The Motion Canvas quickstart lists Node.js 16 or newer for setup and runs the editor in a web browser. ([source](https://motioncanvas.io/docs/quickstart/))
+- motiondivision/motion — Upstream documentation checked 2026-11-29 — The Motion for React installation guide lists React 18.2 or newer. ([source](https://motion.dev/docs/react-installation#prerequisites))
 - n8n-io/n8n — Upstream documentation checked 2026-11-29 — The published n8n 2.49.8 CLI package declares Node.js 24.0.0 or newer. ([source](https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/package.json))
 - numba/numba — Upstream documentation checked 2026-11-29 — The Numba 0.68.1 support table lists Python 3.10 through 3.15, NumPy 1.22 through 1.26 or 2.0 through 2.5, and llvmlite 0.50.x. ([source](https://numba.readthedocs.io/en/stable/user/installing.html#version-support-information))
 - numpy/numpy — Upstream documentation checked 2026-11-29 — The published NumPy 2.5.5 package declares Python 3.12 or newer. ([source](https://pypi.org/project/numpy/2.5.5/))
@@ -857,6 +862,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - suno-ai/bark — Upstream documentation checked 2026-11-29 — Upstream reports testing Bark on CPU and GPU with PyTorch 2.0 or newer. Its GPU tests used CUDA 11.7 and 12.0. ([source](https://github.com/suno-ai/bark/blob/main/README.md))
 - supabase-community/supabase-mcp — Upstream documentation checked 2026-11-29 — The hosted Supabase MCP uses an HTTPS endpoint and prompts the user to sign in. The local CLI and self-hosted MCP offer fewer tools and do not provide OAuth 2.1. ([source](https://github.com/supabase/mcp/blob/mcp-server-supabase-v0.21.0/README.md#setup))
 - SYSTRAN/faster-whisper — Upstream documentation checked 2026-11-28 — Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12. ([source](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements))
+- Tonejs/Tone.js — Upstream documentation checked 2026-11-29 — Tone.js 15.1.22 uses the Web Audio API. Its browser setup starts audio after a user gesture. ([source](https://github.com/Tonejs/Tone.js/blob/15.1.22/README.md#starting-audio))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
 - Unstructured-IO/unstructured — Upstream documentation checked 2026-11-28 — For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility. ([source](https://docs.unstructured.io/open-source/installation/full-installation))
 - upstash/context7 — Upstream documentation checked 2026-11-28 — The local Context7 MCP npm package declares Node.js 20.18.1 or newer. ([source](https://github.com/upstash/context7/blob/master/packages/mcp/package.json))

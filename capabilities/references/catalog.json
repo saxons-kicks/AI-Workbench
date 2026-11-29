@@ -5700,7 +5700,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "A Web Audio framework for making interactive music in the browser."
+      "description": "A Web Audio framework for making interactive music in the browser.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Tone.js 15.1.22 uses the Web Audio API. Its browser setup starts audio after a user gesture.",
+        "source": "https://github.com/Tonejs/Tone.js/blob/15.1.22/README.md#starting-audio",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Tone.js 15.1.22 repository code).",
+      "license_source": "https://github.com/Tonejs/Tone.js/blob/15.1.22/LICENSE.md"
     },
     "myshell-ai-openvoice": {
       "title": "myshell-ai/OpenVoice",
@@ -6042,7 +6050,15 @@
       ],
       "risk": [],
       "group": "Web 3D and graphics libraries",
-      "description": "Flat, round, designer-friendly pseudo-3D engine for canvas & SVG"
+      "description": "Flat, round, designer-friendly pseudo-3D engine for canvas & SVG",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Zdog runs in a browser and renders through HTML canvas or SVG.",
+        "source": "https://zzz.dog/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Zdog 1.1.3 package).",
+      "license_source": "https://github.com/metafizzy/zdog/blob/v1.1.3/package.json"
     },
     "mkkellogg-gaussiansplats3d": {
       "title": "mkkellogg/GaussianSplats3D",
@@ -8719,8 +8735,15 @@
         "ux-design"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Modern animation library for React and JavaScript (formerly Framer Motion)."
+      "reviewed": "2026-11-29",
+      "description": "Modern animation library for React and JavaScript (formerly Framer Motion).",
+      "compatibility": {
+        "claim": "The Motion for React installation guide lists React 18.2 or newer.",
+        "source": "https://motion.dev/docs/react-installation#prerequisites",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Motion 14.14.0 library code).",
+      "license_source": "https://github.com/motiondivision/motion/blob/v14.14.0/LICENSE.md"
     },
     "naibowang-easyspider": {
       "title": "NaiboWang/EasySpider",
@@ -8885,8 +8908,15 @@
         "frontend"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "JavaScript tweening and animation library from the CreateJS suite."
+      "reviewed": "2026-11-29",
+      "description": "JavaScript tweening and animation library from the CreateJS suite.",
+      "compatibility": {
+        "claim": "TweenJS 1.0.0 documents browser JavaScript animation of numeric object properties and CSS styles.",
+        "source": "https://createjs.com/docs/tweenjs/modules/TweenJS.html",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (TweenJS 1.0.0 library code).",
+      "license_source": "https://github.com/CreateJS/TweenJS/blob/1.0.0/LICENSE.txt"
     },
     "drawcall-proton": {
       "title": "drawcall/Proton",
@@ -8986,8 +9016,15 @@
         "ux-design"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Anime.js lightweight JavaScript animation engine for CSS, SVG, DOM and JS objects."
+      "reviewed": "2026-11-29",
+      "description": "Anime.js lightweight JavaScript animation engine for CSS, SVG, DOM and JS objects.",
+      "compatibility": {
+        "claim": "Anime.js provides ES module and CommonJS entry points and a UMD bundle for loading in a browser.",
+        "source": "https://animejs.com/documentation/getting-started/installation",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Anime.js 4.5.0 library code).",
+      "license_source": "https://github.com/juliangarnier/anime/blob/v4.5.0/LICENSE.md"
     },
     "lume-lume": {
       "title": "lume/lume",
@@ -9047,8 +9084,15 @@
         "frontend"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "TypeScript library and real-time editor for programmatic vector animations and technical explainers."
+      "reviewed": "2026-11-29",
+      "description": "TypeScript library and real-time editor for programmatic vector animations and technical explainers.",
+      "compatibility": {
+        "claim": "The Motion Canvas quickstart lists Node.js 16 or newer for setup and runs the editor in a web browser.",
+        "source": "https://motioncanvas.io/docs/quickstart/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Motion Canvas 3.17.2 repository code).",
+      "license_source": "https://github.com/motion-canvas/motion-canvas/blob/v3.17.2/LICENSE"
     },
     "nexu-io-opengame": {
       "title": "nexu-io/opengame",
