@@ -352,7 +352,7 @@ Areas: `qa-testing`
 | QA tools: [4Devs test data](https://www.4devs.com.br/) | site | qa-testing | - | - |
 | QA tools: [AChecker](https://achecker.achecks.ca/checker/index.php) | site | qa-testing | - | - |
 | QA tools: [Android core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality) | site | qa-testing | - | - |
-| QA tools: [Apache JMeter](https://jmeter.apache.org/) | site | qa-testing | - | - |
+| QA tools: [Apache JMeter](https://jmeter.apache.org/) | site | qa-testing | - | 2026-11-29 ([Apache-2.0.](https://github.com/apache/jmeter/blob/rel/v5.6.3/LICENSE)) |
 | QA tools: [Appium Inspector](https://github.com/appium/appium-inspector) | repository | qa-testing | - | 2026-11-29 ([Apache-2.0 \(official Appium Inspector 2026.11.6 repository code\)](https://github.com/appium/appium-inspector/blob/v2026.11.6/LICENSE)) |
 | QA tools: [ASES acessibilidade](https://asesweb.governoeletronico.gov.br/) | site | qa-testing | - | - |
 | QA tools: [Automation Panda](https://automationpanda.com/testing/) | site | qa-testing | - | - |
@@ -635,7 +635,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | Dev utilities: [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web) | site | api-integration, frontend | - | - |
 | Dev utilities: [PrimeNG](https://primeng.org/) | site | api-integration, frontend | - | - |
 | Dev utilities: [Replit](https://replit.com/) | site | api-integration, frontend | - | - |
-| Dev utilities: [Swagger Editor](https://editor.swagger.io/) | site | api-integration, frontend | - | - |
+| Dev utilities: [Swagger Editor](https://editor.swagger.io/) | site | api-integration, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/swagger-api/swagger-editor/blob/main/LICENSES/Apache-2.0.txt)) |
 | Dev utilities: [XPath cheatsheet](https://devhints.io/xpath) | site | api-integration, frontend | - | - |
 | Follow the traffic: [Wireshark](https://github.com/wireshark/wireshark) | tool | reverse-engineering, api-integration, security | - | - |
 
@@ -800,6 +800,7 @@ These requirements come from upstream documentation. Local runtime verification 
 
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
+- Apache JMeter — Upstream documentation checked 2026-11-29 — Apache JMeter 5.6.3 requires Java 8 or later to run. ([source](https://jmeter.apache.org/download_jmeter.cgi))
 - AppFlowy-IO/AppFlowy — Upstream documentation checked 2026-11-29 — AppFlowy 0.15.1 publishes x86-64 builds for Windows and Linux and Intel and Apple Silicon builds for macOS. ([source](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.1))
 - Appium Inspector — Upstream documentation checked 2026-11-29 — The Appium Inspector 2026.11 desktop app is published for Windows, macOS and Linux and connects to a running Appium server. ([source](https://appium.github.io/appium-inspector/2026.11/getting-started/))
 - ashima/webgl-noise — Upstream documentation checked 2026-11-29 — The WebGL and OpenGL ES shader functions require highp floating-point precision. ([source](https://github.com/stegu/webgl-noise/blob/master/README.md))
@@ -897,6 +898,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - storytold/pdfcraft — Upstream documentation checked 2026-11-29 — PdfCraft 0.22.0 provides a static WebAssembly build for modern browsers. The Linux x64 and ARM64 builds require glibc 2.35 or newer. ([source](https://github.com/storytold/pdfcraft/blob/v0.22.0/README.md))
 - suno-ai/bark — Upstream documentation checked 2026-11-29 — Upstream reports testing Bark on CPU and GPU with PyTorch 2.0 or newer. Its GPU tests used CUDA 11.7 and 12.0. ([source](https://github.com/suno-ai/bark/blob/main/README.md))
 - supabase-community/supabase-mcp — Upstream documentation checked 2026-11-29 — The hosted Supabase MCP uses an HTTPS endpoint and prompts the user to sign in. The local CLI and self-hosted MCP offer fewer tools and do not provide OAuth 2.1. ([source](https://github.com/supabase/mcp/blob/mcp-server-supabase-v0.21.0/README.md#setup))
+- Swagger Editor — Upstream documentation checked 2026-11-29 — Swagger Editor is available as a prebuilt Docker image for local browser use. ([source](https://github.com/swagger-api/swagger-editor/blob/main/README.md#docker))
 - SYSTRAN/faster-whisper — Upstream documentation checked 2026-11-28 — Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12. ([source](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements))
 - three.js — Upstream documentation checked 2026-11-29 — Three.js WebGLRenderer requires WebGL 2 starting with r163. ([source](https://threejs.org/docs/pages/WebGLRenderer))
 - Tonejs/Tone.js — Upstream documentation checked 2026-11-29 — Tone.js 15.1.22 uses the Web Audio API. Its browser setup starts audio after a user gesture. ([source](https://github.com/Tonejs/Tone.js/blob/15.1.22/README.md#starting-audio))

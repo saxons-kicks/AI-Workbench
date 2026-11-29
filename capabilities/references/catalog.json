@@ -3139,7 +3139,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "group": "QA tools"
+      "group": "QA tools",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Apache JMeter 5.6.3 requires Java 8 or later to run.",
+        "source": "https://jmeter.apache.org/download_jmeter.cgi",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/apache/jmeter/blob/rel/v5.6.3/LICENSE"
     },
     "appium-inspector": {
       "title": "Appium Inspector",
@@ -3397,7 +3405,15 @@
         "frontend"
       ],
       "risk": [],
-      "group": "Dev utilities"
+      "group": "Dev utilities",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Swagger Editor is available as a prebuilt Docker image for local browser use.",
+        "source": "https://github.com/swagger-api/swagger-editor/blob/main/README.md#docker",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/swagger-api/swagger-editor/blob/main/LICENSES/Apache-2.0.txt"
     },
     "primeng": {
       "title": "PrimeNG",
