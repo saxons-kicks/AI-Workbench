@@ -330,7 +330,7 @@ Areas: `quant-finance`
 | [daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | repository | quant-finance | financial-risk | - |
 | [day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) | repository | quant-finance | financial-risk | - |
 | [freqtrade](https://github.com/freqtrade/freqtrade) | repository | quant-finance | financial-risk | 2026-11-29 ([GPL-3.0.](https://github.com/freqtrade/freqtrade/blob/develop/LICENSE)) |
-| [Kronos](https://github.com/shiyu-coder/Kronos) | repository | quant-finance | financial-risk | - |
+| [Kronos](https://github.com/shiyu-coder/Kronos) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT for the source repository.](https://github.com/shiyu-coder/Kronos/blob/master/LICENSE)) |
 | [OpenBB](https://github.com/openbq-org/OpenBB) | repository | quant-finance | financial-risk | 2026-11-29 ([Apache-2.0 for repository files.](https://github.com/openbq-org/OpenBB/blob/develop/LICENSE)) |
 | [tick-stock-panel](https://github.com/shy3130/tick-stock-panel) | repository | quant-finance | financial-risk | - |
 | [trader-skill](https://github.com/Jakeschincariol/trader-skill) | repository | quant-finance | financial-risk | - |
@@ -901,6 +901,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Kaitai Struct — Upstream documentation checked 2026-11-29 — The Kaitai Struct 0.11 universal compiler supports Windows, macOS and Linux and requires Java 8 or later. ([source](https://kaitai.io/#download))
 - kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))
 - kripken/ammo.js — Upstream documentation checked 2026-11-29 — Building ammo.js from source requires CMake and Emscripten. ([source](https://github.com/kripken/ammo.js/blob/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/README.md))
+- Kronos — Upstream documentation checked 2026-11-29 — The Kronos project documents Python 3.10 or newer for local setup. ([source](https://github.com/shiyu-coder/Kronos/blob/master/README.md))
 - kyutai-labs/pocket-tts — Upstream documentation checked 2026-11-29 — The Pocket TTS 4.0.1 Python package supports Python 3.10 through 3.14 and requires PyTorch 2.5 or newer. CPU inference is supported. ([source](https://pypi.org/project/pocket-tts/4.0.1/))
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
 - LibreTranslate/LibreTranslate — Upstream documentation checked 2026-11-29 — LibreTranslate 1.10.0 declares Python 3.8 or newer in its package metadata. ([source](https://github.com/LibreTranslate/LibreTranslate/blob/v1.10.0/pyproject.toml))

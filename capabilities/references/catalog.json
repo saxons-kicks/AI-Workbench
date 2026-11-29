@@ -1222,7 +1222,15 @@
       "risk": [
         "financial-risk"
       ],
-      "description": "Kronos: A Foundation Model for the Language of Financial Markets"
+      "description": "Kronos: A Foundation Model for the Language of Financial Markets",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Kronos project documents Python 3.10 or newer for local setup.",
+        "source": "https://github.com/shiyu-coder/Kronos/blob/master/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the source repository.",
+      "license_source": "https://github.com/shiyu-coder/Kronos/blob/master/LICENSE"
     },
     "zhulinsen-daily-stock-analysis": {
       "title": "daily_stock_analysis",
