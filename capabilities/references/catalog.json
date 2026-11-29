@@ -8224,9 +8224,16 @@
       "risk": [
         "licensing-check"
       ],
-      "reviewed": "2026-11-23",
+      "reviewed": "2026-11-29",
       "group": "Short-form clipping",
-      "description": "An open-source OpusClip alternative"
+      "description": "An open-source OpusClip alternative",
+      "compatibility": {
+        "claim": "SupoClip documents Docker Compose deployment. It also describes a local backend using uv, FastAPI and an ARQ worker, with a Next.js frontend.",
+        "source": "https://github.com/FujiwaraChoki/supoclip/blob/90c6d1d8ed4767190a9bbf5cec470d6ae1f656f2/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "SupoClip Noncommercial Source License 1.1. Commercial use and several team or business uses require written permission.",
+      "license_source": "https://github.com/FujiwaraChoki/supoclip/blob/90c6d1d8ed4767190a9bbf5cec470d6ae1f656f2/LICENSE"
     },
     "mehbul-chopify": {
       "title": "mehbul/chopify",
