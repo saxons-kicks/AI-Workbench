@@ -88,9 +88,9 @@ Areas: `ai-automation`
 | Design skills: [emilkowalski/skills](https://github.com/emilkowalski/skills) | repository | ux-design, frontend | - | - |
 | Design skills: [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | repository | ux-design, frontend | - | - |
 | Design skills: [nexu-io/open-design](https://github.com/nexu-io/open-design) | repository | ux-design, frontend | - | - |
-| Design skills: [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | repository | ux-design, frontend | - | - |
+| Design skills: [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | repository | ux-design, frontend | - | 2026-11-29 ([MIT for project source.](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/LICENSE)) |
 | Design skills: [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) | repository | ux-design, frontend | - | - |
-| Design skills: [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | repository | ux-design, frontend | - | - |
+| Design skills: [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | repository | ux-design, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/pbakaus/impeccable/blob/skill-v4.12.0/LICENSE)) |
 | Harnesses: [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | repository | ai-automation | - | - |
 | Harnesses: [hermes-agent](https://github.com/NousResearch/hermes-agent) | repository | ai-automation | - | 2026-11-29 ([MIT \(Hermes Agent 0.23.5 repository code\)](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/LICENSE)) |
 | Harnesses: [jcode](https://github.com/1jehuang/jcode) | repository | ai-automation | - | - |
@@ -877,6 +877,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - N8python/n8ao — Upstream documentation checked 2026-11-29 — N8AO 2.1.0 declares Three.js 0.137 or newer and postprocessing 6.30.0 or newer as peer dependencies. ([source](https://github.com/N8python/n8ao/blob/v2.1.0/package.json))
 - numba/numba — Upstream documentation checked 2026-11-29 — The Numba 0.68.1 support table lists Python 3.10 through 3.15, NumPy 1.22 through 1.26 or 2.0 through 2.5, and llvmlite 0.50.x. ([source](https://numba.readthedocs.io/en/stable/user/installing.html#version-support-information))
 - numpy/numpy — Upstream documentation checked 2026-11-29 — The published NumPy 2.5.5 package declares Python 3.12 or newer. ([source](https://pypi.org/project/numpy/2.5.5/))
+- Nutlope/hallmark — Upstream documentation checked 2026-11-29 — Hallmark documents integration with Claude Code, Codex CLI, Cursor and OpenCode. ([source](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/README.md))
 - ocrmypdf/OCRmyPDF — Upstream documentation checked 2026-11-28 — OCRmyPDF 17.14.2 requires Python 3.11 or newer, Tesseract 4.1.1 or newer for the default OCR engine, and either pypdfium2 or Ghostscript 9.54 or newer for rasterization. ([source](https://github.com/ocrmypdf/OCRmyPDF/blob/v17.14.2/docs/installation.md#requirements-for-uv-and-source-installs))
 - open-webui/open-webui — Upstream documentation checked 2026-11-28 — Upstream documents Python 3.11 and 3.12 for local installs and recommends Linux for production. ([source](https://docs.openwebui.com/getting-started/quick-start/))
 - openai/whisper — Upstream documentation checked 2026-11-28 — The openai-whisper 20250625 distribution declares Python 3.8 or newer. Its setup guide requires the FFmpeg command-line executable. ([source](https://pypi.org/project/openai-whisper/20250625/))
@@ -885,6 +886,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - opencv/opencv — Upstream documentation checked 2026-11-29 — The published opencv-python 5.1.0.95 release offers wheels for Windows x64, x86 and ARM64. Its macOS wheels require macOS 15.0 or newer. ([source](https://pypi.org/project/opencv-python/5.1.0.95/#files))
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
 - PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
+- pbakaus/impeccable — Upstream documentation checked 2026-11-29 — Impeccable 4.12.0 requires Node.js 18.19 or newer for the npm launcher and uses a standalone engine binary. ([source](https://github.com/pbakaus/impeccable/blob/skill-v4.12.0/README.npm.md))
 - penpot/penpot — Upstream documentation checked 2026-11-29 — Penpot runs in the browser and documents Docker Compose for self-hosting. ([source](https://help.penpot.app/technical-guide/getting-started/))
 - photocraft — Upstream documentation checked 2026-11-29 — PhotoCraft 0.23.1 publishes Windows x64 and ARM64 packages, a universal macOS DMG, and x86-64 and ARM64 builds for Linux and FreeBSD. ([source](https://github.com/storytold/photocraft/releases/tag/v0.23.1))
 - pi-hole/pi-hole — Upstream documentation checked 2026-11-29 — Pi-hole supports actively maintained versions of its listed Linux distributions and documents minimums of 512 MB RAM and 2 GB free space. ([source](https://docs.pi-hole.net/main/prerequesites/))

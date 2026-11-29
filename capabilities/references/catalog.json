@@ -5327,7 +5327,15 @@
       ],
       "risk": [],
       "group": "Design skills",
-      "description": "Anti-AI-slop design skill for Claude Code, Cursor, and Codex."
+      "description": "Anti-AI-slop design skill for Claude Code, Cursor, and Codex.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Hallmark documents integration with Claude Code, Codex CLI, Cursor and OpenCode.",
+        "source": "https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for project source.",
+      "license_source": "https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/LICENSE"
     },
     "pbakaus-impeccable": {
       "title": "pbakaus/impeccable",
@@ -5340,7 +5348,15 @@
       ],
       "risk": [],
       "group": "Design skills",
-      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships."
+      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Impeccable 4.12.0 requires Node.js 18.19 or newer for the npm launcher and uses a standalone engine binary.",
+        "source": "https://github.com/pbakaus/impeccable/blob/skill-v4.12.0/README.npm.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/pbakaus/impeccable/blob/skill-v4.12.0/LICENSE"
     },
     "nexu-io-open-design": {
       "title": "nexu-io/open-design",
