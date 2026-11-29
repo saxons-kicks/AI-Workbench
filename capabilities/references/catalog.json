@@ -10851,8 +10851,15 @@
         "ux-design"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Browser-based raster and vector image editor supporting PSD, AI, XD, Sketch and Figma files."
+      "reviewed": "2026-11-29",
+      "description": "Browser-based raster and vector image editor supporting PSD, AI, XD, Sketch and Figma files.",
+      "compatibility": {
+        "claim": "Photopea runs in a web browser and can continue editing locally after the site loads and the device goes offline.",
+        "source": "https://www.photopea.com/learn/",
+        "checked": "2026-11-29"
+      },
+      "license": "The editor's terms permit free use and say users retain their work.",
+      "license_source": "https://www.photopea.com/privacy.html"
     },
     "scrapy-scrapy": {
       "title": "scrapy/scrapy",
