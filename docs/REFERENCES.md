@@ -63,7 +63,7 @@ Areas: `ai-automation`
 | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | repository | qa-testing, ai-automation, frontend | - | 2026-11-29 ([MIT \(Midscene 1.18.3 repository code\)](https://github.com/web-infra-dev/midscene/blob/v1.18.3/LICENSE)) |
 | Code understanding: [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | list | ai-automation | - | - |
 | Code understanding: [craft-anything](https://github.com/storytold/craft-anything) | repository | ai-automation | - | - |
-| Code understanding: [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | repository | ai-automation | - | - |
+| Code understanding: [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/LICENSE)) |
 | Computer/browser use: [agent-desktop](https://github.com/vercel-labs/agent-desktop) | repository | ai-automation, qa-testing | - | - |
 | Computer/browser use: [Lightpanda](https://github.com/lightpanda-io/browser) | repository | ai-automation, qa-testing | - | 2026-11-29 ([GNU AGPL v3 \(Lightpanda 1.0.6 browser code\)](https://github.com/lightpanda-io/browser/blob/1.0.6/LICENSE)) |
 | Computer/browser use: [oxylabs/web-api-mcp](https://github.com/oxylabs/web-api-mcp) | repository | ai-automation, api-integration | tos-check | - |
@@ -950,6 +950,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Tonejs/Tone.js — Upstream documentation checked 2026-11-29 — Tone.js 15.1.22 uses the Web Audio API. Its browser setup starts audio after a user gesture. ([source](https://github.com/Tonejs/Tone.js/blob/15.1.22/README.md#starting-audio))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
 - transformers.js — Upstream documentation checked 2026-11-29 — Transformers.js 4.3.2 uses ONNX Runtime to run models in the browser. ([source](https://github.com/huggingface/transformers.js/blob/4.3.2/README.md))
+- Understand-Anything — Upstream documentation checked 2026-11-29 — Understand Anything offers a native Claude Code plugin and documents integration with Codex, Cursor and Gemini CLI. ([source](https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/README.md))
 - Unstructured-IO/unstructured — Upstream documentation checked 2026-11-28 — For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility. ([source](https://docs.unstructured.io/open-source/installation/full-installation))
 - upscayl/upscayl — Upstream documentation checked 2026-11-29 — Upscayl 2.15.0 requires a Vulkan-compatible GPU. ([source](https://github.com/upscayl/upscayl/blob/v2.15.0/README.md))
 - upstash/context7 — Upstream documentation checked 2026-11-28 — The local Context7 MCP npm package declares Node.js 20.18.1 or newer. ([source](https://github.com/upstash/context7/blob/master/packages/mcp/package.json))

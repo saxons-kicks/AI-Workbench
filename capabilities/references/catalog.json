@@ -578,7 +578,15 @@
       ],
       "risk": [],
       "group": "Code understanding",
-      "description": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more."
+      "description": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Understand Anything offers a native Claude Code plugin and documents integration with Codex, Cursor and Gemini CLI.",
+        "source": "https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/LICENSE"
     },
     "storytold-craft-anything": {
       "title": "craft-anything",
