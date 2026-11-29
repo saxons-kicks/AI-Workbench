@@ -990,7 +990,15 @@
         "experimental"
       ],
       "group": "Local inference",
-      "description": "A 2.78-trillion-parameter Kimi K3 running inference on a single CPU in 8.24 GB of RAM. Portable C99: no BLAS, no framework, no GPU."
+      "description": "A 2.78-trillion-parameter Kimi K3 running inference on a single CPU in 8.24 GB of RAM. Portable C99: no BLAS, no framework, no GPU.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Python package for Kimi K3 in C version 2.0.0 declares Python 3.12 or newer.",
+        "source": "https://github.com/FareedKhan-dev/kimi-k3-in-c/blob/b26ee8231bfa4390545ef2aec3576fd834b92ba7/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for the repository code.",
+      "license_source": "https://github.com/FareedKhan-dev/kimi-k3-in-c/blob/b26ee8231bfa4390545ef2aec3576fd834b92ba7/LICENSE"
     },
     "hexgrad-kokoro": {
       "title": "kokoro",
