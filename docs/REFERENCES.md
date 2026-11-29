@@ -351,7 +351,7 @@ Areas: `qa-testing`
 | [QAInsights/k6-mcp-server](https://github.com/QAInsights/k6-mcp-server) | repository | qa-testing | - | 2026-11-29 ([MIT \(QAInsights MCP server code\)](https://github.com/QAInsights/k6-mcp-server/blob/883c1157ed7318afe5702546bf12b5688ab83d18/LICENSE)) |
 | QA tools: [4Devs test data](https://www.4devs.com.br/) | site | qa-testing | - | - |
 | QA tools: [AChecker](https://achecker.achecks.ca/checker/index.php) | site | qa-testing | - | - |
-| QA tools: [Android core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality) | site | qa-testing | - | - |
+| QA tools: [Android core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality) | site | qa-testing | - | 2026-11-29 ([The Android Developers site licenses documentation under Apache-2.0 unless otherwise noted, with documented exceptions for designated content.](https://developer.android.com/license)) |
 | QA tools: [Apache JMeter](https://jmeter.apache.org/) | site | qa-testing | - | 2026-11-29 ([Apache-2.0.](https://github.com/apache/jmeter/blob/rel/v5.6.3/LICENSE)) |
 | QA tools: [Appium Inspector](https://github.com/appium/appium-inspector) | repository | qa-testing | - | 2026-11-29 ([Apache-2.0 \(official Appium Inspector 2026.11.6 repository code\)](https://github.com/appium/appium-inspector/blob/v2026.11.6/LICENSE)) |
 | QA tools: [ASES acessibilidade](https://asesweb.governoeletronico.gov.br/) | site | qa-testing | - | - |
@@ -805,6 +805,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
 - alztrk/opentaskbar — Upstream documentation checked 2026-11-29 — OpenTaskbar requires Windows 10 version 2004 or later or Windows 11. ([source](https://github.com/alztrk/opentaskbar/blob/master/README.md))
 - anatomy — Upstream documentation checked 2026-11-29 — Anatomy documents Claude Code, Codex, Antigravity, OpenCode and MiniMax Code as skill hosts. ([source](https://github.com/wheresryan22/anatomy/blob/main/README.md))
+- Android core app quality — Upstream documentation checked 2026-11-29 — The Android Core App Quality checklist covers the current public Android platform and separates platform compatibility from app performance and stability criteria. ([source](https://developer.android.com/docs/quality-guidelines/core-app-quality))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
 - Apache JMeter — Upstream documentation checked 2026-11-29 — Apache JMeter 5.6.3 requires Java 8 or later to run. ([source](https://jmeter.apache.org/download_jmeter.cgi))
 - APKEditor — Upstream documentation checked 2026-11-29 — APKEditor 1.4.9 ships as a Java JAR. ([source](https://github.com/REAndroid/APKEditor/releases/tag/V1.4.9))

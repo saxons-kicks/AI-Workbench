@@ -3475,7 +3475,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "group": "QA tools"
+      "group": "QA tools",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Android Core App Quality checklist covers the current public Android platform and separates platform compatibility from app performance and stability criteria.",
+        "source": "https://developer.android.com/docs/quality-guidelines/core-app-quality",
+        "checked": "2026-11-29"
+      },
+      "license": "The Android Developers site licenses documentation under Apache-2.0 unless otherwise noted, with documented exceptions for designated content.",
+      "license_source": "https://developer.android.com/license"
     },
     "t-pain-android-test-heuristic": {
       "title": "T-PAIN Android test heuristic",
