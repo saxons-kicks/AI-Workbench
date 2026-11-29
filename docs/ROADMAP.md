@@ -105,6 +105,7 @@ Scope: src/aiwh/areas.py, src/aiwh/core.py, canonical capabilities and tests/tes
 - [x] RM-013n Add official compatibility and license sources for Stirling PDF, PdfCraft, PPT Master and Frontend Slides. Record deployment and conversion requirements and distinguish software licenses from directory and asset terms.
 - [x] RM-013o Add official compatibility and license sources for NumPy, SciPy, Numba, librosa, pyloudnorm and Basic Pitch. Record release-specific Python floors, numerical dependencies and the scope of packaged licenses.
 - [x] RM-013p Add official compatibility and license sources for Motion Canvas, Motion, Anime.js, TweenJS, Zdog and Tone.js. Record documented setup runtimes, browser APIs and package-specific license scope.
+- [x] RM-013q Review 20 public references across animation, editing, transcription, design, image processing, 3D modeling, local data, Windows utilities and video production. Record version-specific requirements and license scope from official sources.
 - [x] RM-014 Add synthetic labeled project scenarios and measure relevant-area hits, false positives and scan limits; improve ranking with explainable positive and negative signals. (`negative_keywords` in `areas.py` + `AreaBenchmarkTests` in `tests/test_areas.py`).
 - [x] RM-015 Deliver deterministic Contextual Resource Intelligence: rank a small shortlist (target 3-5) of relevant references/tools using project evidence, detected profiles and the user's stated task; explain why each item was selected, known compatibility, limits and a sensible first consultation/action. Add a Skill & MCP Advisor that compares relevant alternatives and flags likely redundancy or scope/approval requirements; suggestions never install or activate anything. (`shortlist`, `mcp_advisor`, `skill_advisor` in `src/aiwh/areas.py`).
 
@@ -347,6 +348,8 @@ RM-013n completed. The public catalog has 60 of 638 entries with both evidence s
 RM-013o completed. Six numerical and audio Python libraries now have official compatibility and licensing sources. The public catalog reached 66 of 638 entries with both sources, and `aiwh references --check` passed. The evidence is based on release metadata and documentation. Release status remains Unreleased. Next: RM-013p web animation and audio.
 
 RM-013p completed. Six web animation and audio references bring the public catalog to 72 of 638 entries with both evidence sources. Across RM-013n through RM-013p, 16 references gained both sources. The generated reference document is current, `aiwh doctor` passed and all 240 unit tests passed on Windows. The curations used public upstream documentation and release metadata. Release status remains Unreleased. Continue RM-013 from the remaining evidence queue.
+
+RM-013q completed. Twenty references gained compatibility and license sources, bringing the public catalog to 92 of 638 entries with both. The review used upstream documentation, release assets and package metadata. The generated reference guide, `aiwh doctor` and the Windows unit test suite all passed. Release status remains Unreleased. Continue RM-013 from the remaining evidence queue.
 
 When completing implementation work, append a short sanitized entry using: task ID; implemented behavior; checks and observed outcome; release status; blockers/risks; next task. Do not store raw private handoffs here.
 

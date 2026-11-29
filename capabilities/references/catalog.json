@@ -2057,7 +2057,15 @@
       ],
       "risk": [],
       "group": "Clean-room examples",
-      "description": "FilmCraft: An open-source, nonlinear video editor written from scratch in pure Rust"
+      "description": "FilmCraft: An open-source, nonlinear video editor written from scratch in pure Rust",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "FilmCraft 0.21.0 publishes Windows MSI and portable ZIP builds for x64 and ARM64.",
+        "source": "https://github.com/storytold/filmcraft/releases/tag/v0.21.0",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT OR Apache-2.0.",
+      "license_source": "https://github.com/storytold/filmcraft/blob/v0.21.0/Cargo.toml"
     },
     "percyitchy-dolly": {
       "title": "Dolly (screen recorder rebuilt from a spec)",
@@ -5365,7 +5373,15 @@
       ],
       "risk": [],
       "group": "Motion and video generation",
-      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen."
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The HyperFrames 0.9.104 CLI requires Node.js 22 or newer and FFmpeg.",
+        "source": "https://github.com/heygen-com/hyperframes/blob/v0.9.104/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/heygen-com/hyperframes/blob/v0.9.104/LICENSE"
     },
     "mromidev-claude-animated-shorts": {
       "title": "mromidev/claude-animated-shorts",

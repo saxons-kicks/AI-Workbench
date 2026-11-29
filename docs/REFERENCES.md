@@ -268,7 +268,7 @@ Areas: `content-creation`, `marketing`
 | Motion and video generation: [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) | repository | content-creation | licensing-check | - |
 | Motion and video generation: [greensock/GSAP](https://github.com/greensock/GSAP) | repository | content-creation, frontend | - | - |
 | Motion and video generation: [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | repository | content-creation, frontend | - | - |
-| Motion and video generation: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | repository | content-creation, frontend | - | - |
+| Motion and video generation: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | repository | content-creation, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/heygen-com/hyperframes/blob/v0.9.104/LICENSE)) |
 | Motion and video generation: [Motion engineering: what Opus 5.5 gets wrong (X thread)](https://x.com/m4lkxx/status/2116504147465757161) | guide | content-creation, ai-automation | - | - |
 | Motion and video generation: [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) | repository | content-creation, frontend | - | - |
 | Motion and video generation: [oil-oil/oil-motion](https://github.com/oil-oil/oil-motion) | repository | content-creation, frontend | - | - |
@@ -721,7 +721,7 @@ Areas: `content-creation`, `frontend`, `ux-design`
 | [lume/lume](https://github.com/lume/lume) | repository | frontend | - | 2026-11-28 |
 | [motiondivision/motion](https://github.com/motiondivision/motion) | repository | frontend, ux-design | - | 2026-11-29 ([MIT \(Motion 14.14.0 library code\).](https://github.com/motiondivision/motion/blob/v14.14.0/LICENSE.md)) |
 | Clean-room examples: [Dolly (screen recorder rebuilt from a spec)](https://github.com/percyitchy/dolly) | repository | content-creation, desktop | - | - |
-| Clean-room examples: [FilmCraft](https://github.com/storytold/filmcraft) | repository | content-creation | - | - |
+| Clean-room examples: [FilmCraft](https://github.com/storytold/filmcraft) | repository | content-creation | - | 2026-11-29 ([MIT OR Apache-2.0.](https://github.com/storytold/filmcraft/blob/v0.21.0/Cargo.toml)) |
 | Clean-room examples: [LightCraft](https://github.com/storytold/lightcraft) | repository | content-creation | - | - |
 | Find an open-source base: [awesome-oss-alternatives](https://github.com/RunaCapital/awesome-oss-alternatives) | list | product-management, ux-design | - | - |
 | Observe: [Cap](https://github.com/CapSoftware/Cap) | repository | content-creation, desktop | - | - |
@@ -822,6 +822,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - facebookresearch/demucs — Upstream documentation checked 2026-11-29 — The Demucs 4.0.1 package requires Python 3.8 or newer. ([source](https://pypi.org/project/demucs/4.0.1/))
 - ffmpeg.wasm — Upstream documentation checked 2026-11-29 — ffmpeg.wasm 0.12 and later target browsers. Node.js support ended with 0.12.0, and upstream documents a 2 GB input limit. ([source](https://ffmpegwasm.netlify.app/docs/faq/))
 - FFmpeg/FFmpeg — Upstream documentation checked 2026-11-28 — Upstream documents native Windows builds with MinGW-w64 or MSVC 2019 \(16.8\) and later. The MSVC build uses MSYS2 and NASM. ([source](https://ffmpeg.org/platform.html#Windows))
+- FilmCraft — Upstream documentation checked 2026-11-29 — FilmCraft 0.21.0 publishes Windows MSI and portable ZIP builds for x64 and ARM64. ([source](https://github.com/storytold/filmcraft/releases/tag/v0.21.0))
 - firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
 - g-helper — Upstream documentation checked 2026-11-29 — G-Helper documents the .NET 10 Desktop Runtime and ASUS System Control Interface as required. ([source](https://github.com/seerge/g-helper/wiki/Requirements#requirements-mandatory))
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
@@ -829,6 +830,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - GLips/Figma-Context-MCP — Upstream documentation checked 2026-11-29 — The published figma-developer-mcp 0.13.2 package declares Node.js 20.20.0 or newer. ([source](https://github.com/GLips/Figma-Context-MCP/blob/v0.13.2/package.json))
 - godotengine/godot — Upstream documentation checked 2026-11-29 — For its desktop editor, Godot 4.7 lists Vulkan 1.0 graphics for Forward+ and Mobile and OpenGL 3.3 graphics for Compatibility. ([source](https://docs.godotengine.org/en/4.7/about/system_requirements.html#godot-editor))
 - hermes-agent — Upstream documentation checked 2026-11-29 — The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer. ([source](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows))
+- heygen-com/hyperframes — Upstream documentation checked 2026-11-29 — The HyperFrames 0.9.104 CLI requires Node.js 22 or newer and FFmpeg. ([source](https://github.com/heygen-com/hyperframes/blob/v0.9.104/README.md))
 - hugohe3/ppt-master — Upstream documentation checked 2026-11-29 — The PPT Master 6.10.0 Windows setup guide lists Python 3.10 through 3.14. ([source](https://github.com/hugohe3/ppt-master/blob/v6.10.0/docs/windows-installation.md))
 - immich-app/immich — Upstream documentation checked 2026-11-29 — Immich documents Docker with the Compose plugin and at least 6 GB RAM, or 4 GB if machine learning features are disabled. ([source](https://docs.immich.app/install/requirements/))
 - JannisX11/blockbench — Upstream documentation checked 2026-11-29 — Blockbench 5.2.3 publishes Windows x64 and ARM64 builds, Intel and Apple Silicon macOS builds, and AppImage, deb, and rpm packages for Linux. ([source](https://github.com/JannisX11/blockbench/releases/tag/v5.2.3))
