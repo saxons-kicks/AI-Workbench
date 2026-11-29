@@ -408,7 +408,15 @@
       ],
       "risk": [],
       "group": "Harnesses",
-      "description": "DeepSeek Harness: Everything is a Plugin."
+      "description": "DeepSeek Harness: Everything is a Plugin.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "DeepSeek Harness 0.2.3-alpha.3 declares Node.js ^24.22.3 or >=26.13.1 and pins pnpm 11.28.5 for the workspace.",
+        "source": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/LICENSE"
     },
     "akitaonrails-ai-memory": {
       "title": "ai-memory",

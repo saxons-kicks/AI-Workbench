@@ -91,7 +91,7 @@ Areas: `ai-automation`
 | Design skills: [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | repository | ux-design, frontend | - | 2026-11-29 ([MIT for project source.](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/LICENSE)) |
 | Design skills: [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) | repository | ux-design, frontend | - | - |
 | Design skills: [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | repository | ux-design, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/pbakaus/impeccable/blob/skill-v4.12.0/LICENSE)) |
-| Harnesses: [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | repository | ai-automation | - | - |
+| Harnesses: [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/LICENSE)) |
 | Harnesses: [hermes-agent](https://github.com/NousResearch/hermes-agent) | repository | ai-automation | - | 2026-11-29 ([MIT \(Hermes Agent 0.23.5 repository code\)](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/LICENSE)) |
 | Harnesses: [jcode](https://github.com/1jehuang/jcode) | repository | ai-automation | - | - |
 | Harnesses: [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | repository | ai-automation, backend | - | 2026-11-28 ([MIT](https://github.com/langchain-ai/langchain/blob/master/LICENSE)) |
@@ -833,6 +833,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - csteinmetz1/pyloudnorm — Upstream documentation checked 2026-11-29 — The published pyloudnorm 0.2.0 package declares Python 3.9 or newer. ([source](https://pypi.org/project/pyloudnorm/0.2.0/))
 - Cutter — Upstream documentation checked 2026-11-29 — Cutter documents precompiled releases for Windows, macOS and Linux. ([source](https://cutter.re/getting-started/))
 - danielgatis/rembg — Upstream documentation checked 2026-11-29 — The rembg 2.0.88 README documents Python 3.11 through 3.13 and backend-specific ONNX Runtime requirements. ([source](https://github.com/danielgatis/rembg/blob/v2.0.88/README.md))
+- deepseek-harness — Upstream documentation checked 2026-11-29 — DeepSeek Harness 0.2.3-alpha.3 declares Node.js ^24.22.3 or &gt;=26.13.1 and pins pnpm 11.28.5 for the workspace. ([source](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/package.json))
 - Detect-It-Easy — Upstream documentation checked 2026-11-29 — Detect It Easy 4.0.0 provides Win32, Windows x64 and Windows ARM64 builds, plus macOS x86-64 and ARM64 packages. ([source](https://github.com/horsicq/DIE-engine/releases/tag/4.0.0))
 - DietrichGebert/ponytail — Upstream documentation checked 2026-11-29 — Ponytail provides a Claude Code plugin and a Markdown skill for hosts that read Agent Skills, along with an AGENTS.md fallback. ([source](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/README.md))
 - DLR-RM/BlenderProc — Upstream documentation checked 2026-11-29 — The BlenderProc 2.8.0 automatic installer targets Blender 4.2.1 and selects its x64 build on Windows. ([source](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/blenderproc/python/utility/InstallUtility.py))
