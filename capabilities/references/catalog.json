@@ -4030,7 +4030,15 @@
       ],
       "risk": [],
       "group": "Media and file utilities",
-      "description": "#1 PDF Application on GitHub that lets you edit PDFs on any device anywhere"
+      "description": "#1 PDF Application on GitHub that lets you edit PDFs on any device anywhere",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Stirling PDF server JAR setup guide uses Java 25. The JAR install uses separate conversion tools that the Docker image already includes.",
+        "source": "https://docs.stirlingpdf.com/Server/Install/JAR/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for repository content outside the designated directories. The engine and specified proprietary, SaaS, desktop, cloud and processor directories carry separate terms.",
+      "license_source": "https://github.com/Stirling-Tools/Stirling-PDF/blob/v3.5.0/LICENSE"
     },
     "matheusgobbi-claude-video": {
       "title": "Editar vídeo com o Claude — Matheus Gobbi",
@@ -6808,8 +6816,15 @@
         "content-creation"
       ],
       "risk": [],
-      "reviewed": "2026-11-17",
-      "description": "Create beautiful slides on the web using a coding agent's frontend skills"
+      "reviewed": "2026-11-29",
+      "description": "Create beautiful slides on the web using a coding agent's frontend skills",
+      "compatibility": {
+        "claim": "Frontend Slides 2.1.0 generates standalone HTML. PowerPoint conversion uses Python with python-pptx, and PDF export uses Node.js and Playwright.",
+        "source": "https://github.com/zarazhangrui/frontend-slides/blob/v2.1.0/README.md#requirements",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Frontend Slides 2.1.0 repository code)",
+      "license_source": "https://github.com/zarazhangrui/frontend-slides/blob/v2.1.0/LICENSE"
     },
     "hugohe3-ppt-master": {
       "title": "hugohe3/ppt-master",
@@ -6821,8 +6836,15 @@
         "operations"
       ],
       "risk": [],
-      "reviewed": "2026-11-17",
-      "description": "AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He"
+      "reviewed": "2026-11-29",
+      "description": "AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and tables on demand, audio narration from speaker notes, and support for your own .pptx templates. · by Hugo He",
+      "compatibility": {
+        "claim": "The PPT Master 6.10.0 Windows setup guide lists Python 3.10 through 3.14.",
+        "source": "https://github.com/hugohe3/ppt-master/blob/v6.10.0/docs/windows-installation.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (PPT Master 6.10.0 repository code)",
+      "license_source": "https://github.com/hugohe3/ppt-master/blob/v6.10.0/LICENSE"
     },
     "kyutai-labs-pocket-tts": {
       "title": "kyutai-labs/pocket-tts",
@@ -8082,8 +8104,15 @@
         "content-creation"
       ],
       "risk": [],
-      "reviewed": "2026-11-24",
-      "description": "Offline native PDF reader/editor (merge, split, protect) with CLI and optional MCP server."
+      "reviewed": "2026-11-29",
+      "description": "Offline native PDF reader/editor (merge, split, protect) with CLI and optional MCP server.",
+      "compatibility": {
+        "claim": "PdfCraft 0.22.0 provides a static WebAssembly build for modern browsers. The Linux x64 and ARM64 builds require glibc 2.35 or newer.",
+        "source": "https://github.com/storytold/pdfcraft/blob/v0.22.0/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT OR Apache-2.0 (PdfCraft 0.22.0 code). Bundled assets and project branding carry separate terms.",
+      "license_source": "https://github.com/storytold/pdfcraft/blob/v0.22.0/README.md#license-and-credits"
     },
     "marvisak-victory": {
       "title": "Marvisak/VIctory",

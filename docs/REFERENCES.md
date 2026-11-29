@@ -187,7 +187,7 @@ Areas: `content-creation`, `marketing`
 | [GLips/Figma-Context-MCP](https://github.com/GLips/Figma-Context-MCP) | repository | ux-design, frontend | - | 2026-11-29 ([MIT \(Figma Context MCP 0.13.2 repository code\)](https://github.com/GLips/Figma-Context-MCP/blob/v0.13.2/LICENSE)) |
 | [gongnyang/reelforge](https://github.com/gongnyang/reelforge) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
 | [gradium-ai/xn-ptts](https://github.com/gradium-ai/xn-ptts) | repository | content-creation, ai-automation | experimental | 2026-11-17 |
-| [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) | repository | content-creation, operations | - | 2026-11-17 |
+| [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) | repository | content-creation, operations | - | 2026-11-29 ([MIT \(PPT Master 6.10.0 repository code\)](https://github.com/hugohe3/ppt-master/blob/v6.10.0/LICENSE)) |
 | [kiselas/every-frame-is-code](https://github.com/kiselas/every-frame-is-code) | repository | content-creation, frontend, ai-automation | experimental | 2026-11-28 |
 | [kyutai-labs/pocket-tts](https://github.com/kyutai-labs/pocket-tts) | repository | content-creation, ai-automation | - | 2026-11-29 ([MIT \(code\). CC-BY-4.0 \(official model weights listed in the linked model card\).](https://huggingface.co/kyutai/pocket-tts)) |
 | [Leonxlnx/escapement](https://github.com/Leonxlnx/escapement) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
@@ -206,7 +206,7 @@ Areas: `content-creation`, `marketing`
 | [TubeLabHQ/youtube-research-skills](https://github.com/TubeLabHQ/youtube-research-skills) | repository | content-creation, marketing | tos-check | 2026-11-23 |
 | [tugrawork-creator/saas-motion-kit](https://github.com/tugrawork-creator/saas-motion-kit) | repository | content-creation, marketing, ai-automation | experimental | 2026-11-28 |
 | [vivekVells/mcp-pandoc](https://github.com/vivekVells/mcp-pandoc) | repository | content-creation | - | 2026-11-29 ([MIT \(mcp-pandoc 0.11.1 repository code\)](https://github.com/vivekVells/mcp-pandoc/blob/v0.11.1/LICENSE)) |
-| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | repository | frontend, content-creation | - | 2026-11-17 |
+| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | repository | frontend, content-creation | - | 2026-11-29 ([MIT \(Frontend Slides 2.1.0 repository code\)](https://github.com/zarazhangrui/frontend-slides/blob/v2.1.0/LICENSE)) |
 | [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) | repository | content-creation, ai-automation | - | 2026-11-23 |
 | [Zyphra/ZONOS3-Mini](https://github.com/Zyphra/ZONOS3-Mini) | repository | content-creation, ai-automation | licensing-check | 2026-11-17 |
 | Android/TV: [TeamNewPipe/NewPipe](https://github.com/TeamNewPipe/NewPipe) | repository | mobile-app | tos-check | - |
@@ -458,7 +458,7 @@ Areas: `desktop`, `mobile-app`
 | [FortoGraphy/prism-download-manager](https://github.com/FortoGraphy/prism-download-manager) | repository | desktop | experimental | 2026-11-28 |
 | [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | repository | mobile-app, desktop | - | 2026-11-28 |
 | [renanleonel/windows-taskbar-battery](https://github.com/renanleonel/windows-taskbar-battery) | tool | desktop | - | 2026-11-17 |
-| [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | repository | desktop, content-creation | - | 2026-11-24 |
+| [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | repository | desktop, content-creation | - | 2026-11-29 ([MIT OR Apache-2.0 \(PdfCraft 0.22.0 code\). Bundled assets and project branding carry separate terms.](https://github.com/storytold/pdfcraft/blob/v0.22.0/README.md#license-and-credits)) |
 | [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) | tool | desktop | licensing-check | 2026-11-23 |
 | Android/TV: [blockads-android](https://github.com/pass-with-high-score/blockads-android) | repository | desktop, mobile-app | - | - |
 | Android/TV: [cleanyourtv](https://github.com/Gathin23/cleanyourtv) | repository | desktop, mobile-app | - | - |
@@ -471,7 +471,7 @@ Areas: `desktop`, `mobile-app`
 | General utilities: [localsend/localsend](https://github.com/localsend/localsend) | repository | desktop | - | - |
 | General utilities: [pi-hole/pi-hole](https://github.com/pi-hole/pi-hole) | repository | operations, security | - | - |
 | Media and file utilities: [immich-app/immich](https://github.com/immich-app/immich) | repository | operations | - | - |
-| Media and file utilities: [Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF) | repository | operations | - | - |
+| Media and file utilities: [Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF) | repository | operations | - | 2026-11-29 ([MIT for repository content outside the designated directories. The engine and specified proprietary, SaaS, desktop, cloud and processor directories carry separate terms.](https://github.com/Stirling-Tools/Stirling-PDF/blob/v3.5.0/LICENSE)) |
 | Messaging: [WA-AKG](https://github.com/mrifqidaffaaditya/WA-AKG) | repository | desktop, mobile-app, api-integration | - | - |
 | Messaging: [zapfast](https://github.com/crmne/zapfast) | repository | desktop, mobile-app, api-integration | - | - |
 | Windows setup: [HeiDoc Windows/Office ISO downloader](https://www.heidoc.net/joomla/technology-science/microsoft/67-microsoft-windows-and-office-iso-download-tool) | site | desktop | tos-check | - |
@@ -820,6 +820,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - GLips/Figma-Context-MCP — Upstream documentation checked 2026-11-29 — The published figma-developer-mcp 0.13.2 package declares Node.js 20.20.0 or newer. ([source](https://github.com/GLips/Figma-Context-MCP/blob/v0.13.2/package.json))
 - godotengine/godot — Upstream documentation checked 2026-11-29 — For its desktop editor, Godot 4.7 lists Vulkan 1.0 graphics for Forward+ and Mobile and OpenGL 3.3 graphics for Compatibility. ([source](https://docs.godotengine.org/en/4.7/about/system_requirements.html#godot-editor))
 - hermes-agent — Upstream documentation checked 2026-11-29 — The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer. ([source](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows))
+- hugohe3/ppt-master — Upstream documentation checked 2026-11-29 — The PPT Master 6.10.0 Windows setup guide lists Python 3.10 through 3.14. ([source](https://github.com/hugohe3/ppt-master/blob/v6.10.0/docs/windows-installation.md))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
 - kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))
 - kyutai-labs/pocket-tts — Upstream documentation checked 2026-11-29 — The Pocket TTS 4.0.1 Python package supports Python 3.10 through 3.14 and requires PyTorch 2.5 or newer. CPU inference is supported. ([source](https://pypi.org/project/pocket-tts/4.0.1/))
@@ -845,6 +846,8 @@ These requirements come from upstream documentation. Local runtime verification 
 - remotion-dev/remotion — Upstream documentation checked 2026-11-29 — The Remotion setup guide lists Node.js 16 or Bun 1.0.3 as runtime minimums. macOS requires version 15 or newer. ([source](https://www.remotion.dev/docs/#system-requirements))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
 - stanfordnlp/dspy — Upstream documentation checked 2026-11-29 — The published DSPy 3.5.0 package declares Python 3.10 or newer, below 3.16. ([source](https://pypi.org/project/dspy/3.5.0/))
+- Stirling-Tools/Stirling-PDF — Upstream documentation checked 2026-11-29 — The Stirling PDF server JAR setup guide uses Java 25. The JAR install uses separate conversion tools that the Docker image already includes. ([source](https://docs.stirlingpdf.com/Server/Install/JAR/))
+- storytold/pdfcraft — Upstream documentation checked 2026-11-29 — PdfCraft 0.22.0 provides a static WebAssembly build for modern browsers. The Linux x64 and ARM64 builds require glibc 2.35 or newer. ([source](https://github.com/storytold/pdfcraft/blob/v0.22.0/README.md))
 - suno-ai/bark — Upstream documentation checked 2026-11-29 — Upstream reports testing Bark on CPU and GPU with PyTorch 2.0 or newer. Its GPU tests used CUDA 11.7 and 12.0. ([source](https://github.com/suno-ai/bark/blob/main/README.md))
 - supabase-community/supabase-mcp — Upstream documentation checked 2026-11-29 — The hosted Supabase MCP uses an HTTPS endpoint and prompts the user to sign in. The local CLI and self-hosted MCP offer fewer tools and do not provide OAuth 2.1. ([source](https://github.com/supabase/mcp/blob/mcp-server-supabase-v0.21.0/README.md#setup))
 - SYSTRAN/faster-whisper — Upstream documentation checked 2026-11-28 — Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12. ([source](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements))
@@ -854,3 +857,4 @@ These requirements come from upstream documentation. Local runtime verification 
 - vivekVells/mcp-pandoc — Upstream documentation checked 2026-11-29 — The published mcp-pandoc 0.11.1 package declares Python 3.11 or newer. Its setup guide lists a separate Pandoc installation. ([source](https://pypi.org/project/mcp-pandoc/0.11.1/))
 - web-infra-dev/midscene — Upstream documentation checked 2026-11-29 — The published @midscene/web 1.18.3 package declares Node.js 20.19 or later within 20.x, 22.12 or later within 22.x, or 24.0.0 or newer. ([source](https://registry.npmjs.org/@midscene%2Fweb/1.18.3))
 - whisper.cpp — Upstream documentation checked 2026-11-28 — whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional. ([source](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md))
+- zarazhangrui/frontend-slides — Upstream documentation checked 2026-11-29 — Frontend Slides 2.1.0 generates standalone HTML. PowerPoint conversion uses Python with python-pptx, and PDF export uses Node.js and Playwright. ([source](https://github.com/zarazhangrui/frontend-slides/blob/v2.1.0/README.md#requirements))
