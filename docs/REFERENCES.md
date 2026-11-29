@@ -211,13 +211,13 @@ Areas: `content-creation`, `marketing`
 | [Zyphra/ZONOS3-Mini](https://github.com/Zyphra/ZONOS3-Mini) | repository | content-creation, ai-automation | licensing-check | 2026-11-17 |
 | Android/TV: [TeamNewPipe/NewPipe](https://github.com/TeamNewPipe/NewPipe) | repository | mobile-app | tos-check | - |
 | Audio and speech: [ace-step/ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5) | repository | content-creation | licensing-check | - |
-| Audio and speech: [audacity/audacity](https://github.com/audacity/audacity) | repository | content-creation | - | - |
+| Audio and speech: [audacity/audacity](https://github.com/audacity/audacity) | repository | content-creation | - | 2026-11-29 ([GPL-3.0 by default for project source, with file-specific exceptions and separate documentation terms.](https://github.com/audacity/audacity/blob/Audacity-4.0.2/LICENSE.txt)) |
 | Audio and speech: [csteinmetz1/pyloudnorm](https://github.com/csteinmetz1/pyloudnorm) | repository | content-creation | - | 2026-11-29 ([MIT \(pyloudnorm 0.2.0 code\).](https://github.com/csteinmetz1/pyloudnorm/blob/v0.2.0/LICENSE)) |
 | Audio and speech: [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft) | repository | content-creation | - | 2026-11-29 ([MIT \(repository code\). CC-BY-NC-4.0 \(released model weights\).](https://github.com/facebookresearch/audiocraft#license)) |
 | Audio and speech: [facebookresearch/demucs](https://github.com/facebookresearch/demucs) | repository | content-creation | - | - |
 | Audio and speech: [fishaudio/fish-speech](https://github.com/fishaudio/fish-speech) | repository | content-creation | - | - |
 | Audio and speech: [jamiepine/voicebox](https://github.com/jamiepine/voicebox) | repository | content-creation | - | - |
-| Audio and speech: [jiaaro/pydub](https://github.com/jiaaro/pydub) | repository | content-creation | - | - |
+| Audio and speech: [jiaaro/pydub](https://github.com/jiaaro/pydub) | repository | content-creation | - | 2026-11-29 ([MIT.](https://github.com/jiaaro/pydub/blob/v0.25.1/LICENSE)) |
 | Audio and speech: [librosa/librosa](https://github.com/librosa/librosa) | repository | content-creation | - | 2026-11-29 ([ISC \(librosa 1.0.1 code\).](https://github.com/librosa/librosa/blob/1.0.1/LICENSE.md)) |
 | Audio and speech: [m-bain/whisperX](https://github.com/m-bain/whisperX) | repository | content-creation | - | - |
 | Audio and speech: [myshell-ai/OpenVoice](https://github.com/myshell-ai/OpenVoice) | repository | content-creation | tos-check | - |
@@ -801,6 +801,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
 - Appium Inspector — Upstream documentation checked 2026-11-29 — The Appium Inspector 2026.11 desktop app is published for Windows, macOS and Linux and connects to a running Appium server. ([source](https://appium.github.io/appium-inspector/2026.11/getting-started/))
+- audacity/audacity — Upstream documentation checked 2026-11-29 — Audacity 4.0.2 publishes Windows x86-64 and ARM64 MSI installers, macOS disk images, and Linux x86-64 and ARM64 AppImages. ([source](https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2))
 - BabylonJS/Babylon.js — Upstream documentation checked 2026-11-29 — Babylon.js has supported WebGPU since 5.0 and maintains WebGL alongside it. WebGPU engine initialization is asynchronous. ([source](https://doc.babylonjs.com/setup/support/webGPU/))
 - blender/blender — Upstream documentation checked 2026-11-29 — Blender 4.5.17 LTS provides Windows x64 and ARM64 installers and portable ZIP packages. ([source](https://mirror.blender.org/release/Blender4.5/))
 - browser-use/browser-use — Upstream documentation checked 2026-11-29 — The published browser-use 1.0.9 Python package declares Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/browser-use/1.0.9/))
@@ -824,6 +825,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - hermes-agent — Upstream documentation checked 2026-11-29 — The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer. ([source](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows))
 - hugohe3/ppt-master — Upstream documentation checked 2026-11-29 — The PPT Master 6.10.0 Windows setup guide lists Python 3.10 through 3.14. ([source](https://github.com/hugohe3/ppt-master/blob/v6.10.0/docs/windows-installation.md))
 - jeremyckahn/shifty — Upstream documentation checked 2026-11-29 — Shifty 3.0.9 ships a browser build and separate Node.js entry points for ES modules and CommonJS. ([source](https://github.com/jeremyckahn/shifty/blob/v3.0.9/README.md#loading-shifty))
+- jiaaro/pydub — Upstream documentation checked 2026-11-29 — Pydub 0.25.1 handles WAV in pure Python and uses FFmpeg or libav for formats such as MP3. ([source](https://github.com/jiaaro/pydub/blob/v0.25.1/README.markdown))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
 - juliangarnier/anime — Upstream documentation checked 2026-11-29 — Anime.js provides ES module and CommonJS entry points and a UMD bundle for loading in a browser. ([source](https://animejs.com/documentation/getting-started/installation))
 - kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))

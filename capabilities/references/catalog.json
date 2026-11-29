@@ -5476,7 +5476,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "Audio Editor"
+      "description": "Audio Editor",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Audacity 4.0.2 publishes Windows x86-64 and ARM64 MSI installers, macOS disk images, and Linux x86-64 and ARM64 AppImages.",
+        "source": "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-3.0 by default for project source, with file-specific exceptions and separate documentation terms.",
+      "license_source": "https://github.com/audacity/audacity/blob/Audacity-4.0.2/LICENSE.txt"
     },
     "csteinmetz1-pyloudnorm": {
       "title": "csteinmetz1/pyloudnorm",
@@ -5552,7 +5560,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "Manipulate audio with a simple and easy high level interface"
+      "description": "Manipulate audio with a simple and easy high level interface",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Pydub 0.25.1 handles WAV in pure Python and uses FFmpeg or libav for formats such as MP3.",
+        "source": "https://github.com/jiaaro/pydub/blob/v0.25.1/README.markdown",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/jiaaro/pydub/blob/v0.25.1/LICENSE"
     },
     "librosa-librosa": {
       "title": "librosa/librosa",
