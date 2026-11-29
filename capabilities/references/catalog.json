@@ -10744,8 +10744,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Agent skills for building polished Three.js browser games with gameplay, UI, QA and asset pipelines."
+      "reviewed": "2026-11-29",
+      "description": "Agent skills for building polished Three.js browser games with gameplay, UI, QA and asset pipelines.",
+      "compatibility": {
+        "claim": "The Three.js Game Skills pack documents Claude Code, Codex and Antigravity as target hosts.",
+        "source": "https://github.com/majidmanzarpour/threejs-game-skills/blob/8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/majidmanzarpour/threejs-game-skills/blob/8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2/LICENSE"
     },
     "manimcommunity-manim": {
       "title": "ManimCommunity/manim",
