@@ -467,7 +467,7 @@ Areas: `desktop`, `mobile-app`
 | Browser: [awesome-userscripts](https://github.com/awesome-scripts/awesome-userscripts) | list | desktop, mobile-app, browser-extension | - | - |
 | Downloads/media: [omniget](https://github.com/OpenSelena/omniget) | repository | desktop, mobile-app | licensing-check, tos-check | - |
 | Downloads/media: [yoinks](https://github.com/pablostanley/yoinks) | repository | desktop, mobile-app | licensing-check, tos-check | - |
-| General utilities: [0xCodez/DuoDesk](https://github.com/0xCodez/DuoDesk) | repository | desktop | experimental | - |
+| General utilities: [0xCodez/DuoDesk](https://github.com/0xCodez/DuoDesk) | repository | desktop | experimental | 2026-11-29 ([GPL-3.0.](https://github.com/0xCodez/DuoDesk/blob/main/LICENSE)) |
 | General utilities: [localsend/localsend](https://github.com/localsend/localsend) | repository | desktop | - | 2026-11-29 ([Apache-2.0.](https://github.com/localsend/localsend/blob/v1.19.0/LICENSE)) |
 | General utilities: [pi-hole/pi-hole](https://github.com/pi-hole/pi-hole) | repository | operations, security | - | 2026-11-29 ([EUPL-1.2 for Pi-hole Core, with historical pre-3.0 commits excluded.](https://github.com/pi-hole/pi-hole/blob/master/LICENSE)) |
 | Media and file utilities: [immich-app/immich](https://github.com/immich-app/immich) | repository | operations | - | 2026-11-29 ([AGPL-3.0 for Immich 3.4.2.](https://github.com/immich-app/immich/blob/v3.4.2/LICENSE)) |
@@ -798,6 +798,7 @@ Areas: `game-modding`, `mobile-app`, `content-creation`
 
 These requirements come from upstream documentation. Local runtime verification is tracked separately.
 
+- 0xCodez/DuoDesk — Upstream documentation checked 2026-11-29 — DuoDesk documents desktop support on macOS, Windows and Linux and an Android app. ([source](https://github.com/0xCodez/DuoDesk/blob/main/README.md))
 - ai-agents-for-beginners — Upstream documentation checked 2026-11-29 — The course setup specifies Python 3.12 or newer and a Microsoft Foundry project with a deployed model for its Python notebooks. ([source](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#requirements))
 - ai-memory — Upstream documentation checked 2026-11-29 — The ai-memory source build declares Rust 1.95 as its minimum compiler version. ([source](https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/Cargo.toml))
 - alchaincyf/huashu-design — Upstream documentation checked 2026-11-29 — Huashu Design 3.5.0 documents support for Claude Code, Codex, Cursor, OpenClaw and Hermes. ([source](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/README.en.md))

@@ -6717,7 +6717,15 @@
         "experimental"
       ],
       "group": "General utilities",
-      "description": "All your computers and your phone, working as one desk. Aurora redesign of TwinDesk. GPL-3.0"
+      "description": "All your computers and your phone, working as one desk. Aurora redesign of TwinDesk. GPL-3.0",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "DuoDesk documents desktop support on macOS, Windows and Linux and an Android app.",
+        "source": "https://github.com/0xCodez/DuoDesk/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-3.0.",
+      "license_source": "https://github.com/0xCodez/DuoDesk/blob/main/LICENSE"
     },
     "francescoinweb3-status-2108882188624121896": {
       "title": "Build your own AI production studio (X thread)",
