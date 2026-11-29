@@ -125,7 +125,7 @@ Areas: `security`, `qa-testing`
 | [bitwarden/server](https://github.com/bitwarden/server) | repository | security, backend | - | 2026-11-29 ([AGPL-3.0 by default, with the Bitwarden License v1.0 applying to code in the bitwarden_license directory.](https://github.com/bitwarden/server/blob/main/LICENSE.txt)) |
 | [NVIDIA/skillspector](https://github.com/NVIDIA/skillspector) | repository | security, ai-automation | - | 2026-11-29 ([Apache-2.0.](https://github.com/NVIDIA/SkillSpector/blob/main/LICENSE)) |
 | [semgrep/semgrep](https://github.com/semgrep/semgrep) | repository | security, qa-testing | - | 2026-11-29 ([LGPL-2.1-or-later for this package.](https://pypi.org/project/semgrep/1.187.0/)) |
-| [snyk/studio-mcp](https://github.com/snyk/studio-mcp) | repository | security | - | 2026-11-23 |
+| [snyk/studio-mcp](https://github.com/snyk/studio-mcp) | repository | security | - | 2026-11-29 ([Apache-2.0 for the project code.](https://github.com/snyk/studio-mcp/blob/b1b085a68f43e748d8eda4dbdede105c6a70bf60/LICENSE)) |
 | [StacklokLabs/osv-mcp](https://github.com/StacklokLabs/osv-mcp) | repository | security | - | 2026-11-29 ([Apache-2.0.](https://github.com/StacklokLabs/osv-mcp/blob/main/LICENSE)) |
 | [zaproxy/zaproxy](https://github.com/zaproxy/zaproxy) | tool | security, qa-testing, api-integration | authorized-only | 2026-11-17 |
 | AI PR review: [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | repository | security, qa-testing | - | 2026-11-29 ([Apache-2.0.](https://github.com/alibaba/open-code-review/blob/main/LICENSE)) |
@@ -1037,6 +1037,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - screenshot-to-code — Upstream documentation checked 2026-11-29 — Screenshot to Code documents a React/Vite frontend and a FastAPI backend. Local operation requires a supported provider API key. ([source](https://github.com/abi/screenshot-to-code/blob/f2e5bbdd1dd5d93c259548d9bccf54e2a5f06a30/README.md))
 - semgrep/semgrep — Upstream documentation checked 2026-11-29 — The Semgrep 1.187.0 Python package requires Python 3.10 or later. ([source](https://pypi.org/project/semgrep/1.187.0/))
 - shashankss1205/CodeGraphContext — Upstream documentation checked 2026-11-29 — CodeGraphContext 0.5.7 declares Python 3.10 or newer. ([source](https://github.com/CodeGraphContext/CodeGraphContext/blob/v0.5.7/pyproject.toml))
+- snyk/studio-mcp — Upstream documentation checked 2026-11-29 — The Snyk Studio MCP Server Go module declares Go 1.26.10. ([source](https://github.com/snyk/studio-mcp/blob/b1b085a68f43e748d8eda4dbdede105c6a70bf60/go.mod))
 - SonarQube — Upstream documentation checked 2026-11-29 — The SonarQube Community Build ZIP server installation requires JDK 21 or 25. ([source](https://docs.sonarsource.com/sonarqube-community-build/server-installation/server-host-requirements))
 - souzatharsis/podcastfy — Upstream documentation checked 2026-11-29 — Podcastfy declares Python 3.11 or newer within the Python 3 series. ([source](https://github.com/souzatharsis/podcastfy/blob/main/pyproject.toml))
 - spotify/basic-pitch — Upstream documentation checked 2026-11-29 — Basic Pitch 0.4.0 documents Python 3.7 through 3.11. Its inference dependencies vary by operating system and Python version. ([source](https://github.com/spotify/basic-pitch/blob/v0.4.0/README.md))
