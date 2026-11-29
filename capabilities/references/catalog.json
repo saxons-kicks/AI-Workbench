@@ -7806,8 +7806,15 @@
       ],
       "risk": [],
       "group": "Skill collections",
-      "reviewed": "2026-11-17",
-      "description": "Agent skill that removes signs of AI-generated writing from text"
+      "reviewed": "2026-11-29",
+      "description": "Agent skill that removes signs of AI-generated writing from text",
+      "compatibility": {
+        "claim": "The native Humanizer plugin requires Claude Code 2.1.142 or later. The README documents direct skill installation for older versions.",
+        "source": "https://github.com/blader/humanizer/blob/a32f24407364c74c812b43c15926d638bee1e072/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/blader/humanizer/blob/a32f24407364c74c812b43c15926d638bee1e072/LICENSE"
     },
     "erkamyaman-rust-anything": {
       "title": "erkamyaman/rust-anything",
