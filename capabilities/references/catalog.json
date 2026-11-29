@@ -1026,7 +1026,15 @@
         "licensing-check"
       ],
       "group": "Video/media",
-      "description": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow."
+      "description": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The MoneyPrinterTurbo Python package requires Python 3.11 or later.",
+        "source": "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the project source.",
+      "license_source": "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/LICENSE"
     },
     "segfault42-heliosgen": {
       "title": "HeliosGen",

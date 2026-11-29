@@ -305,7 +305,7 @@ Areas: `content-creation`, `marketing`
 | Video/media: [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | repository | operations | licensing-check | - |
 | Video/media: [krillinai/OpenCreator](https://github.com/krillinai/OpenCreator) | repository | content-creation, marketing | tos-check | - |
 | Video/media: [Likely7/Veyra-NRVideo](https://github.com/Likely7/Veyra-NRVideo) | repository | content-creation | experimental | - |
-| Video/media: [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | repository | content-creation, marketing | licensing-check | - |
+| Video/media: [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | repository | content-creation, marketing | licensing-check | 2026-11-29 ([MIT for the project source.](https://github.com/harry0703/MoneyPrinterTurbo/blob/main/LICENSE)) |
 | Video/media: [motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | repository | content-creation, marketing | - | - |
 | Video/media: [OpenCut](https://github.com/OpenCut-app/OpenCut) | repository | content-creation, marketing | - | 2026-11-29 ([MIT.](https://github.com/OpenCut-app/OpenCut/blob/v0.3.0/LICENSE)) |
 | Video/media: [RafaelGodoyEbert/ViralCutter](https://github.com/RafaelGodoyEbert/ViralCutter) | repository | content-creation, marketing | tos-check | - |
@@ -905,6 +905,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - mitmproxy2swagger — Upstream documentation checked 2026-11-29 — The mitmproxy2swagger 0.15.0 package requires Python 3.12 or later. ([source](https://pypi.org/project/mitmproxy2swagger/0.15.0/))
 - mkkellogg/GaussianSplats3D — Upstream documentation checked 2026-11-29 — GaussianSplats3D 0.4.7 declares Three.js 0.160.0 or newer as a peer dependency. ([source](https://github.com/mkkellogg/GaussianSplats3D/blob/v0.4.7/package.json))
 - mobile-next/mobile-mcp — Upstream documentation checked 2026-11-29 — Mobile MCP 1.0.20 requires Node.js 20 or newer. Android targets need Android Platform Tools. iOS targets need macOS and Xcode command-line tools. ([source](https://github.com/mobile-next/mobile-mcp/blob/1.0.20/llms-install.md#prerequisites))
+- MoneyPrinterTurbo — Upstream documentation checked 2026-11-29 — The MoneyPrinterTurbo Python package requires Python 3.11 or later. ([source](https://github.com/harry0703/MoneyPrinterTurbo/blob/main/pyproject.toml))
 - motion-canvas/motion-canvas — Upstream documentation checked 2026-11-29 — The Motion Canvas quickstart lists Node.js 16 or newer for setup and runs the editor in a web browser. ([source](https://motioncanvas.io/docs/quickstart/))
 - motiondivision/motion — Upstream documentation checked 2026-11-29 — The Motion for React installation guide lists React 18.2 or newer. ([source](https://motion.dev/docs/react-installation#prerequisites))
 - msitarzewski/agency-agents — Upstream documentation checked 2026-11-29 — The Agency Agents desktop app is documented for macOS, Linux and Windows and can add the roster to Claude Code, Codex and Gemini CLI. ([source](https://github.com/msitarzewski/agency-agents/blob/8ae6164602c95ca78828b148b9052460ee426885/README.md))
