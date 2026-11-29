@@ -26,7 +26,7 @@ Areas: `ai-automation`
 | [alibaba/page-agent](https://github.com/alibaba/page-agent) | repository | ai-automation, frontend | experimental | 2026-11-28 |
 | [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) | repository | devops, qa-testing | - | 2026-11-28 ([MIT](https://github.com/anthropics/claude-code-action/blob/main/LICENSE)) |
 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | repository | ai-automation | - | 2026-11-23 |
-| [browser-use/browser-use](https://github.com/browser-use/browser-use) | repository | ai-automation, qa-testing | tos-check | 2026-11-28 |
+| [browser-use/browser-use](https://github.com/browser-use/browser-use) | repository | ai-automation, qa-testing | tos-check | 2026-11-29 ([MIT \(Browser Use 1.0.9 Python library code\)](https://github.com/browser-use/browser-use/blob/1.0.9/LICENSE)) |
 | [browserable/browserable](https://github.com/browserable/browserable) | repository | ai-automation, qa-testing | tos-check, experimental | 2026-11-28 |
 | [browseros-ai/BrowserOS](https://github.com/browseros-ai/BrowserOS) | repository | ai-automation, desktop | experimental | 2026-11-28 |
 | [ccusage/ccusage](https://github.com/ccusage/ccusage) | repository | ai-automation | - | 2026-11-28 ([MIT](https://github.com/ccusage/ccusage/blob/main/LICENSE)) |
@@ -60,7 +60,7 @@ Areas: `ai-automation`
 | [supabase-community/supabase-mcp](https://github.com/supabase-community/supabase-mcp) | repository | backend, data-engineering | - | 2026-11-29 ([Apache-2.0 \(Supabase MCP server repository code\)](https://github.com/supabase/mcp/blob/mcp-server-supabase-v0.21.0/LICENSE)) |
 | [toon-format/toon](https://github.com/toon-format/toon) | repository | ai-automation, data-engineering | - | 2026-11-28 ([MIT](https://github.com/toon-format/toon/blob/main/LICENSE)) |
 | [upstash/context7](https://github.com/upstash/context7) | repository | ai-automation | - | 2026-11-28 ([MIT \(MCP package\)](https://github.com/upstash/context7/blob/master/packages/mcp/LICENSE)) |
-| [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | repository | qa-testing, ai-automation, frontend | - | 2026-11-28 |
+| [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | repository | qa-testing, ai-automation, frontend | - | 2026-11-29 ([MIT \(Midscene 1.18.3 repository code\)](https://github.com/web-infra-dev/midscene/blob/v1.18.3/LICENSE)) |
 | Code understanding: [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | list | ai-automation | - | - |
 | Code understanding: [craft-anything](https://github.com/storytold/craft-anything) | repository | ai-automation | - | - |
 | Code understanding: [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | repository | ai-automation | - | - |
@@ -348,12 +348,12 @@ Areas: `qa-testing`
 | [gen-ai-para-produtividade-em-testes](https://github.com/juliodelimas/gen-ai-para-produtividade-em-testes) | repository | qa-testing | - | - |
 | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | repository | qa-testing, ai-automation | - | 2026-11-28 ([Apache-2.0](https://github.com/microsoft/playwright-mcp/blob/main/LICENSE)) |
 | [mobile-next/mobile-mcp](https://github.com/mobile-next/mobile-mcp) | repository | qa-testing, mobile-app | - | 2026-11-29 ([Apache-2.0 \(Mobile MCP 1.0.20 repository code\)](https://github.com/mobile-next/mobile-mcp/blob/1.0.20/LICENSE)) |
-| [QAInsights/k6-mcp-server](https://github.com/QAInsights/k6-mcp-server) | repository | qa-testing | - | 2026-11-23 |
+| [QAInsights/k6-mcp-server](https://github.com/QAInsights/k6-mcp-server) | repository | qa-testing | - | 2026-11-29 ([MIT \(QAInsights MCP server code\)](https://github.com/QAInsights/k6-mcp-server/blob/883c1157ed7318afe5702546bf12b5688ab83d18/LICENSE)) |
 | QA tools: [4Devs test data](https://www.4devs.com.br/) | site | qa-testing | - | - |
 | QA tools: [AChecker](https://achecker.achecks.ca/checker/index.php) | site | qa-testing | - | - |
 | QA tools: [Android core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality) | site | qa-testing | - | - |
 | QA tools: [Apache JMeter](https://jmeter.apache.org/) | site | qa-testing | - | - |
-| QA tools: [Appium Inspector](https://inspector.appiumpro.com/) | site | qa-testing | - | - |
+| QA tools: [Appium Inspector](https://github.com/appium/appium-inspector) | repository | qa-testing | - | 2026-11-29 ([Apache-2.0 \(official Appium Inspector 2026.11.6 repository code\)](https://github.com/appium/appium-inspector/blob/v2026.11.6/LICENSE)) |
 | QA tools: [ASES acessibilidade](https://asesweb.governoeletronico.gov.br/) | site | qa-testing | - | - |
 | QA tools: [Automation Panda](https://automationpanda.com/testing/) | site | qa-testing | - | - |
 | QA tools: [Broken Link Checker](https://www.brokenlinkcheck.com/) | site | qa-testing | - | - |
@@ -800,8 +800,10 @@ These requirements come from upstream documentation. Local runtime verification 
 
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
+- Appium Inspector — Upstream documentation checked 2026-11-29 — The Appium Inspector 2026.11 desktop app is published for Windows, macOS and Linux and connects to a running Appium server. ([source](https://appium.github.io/appium-inspector/2026.11/getting-started/))
 - BabylonJS/Babylon.js — Upstream documentation checked 2026-11-29 — Babylon.js has supported WebGPU since 5.0 and maintains WebGL alongside it. WebGPU engine initialization is asynchronous. ([source](https://doc.babylonjs.com/setup/support/webGPU/))
 - blender/blender — Upstream documentation checked 2026-11-29 — Blender 4.5.17 LTS provides Windows x64 and ARM64 installers and portable ZIP packages. ([source](https://mirror.blender.org/release/Blender4.5/))
+- browser-use/browser-use — Upstream documentation checked 2026-11-29 — The published browser-use 1.0.9 Python package declares Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/browser-use/1.0.9/))
 - ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
 - colbymchenry/codegraph — Upstream documentation checked 2026-11-28 — Release bundles include a Node.js runtime and support x64 and ARM64 on Windows, macOS and Linux. ([source](https://github.com/colbymchenry/codegraph/blob/main/README.md#supported-platforms))
 - Comfy-Org/ComfyUI — Upstream documentation checked 2026-11-29 — ComfyUI Portable for Windows bundles Python. Upstream documents a CPU-only launcher and separate GPU builds. ([source](https://docs.comfy.org/installation/comfyui_portable_windows))
@@ -839,6 +841,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - promptfoo/promptfoo — Upstream documentation checked 2026-11-28 — The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS. ([source](https://www.promptfoo.dev/docs/installation/))
 - puppeteer/puppeteer — Upstream documentation checked 2026-11-29 — Puppeteer 25.19.0 requires Node.js 22.12 or newer. Its Chrome for Testing system requirements list x64 on Windows. ([source](https://github.com/puppeteer/puppeteer/blob/puppeteer-v25.19.0/docs/guides/system-requirements.md))
 - python-pillow/Pillow — Upstream documentation checked 2026-11-29 — Upstream lists Python 3.11 through 3.15 for Pillow 13 and Python 3.10 through 3.14 for Pillow 12. ([source](https://pillow.readthedocs.io/en/stable/installation/python-support.html))
+- QAInsights/k6-mcp-server — Upstream documentation checked 2026-11-29 — QAInsights k6 MCP Server declares Python 3.12 or newer and uses a separately installed Grafana k6 executable. ([source](https://github.com/QAInsights/k6-mcp-server/blob/883c1157ed7318afe5702546bf12b5688ab83d18/README.md))
 - remotion-dev/remotion — Upstream documentation checked 2026-11-29 — The Remotion setup guide lists Node.js 16 or Bun 1.0.3 as runtime minimums. macOS requires version 15 or newer. ([source](https://www.remotion.dev/docs/#system-requirements))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
 - stanfordnlp/dspy — Upstream documentation checked 2026-11-29 — The published DSPy 3.5.0 package declares Python 3.10 or newer, below 3.16. ([source](https://pypi.org/project/dspy/3.5.0/))
@@ -849,4 +852,5 @@ These requirements come from upstream documentation. Local runtime verification 
 - Unstructured-IO/unstructured — Upstream documentation checked 2026-11-28 — For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility. ([source](https://docs.unstructured.io/open-source/installation/full-installation))
 - upstash/context7 — Upstream documentation checked 2026-11-28 — The local Context7 MCP npm package declares Node.js 20.18.1 or newer. ([source](https://github.com/upstash/context7/blob/master/packages/mcp/package.json))
 - vivekVells/mcp-pandoc — Upstream documentation checked 2026-11-29 — The published mcp-pandoc 0.11.1 package declares Python 3.11 or newer. Its setup guide lists a separate Pandoc installation. ([source](https://pypi.org/project/mcp-pandoc/0.11.1/))
+- web-infra-dev/midscene — Upstream documentation checked 2026-11-29 — The published @midscene/web 1.18.3 package declares Node.js 20.19 or later within 20.x, 22.12 or later within 22.x, or 24.0.0 or newer. ([source](https://registry.npmjs.org/@midscene%2Fweb/1.18.3))
 - whisper.cpp — Upstream documentation checked 2026-11-28 — whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional. ([source](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md))

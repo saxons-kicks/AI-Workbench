@@ -3071,14 +3071,22 @@
     },
     "appium-inspector": {
       "title": "Appium Inspector",
-      "url": "https://inspector.appiumpro.com/",
+      "url": "https://github.com/appium/appium-inspector",
       "category": "qa",
-      "kind": "site",
+      "kind": "repository",
       "areas": [
         "qa-testing"
       ],
       "risk": [],
-      "group": "QA tools"
+      "group": "QA tools",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Appium Inspector 2026.11 desktop app is published for Windows, macOS and Linux and connects to a running Appium server.",
+        "source": "https://appium.github.io/appium-inspector/2026.11/getting-started/",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 (official Appium Inspector 2026.11.6 repository code)",
+      "license_source": "https://github.com/appium/appium-inspector/blob/v2026.11.6/LICENSE"
     },
     "ases-acessibilidade": {
       "title": "ASES acessibilidade",
@@ -7681,8 +7689,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "MCP server for performance testing with Grafana k6."
+      "reviewed": "2026-11-29",
+      "description": "MCP server for performance testing with Grafana k6.",
+      "compatibility": {
+        "claim": "QAInsights k6 MCP Server declares Python 3.12 or newer and uses a separately installed Grafana k6 executable.",
+        "source": "https://github.com/QAInsights/k6-mcp-server/blob/883c1157ed7318afe5702546bf12b5688ab83d18/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (QAInsights MCP server code)",
+      "license_source": "https://github.com/QAInsights/k6-mcp-server/blob/883c1157ed7318afe5702546bf12b5688ab83d18/LICENSE"
     },
     "semgrep-semgrep": {
       "title": "semgrep/semgrep",
@@ -8450,8 +8465,15 @@
       "risk": [
         "tos-check"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Open-source Python library for AI browser agents automating web tasks."
+      "reviewed": "2026-11-29",
+      "description": "Open-source Python library for AI browser agents automating web tasks.",
+      "compatibility": {
+        "claim": "The published browser-use 1.0.9 Python package declares Python 3.11 or newer, below 4.0.",
+        "source": "https://pypi.org/project/browser-use/1.0.9/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Browser Use 1.0.9 Python library code)",
+      "license_source": "https://github.com/browser-use/browser-use/blob/1.0.9/LICENSE"
     },
     "browserable-browserable": {
       "title": "browserable/browserable",
@@ -9005,8 +9027,15 @@
         "frontend"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Vision-driven AI UI automation and E2E testing framework using natural language."
+      "reviewed": "2026-11-29",
+      "description": "Vision-driven AI UI automation and E2E testing framework using natural language.",
+      "compatibility": {
+        "claim": "The published @midscene/web 1.18.3 package declares Node.js 20.19 or later within 20.x, 22.12 or later within 22.x, or 24.0.0 or newer.",
+        "source": "https://registry.npmjs.org/@midscene%2Fweb/1.18.3",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Midscene 1.18.3 repository code)",
+      "license_source": "https://github.com/web-infra-dev/midscene/blob/v1.18.3/LICENSE"
     }
   }
 }
