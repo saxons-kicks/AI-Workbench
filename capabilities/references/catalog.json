@@ -7434,8 +7434,15 @@
         "api-integration"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Scheduling infrastructure for absolutely everyone."
+      "reviewed": "2026-11-29",
+      "description": "Scheduling infrastructure for absolutely everyone.",
+      "compatibility": {
+        "claim": "The Cal.diy container deployment requires Docker and Docker Compose, with separate ARM image tags.",
+        "source": "https://github.com/calcom/cal.diy/blob/main/README.md#docker",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/calcom/cal.diy/blob/main/LICENSE"
     },
     "plausible-analytics": {
       "title": "plausible/analytics",
@@ -7467,8 +7474,15 @@
         "backend"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Bitwarden infrastructure/backend (API, database, Docker, etc)."
+      "reviewed": "2026-11-29",
+      "description": "Bitwarden infrastructure/backend (API, database, Docker, etc).",
+      "compatibility": {
+        "claim": "Bitwarden's standard Linux deployment requires x64, at least 2 GB RAM, 12 GB storage, Docker Engine 26 or newer, and Docker Compose.",
+        "source": "https://bitwarden.com/help/install-on-premise-linux/#system-specifications",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0 by default, with the Bitwarden License v1.0 applying to code in the bitwarden_license directory.",
+      "license_source": "https://github.com/bitwarden/server/blob/main/LICENSE.txt"
     },
     "ebertti-awesome-telegram": {
       "title": "ebertti/awesome-telegram",

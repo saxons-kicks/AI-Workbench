@@ -122,7 +122,7 @@ Areas: `security`, `qa-testing`
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
 | [anthropics/claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | repository | security, qa-testing | - | 2026-11-23 |
-| [bitwarden/server](https://github.com/bitwarden/server) | repository | security, backend | - | 2026-11-23 |
+| [bitwarden/server](https://github.com/bitwarden/server) | repository | security, backend | - | 2026-11-29 ([AGPL-3.0 by default, with the Bitwarden License v1.0 applying to code in the bitwarden_license directory.](https://github.com/bitwarden/server/blob/main/LICENSE.txt)) |
 | [NVIDIA/skillspector](https://github.com/NVIDIA/skillspector) | repository | security, ai-automation | - | 2026-11-23 |
 | [semgrep/semgrep](https://github.com/semgrep/semgrep) | repository | security, qa-testing | - | 2026-11-23 |
 | [snyk/studio-mcp](https://github.com/snyk/studio-mcp) | repository | security | - | 2026-11-23 |
@@ -613,7 +613,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | [alirezamika/autoscraper](https://github.com/alirezamika/autoscraper) | repository | data-engineering | tos-check | 2026-11-28 |
 | [apify/crawlee](https://github.com/apify/crawlee) | repository | data-engineering, qa-testing, ai-automation | tos-check | 2026-11-28 |
 | [asar](https://github.com/electron/asar) | tool | reverse-engineering, api-integration, security | - | - |
-| [calcom/cal.diy](https://github.com/calcom/cal.diy) | repository | backend, api-integration | - | 2026-11-23 |
+| [calcom/cal.diy](https://github.com/calcom/cal.diy) | repository | backend, api-integration | - | 2026-11-29 ([MIT.](https://github.com/calcom/cal.diy/blob/main/LICENSE)) |
 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | repository | ai-automation, data-engineering, api-integration | tos-check | 2026-11-28 |
 | [kadykov/mcp-openapi-schema-explorer](https://github.com/kadykov/mcp-openapi-schema-explorer) | repository | api-integration | - | 2026-11-23 |
 | [mitmproxy](https://github.com/mitmproxy/mitmproxy) | tool | reverse-engineering, api-integration, security | - | - |
@@ -804,8 +804,10 @@ These requirements come from upstream documentation. Local runtime verification 
 - Appium Inspector — Upstream documentation checked 2026-11-29 — The Appium Inspector 2026.11 desktop app is published for Windows, macOS and Linux and connects to a running Appium server. ([source](https://appium.github.io/appium-inspector/2026.11/getting-started/))
 - audacity/audacity — Upstream documentation checked 2026-11-29 — Audacity 4.0.2 publishes Windows x86-64 and ARM64 MSI installers, macOS disk images, and Linux x86-64 and ARM64 AppImages. ([source](https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2))
 - BabylonJS/Babylon.js — Upstream documentation checked 2026-11-29 — Babylon.js has supported WebGPU since 5.0 and maintains WebGL alongside it. WebGPU engine initialization is asynchronous. ([source](https://doc.babylonjs.com/setup/support/webGPU/))
+- bitwarden/server — Upstream documentation checked 2026-11-29 — Bitwarden&#x27;s standard Linux deployment requires x64, at least 2 GB RAM, 12 GB storage, Docker Engine 26 or newer, and Docker Compose. ([source](https://bitwarden.com/help/install-on-premise-linux/#system-specifications))
 - blender/blender — Upstream documentation checked 2026-11-29 — Blender 4.5.17 LTS provides Windows x64 and ARM64 installers and portable ZIP packages. ([source](https://mirror.blender.org/release/Blender4.5/))
 - browser-use/browser-use — Upstream documentation checked 2026-11-29 — The published browser-use 1.0.9 Python package declares Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/browser-use/1.0.9/))
+- calcom/cal.diy — Upstream documentation checked 2026-11-29 — The Cal.diy container deployment requires Docker and Docker Compose, with separate ARM image tags. ([source](https://github.com/calcom/cal.diy/blob/main/README.md#docker))
 - ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
 - chidiwilliams/buzz — Upstream documentation checked 2026-11-29 — Buzz 1.4.5 provides desktop installers for macOS and Windows, and documents Flatpak and Snap on Linux. ([source](https://github.com/chidiwilliams/buzz/blob/v1.4.5/README.md))
 - colbymchenry/codegraph — Upstream documentation checked 2026-11-28 — Release bundles include a Node.js runtime and support x64 and ARM64 on Windows, macOS and Linux. ([source](https://github.com/colbymchenry/codegraph/blob/main/README.md#supported-platforms))
