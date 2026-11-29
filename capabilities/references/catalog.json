@@ -10948,6 +10948,353 @@
       },
       "license": "MIT (Midscene 1.18.3 repository code)",
       "license_source": "https://github.com/web-infra-dev/midscene/blob/v1.18.3/LICENSE"
+    },
+    "lg-webos-dev-site": {
+      "title": "LG webOS TV Developer site",
+      "url": "https://webostv.developer.lge.com/",
+      "category": "desktop-tools",
+      "kind": "site",
+      "areas": [
+        "frontend",
+        "mobile-app"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Official LG docs for webOS TV app development: CLI, Studio, Simulator, Enact guide, webOSTV.js, app packaging, review and distribution.",
+      "reviewed": "2026-11-29"
+    },
+    "webos-tools-cli": {
+      "title": "webos-tools/cli (ares-* CLI)",
+      "url": "https://github.com/webos-tools/cli",
+      "category": "desktop-tools",
+      "kind": "tool",
+      "areas": [
+        "frontend",
+        "devops"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Official webOS TV CLI (@webos-tools/cli): ares-package, ares-install, ares-launch, ares-inspect and ares-setup-device for building, deploying and debugging apps on TVs.",
+      "reviewed": "2026-11-29",
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/webos-tools/cli/blob/main/LICENSE"
+    },
+    "webosbrew-dev-manager-desktop": {
+      "title": "webosbrew/dev-manager-desktop",
+      "url": "https://github.com/webosbrew/dev-manager-desktop",
+      "category": "desktop-tools",
+      "kind": "tool",
+      "areas": [
+        "frontend",
+        "desktop",
+        "qa-testing"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Desktop manager for dev-mode or rooted webOS TVs: install IPKs without the LG SDK, file browser, logs, remote devtools and Dev Mode keepalive.",
+      "reviewed": "2026-11-29",
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/webosbrew/dev-manager-desktop/blob/main/LICENSE"
+    },
+    "lennylxx-lg-devmode-forever": {
+      "title": "lg-devmode-forever",
+      "url": "https://github.com/lennylxx/lg-devmode-forever",
+      "category": "desktop-tools",
+      "kind": "tool",
+      "areas": [
+        "devops"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Keeps LG webOS TV Dev Mode session from expiring, so sideloaded dev apps keep working.",
+      "reviewed": "2026-11-29",
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/lennylxx/lg-devmode-forever/blob/main/LICENSE"
+    },
+    "enactjs-enact": {
+      "title": "Enact",
+      "url": "https://github.com/enactjs/enact",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "frontend"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "LG's React-based framework for webOS TV apps: spotlight (D-pad) navigation, i18n, and the base for Sandstone.",
+      "reviewed": "2026-11-29",
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/enactjs/enact/blob/master/LICENSE"
+    },
+    "enactjs-sandstone": {
+      "title": "Sandstone",
+      "url": "https://github.com/enactjs/sandstone",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "ux-design"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Enact UI component library for webOS TV with 5-way remote and Magic Remote support.",
+      "reviewed": "2026-11-29",
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/enactjs/sandstone/blob/master/LICENSE"
+    },
+    "jellyfin-jellyfin-webos": {
+      "title": "jellyfin-webos",
+      "url": "https://github.com/jellyfin/jellyfin-webos",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "mobile-app"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Official Jellyfin webOS wrapper: reference for packaging a web app as an IPK with SDK, Docker or ares-cli builds and ares-install/inspect workflow.",
+      "reviewed": "2026-11-29",
+      "license": "MPL-2.0.",
+      "license_source": "https://github.com/jellyfin/jellyfin-webos/blob/master/LICENSE"
+    },
+    "moonfin-client-smart-tv": {
+      "title": "Moonfin Smart-TV",
+      "url": "https://github.com/Moonfin-Client/Smart-TV",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "frontend"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Jellyfin/Emby client for webOS and Tizen built on Enact/Sandstone: example of one codebase targeting both TV platforms.",
+      "reviewed": "2026-11-29",
+      "license": "MPL-2.0.",
+      "license_source": "https://github.com/Moonfin-Client/Smart-TV/blob/main/LICENSE"
+    },
+    "webosbrew-youtube-webos": {
+      "title": "youtube-webos",
+      "url": "https://github.com/webosbrew/youtube-webos",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "browser-extension"
+      ],
+      "risk": [
+        "tos-check"
+      ],
+      "group": "webOS TV development",
+      "description": "Community YouTube app for webOS TVs with userscript-style mods; example of wrapping and patching a web app for webOS. Review ToS before use.",
+      "reviewed": "2026-11-29",
+      "license": "GPL-3.0.",
+      "license_source": "https://github.com/webosbrew/youtube-webos/blob/main/LICENSE"
+    },
+    "mariotaku-moonlight-tv": {
+      "title": "moonlight-tv",
+      "url": "https://github.com/mariotaku/moonlight-tv",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "desktop",
+        "game-port"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Native (C/SDL) Moonlight game-streaming client for webOS TV: example of a native app port and IPK packaging.",
+      "reviewed": "2026-11-29",
+      "license": "GPL-3.0.",
+      "license_source": "https://github.com/mariotaku/moonlight-tv/blob/main/LICENSE.txt"
+    },
+    "webosbrew-webos-homebrew-channel": {
+      "title": "Homebrew Channel",
+      "url": "https://github.com/webosbrew/webos-homebrew-channel",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "devops",
+        "security"
+      ],
+      "risk": [
+        "authorized-only",
+        "experimental"
+      ],
+      "group": "webOS TV development",
+      "description": "Community homebrew app store and root tooling for webOS TVs; use only on TVs you own. Documents elevated-service patterns for dev apps.",
+      "reviewed": "2026-11-29",
+      "license": "MIT.",
+      "license_source": "https://github.com/webosbrew/webos-homebrew-channel/blob/main/LICENSE"
+    },
+    "webosbrew-apps-repo": {
+      "title": "webosbrew/apps-repo",
+      "url": "https://github.com/webosbrew/apps-repo",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "devops"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Central manifest repo for webOS homebrew apps: shows how apps are described and published for the Homebrew Channel.",
+      "reviewed": "2026-11-29",
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/webosbrew/apps-repo/blob/main/LICENSE"
+    },
+    "tolgakurtuluss-awesome-webos": {
+      "title": "awesome-webos",
+      "url": "https://github.com/tolgakurtuluss/awesome-webos",
+      "category": "desktop-tools",
+      "kind": "list",
+      "areas": [
+        "frontend",
+        "devops"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Curated list of webOS apps, launchers, homebrew repos, guides and resources. Verify each linked item.",
+      "reviewed": "2026-11-29"
+    },
+    "noriginmedia-norigin-spatial-navigation": {
+      "title": "Norigin Spatial Navigation",
+      "url": "https://github.com/NoriginMedia/Norigin-Spatial-Navigation",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "ux-design"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "React hooks for D-pad / remote spatial navigation on Smart TVs and web, usable in non-Enact webOS apps.",
+      "reviewed": "2026-11-29",
+      "license": "MIT.",
+      "license_source": "https://github.com/NoriginMedia/Norigin-Spatial-Navigation/blob/main/LICENSE"
+    },
+    "luke-chang-js-spatial-navigation": {
+      "title": "js-spatial-navigation",
+      "url": "https://github.com/luke-chang/js-spatial-navigation",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "ux-design"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Framework-agnostic JavaScript spatial navigation library for 5-way remotes (Samsung/LG TV style apps).",
+      "reviewed": "2026-11-29",
+      "license": "MPL-2.0.",
+      "license_source": "https://github.com/luke-chang/js-spatial-navigation/blob/master/LICENSE"
+    },
+    "shaka-project-shaka-player": {
+      "title": "Shaka Player",
+      "url": "https://github.com/shaka-project/shaka-player",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "content-creation"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "DASH/HLS player with documented webOS support, DRM and offline: option for media playback in webOS TV apps.",
+      "reviewed": "2026-11-29",
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/shaka-project/shaka-player/blob/main/LICENSE"
+    },
+    "video-dev-hls.js": {
+      "title": "hls.js",
+      "url": "https://github.com/video-dev/hls.js",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "content-creation"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "HLS playback library using MSE; common in webOS web apps where native HLS is limited.",
+      "reviewed": "2026-11-29",
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/video-dev/hls.js/blob/master/LICENSE"
+    },
+    "flexn-io-renative": {
+      "title": "ReNative",
+      "url": "https://github.com/flexn-io/renative",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "mobile-app"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Multi-platform React Native toolkit that targets LG webOS TV among Tizen, Android TV and others: for porting apps.",
+      "reviewed": "2026-11-29",
+      "license": "MIT.",
+      "license_source": "https://github.com/flexn-io/renative/blob/main/LICENSE"
+    },
+    "webos-tools-webos-studio": {
+      "title": "webos-tools/webos-studio",
+      "url": "https://github.com/webos-tools/webos-studio",
+      "category": "desktop-tools",
+      "kind": "tool",
+      "areas": [
+        "frontend",
+        "devops"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "VS Code extension for webOS TV and OSE: project wizard, ares-based package/install/launch/debug, simulator and emulator launchers for web, Enact and JS-service apps.",
+      "reviewed": "2026-11-29",
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/webos-tools/webos-studio/blob/HEAD/LICENSE"
+    },
+    "lightning-js-blits": {
+      "title": "lightning-js/blits",
+      "url": "https://github.com/lightning-js/blits",
+      "category": "desktop-tools",
+      "kind": "tool",
+      "areas": [
+        "frontend"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Blits: TV app framework on the Lightning 3 renderer for high-performance canvas/WebGL TV UIs, targeting webOS, Tizen and other TV browsers.",
+      "reviewed": "2026-11-29",
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/lightning-js/blits/blob/HEAD/LICENSE"
+    },
+    "lightning-js-renderer": {
+      "title": "lightning-js/renderer",
+      "url": "https://github.com/lightning-js/renderer",
+      "category": "desktop-tools",
+      "kind": "tool",
+      "areas": [
+        "frontend"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "Lightning 3 renderer (WebGL, no DOM) from the LightningJS/RDK project, the base for Blits and Solid TV UIs on low-end TV hardware.",
+      "reviewed": "2026-11-29",
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/lightning-js/renderer/blob/HEAD/LICENSE"
+    },
+    "smarttv-dev-smart-tv": {
+      "title": "smarttv-dev/smart-tv",
+      "url": "https://github.com/smarttv-dev/smart-tv",
+      "category": "desktop-tools",
+      "kind": "tool",
+      "areas": [
+        "frontend"
+      ],
+      "risk": [],
+      "group": "webOS TV development",
+      "description": "React components monorepo with create-smart-tv-app scaffolding (Vite) for TV navigation and video, listing LG webOS 4.0+ among targets.",
+      "reviewed": "2026-11-29",
+      "license": "BSD-3-Clause.",
+      "license_source": "https://github.com/smarttv-dev/smart-tv/blob/HEAD/LICENSE"
     }
   }
 }

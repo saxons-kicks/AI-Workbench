@@ -488,6 +488,28 @@ Areas: `desktop`, `mobile-app`
 | Windows/PC: [Magpie](https://github.com/Blinue/Magpie) | repository | desktop, mobile-app | - | 2026-11-29 ([GPL-3.0.](https://github.com/Blinue/Magpie/blob/v0.13.0/LICENSE)) |
 | Windows/PC: [MFG-SUPER-MOTION](https://github.com/NODIX-TECH/MFG-SUPER-MOTION) | repository | desktop, mobile-app | experimental | - |
 | Windows/PC: [photocraft](https://github.com/storytold/photocraft) | repository | desktop, mobile-app | - | 2026-11-29 ([MIT OR Apache-2.0 for project code and original assets, with separate terms for third-party assets.](https://github.com/storytold/photocraft/blob/v0.23.1/ATTRIBUTION.md)) |
+| webOS TV development: [awesome-webos](https://github.com/tolgakurtuluss/awesome-webos) | list | frontend, devops | - | 2026-11-29 |
+| webOS TV development: [Enact](https://github.com/enactjs/enact) | repository | frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/enactjs/enact/blob/master/LICENSE)) |
+| webOS TV development: [hls.js](https://github.com/video-dev/hls.js) | repository | frontend, content-creation | - | 2026-11-29 ([Apache-2.0.](https://github.com/video-dev/hls.js/blob/master/LICENSE)) |
+| webOS TV development: [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) | repository | devops, security | authorized-only, experimental | 2026-11-29 ([MIT.](https://github.com/webosbrew/webos-homebrew-channel/blob/main/LICENSE)) |
+| webOS TV development: [jellyfin-webos](https://github.com/jellyfin/jellyfin-webos) | repository | frontend, mobile-app | - | 2026-11-29 ([MPL-2.0.](https://github.com/jellyfin/jellyfin-webos/blob/master/LICENSE)) |
+| webOS TV development: [js-spatial-navigation](https://github.com/luke-chang/js-spatial-navigation) | repository | frontend, ux-design | - | 2026-11-29 ([MPL-2.0.](https://github.com/luke-chang/js-spatial-navigation/blob/master/LICENSE)) |
+| webOS TV development: [LG webOS TV Developer site](https://webostv.developer.lge.com/) | site | frontend, mobile-app | - | 2026-11-29 |
+| webOS TV development: [lg-devmode-forever](https://github.com/lennylxx/lg-devmode-forever) | tool | devops | - | 2026-11-29 ([Apache-2.0.](https://github.com/lennylxx/lg-devmode-forever/blob/main/LICENSE)) |
+| webOS TV development: [lightning-js/blits](https://github.com/lightning-js/blits) | tool | frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/lightning-js/blits/blob/HEAD/LICENSE)) |
+| webOS TV development: [lightning-js/renderer](https://github.com/lightning-js/renderer) | tool | frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/lightning-js/renderer/blob/HEAD/LICENSE)) |
+| webOS TV development: [Moonfin Smart-TV](https://github.com/Moonfin-Client/Smart-TV) | repository | frontend | - | 2026-11-29 ([MPL-2.0.](https://github.com/Moonfin-Client/Smart-TV/blob/main/LICENSE)) |
+| webOS TV development: [moonlight-tv](https://github.com/mariotaku/moonlight-tv) | repository | desktop, game-port | - | 2026-11-29 ([GPL-3.0.](https://github.com/mariotaku/moonlight-tv/blob/main/LICENSE.txt)) |
+| webOS TV development: [Norigin Spatial Navigation](https://github.com/NoriginMedia/Norigin-Spatial-Navigation) | repository | frontend, ux-design | - | 2026-11-29 ([MIT.](https://github.com/NoriginMedia/Norigin-Spatial-Navigation/blob/main/LICENSE)) |
+| webOS TV development: [ReNative](https://github.com/flexn-io/renative) | repository | frontend, mobile-app | - | 2026-11-29 ([MIT.](https://github.com/flexn-io/renative/blob/main/LICENSE)) |
+| webOS TV development: [Sandstone](https://github.com/enactjs/sandstone) | repository | frontend, ux-design | - | 2026-11-29 ([Apache-2.0.](https://github.com/enactjs/sandstone/blob/master/LICENSE)) |
+| webOS TV development: [Shaka Player](https://github.com/shaka-project/shaka-player) | repository | frontend, content-creation | - | 2026-11-29 ([Apache-2.0.](https://github.com/shaka-project/shaka-player/blob/main/LICENSE)) |
+| webOS TV development: [smarttv-dev/smart-tv](https://github.com/smarttv-dev/smart-tv) | tool | frontend | - | 2026-11-29 ([BSD-3-Clause.](https://github.com/smarttv-dev/smart-tv/blob/HEAD/LICENSE)) |
+| webOS TV development: [webos-tools/cli (ares-* CLI)](https://github.com/webos-tools/cli) | tool | frontend, devops | - | 2026-11-29 ([Apache-2.0.](https://github.com/webos-tools/cli/blob/main/LICENSE)) |
+| webOS TV development: [webos-tools/webos-studio](https://github.com/webos-tools/webos-studio) | tool | frontend, devops | - | 2026-11-29 ([Apache-2.0.](https://github.com/webos-tools/webos-studio/blob/HEAD/LICENSE)) |
+| webOS TV development: [webosbrew/apps-repo](https://github.com/webosbrew/apps-repo) | repository | devops | - | 2026-11-29 ([Apache-2.0.](https://github.com/webosbrew/apps-repo/blob/main/LICENSE)) |
+| webOS TV development: [webosbrew/dev-manager-desktop](https://github.com/webosbrew/dev-manager-desktop) | tool | frontend, desktop, qa-testing | - | 2026-11-29 ([Apache-2.0.](https://github.com/webosbrew/dev-manager-desktop/blob/main/LICENSE)) |
+| webOS TV development: [youtube-webos](https://github.com/webosbrew/youtube-webos) | repository | frontend, browser-extension | tos-check | 2026-11-29 ([GPL-3.0.](https://github.com/webosbrew/youtube-webos/blob/main/LICENSE)) |
 
 ## Gaming
 
