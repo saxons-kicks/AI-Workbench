@@ -350,7 +350,7 @@ Areas: `qa-testing`
 | [mobile-next/mobile-mcp](https://github.com/mobile-next/mobile-mcp) | repository | qa-testing, mobile-app | - | 2026-11-29 ([Apache-2.0 \(Mobile MCP 1.0.20 repository code\)](https://github.com/mobile-next/mobile-mcp/blob/1.0.20/LICENSE)) |
 | [QAInsights/k6-mcp-server](https://github.com/QAInsights/k6-mcp-server) | repository | qa-testing | - | 2026-11-29 ([MIT \(QAInsights MCP server code\)](https://github.com/QAInsights/k6-mcp-server/blob/883c1157ed7318afe5702546bf12b5688ab83d18/LICENSE)) |
 | QA tools: [4Devs test data](https://www.4devs.com.br/) | site | qa-testing | - | - |
-| QA tools: [AChecker](https://achecker.achecks.ca/checker/index.php) | site | qa-testing | - | - |
+| QA tools: [AChecker](https://achecker.achecks.ca/checker/index.php) | site | qa-testing | - | 2026-11-29 ([GNU GPL version 2 for the original AChecker source.](https://github.com/inclusive-design/AChecker/blob/main/LICENSE)) |
 | QA tools: [Android core app quality](https://developer.android.com/docs/quality-guidelines/core-app-quality) | site | qa-testing | - | 2026-11-29 ([The Android Developers site licenses documentation under Apache-2.0 unless otherwise noted, with documented exceptions for designated content.](https://developer.android.com/license)) |
 | QA tools: [Apache JMeter](https://jmeter.apache.org/) | site | qa-testing | - | 2026-11-29 ([Apache-2.0.](https://github.com/apache/jmeter/blob/rel/v5.6.3/LICENSE)) |
 | QA tools: [Appium Inspector](https://github.com/appium/appium-inspector) | repository | qa-testing | - | 2026-11-29 ([Apache-2.0 \(official Appium Inspector 2026.11.6 repository code\)](https://github.com/appium/appium-inspector/blob/v2026.11.6/LICENSE)) |
@@ -800,6 +800,7 @@ These requirements come from upstream documentation. Local runtime verification 
 
 - 0xCodez/DuoDesk — Upstream documentation checked 2026-11-29 — DuoDesk documents desktop support on macOS, Windows and Linux and an Android app. ([source](https://github.com/0xCodez/DuoDesk/blob/main/README.md))
 - ace-step/ACE-Step-1.5 — Upstream documentation checked 2026-11-29 — The ACE-Step 1.5 package declares Python 3.11 or 3.12. ([source](https://github.com/ace-step/ACE-Step-1.5/blob/main/pyproject.toml))
+- AChecker — Upstream documentation checked 2026-11-29 — The original AChecker evaluates HTML against accessibility guidelines, including WCAG 2.0. ([source](https://github.com/inclusive-design/AChecker#achecker))
 - agent-desktop — Upstream documentation checked 2026-11-29 — The Agent Desktop package includes native x64 and ARM64 helpers and documents macOS, Windows and Linux support. ([source](https://github.com/vercel-labs/agent-desktop/blob/e3d65c25fd9a5271b6cbc0c98b7761a4815377c0/README.md))
 - agents-towards-production — Upstream documentation checked 2026-11-29 — The tutorials can be browsed on GitHub. The README documents running interactive examples with Jupyter and example-specific dependencies. ([source](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/README.md))
 - AgentsORG/design-engineering — Upstream documentation checked 2026-11-29 — The Design Engineering plugin requires Claude Code 2.1.275 or newer. The README also documents other skill hosts. ([source](https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/README.md))

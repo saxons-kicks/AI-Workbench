@@ -3648,7 +3648,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "group": "QA tools"
+      "group": "QA tools",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The original AChecker evaluates HTML against accessibility guidelines, including WCAG 2.0.",
+        "source": "https://github.com/inclusive-design/AChecker#achecker",
+        "checked": "2026-11-29"
+      },
+      "license": "GNU GPL version 2 for the original AChecker source.",
+      "license_source": "https://github.com/inclusive-design/AChecker/blob/main/LICENSE"
     },
     "android-core-app-quality": {
       "title": "Android core app quality",
