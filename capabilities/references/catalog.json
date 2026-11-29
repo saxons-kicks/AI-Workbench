@@ -780,7 +780,15 @@
       ],
       "risk": [],
       "group": "Local inference",
-      "description": "https://hf.co/hexgrad/Kokoro-82M"
+      "description": "https://hf.co/hexgrad/Kokoro-82M",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The published kokoro 0.9.4 package declares Python 3.10 through 3.12.",
+        "source": "https://pypi.org/project/kokoro/0.9.4/",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 (code and Kokoro-82M weights)",
+      "license_source": "https://huggingface.co/hexgrad/Kokoro-82M"
     },
     "debpalash-voicestudio": {
       "title": "VoiceStudio",
@@ -5436,7 +5444,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "Audiocraft is a library for audio processing and generation with deep learning. It features the state-of-the-art EnCodec audio compressor / tokenizer, along with MusicGen, a simple and controllable music generation LM with textual and melodic conditioning."
+      "description": "Audiocraft is a library for audio processing and generation with deep learning. It features the state-of-the-art EnCodec audio compressor / tokenizer, along with MusicGen, a simple and controllable music generation LM with textual and melodic conditioning.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The AudioCraft 1.3.0 installation guide specifies Python 3.9 and PyTorch 2.1.0.",
+        "source": "https://pypi.org/project/audiocraft/1.3.0/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (repository code). CC-BY-NC-4.0 (released model weights).",
+      "license_source": "https://github.com/facebookresearch/audiocraft#license"
     },
     "facebookresearch-demucs": {
       "title": "facebookresearch/demucs",
@@ -5584,7 +5600,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "🔊 Text-Prompted Generative Audio Model"
+      "description": "🔊 Text-Prompted Generative Audio Model",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Upstream reports testing Bark on CPU and GPU with PyTorch 2.0 or newer. Its GPU tests used CUDA 11.7 and 12.0.",
+        "source": "https://github.com/suno-ai/bark/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (code and released Bark model weights)",
+      "license_source": "https://huggingface.co/suno/bark"
     },
     "tonejs-tone-js": {
       "title": "Tonejs/Tone.js",
@@ -6722,8 +6746,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-17",
-      "description": "A TTS that fits in your CPU (and pocket)"
+      "reviewed": "2026-11-29",
+      "description": "A TTS that fits in your CPU (and pocket)",
+      "compatibility": {
+        "claim": "The Pocket TTS 4.0.1 Python package supports Python 3.10 through 3.14 and requires PyTorch 2.5 or newer. CPU inference is supported.",
+        "source": "https://pypi.org/project/pocket-tts/4.0.1/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (code). CC-BY-4.0 (official model weights listed in the linked model card).",
+      "license_source": "https://huggingface.co/kyutai/pocket-tts"
     },
     "zyphra-zonos3-mini": {
       "title": "Zyphra/ZONOS3-Mini",

@@ -166,7 +166,7 @@ Areas: `ai-automation`
 | Courses: [llm-course](https://github.com/mlabonne/llm-course) | list | ai-automation | - | - |
 | Courses: [RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) | list | ai-automation | - | - |
 | Local inference: [kimi-k3-in-c](https://github.com/FareedKhan-dev/kimi-k3-in-c) | repository | ai-automation | experimental | - |
-| Local inference: [kokoro](https://github.com/hexgrad/kokoro) | repository | ai-automation | - | - |
+| Local inference: [kokoro](https://github.com/hexgrad/kokoro) | repository | ai-automation | - | 2026-11-29 ([Apache-2.0 \(code and Kokoro-82M weights\)](https://huggingface.co/hexgrad/Kokoro-82M)) |
 | Local inference: [pocketpal-ai](https://github.com/a-ghorbani/pocketpal-ai) | repository | ai-automation | - | - |
 | Local inference: [VoiceStudio](https://github.com/debpalash/VoiceStudio) | repository | ai-automation | - | - |
 
@@ -189,7 +189,7 @@ Areas: `content-creation`, `marketing`
 | [gradium-ai/xn-ptts](https://github.com/gradium-ai/xn-ptts) | repository | content-creation, ai-automation | experimental | 2026-11-17 |
 | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) | repository | content-creation, operations | - | 2026-11-17 |
 | [kiselas/every-frame-is-code](https://github.com/kiselas/every-frame-is-code) | repository | content-creation, frontend, ai-automation | experimental | 2026-11-28 |
-| [kyutai-labs/pocket-tts](https://github.com/kyutai-labs/pocket-tts) | repository | content-creation, ai-automation | - | 2026-11-17 |
+| [kyutai-labs/pocket-tts](https://github.com/kyutai-labs/pocket-tts) | repository | content-creation, ai-automation | - | 2026-11-29 ([MIT \(code\). CC-BY-4.0 \(official model weights listed in the linked model card\).](https://huggingface.co/kyutai/pocket-tts)) |
 | [Leonxlnx/escapement](https://github.com/Leonxlnx/escapement) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
 | [lllyasviel/Fooocus](https://github.com/lllyasviel/Fooocus) | repository | content-creation | licensing-check | 2026-11-23 |
 | [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | repository | content-creation, data-analytics | - | 2026-11-28 |
@@ -213,7 +213,7 @@ Areas: `content-creation`, `marketing`
 | Audio and speech: [ace-step/ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5) | repository | content-creation | licensing-check | - |
 | Audio and speech: [audacity/audacity](https://github.com/audacity/audacity) | repository | content-creation | - | - |
 | Audio and speech: [csteinmetz1/pyloudnorm](https://github.com/csteinmetz1/pyloudnorm) | repository | content-creation | - | - |
-| Audio and speech: [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft) | repository | content-creation | - | - |
+| Audio and speech: [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft) | repository | content-creation | - | 2026-11-29 ([MIT \(repository code\). CC-BY-NC-4.0 \(released model weights\).](https://github.com/facebookresearch/audiocraft#license)) |
 | Audio and speech: [facebookresearch/demucs](https://github.com/facebookresearch/demucs) | repository | content-creation | - | - |
 | Audio and speech: [fishaudio/fish-speech](https://github.com/fishaudio/fish-speech) | repository | content-creation | - | - |
 | Audio and speech: [jamiepine/voicebox](https://github.com/jamiepine/voicebox) | repository | content-creation | - | - |
@@ -227,7 +227,7 @@ Areas: `content-creation`, `marketing`
 | Audio and speech: [souzatharsis/podcastfy](https://github.com/souzatharsis/podcastfy) | repository | content-creation, ai-automation | - | - |
 | Audio and speech: [spotify/basic-pitch](https://github.com/spotify/basic-pitch) | repository | content-creation | - | - |
 | Audio and speech: [spotify/pedalboard](https://github.com/spotify/pedalboard) | repository | content-creation | - | - |
-| Audio and speech: [suno-ai/bark](https://github.com/suno-ai/bark) | repository | content-creation | - | - |
+| Audio and speech: [suno-ai/bark](https://github.com/suno-ai/bark) | repository | content-creation | - | 2026-11-29 ([MIT \(code and released Bark model weights\)](https://huggingface.co/suno/bark)) |
 | Audio and speech: [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | repository | content-creation | - | 2026-11-28 ([MIT \(repository code\)](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/LICENSE)) |
 | Audio and speech: [Tonejs/Tone.js](https://github.com/Tonejs/Tone.js) | repository | content-creation | - | - |
 | Downloads/media: [OpenSelena/libreget](https://github.com/OpenSelena/libreget) | repository | content-creation | tos-check, licensing-check | - |
@@ -805,11 +805,14 @@ These requirements come from upstream documentation. Local runtime verification 
 - docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
 - exa-labs/exa-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 20 or newer. ([source](https://github.com/exa-labs/exa-mcp-server/blob/main/package.json))
 - executeautomation/mcp-playwright — Upstream documentation checked 2026-11-28 — The upstream stdio setup uses npx with an MCP client. Missing Chromium, Firefox, or WebKit binaries are installed on first use. ([source](https://github.com/executeautomation/mcp-playwright#browser-installation))
+- facebookresearch/audiocraft — Upstream documentation checked 2026-11-29 — The AudioCraft 1.3.0 installation guide specifies Python 3.9 and PyTorch 2.1.0. ([source](https://pypi.org/project/audiocraft/1.3.0/))
 - FFmpeg/FFmpeg — Upstream documentation checked 2026-11-28 — Upstream documents native Windows builds with MinGW-w64 or MSVC 2019 \(16.8\) and later. The MSVC build uses MSYS2 and NASM. ([source](https://ffmpeg.org/platform.html#Windows))
 - firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
 - github/github-mcp-server — Upstream documentation checked 2026-11-28 — The documented local setup uses a running Docker engine and GitHub authentication. ([source](https://github.com/github/github-mcp-server#local-github-mcp-server))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
+- kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))
+- kyutai-labs/pocket-tts — Upstream documentation checked 2026-11-29 — The Pocket TTS 4.0.1 Python package supports Python 3.10 through 3.14 and requires PyTorch 2.5 or newer. CPU inference is supported. ([source](https://pypi.org/project/pocket-tts/4.0.1/))
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
 - microsoft/playwright-mcp — Upstream documentation checked 2026-11-28 — Requires Node.js 20 or newer and an MCP client. ([source](https://github.com/microsoft/playwright-mcp#requirements))
@@ -821,6 +824,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
 - promptfoo/promptfoo — Upstream documentation checked 2026-11-28 — The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS. ([source](https://www.promptfoo.dev/docs/installation/))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
+- suno-ai/bark — Upstream documentation checked 2026-11-29 — Upstream reports testing Bark on CPU and GPU with PyTorch 2.0 or newer. Its GPU tests used CUDA 11.7 and 12.0. ([source](https://github.com/suno-ai/bark/blob/main/README.md))
 - SYSTRAN/faster-whisper — Upstream documentation checked 2026-11-28 — Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12. ([source](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
 - Unstructured-IO/unstructured — Upstream documentation checked 2026-11-28 — For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility. ([source](https://docs.unstructured.io/open-source/installation/full-installation))
