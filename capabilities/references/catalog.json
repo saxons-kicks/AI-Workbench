@@ -6012,7 +6012,15 @@
       ],
       "risk": [],
       "group": "Motion and video generation",
-      "description": "244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own."
+      "description": "244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "PixelFX declares Node.js 18 or newer for its package tooling.",
+        "source": "https://github.com/patch-gg/pixelfx/blob/main/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/patch-gg/pixelfx/blob/main/LICENSE"
     },
     "divyaprakash0426-autoshorts": {
       "title": "divyaprakash0426/autoshorts",
