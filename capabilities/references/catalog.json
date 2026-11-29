@@ -7750,8 +7750,15 @@
       ],
       "risk": [],
       "group": "Skill collections",
-      "reviewed": "2026-11-17",
-      "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop."
+      "reviewed": "2026-11-29",
+      "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "compatibility": {
+        "claim": "Diagram Design supports Agent Skills hosts, including Cursor, Claude Code, Codex and Gemini CLI.",
+        "source": "https://github.com/cathrynlavery/diagram-design/blob/795eec47fd376e5dda0b9e056a49520060cd2f13/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/cathrynlavery/diagram-design/blob/795eec47fd376e5dda0b9e056a49520060cd2f13/LICENSE"
     },
     "senlindesign-taste-skill": {
       "title": "senlindesign/taste-skill",
