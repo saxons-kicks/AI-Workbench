@@ -1167,7 +1167,15 @@
       "risk": [
         "financial-risk"
       ],
-      "description": "Free, open source crypto trading bot"
+      "description": "Free, open source crypto trading bot",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Freqtrade 2026.10 declares Python 3.12 or newer.",
+        "source": "https://pypi.org/project/freqtrade/2026.10/",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-3.0.",
+      "license_source": "https://github.com/freqtrade/freqtrade/blob/develop/LICENSE"
     },
     "tauricresearch-tradingagents": {
       "title": "TradingAgents",

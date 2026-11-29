@@ -329,7 +329,7 @@ Areas: `quant-finance`
 | [awesome-quant](https://github.com/wilsonfreitas/awesome-quant) | list | quant-finance | financial-risk | - |
 | [daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | repository | quant-finance | financial-risk | - |
 | [day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) | repository | quant-finance | financial-risk | - |
-| [freqtrade](https://github.com/freqtrade/freqtrade) | repository | quant-finance | financial-risk | - |
+| [freqtrade](https://github.com/freqtrade/freqtrade) | repository | quant-finance | financial-risk | 2026-11-29 ([GPL-3.0.](https://github.com/freqtrade/freqtrade/blob/develop/LICENSE)) |
 | [Kronos](https://github.com/shiyu-coder/Kronos) | repository | quant-finance | financial-risk | - |
 | [OpenBB](https://github.com/openbq-org/OpenBB) | repository | quant-finance | financial-risk | - |
 | [tick-stock-panel](https://github.com/shy3130/tick-stock-panel) | repository | quant-finance | financial-risk | - |
@@ -867,6 +867,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - fknt-dev/zimatise_docs — Upstream documentation checked 2026-11-29 — The Zimatise guide documents 64-bit Windows 10 and 11 and Linux, with Python and FFmpeg among its prerequisites. ([source](https://github.com/fknt-dev/zimatise_docs/blob/main/README.md))
 - FlashML-org/FreeVideo — Upstream documentation checked 2026-11-29 — The FreeVideo engine declares Python 3.12. ([source](https://github.com/FlashML-org/FreeVideo/blob/main/pyproject.toml))
 - flawless-ui-ux — Upstream documentation checked 2026-11-29 — Flawless UI/UX 3.0.0 declares Node.js 22.12.0 or newer for its CLI. ([source](https://github.com/smokeeaasd/flawless-ui-ux/blob/51306a66a8e7419e9eab2cd2b42fef097b632b07/package.json))
+- freqtrade — Upstream documentation checked 2026-11-29 — Freqtrade 2026.10 declares Python 3.12 or newer. ([source](https://pypi.org/project/freqtrade/2026.10/))
 - g-helper — Upstream documentation checked 2026-11-29 — G-Helper documents the .NET 10 Desktop Runtime and ASUS System Control Interface as required. ([source](https://github.com/seerge/g-helper/wiki/Requirements#requirements-mandatory))
 - gabrielbuzziv/emissor-nfse-nacional — Upstream documentation checked 2026-11-29 — Emissor NFS-e Nacional 1.0.0 requires Node.js 22.12.0 or newer according to its package manifest. ([source](https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/c3f54e87ba9f52e4b28e62a8955149ecb63ee851/package.json))
 - gbrain — Upstream documentation checked 2026-11-29 — GBrain 0.60.785.0 declares Bun 1.4.4 or newer in the package manifest. ([source](https://github.com/garrytan/gbrain/blob/aac04a4f9ecec0f54d14e77da35005c0ee4572f8/package.json))
