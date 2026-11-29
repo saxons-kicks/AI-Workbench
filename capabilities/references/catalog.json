@@ -558,9 +558,15 @@
       ],
       "risk": [],
       "group": "Skill collections",
-      "reviewed": "2026-11-10",
-      "license": "MIT",
-      "description": "Use your most capable model to audit your codebase and write plans for cheaper models to execute."
+      "reviewed": "2026-11-29",
+      "license": "MIT.",
+      "description": "Use your most capable model to audit your codebase and write plans for cheaper models to execute.",
+      "compatibility": {
+        "claim": "The design feedback skill supports hosts that read the Agent Skills format and writes portable Markdown plans.",
+        "source": "https://github.com/shadcn/improve/blob/cac56e1ebd3c279aa9153616cfeac7b174ab90f9/README.md",
+        "checked": "2026-11-29"
+      },
+      "license_source": "https://github.com/shadcn/improve/blob/cac56e1ebd3c279aa9153616cfeac7b174ab90f9/LICENSE.md"
     },
     "egonex-ai-understand-anything": {
       "title": "Understand-Anything",
