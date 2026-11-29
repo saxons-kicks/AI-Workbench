@@ -6147,7 +6147,15 @@
       ],
       "risk": [],
       "group": "Web 3D and graphics libraries",
-      "description": "Procedural Noise Shader Routines compatible with WebGL"
+      "description": "Procedural Noise Shader Routines compatible with WebGL",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The WebGL and OpenGL ES shader functions require highp floating-point precision.",
+        "source": "https://github.com/stegu/webgl-noise/blob/master/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/ashima/webgl-noise/blob/6abed1e77ed1e18b181627c35f688eb30c9fe75e/LICENSE"
     },
     "elalish-manifold": {
       "title": "elalish/manifold",
@@ -6181,7 +6189,15 @@
       ],
       "risk": [],
       "group": "Web 3D and graphics libraries",
-      "description": "Direct port of the Bullet physics engine to JavaScript using Emscripten"
+      "description": "Direct port of the Bullet physics engine to JavaScript using Emscripten",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Building ammo.js from source requires CMake and Emscripten.",
+        "source": "https://github.com/kripken/ammo.js/blob/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Zlib.",
+      "license_source": "https://github.com/kripken/ammo.js/blob/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/LICENSE"
     },
     "metafizzy-zdog": {
       "title": "metafizzy/zdog",
