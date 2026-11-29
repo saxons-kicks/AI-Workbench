@@ -9561,8 +9561,15 @@
       "risk": [
         "tos-check"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Node.js and TypeScript web scraping and browser automation library for reliable crawlers and AI data extraction."
+      "reviewed": "2026-11-29",
+      "description": "Node.js and TypeScript web scraping and browser automation library for reliable crawlers and AI data extraction.",
+      "compatibility": {
+        "claim": "The published Crawlee 3.18.2 npm package declares Node.js 16 or newer.",
+        "source": "https://registry.npmjs.org/crawlee/3.18.2",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/apify/crawlee/blob/master/LICENSE.md"
     },
     "browser-use-browser-use": {
       "title": "browser-use/browser-use",

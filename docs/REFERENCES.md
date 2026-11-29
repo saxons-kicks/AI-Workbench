@@ -611,7 +611,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
 | [alirezamika/autoscraper](https://github.com/alirezamika/autoscraper) | repository | data-engineering | tos-check | 2026-11-28 |
-| [apify/crawlee](https://github.com/apify/crawlee) | repository | data-engineering, qa-testing, ai-automation | tos-check | 2026-11-28 |
+| [apify/crawlee](https://github.com/apify/crawlee) | repository | data-engineering, qa-testing, ai-automation | tos-check | 2026-11-29 ([Apache-2.0.](https://github.com/apify/crawlee/blob/master/LICENSE.md)) |
 | [asar](https://github.com/electron/asar) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([MIT.](https://github.com/electron/asar/blob/v4.2.1/LICENSE.md)) |
 | [calcom/cal.diy](https://github.com/calcom/cal.diy) | repository | backend, api-integration | - | 2026-11-29 ([MIT.](https://github.com/calcom/cal.diy/blob/main/LICENSE)) |
 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | repository | ai-automation, data-engineering, api-integration | tos-check | 2026-11-28 |
@@ -810,6 +810,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Android core app quality — Upstream documentation checked 2026-11-29 — The Android Core App Quality checklist covers the current public Android platform and separates platform compatibility from app performance and stability criteria. ([source](https://developer.android.com/docs/quality-guidelines/core-app-quality))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
 - Apache JMeter — Upstream documentation checked 2026-11-29 — Apache JMeter 5.6.3 requires Java 8 or later to run. ([source](https://jmeter.apache.org/download_jmeter.cgi))
+- apify/crawlee — Upstream documentation checked 2026-11-29 — The published Crawlee 3.18.2 npm package declares Node.js 16 or newer. ([source](https://registry.npmjs.org/crawlee/3.18.2))
 - APKEditor — Upstream documentation checked 2026-11-29 — APKEditor 1.4.9 ships as a Java JAR. ([source](https://github.com/REAndroid/APKEditor/releases/tag/V1.4.9))
 - Apktool — Upstream documentation checked 2026-11-29 — Apktool 3.x documents Java 8 or later. ([source](https://apktool.org/docs/install/))
 - AppFlowy-IO/AppFlowy — Upstream documentation checked 2026-11-29 — AppFlowy 0.15.1 publishes x86-64 builds for Windows and Linux and Intel and Apple Silicon builds for macOS. ([source](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.1))
