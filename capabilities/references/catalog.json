@@ -9678,8 +9678,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Reusable motion-graphics component library for HyperFrames video projects."
+      "reviewed": "2026-11-29",
+      "description": "Reusable motion-graphics component library for HyperFrames video projects.",
+      "compatibility": {
+        "claim": "The local motion template library uses HyperFrames, Chrome and FFmpeg for rendering.",
+        "source": "https://github.com/nutllwhy/hyperframes-motion-library/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the project source.",
+      "license_source": "https://github.com/nutllwhy/hyperframes-motion-library/blob/main/LICENSE"
     },
     "obra-superpowers": {
       "title": "obra/superpowers",
