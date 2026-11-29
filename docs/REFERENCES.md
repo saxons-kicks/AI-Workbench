@@ -623,7 +623,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | [Scrapling](https://github.com/D4Vinci/Scrapling) | tool | reverse-engineering, api-integration, security | - | - |
 | [scrapy/scrapy](https://github.com/scrapy/scrapy) | repository | data-engineering, backend | tos-check | 2026-11-28 |
 | [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) | repository | ai-automation, data-engineering | tos-check | 2026-11-28 |
-| [webcrack](https://github.com/j4k0xb/webcrack) | tool | reverse-engineering, api-integration, security | - | - |
+| [webcrack](https://github.com/j4k0xb/webcrack) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([MIT.](https://github.com/j4k0xb/webcrack/blob/master/LICENSE)) |
 | Dev utilities: [ARM converter](https://armconverter.com/) | site | reverse-engineering | - | - |
 | Dev utilities: [Base64 decode](https://www.base64decode.org/) | site | api-integration, frontend | - | - |
 | Dev utilities: [CodeSandbox](https://codesandbox.io/) | site | api-integration, frontend | - | - |
@@ -932,6 +932,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - veltman/flubber — Upstream documentation checked 2026-11-29 — Flubber 0.4.2 exposes a browser global and documents npm usage with require or ES module imports. Its interpolator accepts rings or SVG path strings. ([source](https://www.npmjs.com/package/flubber/v/0.4.2))
 - vivekVells/mcp-pandoc — Upstream documentation checked 2026-11-29 — The published mcp-pandoc 0.11.1 package declares Python 3.11 or newer. Its setup guide lists a separate Pandoc installation. ([source](https://pypi.org/project/mcp-pandoc/0.11.1/))
 - web-infra-dev/midscene — Upstream documentation checked 2026-11-29 — The published @midscene/web 1.18.3 package declares Node.js 20.19 or later within 20.x, 22.12 or later within 22.x, or 24.0.0 or newer. ([source](https://registry.npmjs.org/@midscene%2Fweb/1.18.3))
+- webcrack — Upstream documentation checked 2026-11-29 — The Webcrack guide lists Node.js 22 or 24. ([source](https://webcrack.netlify.app/docs/guide/introduction.html))
 - whisper.cpp — Upstream documentation checked 2026-11-28 — whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional. ([source](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md))
 - zarazhangrui/frontend-slides — Upstream documentation checked 2026-11-29 — Frontend Slides 2.1.0 generates standalone HTML. PowerPoint conversion uses Python with python-pptx, and PDF export uses Node.js and Playwright. ([source](https://github.com/zarazhangrui/frontend-slides/blob/v2.1.0/README.md#requirements))
 - zeux/meshoptimizer — Upstream documentation checked 2026-11-29 — The meshoptimizer 1.3 build declares CMake 3.5 as its minimum version. ([source](https://github.com/zeux/meshoptimizer/blob/v1.3/CMakeLists.txt))

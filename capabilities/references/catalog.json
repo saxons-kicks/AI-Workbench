@@ -1874,7 +1874,15 @@
         "security"
       ],
       "risk": [],
-      "description": "Deobfuscate obfuscator.io, unminify and unpack bundled javascript"
+      "description": "Deobfuscate obfuscator.io, unminify and unpack bundled javascript",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Webcrack guide lists Node.js 22 or 24.",
+        "source": "https://webcrack.netlify.app/docs/guide/introduction.html",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/j4k0xb/webcrack/blob/master/LICENSE"
     },
     "electron-asar": {
       "title": "asar",
