@@ -334,7 +334,7 @@ Areas: `quant-finance`
 | [OpenBB](https://github.com/openbq-org/OpenBB) | repository | quant-finance | financial-risk | 2026-11-29 ([Apache-2.0 for repository files.](https://github.com/openbq-org/OpenBB/blob/develop/LICENSE)) |
 | [tick-stock-panel](https://github.com/shy3130/tick-stock-panel) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT for the TSP Workbench. Separately licensed Tivelo artifacts have their own terms.](https://github.com/shy3130/tick-stock-panel/blob/main/README.md)) |
 | [trader-skill](https://github.com/Jakeschincariol/trader-skill) | repository | quant-finance | financial-risk | - |
-| [TradingAgents](https://github.com/TauricResearch/TradingAgents) | repository | quant-finance | financial-risk | - |
+| [TradingAgents](https://github.com/TauricResearch/TradingAgents) | repository | quant-finance | financial-risk | 2026-11-29 ([Apache-2.0.](https://github.com/TauricResearch/TradingAgents/blob/v0.7.0/LICENSE)) |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT.](https://github.com/HKUDS/Vibe-Trading/blob/main/LICENSE)) |
 
 ## QA (Portuguese-language)
@@ -1035,6 +1035,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - TokenEconomizer — Upstream documentation checked 2026-11-29 — TokenEconomizer documents Python 3.10 or newer and supports Claude Code, Codex, GitHub Copilot CLI and Pi. ([source](https://github.com/microsoft/TokenEconomizer/blob/747b8016538c13da7ba9d455b89e5e6595bf5294/README.md))
 - Tonejs/Tone.js — Upstream documentation checked 2026-11-29 — Tone.js 15.1.22 uses the Web Audio API. Its browser setup starts audio after a user gesture. ([source](https://github.com/Tonejs/Tone.js/blob/15.1.22/README.md#starting-audio))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
+- TradingAgents — Upstream documentation checked 2026-11-29 — The TradingAgents 0.7.0 Python package requires Python 3.11 or newer. ([source](https://github.com/TauricResearch/TradingAgents/blob/v0.7.0/pyproject.toml))
 - transformers.js — Upstream documentation checked 2026-11-29 — Transformers.js 4.3.2 uses ONNX Runtime to run models in the browser. ([source](https://github.com/huggingface/transformers.js/blob/4.3.2/README.md))
 - unclecode/crawl4ai — Upstream documentation checked 2026-11-29 — Crawl4AI 0.9.6 declares Python 3.10 or newer. ([source](https://pypi.org/project/Crawl4AI/0.9.6/))
 - Understand-Anything — Upstream documentation checked 2026-11-29 — Understand Anything offers a native Claude Code plugin and documents integration with Codex, Cursor and Gemini CLI. ([source](https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/README.md))

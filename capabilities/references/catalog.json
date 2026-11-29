@@ -1228,7 +1228,15 @@
       "risk": [
         "financial-risk"
       ],
-      "description": "TradingAgents: Multi-Agents LLM Financial Trading Framework"
+      "description": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The TradingAgents 0.7.0 Python package requires Python 3.11 or newer.",
+        "source": "https://github.com/TauricResearch/TradingAgents/blob/v0.7.0/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/TauricResearch/TradingAgents/blob/v0.7.0/LICENSE"
     },
     "hkuds-vibe-trading": {
       "title": "Vibe-Trading",
