@@ -327,7 +327,7 @@ Areas: `quant-finance`
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
 | [awesome-quant](https://github.com/wilsonfreitas/awesome-quant) | list | quant-finance | financial-risk | - |
-| [daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | repository | quant-finance | financial-risk | - |
+| [daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT.](https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/LICENSE)) |
 | [day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) | repository | quant-finance | financial-risk | - |
 | [freqtrade](https://github.com/freqtrade/freqtrade) | repository | quant-finance | financial-risk | 2026-11-29 ([GPL-3.0.](https://github.com/freqtrade/freqtrade/blob/develop/LICENSE)) |
 | [Kronos](https://github.com/shiyu-coder/Kronos) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT for the source repository.](https://github.com/shiyu-coder/Kronos/blob/master/LICENSE)) |
@@ -844,6 +844,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - CreateJS/TweenJS — Upstream documentation checked 2026-11-29 — TweenJS 1.0.0 documents browser JavaScript animation of numeric object properties and CSS styles. ([source](https://createjs.com/docs/tweenjs/modules/TweenJS.html))
 - csteinmetz1/pyloudnorm — Upstream documentation checked 2026-11-29 — The published pyloudnorm 0.2.0 package declares Python 3.9 or newer. ([source](https://pypi.org/project/pyloudnorm/0.2.0/))
 - Cutter — Upstream documentation checked 2026-11-29 — Cutter documents precompiled releases for Windows, macOS and Linux. ([source](https://cutter.re/getting-started/))
+- daily_stock_analysis — Upstream documentation checked 2026-11-29 — Daily Stock Analysis documents Python 3.10 or newer for the project. ([source](https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/README.md))
 - danielgatis/rembg — Upstream documentation checked 2026-11-29 — The rembg 2.0.88 README documents Python 3.11 through 3.13 and backend-specific ONNX Runtime requirements. ([source](https://github.com/danielgatis/rembg/blob/v2.0.88/README.md))
 - datalab-to/surya — Upstream documentation checked 2026-11-29 — The Surya Python package declares Python 3.10 or newer, below 4. ([source](https://github.com/datalab-to/surya/blob/master/pyproject.toml))
 - deepseek-harness — Upstream documentation checked 2026-11-29 — DeepSeek Harness 0.2.3-alpha.3 declares Node.js ^24.22.3 or &gt;=26.13.1 and pins pnpm 11.28.5 for the workspace. ([source](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/package.json))

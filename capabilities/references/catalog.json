@@ -1243,7 +1243,15 @@
       "risk": [
         "financial-risk"
       ],
-      "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs."
+      "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Daily Stock Analysis documents Python 3.10 or newer for the project.",
+        "source": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/LICENSE"
     },
     "shy3130-tick-stock-panel": {
       "title": "tick-stock-panel",
