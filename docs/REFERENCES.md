@@ -478,7 +478,7 @@ Areas: `desktop`, `mobile-app`
 | Windows setup: [Microsoft Activation Scripts](https://github.com/massgravel/microsoft-activation-scripts) | repository | desktop | licensing-check, tos-check | - |
 | Windows setup: [Offline NT Password & Registry Editor](https://pogostick.net/~pnh/ntpasswd/) | site | desktop | authorized-only | - |
 | Windows setup: [Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat) | repository | desktop | experimental | 2026-11-29 ([MIT.](https://github.com/Raphire/Win11Debloat/blob/master/LICENSE)) |
-| Windows setup: [Schneegans unattend generator](https://schneegans.de/windows/unattend-generator/) | site | desktop | - | - |
+| Windows setup: [Schneegans unattend generator](https://schneegans.de/windows/unattend-generator/) | site | desktop | - | 2026-11-29 ([MIT for the upstream answer-file generation library.](https://github.com/cschneegans/unattend-generator/blob/master/LICENSE.txt)) |
 | Windows setup: [winstall](https://winstall.app/) | site | desktop | - | - |
 | Windows/PC: [alztrk/opentaskbar](https://github.com/alztrk/opentaskbar) | repository | desktop | - | 2026-11-29 ([MIT.](https://github.com/alztrk/opentaskbar/blob/master/LICENSE)) |
 | Windows/PC: [DosukaSOL/PushFPS](https://github.com/DosukaSOL/PushFPS) | repository | desktop | - | - |
@@ -1040,6 +1040,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - renanleonel/windows-taskbar-battery — Upstream documentation checked 2026-11-29 — Taskbar Battery targets Windows 11 and ships a standalone executable without a separate Visual C++ runtime dependency. ([source](https://github.com/renanleonel/windows-taskbar-battery/blob/main/README.md))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
 - sarpstar/cinecode — Upstream documentation checked 2026-11-29 — CineCode documents local use with Claude Code and Cursor, with Canvas 2D or Three.js and WebGL for scene rendering. ([source](https://github.com/sarpstar/cinecode/blob/main/README.md))
+- Schneegans unattend generator — Upstream documentation checked 2026-11-29 — The browser generator creates autounattend.xml answer files for clean Windows 10 and Windows 11 installations. ([source](https://schneegans.de/windows/unattend-generator/))
 - scipy/scipy — Upstream documentation checked 2026-11-29 — SciPy 1.18.1 declares Python 3.12 or newer and NumPy 2.0 or newer, below 2.8. ([source](https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml))
 - scrapy/scrapy — Upstream documentation checked 2026-11-29 — Scrapy 2.20.0 declares Python 3.11 or newer. ([source](https://pypi.org/project/Scrapy/2.20.0/))
 - screenshot-to-code — Upstream documentation checked 2026-11-29 — Screenshot to Code documents a React/Vite frontend and a FastAPI backend. Local operation requires a supported provider API key. ([source](https://github.com/abi/screenshot-to-code/blob/f2e5bbdd1dd5d93c259548d9bccf54e2a5f06a30/README.md))

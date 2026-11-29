@@ -4228,7 +4228,15 @@
         "desktop"
       ],
       "risk": [],
-      "group": "Windows setup"
+      "group": "Windows setup",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The browser generator creates autounattend.xml answer files for clean Windows 10 and Windows 11 installations.",
+        "source": "https://schneegans.de/windows/unattend-generator/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the upstream answer-file generation library.",
+      "license_source": "https://github.com/cschneegans/unattend-generator/blob/master/LICENSE.txt"
     },
     "winstall": {
       "title": "winstall",
