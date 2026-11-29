@@ -9631,8 +9631,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-24",
-      "description": "Removes dead code, files and dependencies, keeping each cut only if the project's own tests still pass."
+      "reviewed": "2026-11-29",
+      "description": "Removes dead code, files and dependencies, keeping each cut only if the project's own tests still pass.",
+      "compatibility": {
+        "claim": "The shrink-anything 0.1.1 Cargo manifest declares Rust 1.88 as its minimum compiler version.",
+        "source": "https://github.com/EL4CTEO/shrink-anything/blob/ea0c07e9f33611adaf03a5c47142c31a200d3ac2/Cargo.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/EL4CTEO/shrink-anything/blob/ea0c07e9f33611adaf03a5c47142c31a200d3ac2/LICENSE"
     },
     "storytold-pdfcraft": {
       "title": "storytold/pdfcraft",
