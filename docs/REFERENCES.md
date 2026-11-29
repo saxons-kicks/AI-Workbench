@@ -107,7 +107,7 @@ Areas: `ai-automation`
 | Skill collections: [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | repository | ai-automation, frontend, ux-design | - | 2026-11-17 |
 | Skill collections: [ConardLi/garden-skills](https://github.com/ConardLi/garden-skills) | repository | ai-automation | - | - |
 | Skill collections: [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/LICENSE)) |
-| Skill collections: [flawless-ui-ux](https://github.com/smokeeaasd/flawless-ui-ux) | repository | ux-design, frontend | - | 2026-11-10 (MIT) |
+| Skill collections: [flawless-ui-ux](https://github.com/smokeeaasd/flawless-ui-ux) | repository | ux-design, frontend | - | 2026-11-29 ([MIT.](https://github.com/smokeeaasd/flawless-ui-ux/blob/51306a66a8e7419e9eab2cd2b42fef097b632b07/LICENSE)) |
 | Skill collections: [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | repository | ai-automation | - | - |
 | Skill collections: [improve](https://github.com/shadcn/improve) | repository | ai-automation, qa-testing | - | 2026-11-10 (MIT) |
 | Skill collections: [mattpocock/skills](https://github.com/mattpocock/skills) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE)) |
@@ -850,6 +850,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - FFmpeg/FFmpeg — Upstream documentation checked 2026-11-28 — Upstream documents native Windows builds with MinGW-w64 or MSVC 2019 \(16.8\) and later. The MSVC build uses MSYS2 and NASM. ([source](https://ffmpeg.org/platform.html#Windows))
 - FilmCraft — Upstream documentation checked 2026-11-29 — FilmCraft 0.21.0 publishes Windows MSI and portable ZIP builds for x64 and ARM64. ([source](https://github.com/storytold/filmcraft/releases/tag/v0.21.0))
 - firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
+- flawless-ui-ux — Upstream documentation checked 2026-11-29 — Flawless UI/UX 3.0.0 declares Node.js 22.12.0 or newer for its CLI. ([source](https://github.com/smokeeaasd/flawless-ui-ux/blob/51306a66a8e7419e9eab2cd2b42fef097b632b07/package.json))
 - g-helper — Upstream documentation checked 2026-11-29 — G-Helper documents the .NET 10 Desktop Runtime and ASUS System Control Interface as required. ([source](https://github.com/seerge/g-helper/wiki/Requirements#requirements-mandatory))
 - gbrain — Upstream documentation checked 2026-11-29 — GBrain 0.60.785.0 declares Bun 1.4.4 or newer in the package manifest. ([source](https://github.com/garrytan/gbrain/blob/aac04a4f9ecec0f54d14e77da35005c0ee4572f8/package.json))
 - Genymobile/scrcpy — Upstream documentation checked 2026-11-29 — scrcpy 5.0.1 requires Android 5.0 \(API 21\) or newer for mirroring. Audio forwarding requires Android 11 \(API 30\) or newer. ([source](https://github.com/Genymobile/scrcpy/blob/v5.0.1/README.md#prerequisites))
