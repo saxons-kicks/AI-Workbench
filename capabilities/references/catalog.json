@@ -5839,7 +5839,15 @@
       ],
       "risk": [],
       "group": "Motion and video generation",
-      "description": "Official AI skills for GSAP. These skills teach AI coding agents how to correctly use GSAP (GreenSock Animation Platform), including best practices, common animation patterns, and plugin usage."
+      "description": "Official AI skills for GSAP. These skills teach AI coding agents how to correctly use GSAP (GreenSock Animation Platform), including best practices, common animation patterns, and plugin usage.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The GSAP skill collection documents integrations with Claude Code, Codex, Cursor, Windsurf, Copilot and Antigravity.",
+        "source": "https://github.com/greensock/gsap-skills/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the skills repository. GSAP itself has separate terms.",
+      "license_source": "https://github.com/greensock/gsap-skills/blob/main/LICENSE"
     },
     "oil-oil-oil-motion": {
       "title": "oil-oil/oil-motion",
