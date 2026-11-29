@@ -4670,7 +4670,15 @@
       ],
       "risk": [],
       "group": "Dev utilities",
-      "description": "Emissor de NFS-e direto na API do Sistema Nacional NFS-e, sem custo por nota, rodando na sua conta da Cloudflare."
+      "description": "Emissor de NFS-e direto na API do Sistema Nacional NFS-e, sem custo por nota, rodando na sua conta da Cloudflare.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Emissor NFS-e Nacional 1.0.0 requires Node.js 22.12.0 or newer according to its package manifest.",
+        "source": "https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/c3f54e87ba9f52e4b28e62a8955149ecb63ee851/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/c3f54e87ba9f52e4b28e62a8955149ecb63ee851/LICENSE"
     },
     "fritchii": {
       "title": "Frizti/Fritchii",

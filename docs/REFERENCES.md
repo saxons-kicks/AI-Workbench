@@ -630,7 +630,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | Dev utilities: [ConvertCSV](https://www.convertcsv.com/) | site | api-integration, frontend | - | - |
 | Dev utilities: [CSS Diner](https://flukeout.github.io/) | site | api-integration, frontend | - | - |
 | Dev utilities: [Diffchecker](https://www.diffchecker.com/) | site | api-integration, frontend | - | - |
-| Dev utilities: [gabrielbuzziv/emissor-nfse-nacional](https://github.com/gabrielbuzziv/emissor-nfse-nacional) | repository | api-integration | - | - |
+| Dev utilities: [gabrielbuzziv/emissor-nfse-nacional](https://github.com/gabrielbuzziv/emissor-nfse-nacional) | repository | api-integration | - | 2026-11-29 ([MIT.](https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/c3f54e87ba9f52e4b28e62a8955149ecb63ee851/LICENSE)) |
 | Dev utilities: [JSON Formatter](https://jsonformatter.org/) | site | api-integration, frontend | - | - |
 | Dev utilities: [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web) | site | api-integration, frontend | - | - |
 | Dev utilities: [PrimeNG](https://primeng.org/) | site | api-integration, frontend | - | - |
@@ -853,6 +853,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
 - flawless-ui-ux — Upstream documentation checked 2026-11-29 — Flawless UI/UX 3.0.0 declares Node.js 22.12.0 or newer for its CLI. ([source](https://github.com/smokeeaasd/flawless-ui-ux/blob/51306a66a8e7419e9eab2cd2b42fef097b632b07/package.json))
 - g-helper — Upstream documentation checked 2026-11-29 — G-Helper documents the .NET 10 Desktop Runtime and ASUS System Control Interface as required. ([source](https://github.com/seerge/g-helper/wiki/Requirements#requirements-mandatory))
+- gabrielbuzziv/emissor-nfse-nacional — Upstream documentation checked 2026-11-29 — Emissor NFS-e Nacional 1.0.0 requires Node.js 22.12.0 or newer according to its package manifest. ([source](https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/c3f54e87ba9f52e4b28e62a8955149ecb63ee851/package.json))
 - gbrain — Upstream documentation checked 2026-11-29 — GBrain 0.60.785.0 declares Bun 1.4.4 or newer in the package manifest. ([source](https://github.com/garrytan/gbrain/blob/aac04a4f9ecec0f54d14e77da35005c0ee4572f8/package.json))
 - Genymobile/scrcpy — Upstream documentation checked 2026-11-29 — scrcpy 5.0.1 requires Android 5.0 \(API 21\) or newer for mirroring. Audio forwarding requires Android 11 \(API 30\) or newer. ([source](https://github.com/Genymobile/scrcpy/blob/v5.0.1/README.md#prerequisites))
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
