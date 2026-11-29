@@ -9970,8 +9970,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "HyperFrames promo and motion video kit with tone matrix, variety audit, transition atlas and storyboard themes."
+      "reviewed": "2026-11-29",
+      "description": "HyperFrames promo and motion video kit with tone matrix, variety audit, transition atlas and storyboard themes.",
+      "compatibility": {
+        "claim": "The SaaS Motion Kit documents Claude Code, Node.js 22 or newer, and FFmpeg for its HyperFrames workflow.",
+        "source": "https://github.com/tugrawork-creator/saas-motion-kit/blob/bc7a414d6b66ceb09dfaa511e6237f382571bc84/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for code and documentation. The bundled fonts use OFL-1.1.",
+      "license_source": "https://github.com/tugrawork-creator/saas-motion-kit/blob/bc7a414d6b66ceb09dfaa511e6237f382571bc84/LICENSE"
     },
     "wanghuayu666-web-ai-router": {
       "title": "wanghuayu666/Web-AI-Router",
