@@ -6035,7 +6035,15 @@
         "tos-check"
       ],
       "group": "Short-form clipping",
-      "description": "Automatically generate viral-ready vertical short clips from long-form gameplay footage using AI-powered scene analysis, GPU-accelerated rendering, and optional AI voiceovers."
+      "description": "Automatically generate viral-ready vertical short clips from long-form gameplay footage using AI-powered scene analysis, GPU-accelerated rendering, and optional AI voiceovers.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The AutoShorts setup documents Python 3.10 or newer, an NVIDIA GPU and CUDA toolkit, and FFmpeg with NVENC support.",
+        "source": "https://github.com/divyaprakash0426/autoshorts/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/divyaprakash0426/autoshorts/blob/main/LICENSE"
     },
     "jaywebtech-autoshorts": {
       "title": "JayWebtech/autoshorts",
