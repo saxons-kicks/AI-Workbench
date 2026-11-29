@@ -10484,8 +10484,15 @@
         "frontend"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Smooth JavaScript animation library for interpolating numbers."
+      "reviewed": "2026-11-29",
+      "description": "Smooth JavaScript animation library for interpolating numbers.",
+      "compatibility": {
+        "claim": "The Ola animation library documents installation via npm and loading as a direct browser script.",
+        "source": "https://github.com/franciscop/ola/blob/b269059c570405421acfcc55c84b3347cbeb0674/readme.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/franciscop/ola/blob/b269059c570405421acfcc55c84b3347cbeb0674/LICENSE"
     },
     "godotengine-godot": {
       "title": "godotengine/godot",

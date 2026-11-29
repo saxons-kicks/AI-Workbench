@@ -713,7 +713,7 @@ Areas: `content-creation`, `frontend`, `ux-design`
 | [CreateJS/TweenJS](https://github.com/CreateJS/TweenJS) | repository | frontend | - | 2026-11-29 ([MIT \(TweenJS 1.0.0 library code\).](https://github.com/CreateJS/TweenJS/blob/1.0.0/LICENSE.txt)) |
 | [drawcall/Proton](https://github.com/drawcall/Proton) | repository | frontend | - | 2026-11-29 ([MIT.](https://github.com/drawcall/Proton/blob/v5.4.3/LICENSE)) |
 | [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | repository | ai-automation, reverse-engineering, backend | experimental | 2026-11-17 |
-| [franciscop/ola](https://github.com/franciscop/ola) | repository | frontend | - | 2026-11-28 |
+| [franciscop/ola](https://github.com/franciscop/ola) | repository | frontend | - | 2026-11-29 ([MIT.](https://github.com/franciscop/ola/blob/b269059c570405421acfcc55c84b3347cbeb0674/LICENSE)) |
 | [gkurt/tegaki](https://github.com/gkurt/tegaki) | repository | frontend, content-creation | - | 2026-11-28 |
 | [godotengine/godot](https://github.com/godotengine/godot) | repository | game-port, desktop | - | 2026-11-29 ([MIT \(engine\). Bundled third-party components have separate license notices.](https://godotengine.org/license/)) |
 | [jeremyckahn/shifty](https://github.com/jeremyckahn/shifty) | repository | frontend | - | 2026-11-29 ([MIT \(Shifty 3.0.9 package\).](https://github.com/jeremyckahn/shifty/blob/v3.0.9/package.json)) |
@@ -890,6 +890,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - FlashML-org/FreeVideo — Upstream documentation checked 2026-11-29 — The FreeVideo engine declares Python 3.12. ([source](https://github.com/FlashML-org/FreeVideo/blob/main/pyproject.toml))
 - flawless-ui-ux — Upstream documentation checked 2026-11-29 — Flawless UI/UX 3.0.0 declares Node.js 22.12.0 or newer for its CLI. ([source](https://github.com/smokeeaasd/flawless-ui-ux/blob/51306a66a8e7419e9eab2cd2b42fef097b632b07/package.json))
 - FortoGraphy/prism-download-manager — Upstream documentation checked 2026-11-29 — Prism documents Windows 10 and 11 x64, macOS 11 or newer on Intel or Apple Silicon, and an amd64 AppImage for Linux. ([source](https://github.com/FortoGraphy/prism-download-manager/blob/main/README.md))
+- franciscop/ola — Upstream documentation checked 2026-11-29 — The Ola animation library documents installation via npm and loading as a direct browser script. ([source](https://github.com/franciscop/ola/blob/b269059c570405421acfcc55c84b3347cbeb0674/readme.md))
 - freqtrade — Upstream documentation checked 2026-11-29 — Freqtrade 2026.10 declares Python 3.12 or newer. ([source](https://pypi.org/project/freqtrade/2026.10/))
 - FujiwaraChoki/supoclip — Upstream documentation checked 2026-11-29 — SupoClip documents Docker Compose deployment. It also describes a local backend using uv, FastAPI and an ARQ worker, with a Next.js frontend. ([source](https://github.com/FujiwaraChoki/supoclip/blob/90c6d1d8ed4767190a9bbf5cec470d6ae1f656f2/README.md))
 - g-helper — Upstream documentation checked 2026-11-29 — G-Helper documents the .NET 10 Desktop Runtime and ASUS System Control Interface as required. ([source](https://github.com/seerge/g-helper/wiki/Requirements#requirements-mandatory))
