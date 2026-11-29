@@ -296,7 +296,15 @@
       ],
       "risk": [],
       "group": "Harnesses",
-      "description": "The agent that grows with you"
+      "description": "The agent that grows with you",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer.",
+        "source": "https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Hermes Agent 0.23.5 repository code)",
+      "license_source": "https://github.com/NousResearch/hermes-agent/blob/v0.23.5/LICENSE"
     },
     "1jehuang-jcode": {
       "title": "jcode",
@@ -7084,8 +7092,15 @@
         "api-integration"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations."
+      "reviewed": "2026-11-29",
+      "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "compatibility": {
+        "claim": "The published n8n 2.49.8 CLI package declares Node.js 24.0.0 or newer.",
+        "source": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "Sustainable Use License for internal business, personal or noncommercial use. Production use of Enterprise-designated code requires an Enterprise License.",
+      "license_source": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/LICENSE.md"
     },
     "hydra-ecosystem-hydra": {
       "title": "hydra-ecosystem/hydra",
@@ -8203,8 +8218,15 @@
         "backend"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Persistent memory layer and infrastructure for AI agents and LLM applications."
+      "reviewed": "2026-11-29",
+      "description": "Persistent memory layer and infrastructure for AI agents and LLM applications.",
+      "compatibility": {
+        "claim": "The published mem0ai 2.2.1 Python package declares Python 3.10 or newer, below 4.0.",
+        "source": "https://pypi.org/project/mem0ai/2.2.1/",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 (Mem0 2.2.1 repository code)",
+      "license_source": "https://github.com/mem0ai/mem0/blob/v2.2.1/LICENSE"
     },
     "modelcontextprotocol-servers": {
       "title": "modelcontextprotocol/servers",
@@ -8314,8 +8336,15 @@
         "backend"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Framework for programming and optimizing language model pipelines systematically rather than hand-tuning prompts."
+      "reviewed": "2026-11-29",
+      "description": "Framework for programming and optimizing language model pipelines systematically rather than hand-tuning prompts.",
+      "compatibility": {
+        "claim": "The published DSPy 3.5.0 package declares Python 3.10 or newer, below 3.16.",
+        "source": "https://pypi.org/project/dspy/3.5.0/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (DSPy 3.5.0 framework code)",
+      "license_source": "https://github.com/stanfordnlp/dspy/blob/3.5.0/LICENSE"
     },
     "sub-level-marketing-videos": {
       "title": "sub-level/marketing-videos",

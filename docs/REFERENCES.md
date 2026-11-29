@@ -44,11 +44,11 @@ Areas: `ai-automation`
 | [JetBrains/mcpProxy](https://github.com/JetBrains/mcpProxy) | repository | ai-automation | - | 2026-11-23 |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | repository | ai-automation | experimental | 2026-11-24 |
 | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | repository | ai-automation, frontend, game-port | experimental | 2026-11-28 |
-| [mem0ai/mem0](https://github.com/mem0ai/mem0) | repository | ai-automation, backend | - | 2026-11-28 |
+| [mem0ai/mem0](https://github.com/mem0ai/mem0) | repository | ai-automation, backend | - | 2026-11-29 ([Apache-2.0 \(Mem0 2.2.1 repository code\)](https://github.com/mem0ai/mem0/blob/v2.2.1/LICENSE)) |
 | [microsoft/markitdown](https://github.com/microsoft/markitdown) | repository | ai-automation, content-creation | - | 2026-11-28 ([MIT](https://github.com/microsoft/markitdown/blob/main/LICENSE)) |
 | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | repository | ai-automation, api-integration | - | 2026-11-28 |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | repository | ai-automation | - | 2026-11-28 |
-| [n8n-io/n8n](https://github.com/n8n-io/n8n) | repository | ai-automation, api-integration | - | 2026-11-23 |
+| [n8n-io/n8n](https://github.com/n8n-io/n8n) | repository | ai-automation, api-integration | - | 2026-11-29 ([Sustainable Use License for internal business, personal or noncommercial use. Production use of Enterprise-designated code requires an Enterprise License.](https://github.com/n8n-io/n8n/blob/n8n%402.49.8/LICENSE.md)) |
 | [nanobrowser/nanobrowser](https://github.com/nanobrowser/nanobrowser) | repository | ai-automation, browser-extension | tos-check, authorized-only | 2026-11-28 |
 | [nexu-io/opengame](https://github.com/nexu-io/opengame) | repository | ai-automation, game-port | experimental | 2026-11-28 |
 | [obra/superpowers](https://github.com/obra/superpowers) | repository | ai-automation, qa-testing | - | 2026-11-28 |
@@ -56,7 +56,7 @@ Areas: `ai-automation`
 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | repository | ai-automation | - | 2026-11-23 |
 | [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | repository | ai-automation, devops | licensing-check | 2026-11-28 ([Default build bundles Apache-2.0 and BUSL-1.1 components. The rtk-oss edition is Apache-2.0.](https://www.rtk-ai.app/docs/resources/editions/#licence-terms)) |
 | [shashankss1205/CodeGraphContext](https://github.com/shashankss1205/CodeGraphContext) | repository | ai-automation | - | 2026-11-23 |
-| [stanfordnlp/dspy](https://github.com/stanfordnlp/dspy) | repository | ai-automation, backend | - | 2026-11-28 |
+| [stanfordnlp/dspy](https://github.com/stanfordnlp/dspy) | repository | ai-automation, backend | - | 2026-11-29 ([MIT \(DSPy 3.5.0 framework code\)](https://github.com/stanfordnlp/dspy/blob/3.5.0/LICENSE)) |
 | [supabase-community/supabase-mcp](https://github.com/supabase-community/supabase-mcp) | repository | backend, data-engineering | - | 2026-11-23 |
 | [toon-format/toon](https://github.com/toon-format/toon) | repository | ai-automation, data-engineering | - | 2026-11-28 ([MIT](https://github.com/toon-format/toon/blob/main/LICENSE)) |
 | [upstash/context7](https://github.com/upstash/context7) | repository | ai-automation | - | 2026-11-28 ([MIT \(MCP package\)](https://github.com/upstash/context7/blob/master/packages/mcp/LICENSE)) |
@@ -92,7 +92,7 @@ Areas: `ai-automation`
 | Design skills: [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) | repository | ux-design, frontend | - | - |
 | Design skills: [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | repository | ux-design, frontend | - | - |
 | Harnesses: [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | repository | ai-automation | - | - |
-| Harnesses: [hermes-agent](https://github.com/NousResearch/hermes-agent) | repository | ai-automation | - | - |
+| Harnesses: [hermes-agent](https://github.com/NousResearch/hermes-agent) | repository | ai-automation | - | 2026-11-29 ([MIT \(Hermes Agent 0.23.5 repository code\)](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/LICENSE)) |
 | Harnesses: [jcode](https://github.com/1jehuang/jcode) | repository | ai-automation | - | - |
 | Harnesses: [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | repository | ai-automation, backend | - | 2026-11-28 ([MIT](https://github.com/langchain-ai/langchain/blob/master/LICENSE)) |
 | Harnesses: [langchain-ai/social-media-agent](https://github.com/langchain-ai/social-media-agent) | repository | ai-automation, marketing, content-creation | tos-check | - |
@@ -816,14 +816,17 @@ These requirements come from upstream documentation. Local runtime verification 
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
 - github/github-mcp-server — Upstream documentation checked 2026-11-28 — The documented local setup uses a running Docker engine and GitHub authentication. ([source](https://github.com/github/github-mcp-server#local-github-mcp-server))
 - godotengine/godot — Upstream documentation checked 2026-11-29 — For its desktop editor, Godot 4.7 lists Vulkan 1.0 graphics for Forward+ and Mobile and OpenGL 3.3 graphics for Compatibility. ([source](https://docs.godotengine.org/en/4.7/about/system_requirements.html#godot-editor))
+- hermes-agent — Upstream documentation checked 2026-11-29 — The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer. ([source](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
 - kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))
 - kyutai-labs/pocket-tts — Upstream documentation checked 2026-11-29 — The Pocket TTS 4.0.1 Python package supports Python 3.10 through 3.14 and requires PyTorch 2.5 or newer. CPU inference is supported. ([source](https://pypi.org/project/pocket-tts/4.0.1/))
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
 - Lightpanda — Upstream documentation checked 2026-11-29 — The Lightpanda 1.0.6 guide lists Linux and macOS nightly builds for x64 and ARM64. On Windows, it uses WSL2 for the browser. ([source](https://github.com/lightpanda-io/browser/blob/1.0.6/README.md#install))
 - ManimCommunity/manim — Upstream documentation checked 2026-11-29 — The published Manim Community 0.22.1 package declares Python 3.11 or newer. ([source](https://pypi.org/project/manim/0.22.1/))
+- mem0ai/mem0 — Upstream documentation checked 2026-11-29 — The published mem0ai 2.2.1 Python package declares Python 3.10 or newer, below 4.0. ([source](https://pypi.org/project/mem0ai/2.2.1/))
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
 - microsoft/playwright-mcp — Upstream documentation checked 2026-11-28 — Requires Node.js 20 or newer and an MCP client. ([source](https://github.com/microsoft/playwright-mcp#requirements))
+- n8n-io/n8n — Upstream documentation checked 2026-11-29 — The published n8n 2.49.8 CLI package declares Node.js 24.0.0 or newer. ([source](https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/package.json))
 - ocrmypdf/OCRmyPDF — Upstream documentation checked 2026-11-28 — OCRmyPDF 17.14.2 requires Python 3.11 or newer, Tesseract 4.1.1 or newer for the default OCR engine, and either pypdfium2 or Ghostscript 9.54 or newer for rasterization. ([source](https://github.com/ocrmypdf/OCRmyPDF/blob/v17.14.2/docs/installation.md#requirements-for-uv-and-source-installs))
 - open-webui/open-webui — Upstream documentation checked 2026-11-28 — Upstream documents Python 3.11 and 3.12 for local installs and recommends Linux for production. ([source](https://docs.openwebui.com/getting-started/quick-start/))
 - openai/whisper — Upstream documentation checked 2026-11-28 — The openai-whisper 20250625 distribution declares Python 3.8 or newer. Its setup guide requires the FFmpeg command-line executable. ([source](https://pypi.org/project/openai-whisper/20250625/))
@@ -836,6 +839,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - python-pillow/Pillow — Upstream documentation checked 2026-11-29 — Upstream lists Python 3.11 through 3.15 for Pillow 13 and Python 3.10 through 3.14 for Pillow 12. ([source](https://pillow.readthedocs.io/en/stable/installation/python-support.html))
 - remotion-dev/remotion — Upstream documentation checked 2026-11-29 — The Remotion setup guide lists Node.js 16 or Bun 1.0.3 as runtime minimums. macOS requires version 15 or newer. ([source](https://www.remotion.dev/docs/#system-requirements))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
+- stanfordnlp/dspy — Upstream documentation checked 2026-11-29 — The published DSPy 3.5.0 package declares Python 3.10 or newer, below 3.16. ([source](https://pypi.org/project/dspy/3.5.0/))
 - suno-ai/bark — Upstream documentation checked 2026-11-29 — Upstream reports testing Bark on CPU and GPU with PyTorch 2.0 or newer. Its GPU tests used CUDA 11.7 and 12.0. ([source](https://github.com/suno-ai/bark/blob/main/README.md))
 - SYSTRAN/faster-whisper — Upstream documentation checked 2026-11-28 — Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12. ([source](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
