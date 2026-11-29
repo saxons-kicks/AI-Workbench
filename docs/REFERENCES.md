@@ -578,7 +578,7 @@ Areas: `reverse-engineering`, `decompilation`
 | [rison1337/x64dbgMCP](https://github.com/rison1337/x64dbgMCP) | repository | reverse-engineering, security | authorized-only | 2026-11-23 |
 | [x64dbg](https://github.com/x64dbg/x64dbg) | tool | reverse-engineering, decompilation | - | - |
 | Identify: [capa](https://github.com/mandiant/capa) | tool | reverse-engineering, decompilation | - | - |
-| Identify: [Detect-It-Easy](https://github.com/horsicq/Detect-It-Easy) | tool | reverse-engineering, decompilation | - | - |
+| Identify: [Detect-It-Easy](https://github.com/horsicq/Detect-It-Easy) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([MIT for the application repository.](https://github.com/horsicq/Detect-It-Easy/blob/master/LICENSE)) |
 | Identify: [LIEF](https://github.com/lief-project/LIEF) | tool | reverse-engineering, decompilation | - | - |
 | REA ecosystem: [1llu50ry/Decompile](https://github.com/1llu50ry/Decompile) | repository | reverse-engineering, decompilation, ai-automation | authorized-only, experimental | - |
 | Read the logic: [angr](https://github.com/angr/angr) | tool | reverse-engineering, decompilation | - | - |
@@ -825,6 +825,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - CreateJS/TweenJS — Upstream documentation checked 2026-11-29 — TweenJS 1.0.0 documents browser JavaScript animation of numeric object properties and CSS styles. ([source](https://createjs.com/docs/tweenjs/modules/TweenJS.html))
 - csteinmetz1/pyloudnorm — Upstream documentation checked 2026-11-29 — The published pyloudnorm 0.2.0 package declares Python 3.9 or newer. ([source](https://pypi.org/project/pyloudnorm/0.2.0/))
 - danielgatis/rembg — Upstream documentation checked 2026-11-29 — The rembg 2.0.88 README documents Python 3.11 through 3.13 and backend-specific ONNX Runtime requirements. ([source](https://github.com/danielgatis/rembg/blob/v2.0.88/README.md))
+- Detect-It-Easy — Upstream documentation checked 2026-11-29 — Detect It Easy 4.0.0 provides Win32, Windows x64 and Windows ARM64 builds, plus macOS x86-64 and ARM64 packages. ([source](https://github.com/horsicq/DIE-engine/releases/tag/4.0.0))
 - DLR-RM/BlenderProc — Upstream documentation checked 2026-11-29 — The BlenderProc 2.8.0 automatic installer targets Blender 4.2.1 and selects its x64 build on Windows. ([source](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/blenderproc/python/utility/InstallUtility.py))
 - docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
 - drawcall/Proton — Upstream documentation checked 2026-11-29 — Proton 5.4.3 documents Canvas and WebGL renderers for browser effects. ([source](https://github.com/drawcall/Proton/blob/v5.4.3/README.md))

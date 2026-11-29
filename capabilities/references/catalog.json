@@ -1966,7 +1966,15 @@
       ],
       "risk": [],
       "group": "Identify",
-      "description": "Program for determining types of files for Windows, Linux and MacOS."
+      "description": "Program for determining types of files for Windows, Linux and MacOS.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Detect It Easy 4.0.0 provides Win32, Windows x64 and Windows ARM64 builds, plus macOS x86-64 and ARM64 packages.",
+        "source": "https://github.com/horsicq/DIE-engine/releases/tag/4.0.0",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the application repository.",
+      "license_source": "https://github.com/horsicq/Detect-It-Easy/blob/master/LICENSE"
     },
     "mandiant-capa": {
       "title": "capa",
