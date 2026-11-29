@@ -9614,8 +9614,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Agentic skills framework and structured software development methodology for coding agents."
+      "reviewed": "2026-11-29",
+      "description": "Agentic skills framework and structured software development methodology for coding agents.",
+      "compatibility": {
+        "claim": "Superpowers documents separate plugin installation for Claude Code, Codex App and Codex CLI, among other supported hosts.",
+        "source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/LICENSE"
     },
     "omkamal-animated-diagrams-skill": {
       "title": "omkamal/animated-diagrams-skill",
