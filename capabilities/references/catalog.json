@@ -156,7 +156,15 @@
       ],
       "risk": [],
       "group": "Skill collections",
-      "description": "Skills for Real Engineers. Straight from my .agents directory."
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The skill collection documents marketplace or source installation for Claude Code, GitHub Copilot and VS Code, plus separate Gemini CLI skill paths.",
+        "source": "https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE"
     },
     "alirezarezvani-claude-skills": {
       "title": "alirezarezvani/claude-skills",

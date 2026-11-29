@@ -110,7 +110,7 @@ Areas: `ai-automation`
 | Skill collections: [flawless-ui-ux](https://github.com/smokeeaasd/flawless-ui-ux) | repository | ux-design, frontend | - | 2026-11-10 (MIT) |
 | Skill collections: [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | repository | ai-automation | - | - |
 | Skill collections: [improve](https://github.com/shadcn/improve) | repository | ai-automation, qa-testing | - | 2026-11-10 (MIT) |
-| Skill collections: [mattpocock/skills](https://github.com/mattpocock/skills) | repository | ai-automation | - | - |
+| Skill collections: [mattpocock/skills](https://github.com/mattpocock/skills) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE)) |
 | Skill collections: [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) | repository | ai-automation | - | - |
 | Skill collections: [senlindesign/taste-skill](https://github.com/senlindesign/taste-skill) | repository | ai-automation, ux-design, frontend | - | 2026-11-17 |
 | Skill collections: [TechNomadCode/AI-Product-Development-Toolkit](https://github.com/TechNomadCode/AI-Product-Development-Toolkit) | repository | ai-automation | - | - |
@@ -878,6 +878,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - m-bain/whisperX — Upstream documentation checked 2026-11-29 — WhisperX 3.8.6 declares Python 3.10 or newer, below 3.14. ([source](https://github.com/m-bain/whisperX/blob/v3.8.6/pyproject.toml))
 - Magpie — Upstream documentation checked 2026-11-29 — Magpie 0.13.0 requires Windows 10 version 1903 or newer or Windows 11, with a GPU supporting DirectX feature level 11. ([source](https://github.com/Blinue/Magpie/blob/v0.13.0/README.md#system-requirements))
 - ManimCommunity/manim — Upstream documentation checked 2026-11-29 — The published Manim Community 0.22.1 package declares Python 3.11 or newer. ([source](https://pypi.org/project/manim/0.22.1/))
+- mattpocock/skills — Upstream documentation checked 2026-11-29 — The skill collection documents marketplace or source installation for Claude Code, GitHub Copilot and VS Code, plus separate Gemini CLI skill paths. ([source](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/README.md))
 - mem0ai/mem0 — Upstream documentation checked 2026-11-29 — The published mem0ai 2.2.1 Python package declares Python 3.10 or newer, below 4.0. ([source](https://pypi.org/project/mem0ai/2.2.1/))
 - metafizzy/zdog — Upstream documentation checked 2026-11-29 — Zdog runs in a browser and renders through HTML canvas or SVG. ([source](https://zzz.dog/))
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
