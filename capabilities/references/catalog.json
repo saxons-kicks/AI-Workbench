@@ -4037,7 +4037,15 @@
       ],
       "risk": [],
       "group": "Local inference",
-      "description": "Free and Open Source Machine Translation API. Self-hosted, offline capable and easy to setup."
+      "description": "Free and Open Source Machine Translation API. Self-hosted, offline capable and easy to setup.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "LibreTranslate 1.10.0 declares Python 3.8 or newer in its package metadata.",
+        "source": "https://github.com/LibreTranslate/LibreTranslate/blob/v1.10.0/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0.",
+      "license_source": "https://github.com/LibreTranslate/LibreTranslate/blob/v1.10.0/LICENSE"
     },
     "buzz": {
       "title": "chidiwilliams/buzz",
@@ -9013,8 +9021,15 @@
         "desktop"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Lightweight open-source tool to display and control Android devices over USB or TCP/IP."
+      "reviewed": "2026-11-29",
+      "description": "Lightweight open-source tool to display and control Android devices over USB or TCP/IP.",
+      "compatibility": {
+        "claim": "scrcpy 5.0.1 requires Android 5.0 (API 21) or newer for mirroring. Audio forwarding requires Android 11 (API 30) or newer.",
+        "source": "https://github.com/Genymobile/scrcpy/blob/v5.0.1/README.md#prerequisites",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/Genymobile/scrcpy/blob/v5.0.1/LICENSE"
     },
     "zigzagboi1-scarlettport": {
       "title": "ZigZagBoi1/ScarlettPort",

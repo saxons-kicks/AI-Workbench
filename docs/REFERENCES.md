@@ -447,7 +447,7 @@ Areas: `ai-automation`
 | Chat UIs and routers: [open-webui/open-webui](https://github.com/open-webui/open-webui) | repository | ai-automation | - | 2026-11-28 ([Open WebUI License with branding restrictions from v0.6.6. Earlier code through v0.6.5 retains BSD-3-Clause.](https://github.com/open-webui/open-webui/blob/main/LICENSE)) |
 | Free LLM API lists: [awesome-freellm-apis](https://github.com/open-free-llm-api/awesome-freellm-apis) | list | ai-automation, api-integration | tos-check, experimental | - |
 | Free LLM API lists: [BitLLM (P2P inference)](https://bitllm.org/) | site | ai-automation | experimental | - |
-| Local inference: [LibreTranslate/LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) | repository | api-integration, content-creation | - | - |
+| Local inference: [LibreTranslate/LibreTranslate](https://github.com/LibreTranslate/LibreTranslate) | repository | api-integration, content-creation | - | 2026-11-29 ([AGPL-3.0.](https://github.com/LibreTranslate/LibreTranslate/blob/v1.10.0/LICENSE)) |
 
 ## Desktop, mobile and productivity tools
 
@@ -456,7 +456,7 @@ Areas: `desktop`, `mobile-app`
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
 | [FortoGraphy/prism-download-manager](https://github.com/FortoGraphy/prism-download-manager) | repository | desktop | experimental | 2026-11-28 |
-| [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | repository | mobile-app, desktop | - | 2026-11-28 |
+| [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | repository | mobile-app, desktop | - | 2026-11-29 ([Apache-2.0.](https://github.com/Genymobile/scrcpy/blob/v5.0.1/LICENSE)) |
 | [renanleonel/windows-taskbar-battery](https://github.com/renanleonel/windows-taskbar-battery) | tool | desktop | - | 2026-11-17 |
 | [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | repository | desktop, content-creation | - | 2026-11-29 ([MIT OR Apache-2.0 \(PdfCraft 0.22.0 code\). Bundled assets and project branding carry separate terms.](https://github.com/storytold/pdfcraft/blob/v0.22.0/README.md#license-and-credits)) |
 | [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) | tool | desktop | licensing-check | 2026-11-23 |
@@ -829,6 +829,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - FilmCraft — Upstream documentation checked 2026-11-29 — FilmCraft 0.21.0 publishes Windows MSI and portable ZIP builds for x64 and ARM64. ([source](https://github.com/storytold/filmcraft/releases/tag/v0.21.0))
 - firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
 - g-helper — Upstream documentation checked 2026-11-29 — G-Helper documents the .NET 10 Desktop Runtime and ASUS System Control Interface as required. ([source](https://github.com/seerge/g-helper/wiki/Requirements#requirements-mandatory))
+- Genymobile/scrcpy — Upstream documentation checked 2026-11-29 — scrcpy 5.0.1 requires Android 5.0 \(API 21\) or newer for mirroring. Audio forwarding requires Android 11 \(API 30\) or newer. ([source](https://github.com/Genymobile/scrcpy/blob/v5.0.1/README.md#prerequisites))
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
 - github/github-mcp-server — Upstream documentation checked 2026-11-28 — The documented local setup uses a running Docker engine and GitHub authentication. ([source](https://github.com/github/github-mcp-server#local-github-mcp-server))
 - GLips/Figma-Context-MCP — Upstream documentation checked 2026-11-29 — The published figma-developer-mcp 0.13.2 package declares Node.js 20.20.0 or newer. ([source](https://github.com/GLips/Figma-Context-MCP/blob/v0.13.2/package.json))
@@ -846,6 +847,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - kripken/ammo.js — Upstream documentation checked 2026-11-29 — Building ammo.js from source requires CMake and Emscripten. ([source](https://github.com/kripken/ammo.js/blob/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/README.md))
 - kyutai-labs/pocket-tts — Upstream documentation checked 2026-11-29 — The Pocket TTS 4.0.1 Python package supports Python 3.10 through 3.14 and requires PyTorch 2.5 or newer. CPU inference is supported. ([source](https://pypi.org/project/pocket-tts/4.0.1/))
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
+- LibreTranslate/LibreTranslate — Upstream documentation checked 2026-11-29 — LibreTranslate 1.10.0 declares Python 3.8 or newer in its package metadata. ([source](https://github.com/LibreTranslate/LibreTranslate/blob/v1.10.0/pyproject.toml))
 - librosa/librosa — Upstream documentation checked 2026-11-29 — librosa 1.0.1 declares Python 3.12 or newer, NumPy 2.1 or newer, and SciPy 1.15 or newer. ([source](https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml))
 - Lightpanda — Upstream documentation checked 2026-11-29 — The Lightpanda 1.0.6 guide lists Linux and macOS nightly builds for x64 and ARM64. On Windows, it uses WSL2 for the browser. ([source](https://github.com/lightpanda-io/browser/blob/1.0.6/README.md#install))
 - localsend/localsend — Upstream documentation checked 2026-11-29 — LocalSend 1.19.0 lists Windows 10 as the minimum Windows version and uses TCP and UDP port 53317 by default. ([source](https://github.com/localsend/localsend/blob/v1.19.0/README.md))
