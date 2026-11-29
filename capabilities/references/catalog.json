@@ -3768,7 +3768,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "group": "QA tools"
+      "group": "QA tools",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "BrowserStack Live lists browsers for desktop Windows and macOS and mobile browsers on real Android and iOS devices.",
+        "source": "https://www.browserstack.com/support/faq/live/browsers-amp-platforms-live/which-browsers-and-oses-do-you-provide-for-cross-browser-testing-on-live",
+        "checked": "2026-11-29"
+      },
+      "license": "Hosted service access is governed by the service agreement and applicable subscription or evaluation terms.",
+      "license_source": "https://www.browserstack.com/terms"
     },
     "hotjar": {
       "title": "Hotjar",

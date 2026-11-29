@@ -357,7 +357,7 @@ Areas: `qa-testing`
 | QA tools: [ASES acessibilidade](https://asesweb.governoeletronico.gov.br/) | site | qa-testing | - | - |
 | QA tools: [Automation Panda](https://automationpanda.com/testing/) | site | qa-testing | - | - |
 | QA tools: [Broken Link Checker](https://www.brokenlinkcheck.com/) | site | qa-testing | - | - |
-| QA tools: [BrowserStack](https://www.browserstack.com/) | site | qa-testing | - | - |
+| QA tools: [BrowserStack](https://www.browserstack.com/) | site | qa-testing | - | 2026-11-29 ([Hosted service access is governed by the service agreement and applicable subscription or evaluation terms.](https://www.browserstack.com/terms)) |
 | QA tools: [Chaos Monkey](https://netflix.github.io/chaosmonkey/) | site | qa-testing | - | 2026-11-29 ([Apache-2.0.](https://github.com/Netflix/chaosmonkey/blob/master/LICENSE)) |
 | QA tools: [Hotjar](https://www.hotjar.com/) | site | qa-testing | - | - |
 | QA tools: [LambdaTest](https://www.lambdatest.com/) | site | qa-testing | - | - |
@@ -846,6 +846,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - browser-use/video-use — Upstream documentation checked 2026-11-29 — Video-use requires Python 3.10 or newer. ([source](https://github.com/browser-use/video-use/blob/main/pyproject.toml))
 - browserable/browserable — Upstream documentation checked 2026-11-29 — The Browserable local development setup requires Docker and Docker Compose. ([source](https://github.com/browserable/browserable/blob/a3af19a66560d8bc3ff2c4ed4f9570eb6a66649c/README.md))
 - browseros-ai/BrowserOS — Upstream documentation checked 2026-11-29 — The BrowserOS neo README provides desktop installers for macOS and Windows and documents support for MCP clients. ([source](https://github.com/browseros-ai/BrowserOS/blob/02c1c63ae30c31c1ff1c797fbf8a5a5fe6154b52/README.md))
+- BrowserStack — Upstream documentation checked 2026-11-29 — BrowserStack Live lists browsers for desktop Windows and macOS and mobile browsers on real Android and iOS devices. ([source](https://www.browserstack.com/support/faq/live/browsers-amp-platforms-live/which-browsers-and-oses-do-you-provide-for-cross-browser-testing-on-live))
 - calcom/cal.diy — Upstream documentation checked 2026-11-29 — The Cal.diy container deployment requires Docker and Docker Compose, with separate ARM image tags. ([source](https://github.com/calcom/cal.diy/blob/main/README.md#docker))
 - Cap — Upstream documentation checked 2026-11-29 — Cap 0.6.3 documents native desktop support on macOS, Windows, and Linux, and Docker Compose for self-hosting Cap Web. ([source](https://github.com/CapSoftware/Cap/blob/cap-v0.6.3/README.md))
 - capa — Upstream documentation checked 2026-11-29 — The capa 10.0.0 Python package requires Python 3.10 or later. ([source](https://github.com/mandiant/capa/blob/v10.0.0/pyproject.toml))
