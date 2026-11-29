@@ -1366,7 +1366,15 @@
       ],
       "risk": [],
       "group": "Windows/PC",
-      "description": "HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI."
+      "description": "HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "HatchZip 0.1.11 ships a portable x64 Windows ZIP.",
+        "source": "https://github.com/xevrion/hatchzip/releases/tag/v0.1.11",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT OR Apache-2.0 for the project.",
+      "license_source": "https://github.com/xevrion/hatchzip/blob/v0.1.11/Cargo.toml"
     },
     "storytold-photocraft": {
       "title": "photocraft",
@@ -6742,7 +6750,15 @@
       ],
       "risk": [],
       "group": "Windows/PC",
-      "description": "Lightweight macOS-inspired floating dock and taskbar replacement for Windows 10 and 11"
+      "description": "Lightweight macOS-inspired floating dock and taskbar replacement for Windows 10 and 11",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "OpenTaskbar requires Windows 10 version 2004 or later or Windows 11.",
+        "source": "https://github.com/alztrk/opentaskbar/blob/master/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/alztrk/opentaskbar/blob/master/LICENSE"
     },
     "unstructured-io-unstructured": {
       "title": "Unstructured-IO/unstructured",

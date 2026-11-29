@@ -480,11 +480,11 @@ Areas: `desktop`, `mobile-app`
 | Windows setup: [Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat) | repository | desktop | experimental | - |
 | Windows setup: [Schneegans unattend generator](https://schneegans.de/windows/unattend-generator/) | site | desktop | - | - |
 | Windows setup: [winstall](https://winstall.app/) | site | desktop | - | - |
-| Windows/PC: [alztrk/opentaskbar](https://github.com/alztrk/opentaskbar) | repository | desktop | - | - |
+| Windows/PC: [alztrk/opentaskbar](https://github.com/alztrk/opentaskbar) | repository | desktop | - | 2026-11-29 ([MIT.](https://github.com/alztrk/opentaskbar/blob/master/LICENSE)) |
 | Windows/PC: [DosukaSOL/PushFPS](https://github.com/DosukaSOL/PushFPS) | repository | desktop | - | - |
 | Windows/PC: [g-helper](https://github.com/seerge/g-helper) | repository | desktop, mobile-app | - | 2026-11-29 ([GPL-3.0 for G-Helper 0.291.](https://github.com/seerge/g-helper/blob/v0.291/LICENSE)) |
 | Windows/PC: [gpu-unlock](https://github.com/Zagitta/gpu-unlock) | repository | desktop, mobile-app | experimental | - |
-| Windows/PC: [hatchzip](https://github.com/xevrion/hatchzip) | repository | desktop, mobile-app | - | - |
+| Windows/PC: [hatchzip](https://github.com/xevrion/hatchzip) | repository | desktop, mobile-app | - | 2026-11-29 ([MIT OR Apache-2.0 for the project.](https://github.com/xevrion/hatchzip/blob/v0.1.11/Cargo.toml)) |
 | Windows/PC: [Magpie](https://github.com/Blinue/Magpie) | repository | desktop, mobile-app | - | 2026-11-29 ([GPL-3.0.](https://github.com/Blinue/Magpie/blob/v0.13.0/LICENSE)) |
 | Windows/PC: [MFG-SUPER-MOTION](https://github.com/NODIX-TECH/MFG-SUPER-MOTION) | repository | desktop, mobile-app | experimental | - |
 | Windows/PC: [photocraft](https://github.com/storytold/photocraft) | repository | desktop, mobile-app | - | 2026-11-29 ([MIT OR Apache-2.0 for project code and original assets, with separate terms for third-party assets.](https://github.com/storytold/photocraft/blob/v0.23.1/ATTRIBUTION.md)) |
@@ -801,6 +801,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - ai-agents-for-beginners — Upstream documentation checked 2026-11-29 — The course setup specifies Python 3.12 or newer and a Microsoft Foundry project with a deployed model for its Python notebooks. ([source](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#requirements))
 - alchaincyf/huashu-design — Upstream documentation checked 2026-11-29 — Huashu Design 3.5.0 documents support for Claude Code, Codex, Cursor, OpenClaw and Hermes. ([source](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/README.en.md))
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
+- alztrk/opentaskbar — Upstream documentation checked 2026-11-29 — OpenTaskbar requires Windows 10 version 2004 or later or Windows 11. ([source](https://github.com/alztrk/opentaskbar/blob/master/README.md))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
 - Apache JMeter — Upstream documentation checked 2026-11-29 — Apache JMeter 5.6.3 requires Java 8 or later to run. ([source](https://jmeter.apache.org/download_jmeter.cgi))
 - AppFlowy-IO/AppFlowy — Upstream documentation checked 2026-11-29 — AppFlowy 0.15.1 publishes x86-64 builds for Windows and Linux and Intel and Apple Silicon builds for macOS. ([source](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.1))
@@ -841,6 +842,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - godotengine/godot — Upstream documentation checked 2026-11-29 — For its desktop editor, Godot 4.7 lists Vulkan 1.0 graphics for Forward+ and Mobile and OpenGL 3.3 graphics for Compatibility. ([source](https://docs.godotengine.org/en/4.7/about/system_requirements.html#godot-editor))
 - Graphify-Labs/graphify — Upstream documentation checked 2026-11-29 — Graphify 0.9.123 requires Python 3.11.5 or newer, below 3.15. ([source](https://github.com/Graphify-Labs/graphify/blob/v0.9.123/pyproject.toml))
 - greensock/GSAP — Upstream documentation checked 2026-11-29 — GSAP 3.13 and later are available with all plugins through public npm, and the installation guide documents ES module and UMD builds. ([source](https://gsap.com/docs/v3/Installation/))
+- hatchzip — Upstream documentation checked 2026-11-29 — HatchZip 0.1.11 ships a portable x64 Windows ZIP. ([source](https://github.com/xevrion/hatchzip/releases/tag/v0.1.11))
 - hermes-agent — Upstream documentation checked 2026-11-29 — The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer. ([source](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows))
 - heygen-com/hyperframes — Upstream documentation checked 2026-11-29 — The HyperFrames 0.9.104 CLI requires Node.js 22 or newer and FFmpeg. ([source](https://github.com/heygen-com/hyperframes/blob/v0.9.104/README.md))
 - hugohe3/ppt-master — Upstream documentation checked 2026-11-29 — The PPT Master 6.10.0 Windows setup guide lists Python 3.10 through 3.14. ([source](https://github.com/hugohe3/ppt-master/blob/v6.10.0/docs/windows-installation.md))

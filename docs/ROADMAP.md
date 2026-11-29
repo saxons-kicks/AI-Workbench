@@ -107,6 +107,7 @@ Scope: src/aiwh/areas.py, src/aiwh/core.py, canonical capabilities and tests/tes
 - [x] RM-013p Add official compatibility and license sources for Motion Canvas, Motion, Anime.js, TweenJS, Zdog and Tone.js. Record documented setup runtimes, browser APIs and package-specific license scope.
 - [x] RM-013q Review 20 public references across animation, editing, transcription, design, image processing, 3D modeling, local data, Windows utilities and video production. Record version-specific requirements and license scope from official sources.
 - [x] RM-013r Verify compatibility and license sources for 20 web graphics, self-hosted, media and Android references. Record where upstream license sources disagree.
+- [x] RM-013s Verify compatibility and license sources for 20 API, file-format, inference, code navigation, design and Windows references. Record release-specific requirements and restrictions on reuse.
 - [x] RM-014 Add synthetic labeled project scenarios and measure relevant-area hits, false positives and scan limits; improve ranking with explainable positive and negative signals. (`negative_keywords` in `areas.py` + `AreaBenchmarkTests` in `tests/test_areas.py`).
 - [x] RM-015 Deliver deterministic Contextual Resource Intelligence: rank a small shortlist (target 3-5) of relevant references/tools using project evidence, detected profiles and the user's stated task; explain why each item was selected, known compatibility, limits and a sensible first consultation/action. Add a Skill & MCP Advisor that compares relevant alternatives and flags likely redundancy or scope/approval requirements; suggestions never install or activate anything. (`shortlist`, `mcp_advisor`, `skill_advisor` in `src/aiwh/areas.py`).
 
@@ -353,6 +354,8 @@ RM-013p completed. Six web animation and audio references bring the public catal
 RM-013q completed. Twenty references gained compatibility and license sources, bringing the public catalog to 92 of 638 entries with both. The review used upstream documentation, release assets and package metadata. The generated reference guide, `aiwh doctor` and the Windows unit test suite all passed. Release status remains Unreleased. Continue RM-013 from the remaining evidence queue.
 
 RM-013r completed. The public catalog now has compatibility and license sources for 112 of 638 references, including 20 from this batch. The N8AO 2.1.0 license file and package manifest disagree, so its catalog entry records both declarations. The generated guide matched the catalog, `aiwh doctor` passed and all 240 unit tests passed on Windows. Release status remains Unreleased. Continue RM-013 from the remaining evidence queue.
+
+RM-013s completed. The public catalog now has compatibility and license sources for 132 of 638 references, including 20 from this batch. The GSAP and RAG Techniques entries identify their upstream license restrictions. The generated guide matched the catalog, `aiwh doctor` passed and all 240 unit tests passed on Windows. Release status remains Unreleased. Continue RM-013 from the remaining evidence queue.
 
 When completing implementation work, append a short sanitized entry using: task ID; implemented behavior; checks and observed outcome; release status; blockers/risks; next task. Do not store raw private handoffs here.
 
