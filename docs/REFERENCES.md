@@ -126,7 +126,7 @@ Areas: `security`, `qa-testing`
 | [NVIDIA/skillspector](https://github.com/NVIDIA/skillspector) | repository | security, ai-automation | - | 2026-11-29 ([Apache-2.0.](https://github.com/NVIDIA/SkillSpector/blob/main/LICENSE)) |
 | [semgrep/semgrep](https://github.com/semgrep/semgrep) | repository | security, qa-testing | - | 2026-11-29 ([LGPL-2.1-or-later for this package.](https://pypi.org/project/semgrep/1.187.0/)) |
 | [snyk/studio-mcp](https://github.com/snyk/studio-mcp) | repository | security | - | 2026-11-23 |
-| [StacklokLabs/osv-mcp](https://github.com/StacklokLabs/osv-mcp) | repository | security | - | 2026-11-23 |
+| [StacklokLabs/osv-mcp](https://github.com/StacklokLabs/osv-mcp) | repository | security | - | 2026-11-29 ([Apache-2.0.](https://github.com/StacklokLabs/osv-mcp/blob/main/LICENSE)) |
 | [zaproxy/zaproxy](https://github.com/zaproxy/zaproxy) | tool | security, qa-testing, api-integration | authorized-only | 2026-11-17 |
 | AI PR review: [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | repository | security, qa-testing | - | - |
 | AI PR review: [opencodereview](https://github.com/BridgLabs/opencodereview) | repository | security, qa-testing | - | - |
@@ -1016,6 +1016,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - souzatharsis/podcastfy — Upstream documentation checked 2026-11-29 — Podcastfy declares Python 3.11 or newer within the Python 3 series. ([source](https://github.com/souzatharsis/podcastfy/blob/main/pyproject.toml))
 - spotify/basic-pitch — Upstream documentation checked 2026-11-29 — Basic Pitch 0.4.0 documents Python 3.7 through 3.11. Its inference dependencies vary by operating system and Python version. ([source](https://github.com/spotify/basic-pitch/blob/v0.4.0/README.md))
 - spotify/pedalboard — Upstream documentation checked 2026-11-29 — Pedalboard 0.9.26 documents testing with Python 3.10 through 3.15 and supports VST3 on macOS, Windows, and Linux. ([source](https://github.com/spotify/pedalboard/blob/v0.9.26/README.md))
+- StacklokLabs/osv-mcp — Upstream documentation checked 2026-11-29 — The OSV MCP source module declares Go 1.27 in its build manifest. ([source](https://github.com/StacklokLabs/osv-mcp/blob/main/go.mod))
 - stanfordnlp/dspy — Upstream documentation checked 2026-11-29 — The published DSPy 3.5.0 package declares Python 3.10 or newer, below 3.16. ([source](https://pypi.org/project/dspy/3.5.0/))
 - Stirling-Tools/Stirling-PDF — Upstream documentation checked 2026-11-29 — The Stirling PDF server JAR setup guide uses Java 25. The JAR install uses separate conversion tools that the Docker image already includes. ([source](https://docs.stirlingpdf.com/Server/Install/JAR/))
 - storytold/pdfcraft — Upstream documentation checked 2026-11-29 — PdfCraft 0.22.0 provides a static WebAssembly build for modern browsers. The Linux x64 and ARM64 builds require glibc 2.35 or newer. ([source](https://github.com/storytold/pdfcraft/blob/v0.22.0/README.md))

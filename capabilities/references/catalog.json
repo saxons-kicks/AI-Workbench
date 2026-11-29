@@ -9033,8 +9033,15 @@
         "security"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "MCP server to query the OSV open-source vulnerability database by package version or commit."
+      "reviewed": "2026-11-29",
+      "description": "MCP server to query the OSV open-source vulnerability database by package version or commit.",
+      "compatibility": {
+        "claim": "The OSV MCP source module declares Go 1.27 in its build manifest.",
+        "source": "https://github.com/StacklokLabs/osv-mcp/blob/main/go.mod",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/StacklokLabs/osv-mcp/blob/main/LICENSE"
     },
     "anthropics-claude-code-security-review": {
       "title": "anthropics/claude-code-security-review",
