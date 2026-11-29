@@ -5949,7 +5949,15 @@
       ],
       "risk": [],
       "group": "Skill collections",
-      "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor."
+      "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Stitch Skills uses the Agent Skills format and lists Codex, Gemini CLI, Claude Code, Cursor and OpenCode among supported hosts.",
+        "source": "https://github.com/google-labs-code/stitch-skills/blob/93bfff7ba3f654acc5c1ef227e62477b6926b260/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for the skills repository.",
+      "license_source": "https://github.com/google-labs-code/stitch-skills/blob/93bfff7ba3f654acc5c1ef227e62477b6926b260/LICENSE"
     },
     "greensock-gsap": {
       "title": "greensock/GSAP",
