@@ -6181,7 +6181,15 @@
       ],
       "risk": [],
       "group": "Motion and video generation",
-      "description": "Topic in, narrated explainer video out. A Claude Code / Codex skill that turns any topic into a black-canvas motion-graphics explainer video with TTS voiceover, subtitles and a chapter progress bar. Chinese or English; every frame drawn in code with Remotion."
+      "description": "Topic in, narrated explainer video out. A Claude Code / Codex skill that turns any topic into a black-canvas motion-graphics explainer video with TTS voiceover, subtitles and a chapter progress bar. Chinese or English; every frame drawn in code with Remotion.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The anything2explainer rendering workflow documents Node.js 18 or newer, FFmpeg, and shell helpers using Bash and Python 3.",
+        "source": "https://github.com/Vincentwei1021/anything2explainer/blob/ddf03a5f2b920526a7460a6d1a35fb94dfcbc15d/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "PolyForm Noncommercial 1.0.0 with a required notice. The author requires prior authorization for commercial toolkit use, and bundled fonts use OFL-1.1.",
+      "license_source": "https://github.com/Vincentwei1021/anything2explainer/blob/ddf03a5f2b920526a7460a6d1a35fb94dfcbc15d/LICENSE"
     },
     "vincentwei1021-video-shotcraft": {
       "title": "Vincentwei1021/video-shotcraft",
