@@ -84,7 +84,7 @@ Areas: `ai-automation`
 | Curated lists: [krillinai/awesome-opus-animation](https://github.com/krillinai/awesome-opus-animation) | list | content-creation, frontend | - | - |
 | Design skills: [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | repository | ux-design, frontend | - | 2026-11-29 ([MIT.](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/LICENSE)) |
 | Design skills: [Cocoon-AI/architecture-diagram-generator](https://github.com/Cocoon-AI/architecture-diagram-generator) | repository | ux-design, frontend | - | - |
-| Design skills: [dominikmartn/nothing-design-skill](https://github.com/dominikmartn/nothing-design-skill) | repository | ux-design, frontend | - | - |
+| Design skills: [dominikmartn/nothing-design-skill](https://github.com/dominikmartn/nothing-design-skill) | repository | ux-design, frontend | - | 2026-11-29 ([MIT.](https://github.com/dominikmartn/nothing-design-skill/blob/6bec3c79022db860c739531e1c3bcecef3922d89/LICENSE)) |
 | Design skills: [emilkowalski/skills](https://github.com/emilkowalski/skills) | repository | ux-design, frontend | - | - |
 | Design skills: [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | repository | ux-design, frontend | - | - |
 | Design skills: [nexu-io/open-design](https://github.com/nexu-io/open-design) | repository | ux-design, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/nexu-io/open-design/blob/open-design-v0.27.2/LICENSE)) |
@@ -841,6 +841,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - DietrichGebert/ponytail — Upstream documentation checked 2026-11-29 — Ponytail provides a Claude Code plugin and a Markdown skill for hosts that read Agent Skills, along with an AGENTS.md fallback. ([source](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/README.md))
 - DLR-RM/BlenderProc — Upstream documentation checked 2026-11-29 — The BlenderProc 2.8.0 automatic installer targets Blender 4.2.1 and selects its x64 build on Windows. ([source](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/blenderproc/python/utility/InstallUtility.py))
 - docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
+- dominikmartn/nothing-design-skill — Upstream documentation checked 2026-11-29 — Nothing Design supplies a SKILL.md design guide for the Claude Code skills directory. ([source](https://github.com/dominikmartn/nothing-design-skill/blob/6bec3c79022db860c739531e1c3bcecef3922d89/README.md))
 - drawcall/Proton — Upstream documentation checked 2026-11-29 — Proton 5.4.3 documents Canvas and WebGL renderers for browser effects. ([source](https://github.com/drawcall/Proton/blob/v5.4.3/README.md))
 - elalish/manifold — Upstream documentation checked 2026-11-29 — The Manifold 3.5.5 Python bindings require Python 3.9 or newer and publish wheels for Windows, macOS, and Linux. ([source](https://pypi.org/project/manifold3d/3.5.5/))
 - exa-labs/exa-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 20 or newer. ([source](https://github.com/exa-labs/exa-mcp-server/blob/main/package.json))

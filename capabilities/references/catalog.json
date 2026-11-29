@@ -5595,7 +5595,15 @@
       ],
       "risk": [],
       "group": "Design skills",
-      "description": "A Claude Code skill for generating UI in the Nothing design language. Monochrome, typographic, industrial."
+      "description": "A Claude Code skill for generating UI in the Nothing design language. Monochrome, typographic, industrial.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Nothing Design supplies a SKILL.md design guide for the Claude Code skills directory.",
+        "source": "https://github.com/dominikmartn/nothing-design-skill/blob/6bec3c79022db860c739531e1c3bcecef3922d89/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/dominikmartn/nothing-design-skill/blob/6bec3c79022db860c739531e1c3bcecef3922d89/LICENSE"
     },
     "kaankiziltug-logo-design-skill": {
       "title": "kaankiziltug/logo-design-skill",
