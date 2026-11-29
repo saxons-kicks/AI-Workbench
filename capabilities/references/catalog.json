@@ -9742,8 +9742,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Code-driven video and film production workflow where an AI coding agent scripts, renders frames and mixes sound to MP4."
+      "reviewed": "2026-11-29",
+      "description": "Code-driven video and film production workflow where an AI coding agent scripts, renders frames and mixes sound to MP4.",
+      "compatibility": {
+        "claim": "CineCode documents local use with Claude Code and Cursor, with Canvas 2D or Three.js and WebGL for scene rendering.",
+        "source": "https://github.com/sarpstar/cinecode/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the project source.",
+      "license_source": "https://github.com/sarpstar/cinecode/blob/main/LICENSE"
     },
     "stanfordnlp-dspy": {
       "title": "stanfordnlp/dspy",

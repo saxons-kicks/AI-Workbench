@@ -200,7 +200,7 @@ Areas: `content-creation`, `marketing`
 | [omkamal/animated-diagrams-skill](https://github.com/omkamal/animated-diagrams-skill) | repository | content-creation, ai-automation | experimental | 2026-11-29 ([Apache-2.0.](https://github.com/omkamal/animated-diagrams-skill/blob/main/LICENSE)) |
 | [Photopea](https://www.photopea.com/) | tool | content-creation, ux-design | - | 2026-11-28 |
 | [plusxbt: Motion design workflow (X post)](https://x.com/plusxbt/status/2119418263029297167) | guide | content-creation, frontend, ux-design | - | 2026-11-17 |
-| [sarpstar/cinecode](https://github.com/sarpstar/cinecode) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
+| [sarpstar/cinecode](https://github.com/sarpstar/cinecode) | repository | content-creation, ai-automation | experimental | 2026-11-29 ([MIT for the project source.](https://github.com/sarpstar/cinecode/blob/main/LICENSE)) |
 | [shinyobjectz/raea](https://github.com/shinyobjectz/raea) | repository | content-creation, ai-automation | experimental | 2026-11-23 |
 | [sub-level/marketing-videos](https://github.com/sub-level/marketing-videos) | repository | content-creation, marketing, ai-automation | experimental | 2026-11-28 |
 | [TubeLabHQ/youtube-research-skills](https://github.com/TubeLabHQ/youtube-research-skills) | repository | content-creation, marketing | tos-check | 2026-11-23 |
@@ -1001,6 +1001,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - remotion-dev/remotion — Upstream documentation checked 2026-11-29 — The Remotion setup guide lists Node.js 16 or Bun 1.0.3 as runtime minimums. macOS requires version 15 or newer. ([source](https://www.remotion.dev/docs/#system-requirements))
 - renanleonel/windows-taskbar-battery — Upstream documentation checked 2026-11-29 — Taskbar Battery targets Windows 11 and ships a standalone executable without a separate Visual C++ runtime dependency. ([source](https://github.com/renanleonel/windows-taskbar-battery/blob/main/README.md))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
+- sarpstar/cinecode — Upstream documentation checked 2026-11-29 — CineCode documents local use with Claude Code and Cursor, with Canvas 2D or Three.js and WebGL for scene rendering. ([source](https://github.com/sarpstar/cinecode/blob/main/README.md))
 - scipy/scipy — Upstream documentation checked 2026-11-29 — SciPy 1.18.1 declares Python 3.12 or newer and NumPy 2.0 or newer, below 2.8. ([source](https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml))
 - scrapy/scrapy — Upstream documentation checked 2026-11-29 — Scrapy 2.20.0 declares Python 3.11 or newer. ([source](https://pypi.org/project/Scrapy/2.20.0/))
 - semgrep/semgrep — Upstream documentation checked 2026-11-29 — The Semgrep 1.187.0 Python package requires Python 3.10 or later. ([source](https://pypi.org/project/semgrep/1.187.0/))
