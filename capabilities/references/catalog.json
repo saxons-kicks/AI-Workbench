@@ -8119,9 +8119,16 @@
       "risk": [
         "licensing-check"
       ],
-      "reviewed": "2026-11-23",
+      "reviewed": "2026-11-29",
       "group": "Short-form clipping",
-      "description": "Free local AI video clipper for Shorts, Reels and TikTok. Browser dashboard and CLI with resumable batch projects, editable captions/SRT, brand presets, semantic search and podcast split-screen. Open source; no subscription or cloud upload."
+      "description": "Free local AI video clipper for Shorts, Reels and TikTok. Browser dashboard and CLI with resumable batch projects, editable captions/SRT, brand presets, semantic search and podcast split-screen. Open source; no subscription or cloud upload.",
+      "compatibility": {
+        "claim": "Chopify primarily targets Windows and documents Python 3.11 or newer and FFmpeg and FFprobe with H.264, AAC and subtitle support.",
+        "source": "https://github.com/mehbul/chopify/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for project code.",
+      "license_source": "https://github.com/mehbul/chopify/blob/main/LICENSE"
     },
     "naufalrizqullah-opensource-clipping": {
       "title": "NaufalRizqullah/opensource-clipping",

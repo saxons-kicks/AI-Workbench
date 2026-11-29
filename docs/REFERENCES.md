@@ -291,7 +291,7 @@ Areas: `content-creation`, `marketing`
 | Short-form clipping: [Hacck3y/gtavi-claudecode](https://github.com/Hacck3y/gtavi-claudecode) | repository | content-creation, ai-automation | licensing-check, tos-check, experimental | 2026-11-23 |
 | Short-form clipping: [JayWebtech/autoshorts](https://github.com/JayWebtech/autoshorts) | repository | content-creation, marketing | tos-check | - |
 | Short-form clipping: [kamilstanuch/Autocrop-vertical](https://github.com/kamilstanuch/Autocrop-vertical) | repository | content-creation, marketing | tos-check | - |
-| Short-form clipping: [mehbul/chopify](https://github.com/mehbul/chopify) | repository | content-creation | licensing-check | 2026-11-23 |
+| Short-form clipping: [mehbul/chopify](https://github.com/mehbul/chopify) | repository | content-creation | licensing-check | 2026-11-29 ([MIT for project code.](https://github.com/mehbul/chopify/blob/main/LICENSE)) |
 | Short-form clipping: [MinightDev/Autoshorts](https://github.com/MinightDev/Autoshorts) | repository | content-creation, marketing | tos-check | - |
 | Short-form clipping: [mutonby/openshorts](https://github.com/mutonby/openshorts) | repository | content-creation, marketing | tos-check | 2026-11-29 ([MIT for the project source.](https://github.com/mutonby/openshorts/blob/main/LICENSE)) |
 | Short-form clipping: [NaufalRizqullah/opensource-clipping](https://github.com/NaufalRizqullah/opensource-clipping) | repository | content-creation | licensing-check | 2026-11-23 |
@@ -933,6 +933,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - ManimCommunity/manim — Upstream documentation checked 2026-11-29 — The published Manim Community 0.22.1 package declares Python 3.11 or newer. ([source](https://pypi.org/project/manim/0.22.1/))
 - mattpocock/skills — Upstream documentation checked 2026-11-29 — The skill collection documents marketplace or source installation for Claude Code, GitHub Copilot and VS Code, plus separate Gemini CLI skill paths. ([source](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/README.md))
 - MDN Web Docs — Upstream documentation checked 2026-11-29 — MDN Baseline summarizes availability across Safari, Chrome, Edge and Firefox and distinguishes newly available from widely available web features. ([source](https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility))
+- mehbul/chopify — Upstream documentation checked 2026-11-29 — Chopify primarily targets Windows and documents Python 3.11 or newer and FFmpeg and FFprobe with H.264, AAC and subtitle support. ([source](https://github.com/mehbul/chopify/blob/main/README.md))
 - mem0ai/mem0 — Upstream documentation checked 2026-11-29 — The published mem0ai 2.2.1 Python package declares Python 3.10 or newer, below 4.0. ([source](https://pypi.org/project/mem0ai/2.2.1/))
 - metafizzy/zdog — Upstream documentation checked 2026-11-29 — Zdog runs in a browser and renders through HTML canvas or SVG. ([source](https://zzz.dog/))
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
