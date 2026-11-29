@@ -1916,7 +1916,15 @@
         "security"
       ],
       "risk": [],
-      "description": "An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers."
+      "description": "An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The mitmproxy 12.3.1 Python package requires Python 3.12 or later.",
+        "source": "https://pypi.org/project/mitmproxy/12.3.1/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/mitmproxy/mitmproxy/blob/main/LICENSE"
     },
     "alufers-mitmproxy2swagger": {
       "title": "mitmproxy2swagger",
