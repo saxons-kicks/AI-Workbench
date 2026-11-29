@@ -234,7 +234,7 @@ Areas: `content-creation`, `marketing`
 | Media and file utilities: [AnyConv](https://anyconv.com/) | site | content-creation | - | - |
 | Media and file utilities: [chidiwilliams/buzz](https://github.com/chidiwilliams/buzz) | repository | content-creation | - | - |
 | Media and file utilities: [ClipConverter](https://www.clipconverter.cc/) | site | content-creation | tos-check | - |
-| Media and file utilities: [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | repository | content-creation, ai-automation | - | - |
+| Media and file utilities: [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | repository | content-creation, ai-automation | - | 2026-11-29 ([GNU GPL v3 \(ComfyUI repository code\)](https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE)) |
 | Media and file utilities: [danielgatis/rembg](https://github.com/danielgatis/rembg) | repository | content-creation, ux-design | - | - |
 | Media and file utilities: [fknt-dev/zimatise_docs](https://github.com/fknt-dev/zimatise_docs) | repository | content-creation | - | - |
 | Media and file utilities: [Imagy poster print](https://imagy.app/pt/print-image-on-multiple-pages/) | site | content-creation | - | - |
@@ -258,10 +258,10 @@ Areas: `content-creation`, `marketing`
 | Media and scientific libraries: [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | repository | content-creation | - | 2026-11-28 ([LGPL-2.1-or-later by default. GPL applies when GPL components are enabled. Builds configured with --enable-nonfree are unredistributable.](https://github.com/FFmpeg/FFmpeg/blob/master/LICENSE.md)) |
 | Media and scientific libraries: [numba/numba](https://github.com/numba/numba) | repository | content-creation | - | - |
 | Media and scientific libraries: [numpy/numpy](https://github.com/numpy/numpy) | repository | content-creation | - | - |
-| Media and scientific libraries: [opencv/opencv](https://github.com/opencv/opencv) | repository | content-creation | - | - |
+| Media and scientific libraries: [opencv/opencv](https://github.com/opencv/opencv) | repository | content-creation | - | 2026-11-29 ([Apache-2.0 \(OpenCV 5.1.0 library code\). Wheel packaging and bundled third-party components have separate license notices.](https://github.com/opencv/opencv/blob/5.1.0/LICENSE)) |
 | Media and scientific libraries: [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | repository | data-engineering, ai-automation | licensing-check | - |
 | Media and scientific libraries: [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | repository | data-engineering, ai-automation | - | 2026-11-28 ([Apache-2.0 \(repository code\)](https://github.com/PaddlePaddle/PaddleOCR/blob/v3.5.0/LICENSE)) |
-| Media and scientific libraries: [python-pillow/Pillow](https://github.com/python-pillow/Pillow) | repository | content-creation | - | - |
+| Media and scientific libraries: [python-pillow/Pillow](https://github.com/python-pillow/Pillow) | repository | content-creation | - | 2026-11-29 ([MIT-CMU \(Pillow 13.0.0 library code\)](https://github.com/python-pillow/Pillow/blob/13.0.0/LICENSE)) |
 | Media and scientific libraries: [scipy/scipy](https://github.com/scipy/scipy) | repository | content-creation | - | - |
 | Motion and video generation: [Build your own AI production studio (X thread)](https://x.com/francescoinweb3/status/2108882188624121896) | guide | content-creation, ai-automation | - | - |
 | Motion and video generation: [Building a 2.5D motion studio with Opus 5 (X thread)](https://x.com/Y0urDumble/status/2115164938884862375) | guide | content-creation, ai-automation | - | - |
@@ -508,7 +508,7 @@ Areas: `game-modding`, `game-port`
 | 3D and game-engine agents: [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | repository | game-modding, ai-automation | - | - |
 | 3D and game-engine agents: [blender/blender](https://github.com/blender/blender) | repository | game-modding, ai-automation | - | 2026-11-29 ([GPL-3.0-or-later \(official Blender 4.5.17 distribution\)](https://github.com/blender/blender/blob/v4.5.17/release/license/license.md)) |
 | 3D and game-engine agents: [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) | repository | game-modding, ai-automation | - | - |
-| 3D and game-engine agents: [DLR-RM/BlenderProc](https://github.com/DLR-RM/BlenderProc) | repository | game-modding, ai-automation | - | - |
+| 3D and game-engine agents: [DLR-RM/BlenderProc](https://github.com/DLR-RM/BlenderProc) | repository | game-modding, ai-automation | - | 2026-11-29 ([GNU GPL v3 \(BlenderProc 2.8.0 repository code\)](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/LICENSE)) |
 | 3D and game-engine agents: [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | repository | game-modding, ai-automation | - | - |
 | 3D and game-engine agents: [JannisX11/blockbench](https://github.com/JannisX11/blockbench) | repository | game-modding, ux-design | - | - |
 | Additional ports/runtimes: [cuesta4/shadPS4](https://github.com/cuesta4/shadPS4) | repository | game-modding, game-port | experimental | - |
@@ -804,6 +804,8 @@ These requirements come from upstream documentation. Local runtime verification 
 - blender/blender — Upstream documentation checked 2026-11-29 — Blender 4.5.17 LTS provides Windows x64 and ARM64 installers and portable ZIP packages. ([source](https://mirror.blender.org/release/Blender4.5/))
 - ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
 - colbymchenry/codegraph — Upstream documentation checked 2026-11-28 — Release bundles include a Node.js runtime and support x64 and ARM64 on Windows, macOS and Linux. ([source](https://github.com/colbymchenry/codegraph/blob/main/README.md#supported-platforms))
+- Comfy-Org/ComfyUI — Upstream documentation checked 2026-11-29 — ComfyUI Portable for Windows bundles Python. Upstream documents a CPU-only launcher and separate GPU builds. ([source](https://docs.comfy.org/installation/comfyui_portable_windows))
+- DLR-RM/BlenderProc — Upstream documentation checked 2026-11-29 — The BlenderProc 2.8.0 automatic installer targets Blender 4.2.1 and selects its x64 build on Windows. ([source](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/blenderproc/python/utility/InstallUtility.py))
 - docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
 - exa-labs/exa-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 20 or newer. ([source](https://github.com/exa-labs/exa-mcp-server/blob/main/package.json))
 - executeautomation/mcp-playwright — Upstream documentation checked 2026-11-28 — The upstream stdio setup uses npx with an MCP client. Missing Chromium, Firefox, or WebKit binaries are installed on first use. ([source](https://github.com/executeautomation/mcp-playwright#browser-installation))
@@ -824,9 +826,11 @@ These requirements come from upstream documentation. Local runtime verification 
 - open-webui/open-webui — Upstream documentation checked 2026-11-28 — Upstream documents Python 3.11 and 3.12 for local installs and recommends Linux for production. ([source](https://docs.openwebui.com/getting-started/quick-start/))
 - openai/whisper — Upstream documentation checked 2026-11-28 — The openai-whisper 20250625 distribution declares Python 3.8 or newer. Its setup guide requires the FFmpeg command-line executable. ([source](https://pypi.org/project/openai-whisper/20250625/))
 - opencode — Upstream documentation checked 2026-11-28 — OpenCode 1 documents native Windows installs via Chocolatey, Scoop and npm. Upstream recommends WSL for full feature compatibility. ([source](https://opencode.ai/v1/docs/))
+- opencv/opencv — Upstream documentation checked 2026-11-29 — The published opencv-python 5.1.0.95 release offers wheels for Windows x64, x86 and ARM64. Its macOS wheels require macOS 15.0 or newer. ([source](https://pypi.org/project/opencv-python/5.1.0.95/#files))
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
 - PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
 - promptfoo/promptfoo — Upstream documentation checked 2026-11-28 — The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS. ([source](https://www.promptfoo.dev/docs/installation/))
+- python-pillow/Pillow — Upstream documentation checked 2026-11-29 — Upstream lists Python 3.11 through 3.15 for Pillow 13 and Python 3.10 through 3.14 for Pillow 12. ([source](https://pillow.readthedocs.io/en/stable/installation/python-support.html))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
 - suno-ai/bark — Upstream documentation checked 2026-11-29 — Upstream reports testing Bark on CPU and GPU with PyTorch 2.0 or newer. Its GPU tests used CUDA 11.7 and 12.0. ([source](https://github.com/suno-ai/bark/blob/main/README.md))
 - SYSTRAN/faster-whisper — Upstream documentation checked 2026-11-28 — Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12. ([source](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements))

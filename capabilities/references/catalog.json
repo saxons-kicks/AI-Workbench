@@ -4202,7 +4202,15 @@
       ],
       "risk": [],
       "group": "Media and file utilities",
-      "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world."
+      "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "ComfyUI Portable for Windows bundles Python. Upstream documents a CPU-only launcher and separate GPU builds.",
+        "source": "https://docs.comfy.org/installation/comfyui_portable_windows",
+        "checked": "2026-11-29"
+      },
+      "license": "GNU GPL v3 (ComfyUI repository code)",
+      "license_source": "https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE"
     },
     "viralcutter": {
       "title": "RafaelGodoyEbert/ViralCutter",
@@ -5680,7 +5688,15 @@
       ],
       "risk": [],
       "group": "Media and scientific libraries",
-      "description": "Open Source Computer Vision Library"
+      "description": "Open Source Computer Vision Library",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The published opencv-python 5.1.0.95 release offers wheels for Windows x64, x86 and ARM64. Its macOS wheels require macOS 15.0 or newer.",
+        "source": "https://pypi.org/project/opencv-python/5.1.0.95/#files",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 (OpenCV 5.1.0 library code). Wheel packaging and bundled third-party components have separate license notices.",
+      "license_source": "https://github.com/opencv/opencv/blob/5.1.0/LICENSE"
     },
     "python-pillow-pillow": {
       "title": "python-pillow/Pillow",
@@ -5692,7 +5708,15 @@
       ],
       "risk": [],
       "group": "Media and scientific libraries",
-      "description": "Python Imaging Library (fork)"
+      "description": "Python Imaging Library (fork)",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Upstream lists Python 3.11 through 3.15 for Pillow 13 and Python 3.10 through 3.14 for Pillow 12.",
+        "source": "https://pillow.readthedocs.io/en/stable/installation/python-support.html",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT-CMU (Pillow 13.0.0 library code)",
+      "license_source": "https://github.com/python-pillow/Pillow/blob/13.0.0/LICENSE"
     },
     "numpy-numpy": {
       "title": "numpy/numpy",
@@ -5992,7 +6016,15 @@
       ],
       "risk": [],
       "group": "3D and game-engine agents",
-      "description": "A procedural Blender pipeline for photorealistic training image generation"
+      "description": "A procedural Blender pipeline for photorealistic training image generation",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The BlenderProc 2.8.0 automatic installer targets Blender 4.2.1 and selects its x64 build on Windows.",
+        "source": "https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/blenderproc/python/utility/InstallUtility.py",
+        "checked": "2026-11-29"
+      },
+      "license": "GNU GPL v3 (BlenderProc 2.8.0 repository code)",
+      "license_source": "https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/LICENSE"
     },
     "cth9191-animate": {
       "title": "cth9191/animate",
