@@ -10040,8 +10040,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Open-source drag-and-drop graphic design editor and Canva alternative built with React and Next.js."
+      "reviewed": "2026-11-29",
+      "description": "Open-source drag-and-drop graphic design editor and Canva alternative built with React and Next.js.",
+      "compatibility": {
+        "claim": "Canvix documents Node.js 20 or newer or Bun, plus a PostgreSQL database.",
+        "source": "https://github.com/mir-ashiq/canvix/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/mir-ashiq/canvix/blob/main/LICENSE"
     },
     "motiondivision-motion": {
       "title": "motiondivision/motion",

@@ -193,7 +193,7 @@ Areas: `content-creation`, `marketing`
 | [Leonxlnx/escapement](https://github.com/Leonxlnx/escapement) | repository | content-creation, ai-automation | experimental | 2026-11-29 ([MIT for the repository.](https://github.com/Leonxlnx/escapement/blob/main/LICENSE)) |
 | [lllyasviel/Fooocus](https://github.com/lllyasviel/Fooocus) | repository | content-creation | licensing-check | 2026-11-23 |
 | [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | repository | content-creation, data-analytics | - | 2026-11-29 ([MIT \(Manim Community 0.22.1\)](https://github.com/ManimCommunity/manim/blob/v0.22.1/LICENSE)) |
-| [mir-ashiq/canvix](https://github.com/mir-ashiq/canvix) | repository | content-creation, ux-design, frontend | experimental | 2026-11-28 |
+| [mir-ashiq/canvix](https://github.com/mir-ashiq/canvix) | repository | content-creation, ux-design, frontend | experimental | 2026-11-29 ([MIT.](https://github.com/mir-ashiq/canvix/blob/main/LICENSE)) |
 | [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas) | repository | content-creation, frontend | - | 2026-11-29 ([MIT \(Motion Canvas 3.17.2 repository code\).](https://github.com/motion-canvas/motion-canvas/blob/v3.17.2/LICENSE)) |
 | [mylxsw/cinematic-video-skill](https://github.com/mylxsw/cinematic-video-skill) | repository | content-creation, ai-automation | experimental | 2026-11-29 ([MIT.](https://github.com/mylxsw/cinematic-video-skill/blob/main/LICENSE)) |
 | [nutllwhy/hyperframes-motion-library](https://github.com/nutllwhy/hyperframes-motion-library) | repository | content-creation, frontend | experimental | 2026-11-29 ([MIT for the project source.](https://github.com/nutllwhy/hyperframes-motion-library/blob/main/LICENSE)) |
@@ -943,6 +943,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - metafizzy/zdog — Upstream documentation checked 2026-11-29 — Zdog runs in a browser and renders through HTML canvas or SVG. ([source](https://zzz.dog/))
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
 - microsoft/playwright-mcp — Upstream documentation checked 2026-11-28 — Requires Node.js 20 or newer and an MCP client. ([source](https://github.com/microsoft/playwright-mcp#requirements))
+- mir-ashiq/canvix — Upstream documentation checked 2026-11-29 — Canvix documents Node.js 20 or newer or Bun, plus a PostgreSQL database. ([source](https://github.com/mir-ashiq/canvix/blob/main/README.md))
 - mitmproxy — Upstream documentation checked 2026-11-29 — The mitmproxy 12.3.1 Python package requires Python 3.12 or later. ([source](https://pypi.org/project/mitmproxy/12.3.1/))
 - mitmproxy2swagger — Upstream documentation checked 2026-11-29 — The mitmproxy2swagger 0.15.0 package requires Python 3.12 or later. ([source](https://pypi.org/project/mitmproxy2swagger/0.15.0/))
 - mkkellogg/GaussianSplats3D — Upstream documentation checked 2026-11-29 — GaussianSplats3D 0.4.7 declares Three.js 0.160.0 or newer as a peer dependency. ([source](https://github.com/mkkellogg/GaussianSplats3D/blob/v0.4.7/package.json))
