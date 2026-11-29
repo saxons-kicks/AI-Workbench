@@ -570,7 +570,7 @@ Areas: `reverse-engineering`, `decompilation`
 | [Frida](https://github.com/frida/frida) | tool | reverse-engineering, decompilation | - | - |
 | [Gaffx/volatility-mcp](https://github.com/Gaffx/volatility-mcp) | repository | reverse-engineering, security | authorized-only | 2026-11-23 |
 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([Apache-2.0 for project source.](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.1.4_build/LICENSE)) |
-| [ImHex](https://github.com/WerWolv/ImHex) | tool | reverse-engineering, decompilation | - | - |
+| [ImHex](https://github.com/WerWolv/ImHex) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([GNU GPL version 2.](https://github.com/WerWolv/ImHex/blob/v1.38.1/LICENSE)) |
 | [jtang613/GhidrAssistMCP](https://github.com/jtang613/GhidrAssistMCP) | repository | reverse-engineering, decompilation | authorized-only | 2026-11-23 |
 | [Kaitai Struct](https://github.com/kaitai-io/kaitai_struct) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([GPL-3.0-or-later for the compiler and visualizer. Runtime licenses vary by language.](https://kaitai.io/#licensing)) |
 | [LaurieWired/GhidraMCP](https://github.com/LaurieWired/GhidraMCP) | repository | reverse-engineering, decompilation | authorized-only | 2026-11-23 |
@@ -849,6 +849,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - hugohe3/ppt-master — Upstream documentation checked 2026-11-29 — The PPT Master 6.10.0 Windows setup guide lists Python 3.10 through 3.14. ([source](https://github.com/hugohe3/ppt-master/blob/v6.10.0/docs/windows-installation.md))
 - ILSpy — Upstream documentation checked 2026-11-29 — ILSpy 11.0 requires .NET 10 and its Avalonia desktop UI supports Windows, Linux and macOS. ([source](https://github.com/icsharpcode/ILSpy/releases/tag/v11.0))
 - ImageToolbox — Upstream documentation checked 2026-11-29 — Image Toolbox 4.2.0 sets a minimum of Android API 24 in its Gradle version catalog. ([source](https://github.com/T8RIN/ImageToolbox/blob/4.2.0/gradle/libs.versions.toml))
+- ImHex — Upstream documentation checked 2026-11-29 — ImHex 1.38.1 publishes MSI installers and portable ZIPs for Windows x86-64 and ARM64. ([source](https://github.com/WerWolv/ImHex/releases/tag/v1.38.1))
 - immich-app/immich — Upstream documentation checked 2026-11-29 — Immich documents Docker with the Compose plugin and at least 6 GB RAM, or 4 GB if machine learning features are disabled. ([source](https://docs.immich.app/install/requirements/))
 - jadx — Upstream documentation checked 2026-11-29 — Jadx 1.5.7 requires 64-bit Java 11 or later when it uses a system runtime. ([source](https://github.com/skylot/jadx/blob/v1.5.7/README.md))
 - jamiepine/voicebox — Upstream documentation checked 2026-11-29 — Voicebox 0.6.1 publishes Windows x64 installers and macOS disk images for Intel and Apple Silicon. ([source](https://github.com/jamiepine/voicebox/releases/tag/v0.6.1))

@@ -1697,7 +1697,15 @@
         "decompilation"
       ],
       "risk": [],
-      "description": "🔍 A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM."
+      "description": "🔍 A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "ImHex 1.38.1 publishes MSI installers and portable ZIPs for Windows x86-64 and ARM64.",
+        "source": "https://github.com/WerWolv/ImHex/releases/tag/v1.38.1",
+        "checked": "2026-11-29"
+      },
+      "license": "GNU GPL version 2.",
+      "license_source": "https://github.com/WerWolv/ImHex/blob/v1.38.1/LICENSE"
     },
     "x64dbg-x64dbg": {
       "title": "x64dbg",
