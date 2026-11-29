@@ -8180,8 +8180,15 @@
         "frontend"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "39 animation styles drawn in code with Remotion, as a Claude Code skill. One 5-second chai film in every style, ready to retell with your own story."
+      "reviewed": "2026-11-29",
+      "description": "39 animation styles drawn in code with Remotion, as a Claude Code skill. One 5-second chai film in every style, ready to retell with your own story.",
+      "compatibility": {
+        "claim": "Animation Styles is documented as a Claude Code skill for macOS, Windows or Linux. Its rendering workflow requires Node.js 18 or newer.",
+        "source": "https://github.com/deenukhan/animation-styles/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/deenukhan/animation-styles/blob/main/LICENSE"
     },
     "shinyobjectz-raea": {
       "title": "shinyobjectz/raea",

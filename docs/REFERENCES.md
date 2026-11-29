@@ -183,7 +183,7 @@ Areas: `content-creation`, `marketing`
 | [clonechat](https://github.com/felipeadeildo/clonechat) | repository | content-creation | tos-check, licensing-check | - |
 | [cobalt](https://cobalt.tools/) | tool | content-creation | licensing-check, tos-check | 2026-11-28 |
 | [cryomon/hyperframes-student-kit](https://github.com/cryomon/hyperframes-student-kit) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
-| [deenukhan/animation-styles](https://github.com/deenukhan/animation-styles) | repository | content-creation, frontend | - | 2026-11-23 |
+| [deenukhan/animation-styles](https://github.com/deenukhan/animation-styles) | repository | content-creation, frontend | - | 2026-11-29 ([MIT.](https://github.com/deenukhan/animation-styles/blob/main/LICENSE)) |
 | [GLips/Figma-Context-MCP](https://github.com/GLips/Figma-Context-MCP) | repository | ux-design, frontend | - | 2026-11-29 ([MIT \(Figma Context MCP 0.13.2 repository code\)](https://github.com/GLips/Figma-Context-MCP/blob/v0.13.2/LICENSE)) |
 | [gongnyang/reelforge](https://github.com/gongnyang/reelforge) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
 | [gradium-ai/xn-ptts](https://github.com/gradium-ai/xn-ptts) | repository | content-creation, ai-automation | experimental | 2026-11-17 |
@@ -857,6 +857,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - dair-ai/Prompt-Engineering-Guide — Upstream documentation checked 2026-11-29 — Building the Prompt Engineering Guide website locally requires Node.js 18 or newer and pnpm according to its README. ([source](https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/README.md))
 - danielgatis/rembg — Upstream documentation checked 2026-11-29 — The rembg 2.0.88 README documents Python 3.11 through 3.13 and backend-specific ONNX Runtime requirements. ([source](https://github.com/danielgatis/rembg/blob/v2.0.88/README.md))
 - datalab-to/surya — Upstream documentation checked 2026-11-29 — The Surya Python package declares Python 3.10 or newer, below 4. ([source](https://github.com/datalab-to/surya/blob/master/pyproject.toml))
+- deenukhan/animation-styles — Upstream documentation checked 2026-11-29 — Animation Styles is documented as a Claude Code skill for macOS, Windows or Linux. Its rendering workflow requires Node.js 18 or newer. ([source](https://github.com/deenukhan/animation-styles/blob/main/README.md))
 - deepseek-harness — Upstream documentation checked 2026-11-29 — DeepSeek Harness 0.2.3-alpha.3 declares Node.js ^24.22.3 or &gt;=26.13.1 and pins pnpm 11.28.5 for the workspace. ([source](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/package.json))
 - Detect-It-Easy — Upstream documentation checked 2026-11-29 — Detect It Easy 4.0.0 provides Win32, Windows x64 and Windows ARM64 builds, plus macOS x86-64 and ARM64 packages. ([source](https://github.com/horsicq/DIE-engine/releases/tag/4.0.0))
 - DietrichGebert/ponytail — Upstream documentation checked 2026-11-29 — Ponytail provides a Claude Code plugin and a Markdown skill for hosts that read Agent Skills, along with an AGENTS.md fallback. ([source](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/README.md))
