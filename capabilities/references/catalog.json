@@ -428,9 +428,15 @@
       ],
       "risk": [],
       "group": "Continuity and cost",
-      "reviewed": "2026-11-10",
-      "license": "MIT",
-      "description": "Solution for long term memory for agent coding CLIs and to facilitate handoff between different agent vendors"
+      "reviewed": "2026-11-29",
+      "license": "MIT.",
+      "description": "Solution for long term memory for agent coding CLIs and to facilitate handoff between different agent vendors",
+      "compatibility": {
+        "claim": "The ai-memory source build declares Rust 1.95 as its minimum compiler version.",
+        "source": "https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/Cargo.toml",
+        "checked": "2026-11-29"
+      },
+      "license_source": "https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/LICENSE"
     },
     "microsoft-tokeneconomizer": {
       "title": "TokenEconomizer",

@@ -68,7 +68,7 @@ Areas: `ai-automation`
 | Computer/browser use: [Lightpanda](https://github.com/lightpanda-io/browser) | repository | ai-automation, qa-testing | - | 2026-11-29 ([GNU AGPL v3 \(Lightpanda 1.0.6 browser code\)](https://github.com/lightpanda-io/browser/blob/1.0.6/LICENSE)) |
 | Computer/browser use: [oxylabs/web-api-mcp](https://github.com/oxylabs/web-api-mcp) | repository | ai-automation, api-integration | tos-check | - |
 | Continuity and cost: [agent-second-brain](https://github.com/smixs/agent-second-brain) | repository | ai-automation | tos-check | 2026-11-10 (MIT) |
-| Continuity and cost: [ai-memory](https://github.com/akitaonrails/ai-memory) | repository | ai-automation | - | 2026-11-10 (MIT) |
+| Continuity and cost: [ai-memory](https://github.com/akitaonrails/ai-memory) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/LICENSE)) |
 | Continuity and cost: [billion-context](https://github.com/ranxianglei/billion-context) | repository | ai-automation | experimental | - |
 | Continuity and cost: [COG-second-brain](https://github.com/huytieu/COG-second-brain) | repository | ai-automation | - | 2026-11-10 (MIT) |
 | Continuity and cost: [gbrain](https://github.com/garrytan/gbrain) | repository | ai-automation | - | 2026-11-10 (MIT) |
@@ -799,6 +799,7 @@ Areas: `game-modding`, `mobile-app`, `content-creation`
 These requirements come from upstream documentation. Local runtime verification is tracked separately.
 
 - ai-agents-for-beginners — Upstream documentation checked 2026-11-29 — The course setup specifies Python 3.12 or newer and a Microsoft Foundry project with a deployed model for its Python notebooks. ([source](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#requirements))
+- ai-memory — Upstream documentation checked 2026-11-29 — The ai-memory source build declares Rust 1.95 as its minimum compiler version. ([source](https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/Cargo.toml))
 - alchaincyf/huashu-design — Upstream documentation checked 2026-11-29 — Huashu Design 3.5.0 documents support for Claude Code, Codex, Cursor, OpenClaw and Hermes. ([source](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/README.en.md))
 - alirezarezvani/claude-skills — Upstream documentation checked 2026-11-29 — The collection documents support for Claude Code, Codex, Gemini CLI and other coding agents. ([source](https://github.com/alirezarezvani/claude-skills/blob/d3cc4c620288c571a95efc898edc91f522acaa7f/README.md))
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
