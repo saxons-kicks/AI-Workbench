@@ -569,7 +569,7 @@ Areas: `reverse-engineering`, `decompilation`
 | [bx33661/Wireshark-MCP](https://github.com/bx33661/Wireshark-MCP) | repository | reverse-engineering, security | authorized-only | 2026-11-23 |
 | [Frida](https://github.com/frida/frida) | tool | reverse-engineering, decompilation | - | - |
 | [Gaffx/volatility-mcp](https://github.com/Gaffx/volatility-mcp) | repository | reverse-engineering, security | authorized-only | 2026-11-23 |
-| [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | tool | reverse-engineering, decompilation | - | - |
+| [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([Apache-2.0 for project source.](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.1.4_build/LICENSE)) |
 | [ImHex](https://github.com/WerWolv/ImHex) | tool | reverse-engineering, decompilation | - | - |
 | [jtang613/GhidrAssistMCP](https://github.com/jtang613/GhidrAssistMCP) | repository | reverse-engineering, decompilation | authorized-only | 2026-11-23 |
 | [Kaitai Struct](https://github.com/kaitai-io/kaitai_struct) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([GPL-3.0-or-later for the compiler and visualizer. Runtime licenses vary by language.](https://kaitai.io/#licensing)) |
@@ -837,6 +837,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - g-helper — Upstream documentation checked 2026-11-29 — G-Helper documents the .NET 10 Desktop Runtime and ASUS System Control Interface as required. ([source](https://github.com/seerge/g-helper/wiki/Requirements#requirements-mandatory))
 - Genymobile/scrcpy — Upstream documentation checked 2026-11-29 — scrcpy 5.0.1 requires Android 5.0 \(API 21\) or newer for mirroring. Audio forwarding requires Android 11 \(API 30\) or newer. ([source](https://github.com/Genymobile/scrcpy/blob/v5.0.1/README.md#prerequisites))
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
+- Ghidra — Upstream documentation checked 2026-11-29 — Ghidra 12.1.4 requires a 64-bit JDK 21. Its debugger and PyGhidra document Python 3.9 through 3.14. ([source](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.1.4_build/GhidraDocs/GettingStarted.md#minimum-requirements))
 - github/github-mcp-server — Upstream documentation checked 2026-11-28 — The documented local setup uses a running Docker engine and GitHub authentication. ([source](https://github.com/github/github-mcp-server#local-github-mcp-server))
 - GLips/Figma-Context-MCP — Upstream documentation checked 2026-11-29 — The published figma-developer-mcp 0.13.2 package declares Node.js 20.20.0 or newer. ([source](https://github.com/GLips/Figma-Context-MCP/blob/v0.13.2/package.json))
 - godotengine/godot — Upstream documentation checked 2026-11-29 — For its desktop editor, Godot 4.7 lists Vulkan 1.0 graphics for Forward+ and Mobile and OpenGL 3.3 graphics for Compatibility. ([source](https://docs.godotengine.org/en/4.7/about/system_requirements.html#godot-editor))

@@ -1677,7 +1677,15 @@
         "decompilation"
       ],
       "risk": [],
-      "description": "Ghidra is a software reverse engineering (SRE) framework"
+      "description": "Ghidra is a software reverse engineering (SRE) framework",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Ghidra 12.1.4 requires a 64-bit JDK 21. Its debugger and PyGhidra document Python 3.9 through 3.14.",
+        "source": "https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.1.4_build/GhidraDocs/GettingStarted.md#minimum-requirements",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for project source.",
+      "license_source": "https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.1.4_build/LICENSE"
     },
     "werwolv-imhex": {
       "title": "ImHex",
