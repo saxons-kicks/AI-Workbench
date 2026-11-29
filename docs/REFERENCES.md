@@ -577,7 +577,7 @@ Areas: `reverse-engineering`, `decompilation`
 | [radareorg/radare2-mcp](https://github.com/radareorg/radare2-mcp) | repository | reverse-engineering, decompilation | authorized-only | 2026-11-23 |
 | [rison1337/x64dbgMCP](https://github.com/rison1337/x64dbgMCP) | repository | reverse-engineering, security | authorized-only | 2026-11-23 |
 | [x64dbg](https://github.com/x64dbg/x64dbg) | tool | reverse-engineering, decompilation | - | - |
-| Identify: [capa](https://github.com/mandiant/capa) | tool | reverse-engineering, decompilation | - | - |
+| Identify: [capa](https://github.com/mandiant/capa) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([Apache-2.0.](https://github.com/mandiant/capa/blob/v10.0.0/LICENSE.txt)) |
 | Identify: [Detect-It-Easy](https://github.com/horsicq/Detect-It-Easy) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([MIT for the application repository.](https://github.com/horsicq/Detect-It-Easy/blob/master/LICENSE)) |
 | Identify: [LIEF](https://github.com/lief-project/LIEF) | tool | reverse-engineering, decompilation | - | - |
 | REA ecosystem: [1llu50ry/Decompile](https://github.com/1llu50ry/Decompile) | repository | reverse-engineering, decompilation, ai-automation | authorized-only, experimental | - |
@@ -818,6 +818,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - browser-use/browser-use — Upstream documentation checked 2026-11-29 — The published browser-use 1.0.9 Python package declares Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/browser-use/1.0.9/))
 - calcom/cal.diy — Upstream documentation checked 2026-11-29 — The Cal.diy container deployment requires Docker and Docker Compose, with separate ARM image tags. ([source](https://github.com/calcom/cal.diy/blob/main/README.md#docker))
 - Cap — Upstream documentation checked 2026-11-29 — Cap 0.6.3 documents native desktop support on macOS, Windows, and Linux, and Docker Compose for self-hosting Cap Web. ([source](https://github.com/CapSoftware/Cap/blob/cap-v0.6.3/README.md))
+- capa — Upstream documentation checked 2026-11-29 — The capa 10.0.0 Python package requires Python 3.10 or later. ([source](https://github.com/mandiant/capa/blob/v10.0.0/pyproject.toml))
 - ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
 - chidiwilliams/buzz — Upstream documentation checked 2026-11-29 — Buzz 1.4.5 provides desktop installers for macOS and Windows, and documents Flatpak and Snap on Linux. ([source](https://github.com/chidiwilliams/buzz/blob/v1.4.5/README.md))
 - colbymchenry/codegraph — Upstream documentation checked 2026-11-28 — Release bundles include a Node.js runtime and support x64 and ARM64 on Windows, macOS and Linux. ([source](https://github.com/colbymchenry/codegraph/blob/main/README.md#supported-platforms))

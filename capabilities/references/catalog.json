@@ -1987,7 +1987,15 @@
       ],
       "risk": [],
       "group": "Identify",
-      "description": "The FLARE team's open-source tool to identify capabilities in executable files."
+      "description": "The FLARE team's open-source tool to identify capabilities in executable files.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The capa 10.0.0 Python package requires Python 3.10 or later.",
+        "source": "https://github.com/mandiant/capa/blob/v10.0.0/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/mandiant/capa/blob/v10.0.0/LICENSE.txt"
     },
     "lief-project-lief": {
       "title": "LIEF",
