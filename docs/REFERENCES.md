@@ -332,7 +332,7 @@ Areas: `quant-finance`
 | [freqtrade](https://github.com/freqtrade/freqtrade) | repository | quant-finance | financial-risk | 2026-11-29 ([GPL-3.0.](https://github.com/freqtrade/freqtrade/blob/develop/LICENSE)) |
 | [Kronos](https://github.com/shiyu-coder/Kronos) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT for the source repository.](https://github.com/shiyu-coder/Kronos/blob/master/LICENSE)) |
 | [OpenBB](https://github.com/openbq-org/OpenBB) | repository | quant-finance | financial-risk | 2026-11-29 ([Apache-2.0 for repository files.](https://github.com/openbq-org/OpenBB/blob/develop/LICENSE)) |
-| [tick-stock-panel](https://github.com/shy3130/tick-stock-panel) | repository | quant-finance | financial-risk | - |
+| [tick-stock-panel](https://github.com/shy3130/tick-stock-panel) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT for the TSP Workbench. Separately licensed Tivelo artifacts have their own terms.](https://github.com/shy3130/tick-stock-panel/blob/main/README.md)) |
 | [trader-skill](https://github.com/Jakeschincariol/trader-skill) | repository | quant-finance | financial-risk | - |
 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | repository | quant-finance | financial-risk | - |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT.](https://github.com/HKUDS/Vibe-Trading/blob/main/LICENSE)) |
@@ -1025,6 +1025,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - SYSTRAN/faster-whisper — Upstream documentation checked 2026-11-28 — Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12. ([source](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements))
 - TechNomadCode/AI-Product-Development-Toolkit — Upstream documentation checked 2026-11-29 — The toolkit distinguishes copyable planning prompts from skills documented for Claude Code and Codex. ([source](https://github.com/TechNomadCode/AI-Product-Development-Toolkit/blob/cb7956e66a7ad2c4cd3c8ca07e399c2d1c269607/README.md))
 - three.js — Upstream documentation checked 2026-11-29 — Three.js WebGLRenderer requires WebGL 2 starting with r163. ([source](https://threejs.org/docs/pages/WebGLRenderer))
+- tick-stock-panel — Upstream documentation checked 2026-11-29 — Building Tick Stock Panel from source requires Python 3.11 or newer, Node.js 20 or newer, uv and pnpm. ([source](https://github.com/shy3130/tick-stock-panel/blob/main/README.md))
 - TokenEconomizer — Upstream documentation checked 2026-11-29 — TokenEconomizer documents Python 3.10 or newer and supports Claude Code, Codex, GitHub Copilot CLI and Pi. ([source](https://github.com/microsoft/TokenEconomizer/blob/747b8016538c13da7ba9d455b89e5e6595bf5294/README.md))
 - Tonejs/Tone.js — Upstream documentation checked 2026-11-29 — Tone.js 15.1.22 uses the Web Audio API. Its browser setup starts audio after a user gesture. ([source](https://github.com/Tonejs/Tone.js/blob/15.1.22/README.md#starting-audio))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
