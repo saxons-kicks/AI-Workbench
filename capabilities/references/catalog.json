@@ -216,7 +216,15 @@
       ],
       "risk": [],
       "group": "Skill collections",
-      "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote."
+      "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Ponytail provides a Claude Code plugin and a Markdown skill for hosts that read Agent Skills, along with an AGENTS.md fallback.",
+        "source": "https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/LICENSE"
     },
     "technomadcode-ai-product-development-toolkit": {
       "title": "TechNomadCode/AI-Product-Development-Toolkit",

@@ -106,7 +106,7 @@ Areas: `ai-automation`
 | Skill collections: [blader/humanizer](https://github.com/blader/humanizer) | repository | ai-automation, content-creation | - | 2026-11-17 |
 | Skill collections: [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | repository | ai-automation, frontend, ux-design | - | 2026-11-17 |
 | Skill collections: [ConardLi/garden-skills](https://github.com/ConardLi/garden-skills) | repository | ai-automation | - | - |
-| Skill collections: [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | repository | ai-automation | - | - |
+| Skill collections: [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/LICENSE)) |
 | Skill collections: [flawless-ui-ux](https://github.com/smokeeaasd/flawless-ui-ux) | repository | ux-design, frontend | - | 2026-11-10 (MIT) |
 | Skill collections: [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | repository | ai-automation | - | - |
 | Skill collections: [improve](https://github.com/shadcn/improve) | repository | ai-automation, qa-testing | - | 2026-11-10 (MIT) |
@@ -829,6 +829,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Cutter — Upstream documentation checked 2026-11-29 — Cutter documents precompiled releases for Windows, macOS and Linux. ([source](https://cutter.re/getting-started/))
 - danielgatis/rembg — Upstream documentation checked 2026-11-29 — The rembg 2.0.88 README documents Python 3.11 through 3.13 and backend-specific ONNX Runtime requirements. ([source](https://github.com/danielgatis/rembg/blob/v2.0.88/README.md))
 - Detect-It-Easy — Upstream documentation checked 2026-11-29 — Detect It Easy 4.0.0 provides Win32, Windows x64 and Windows ARM64 builds, plus macOS x86-64 and ARM64 packages. ([source](https://github.com/horsicq/DIE-engine/releases/tag/4.0.0))
+- DietrichGebert/ponytail — Upstream documentation checked 2026-11-29 — Ponytail provides a Claude Code plugin and a Markdown skill for hosts that read Agent Skills, along with an AGENTS.md fallback. ([source](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/README.md))
 - DLR-RM/BlenderProc — Upstream documentation checked 2026-11-29 — The BlenderProc 2.8.0 automatic installer targets Blender 4.2.1 and selects its x64 build on Windows. ([source](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/blenderproc/python/utility/InstallUtility.py))
 - docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
 - drawcall/Proton — Upstream documentation checked 2026-11-29 — Proton 5.4.3 documents Canvas and WebGL renderers for browser effects. ([source](https://github.com/drawcall/Proton/blob/v5.4.3/README.md))
