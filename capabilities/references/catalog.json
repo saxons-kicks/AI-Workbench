@@ -2103,7 +2103,15 @@
       ],
       "risk": [],
       "group": "Follow the traffic",
-      "description": "Read-only mirror of Wireshark's Git repository at https://gitlab.com/wireshark/wireshark. You're welcome to submit pull requests there."
+      "description": "Read-only mirror of Wireshark's Git repository at https://gitlab.com/wireshark/wireshark. You're welcome to submit pull requests there.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Wireshark 4.6.10 publishes Windows x64 and ARM64 executables.",
+        "source": "https://www.wireshark.org/download/win64/",
+        "checked": "2026-11-29"
+      },
+      "license": "GNU GPL version 2 or later.",
+      "license_source": "https://www.wireshark.org/faq.html"
     },
     "rea-tools": {
       "title": "REA official site and guides",

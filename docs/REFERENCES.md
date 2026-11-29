@@ -637,7 +637,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | Dev utilities: [Replit](https://replit.com/) | site | api-integration, frontend | - | - |
 | Dev utilities: [Swagger Editor](https://editor.swagger.io/) | site | api-integration, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/swagger-api/swagger-editor/blob/main/LICENSES/Apache-2.0.txt)) |
 | Dev utilities: [XPath cheatsheet](https://devhints.io/xpath) | site | api-integration, frontend | - | - |
-| Follow the traffic: [Wireshark](https://github.com/wireshark/wireshark) | tool | reverse-engineering, api-integration, security | - | - |
+| Follow the traffic: [Wireshark](https://github.com/wireshark/wireshark) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([GNU GPL version 2 or later.](https://www.wireshark.org/faq.html)) |
 
 ## Shader and PC gaming tools
 
@@ -938,5 +938,6 @@ These requirements come from upstream documentation. Local runtime verification 
 - web-infra-dev/midscene — Upstream documentation checked 2026-11-29 — The published @midscene/web 1.18.3 package declares Node.js 20.19 or later within 20.x, 22.12 or later within 22.x, or 24.0.0 or newer. ([source](https://registry.npmjs.org/@midscene%2Fweb/1.18.3))
 - webcrack — Upstream documentation checked 2026-11-29 — The Webcrack guide lists Node.js 22 or 24. ([source](https://webcrack.netlify.app/docs/guide/introduction.html))
 - whisper.cpp — Upstream documentation checked 2026-11-28 — whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional. ([source](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md))
+- Wireshark — Upstream documentation checked 2026-11-29 — Wireshark 4.6.10 publishes Windows x64 and ARM64 executables. ([source](https://www.wireshark.org/download/win64/))
 - zarazhangrui/frontend-slides — Upstream documentation checked 2026-11-29 — Frontend Slides 2.1.0 generates standalone HTML. PowerPoint conversion uses Python with python-pptx, and PDF export uses Node.js and Playwright. ([source](https://github.com/zarazhangrui/frontend-slides/blob/v2.1.0/README.md#requirements))
 - zeux/meshoptimizer — Upstream documentation checked 2026-11-29 — The meshoptimizer 1.3 build declares CMake 3.5 as its minimum version. ([source](https://github.com/zeux/meshoptimizer/blob/v1.3/CMakeLists.txt))
