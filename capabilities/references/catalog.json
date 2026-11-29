@@ -5860,7 +5860,15 @@
       ],
       "risk": [],
       "group": "Motion and video generation",
-      "description": "Web animation skill for Claude Code & Codex. 帮你做跟着滚动和鼠标动的网页动画。"
+      "description": "Web animation skill for Claude Code & Codex. 帮你做跟着滚动和鼠标动的网页动画。",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "OIL Motion requires Python 3.10 or newer and FFmpeg for local processing of existing video and frame sequences.",
+        "source": "https://github.com/oil-oil/oil-motion/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the project source.",
+      "license_source": "https://github.com/oil-oil/oil-motion/blob/main/LICENSE"
     },
     "remotion-dev-remotion": {
       "title": "remotion-dev/remotion",
