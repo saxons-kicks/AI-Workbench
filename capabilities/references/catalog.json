@@ -5428,7 +5428,15 @@
       ],
       "risk": [],
       "group": "Motion and video generation",
-      "description": "GSAP (GreenSock Animation Platform), a JavaScript animation library for the modern web"
+      "description": "GSAP (GreenSock Animation Platform), a JavaScript animation library for the modern web",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "GSAP 3.13 and later are available with all plugins through public npm, and the installation guide documents ES module and UMD builds.",
+        "source": "https://gsap.com/docs/v3/Installation/",
+        "checked": "2026-11-29"
+      },
+      "license": "Standard no-charge GSAP license, with restrictions on competing no-code visual animation builders.",
+      "license_source": "https://gsap.com/community/standard-license/"
     },
     "greensock-gsap-skills": {
       "title": "greensock/gsap-skills",
@@ -9425,8 +9433,15 @@
         "frontend"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "GPU-powered 3D HTML custom elements and scene graph."
+      "reviewed": "2026-11-29",
+      "description": "GPU-powered 3D HTML custom elements and scene graph.",
+      "compatibility": {
+        "claim": "LUME 0.3.0-alpha.44 declares Node.js 14 or newer and Three.js 0.139.0 or newer as a peer dependency.",
+        "source": "https://github.com/lume/lume/blob/v0.3.0-alpha.44/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/lume/lume/blob/v0.3.0-alpha.44/LICENSE"
     },
     "majidmanzarpour-threejs-game-skills": {
       "title": "majidmanzarpour/threejs-game-skills",
