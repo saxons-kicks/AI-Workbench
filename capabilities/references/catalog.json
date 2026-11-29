@@ -7215,7 +7215,15 @@
         "content-creation"
       ],
       "risk": [],
-      "group": "Motion and video generation"
+      "group": "Motion and video generation",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The project lists Python 3.9 or newer, Blender 4.2 or newer and FFmpeg for its Claude Code character animation workflow.",
+        "source": "https://github.com/studioigor/3d-animator-skill/blob/16919e10713107df981f8a45c5ac850de41ebab4/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the skill source. Bundled graphics use separately licensed fonts.",
+      "license_source": "https://github.com/studioigor/3d-animator-skill/blob/16919e10713107df981f8a45c5ac850de41ebab4/README.md"
     },
     "emilkowalski-skills": {
       "title": "emilkowalski/skills",
