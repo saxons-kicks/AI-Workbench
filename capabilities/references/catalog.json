@@ -5536,7 +5536,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "Code for the paper Hybrid Spectrogram and Waveform Source Separation"
+      "description": "Code for the paper Hybrid Spectrogram and Waveform Source Separation",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Demucs 4.0.1 package requires Python 3.8 or newer.",
+        "source": "https://pypi.org/project/demucs/4.0.1/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/facebookresearch/demucs/blob/v4.0.1/LICENSE"
     },
     "fishaudio-fish-speech": {
       "title": "fishaudio/fish-speech",
@@ -5684,7 +5692,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "🎛 🔊 A Python library for audio."
+      "description": "🎛 🔊 A Python library for audio.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Pedalboard 0.9.26 documents testing with Python 3.10 through 3.15 and supports VST3 on macOS, Windows, and Linux.",
+        "source": "https://github.com/spotify/pedalboard/blob/v0.9.26/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-3.0 for project code.",
+      "license_source": "https://github.com/spotify/pedalboard/blob/v0.9.26/LICENSE"
     },
     "suno-ai-bark": {
       "title": "suno-ai/bark",
