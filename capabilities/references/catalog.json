@@ -336,7 +336,15 @@
       ],
       "risk": [],
       "group": "Curated lists",
-      "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source."
+      "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The examples cover Claude, Gemini, GPT and open-weight model families. Individual examples specify their own dependencies.",
+        "source": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/e1b69da564c5721a1baffade073ebad43c7a2403/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for the repository.",
+      "license_source": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/e1b69da564c5721a1baffade073ebad43c7a2403/LICENSE"
     },
     "anomalyco-opencode": {
       "title": "opencode",
