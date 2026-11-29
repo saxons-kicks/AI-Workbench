@@ -5897,7 +5897,15 @@
       ],
       "risk": [],
       "group": "Design skills",
-      "description": "Generate beautiful dark-themed system architecture diagrams as standalone HTML/SVG files. Works as a Claude AI skill."
+      "description": "Generate beautiful dark-themed system architecture diagrams as standalone HTML/SVG files. Works as a Claude AI skill.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The architecture diagram skill documents Claude Code and Cursor workflows and outputs standalone HTML diagrams for a modern browser.",
+        "source": "https://github.com/Cocoon-AI/architecture-diagram-generator/blob/4b9087d55268c79a935105439dbcd37b630fc3f3/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/Cocoon-AI/architecture-diagram-generator/blob/4b9087d55268c79a935105439dbcd37b630fc3f3/LICENSE"
     },
     "anthropics-skills": {
       "title": "anthropics/skills",
