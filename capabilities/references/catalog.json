@@ -1181,7 +1181,15 @@
       ],
       "risk": [],
       "group": "Research skills",
-      "description": "A builder, not just a researcher. Agent skills that turn top-grossing app patterns into native-quality mobile screens."
+      "description": "A builder, not just a researcher. Agent skills that turn top-grossing app patterns into native-quality mobile screens.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Appllama Skills documents Claude Code and Cursor as supported skill hosts.",
+        "source": "https://github.com/Appllama/appllama-skills/blob/7682d2c38224e35366029dfac57e22d64d17f9f8/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the skills. Appllama branding has separate trademark terms.",
+      "license_source": "https://github.com/Appllama/appllama-skills/blob/7682d2c38224e35366029dfac57e22d64d17f9f8/README.md"
     },
     "openbq-org-openbb": {
       "title": "OpenBB",
