@@ -1346,7 +1346,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "description": "Prompts que uso para trazer mais produtividade para as atividades de teste de software"
+      "description": "Prompts que uso para trazer mais produtividade para as atividades de teste de software",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The software testing prompts are documented for use with generative AI tools such as ChatGPT, Claude and Copilot.",
+        "source": "https://github.com/juliodelimas/gen-ai-para-produtividade-em-testes/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "CC-BY-4.0 for the prompt collection.",
+      "license_source": "https://github.com/juliodelimas/gen-ai-para-produtividade-em-testes/blob/main/LICENSE"
     },
     "vinnypessoni-api-clientes-exemplo-microservico": {
       "title": "api-clientes-exemplo-microservico",
