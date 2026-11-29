@@ -276,7 +276,15 @@
       ],
       "risk": [],
       "group": "Curated lists",
-      "description": "The most comprehensive toolkit for Claude Code -- 135 agents, 35 curated skills, 42 commands, 176+ plugins, 20 hooks, 15 rules, 7 templates, 14 MCP configs, 26 companion apps, 52 ecosystem entries, and more."
+      "description": "The most comprehensive toolkit for Claude Code -- 135 agents, 35 curated skills, 42 commands, 176+ plugins, 20 hooks, 15 rules, 7 templates, 14 MCP configs, 26 companion apps, 52 ecosystem entries, and more.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The toolkit catalogs plugins, skills, commands and hooks for Claude Code.",
+        "source": "https://github.com/rohitg00/awesome-claude-code-toolkit/blob/ebdf1d596d2cde5c5cceb32177e8d1cf4829e7d9/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for the toolkit repository.",
+      "license_source": "https://github.com/rohitg00/awesome-claude-code-toolkit/blob/ebdf1d596d2cde5c5cceb32177e8d1cf4829e7d9/LICENSE"
     },
     "shanraisshan-claude-code-best-practice": {
       "title": "claude-code-best-practice",
