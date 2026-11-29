@@ -1154,7 +1154,15 @@
       "risk": [
         "financial-risk"
       ],
-      "description": "Open Data Platform for analysts, quants and AI agents."
+      "description": "Open Data Platform for analysts, quants and AI agents.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The OpenBB 5.0.0 package declares Python 3.10 or newer, below 4.",
+        "source": "https://pypi.org/project/openbb/5.0.0/",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for repository files.",
+      "license_source": "https://github.com/openbq-org/OpenBB/blob/develop/LICENSE"
     },
     "freqtrade-freqtrade": {
       "title": "freqtrade",

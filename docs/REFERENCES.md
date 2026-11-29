@@ -331,7 +331,7 @@ Areas: `quant-finance`
 | [day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) | repository | quant-finance | financial-risk | - |
 | [freqtrade](https://github.com/freqtrade/freqtrade) | repository | quant-finance | financial-risk | 2026-11-29 ([GPL-3.0.](https://github.com/freqtrade/freqtrade/blob/develop/LICENSE)) |
 | [Kronos](https://github.com/shiyu-coder/Kronos) | repository | quant-finance | financial-risk | - |
-| [OpenBB](https://github.com/openbq-org/OpenBB) | repository | quant-finance | financial-risk | - |
+| [OpenBB](https://github.com/openbq-org/OpenBB) | repository | quant-finance | financial-risk | 2026-11-29 ([Apache-2.0 for repository files.](https://github.com/openbq-org/OpenBB/blob/develop/LICENSE)) |
 | [tick-stock-panel](https://github.com/shy3130/tick-stock-panel) | repository | quant-finance | financial-risk | - |
 | [trader-skill](https://github.com/Jakeschincariol/trader-skill) | repository | quant-finance | financial-risk | - |
 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | repository | quant-finance | financial-risk | - |
@@ -940,6 +940,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - oil-oil/oil-motion — Upstream documentation checked 2026-11-29 — OIL Motion requires Python 3.10 or newer and FFmpeg for local processing of existing video and frame sequences. ([source](https://github.com/oil-oil/oil-motion/blob/main/README.md))
 - open-webui/open-webui — Upstream documentation checked 2026-11-28 — Upstream documents Python 3.11 and 3.12 for local installs and recommends Linux for production. ([source](https://docs.openwebui.com/getting-started/quick-start/))
 - openai/whisper — Upstream documentation checked 2026-11-28 — The openai-whisper 20250625 distribution declares Python 3.8 or newer. Its setup guide requires the FFmpeg command-line executable. ([source](https://pypi.org/project/openai-whisper/20250625/))
+- OpenBB — Upstream documentation checked 2026-11-29 — The OpenBB 5.0.0 package declares Python 3.10 or newer, below 4. ([source](https://pypi.org/project/openbb/5.0.0/))
 - opencode — Upstream documentation checked 2026-11-28 — OpenCode 1 documents native Windows installs via Chocolatey, Scoop and npm. Upstream recommends WSL for full feature compatibility. ([source](https://opencode.ai/v1/docs/))
 - OpenCut — Upstream documentation checked 2026-11-29 — OpenCut 0.3.0 uses Bun for local development and documents Docker Compose for self-hosting. ([source](https://github.com/OpenCut-app/OpenCut/blob/v0.3.0/README.md))
 - opencv/opencv — Upstream documentation checked 2026-11-29 — The published opencv-python 5.1.0.95 release offers wheels for Windows x64, x86 and ARM64. Its macOS wheels require macOS 15.0 or newer. ([source](https://pypi.org/project/opencv-python/5.1.0.95/#files))
