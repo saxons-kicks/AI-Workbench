@@ -3831,7 +3831,15 @@
         "frontend"
       ],
       "risk": [],
-      "group": "Dev utilities"
+      "group": "Dev utilities",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "PrimeNG 20.0.0 declares Angular 20.0.4 or newer within major version 20 as a peer dependency.",
+        "source": "https://github.com/primefaces/primeng/blob/20.0.0/packages/primeng/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for PrimeNG community releases. LTS releases have separate commercial terms.",
+      "license_source": "https://github.com/primefaces/primeng/blob/20.0.0/LICENSE.md"
     },
     "xpath-cheatsheet": {
       "title": "XPath cheatsheet",
