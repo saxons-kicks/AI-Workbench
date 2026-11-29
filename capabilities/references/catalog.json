@@ -1030,7 +1030,15 @@
       ],
       "risk": [],
       "group": "Local inference",
-      "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages."
+      "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The VoiceStudio 0.5.9-beta.11 Python package declares Python 3.11 or newer.",
+        "source": "https://github.com/debpalash/VoiceStudio/blob/93bc710ba36cb6d30d2779cff0b3c31de92e7c79/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0-only for the project code.",
+      "license_source": "https://github.com/debpalash/VoiceStudio/blob/93bc710ba36cb6d30d2779cff0b3c31de92e7c79/LICENSE-NOTICE.md"
     },
     "opencut-app-opencut": {
       "title": "OpenCut",

@@ -168,7 +168,7 @@ Areas: `ai-automation`
 | Local inference: [kimi-k3-in-c](https://github.com/FareedKhan-dev/kimi-k3-in-c) | repository | ai-automation | experimental | 2026-11-29 ([Apache-2.0 for the repository code.](https://github.com/FareedKhan-dev/kimi-k3-in-c/blob/b26ee8231bfa4390545ef2aec3576fd834b92ba7/LICENSE)) |
 | Local inference: [kokoro](https://github.com/hexgrad/kokoro) | repository | ai-automation | - | 2026-11-29 ([Apache-2.0 \(code and Kokoro-82M weights\)](https://huggingface.co/hexgrad/Kokoro-82M)) |
 | Local inference: [pocketpal-ai](https://github.com/a-ghorbani/pocketpal-ai) | repository | ai-automation | - | 2026-11-29 ([MIT for the app source.](https://github.com/a-ghorbani/pocketpal-ai/blob/v1.24.0/LICENSE)) |
-| Local inference: [VoiceStudio](https://github.com/debpalash/VoiceStudio) | repository | ai-automation | - | - |
+| Local inference: [VoiceStudio](https://github.com/debpalash/VoiceStudio) | repository | ai-automation | - | 2026-11-29 ([AGPL-3.0-only for the project code.](https://github.com/debpalash/VoiceStudio/blob/93bc710ba36cb6d30d2779cff0b3c31de92e7c79/LICENSE-NOTICE.md)) |
 
 ## Content, media and marketing
 
@@ -1064,6 +1064,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Vincentwei1021/anything2explainer — Upstream documentation checked 2026-11-29 — The anything2explainer rendering workflow documents Node.js 18 or newer, FFmpeg, and shell helpers using Bash and Python 3. ([source](https://github.com/Vincentwei1021/anything2explainer/blob/ddf03a5f2b920526a7460a6d1a35fb94dfcbc15d/README.md))
 - Vincentwei1021/video-shotcraft — Upstream documentation checked 2026-11-29 — Video ShotCraft uses Node.js and npm for the Remotion workflow and FFmpeg and FFprobe for video verification. ([source](https://github.com/Vincentwei1021/video-shotcraft/blob/main/README.md))
 - vivekVells/mcp-pandoc — Upstream documentation checked 2026-11-29 — The published mcp-pandoc 0.11.1 package declares Python 3.11 or newer. Its setup guide lists a separate Pandoc installation. ([source](https://pypi.org/project/mcp-pandoc/0.11.1/))
+- VoiceStudio — Upstream documentation checked 2026-11-29 — The VoiceStudio 0.5.9-beta.11 Python package declares Python 3.11 or newer. ([source](https://github.com/debpalash/VoiceStudio/blob/93bc710ba36cb6d30d2779cff0b3c31de92e7c79/pyproject.toml))
 - web-infra-dev/midscene — Upstream documentation checked 2026-11-29 — The published @midscene/web 1.18.3 package declares Node.js 20.19 or later within 20.x, 22.12 or later within 22.x, or 24.0.0 or newer. ([source](https://registry.npmjs.org/@midscene%2Fweb/1.18.3))
 - webcrack — Upstream documentation checked 2026-11-29 — The Webcrack guide lists Node.js 22 or 24. ([source](https://webcrack.netlify.app/docs/guide/introduction.html))
 - whisper.cpp — Upstream documentation checked 2026-11-28 — whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional. ([source](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md))
