@@ -632,7 +632,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | Dev utilities: [Diffchecker](https://www.diffchecker.com/) | site | api-integration, frontend | - | - |
 | Dev utilities: [gabrielbuzziv/emissor-nfse-nacional](https://github.com/gabrielbuzziv/emissor-nfse-nacional) | repository | api-integration | - | 2026-11-29 ([MIT.](https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/c3f54e87ba9f52e4b28e62a8955149ecb63ee851/LICENSE)) |
 | Dev utilities: [JSON Formatter](https://jsonformatter.org/) | site | api-integration, frontend | - | - |
-| Dev utilities: [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web) | site | api-integration, frontend | - | - |
+| Dev utilities: [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web) | site | api-integration, frontend | - | 2026-11-29 ([The documentation defaults to CC-BY-SA-2.5-or-later. Code samples added on or after August 20, 2010 use CC0.](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license)) |
 | Dev utilities: [PrimeNG](https://primeng.org/) | site | api-integration, frontend | - | - |
 | Dev utilities: [Replit](https://replit.com/) | site | api-integration, frontend | - | - |
 | Dev utilities: [Swagger Editor](https://editor.swagger.io/) | site | api-integration, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/swagger-api/swagger-editor/blob/main/LICENSES/Apache-2.0.txt)) |
@@ -903,6 +903,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Magpie — Upstream documentation checked 2026-11-29 — Magpie 0.13.0 requires Windows 10 version 1903 or newer or Windows 11, with a GPU supporting DirectX feature level 11. ([source](https://github.com/Blinue/Magpie/blob/v0.13.0/README.md#system-requirements))
 - ManimCommunity/manim — Upstream documentation checked 2026-11-29 — The published Manim Community 0.22.1 package declares Python 3.11 or newer. ([source](https://pypi.org/project/manim/0.22.1/))
 - mattpocock/skills — Upstream documentation checked 2026-11-29 — The skill collection documents marketplace or source installation for Claude Code, GitHub Copilot and VS Code, plus separate Gemini CLI skill paths. ([source](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/README.md))
+- MDN Web Docs — Upstream documentation checked 2026-11-29 — MDN Baseline summarizes availability across Safari, Chrome, Edge and Firefox and distinguishes newly available from widely available web features. ([source](https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility))
 - mem0ai/mem0 — Upstream documentation checked 2026-11-29 — The published mem0ai 2.2.1 Python package declares Python 3.10 or newer, below 4.0. ([source](https://pypi.org/project/mem0ai/2.2.1/))
 - metafizzy/zdog — Upstream documentation checked 2026-11-29 — Zdog runs in a browser and renders through HTML canvas or SVG. ([source](https://zzz.dog/))
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))

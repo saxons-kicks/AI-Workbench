@@ -3783,7 +3783,15 @@
         "frontend"
       ],
       "risk": [],
-      "group": "Dev utilities"
+      "group": "Dev utilities",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "MDN Baseline summarizes availability across Safari, Chrome, Edge and Firefox and distinguishes newly available from widely available web features.",
+        "source": "https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility",
+        "checked": "2026-11-29"
+      },
+      "license": "The documentation defaults to CC-BY-SA-2.5-or-later. Code samples added on or after August 20, 2010 use CC0.",
+      "license_source": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license"
     },
     "swagger-editor": {
       "title": "Swagger Editor",
