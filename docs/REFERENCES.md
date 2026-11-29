@@ -25,7 +25,7 @@ Areas: `ai-automation`
 | [AgentsORG/design-engineering](https://github.com/AgentsORG/design-engineering) | repository | ux-design, frontend, ai-automation | experimental | 2026-11-28 |
 | [alibaba/page-agent](https://github.com/alibaba/page-agent) | repository | ai-automation, frontend | experimental | 2026-11-28 |
 | [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) | repository | devops, qa-testing | - | 2026-11-28 ([MIT](https://github.com/anthropics/claude-code-action/blob/main/LICENSE)) |
-| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | repository | ai-automation | - | 2026-11-23 |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | repository | ai-automation | - | 2026-11-29 ([Apache-2.0 for the repository; separately sourced plugins may have their own terms.](https://github.com/anthropics/claude-plugins-official/blob/0fbfda5a91f4adc311daca25acc99132f40f0b6e/LICENSE)) |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | repository | ai-automation, qa-testing | tos-check | 2026-11-29 ([MIT \(Browser Use 1.0.9 Python library code\)](https://github.com/browser-use/browser-use/blob/1.0.9/LICENSE)) |
 | [browserable/browserable](https://github.com/browserable/browserable) | repository | ai-automation, qa-testing | tos-check, experimental | 2026-11-28 |
 | [browseros-ai/BrowserOS](https://github.com/browseros-ai/BrowserOS) | repository | ai-automation, desktop | experimental | 2026-11-28 |
@@ -811,6 +811,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - anatomy — Upstream documentation checked 2026-11-29 — Anatomy documents Claude Code, Codex, Antigravity, OpenCode and MiniMax Code as skill hosts. ([source](https://github.com/wheresryan22/anatomy/blob/main/README.md))
 - Android core app quality — Upstream documentation checked 2026-11-29 — The Android Core App Quality checklist covers the current public Android platform and separates platform compatibility from app performance and stability criteria. ([source](https://developer.android.com/docs/quality-guidelines/core-app-quality))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
+- anthropics/claude-plugins-official — Upstream documentation checked 2026-11-29 — The official plugin catalog uses Claude Code&#x27;s native plugin marketplace and includes plugin manifests and optional MCP configuration. ([source](https://github.com/anthropics/claude-plugins-official/blob/0fbfda5a91f4adc311daca25acc99132f40f0b6e/README.md))
 - Apache JMeter — Upstream documentation checked 2026-11-29 — Apache JMeter 5.6.3 requires Java 8 or later to run. ([source](https://jmeter.apache.org/download_jmeter.cgi))
 - apify/crawlee — Upstream documentation checked 2026-11-29 — The published Crawlee 3.18.2 npm package declares Node.js 16 or newer. ([source](https://registry.npmjs.org/crawlee/3.18.2))
 - APKEditor — Upstream documentation checked 2026-11-29 — APKEditor 1.4.9 ships as a Java JAR. ([source](https://github.com/REAndroid/APKEditor/releases/tag/V1.4.9))

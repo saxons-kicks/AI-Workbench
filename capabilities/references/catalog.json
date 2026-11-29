@@ -9021,8 +9021,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Anthropic's official curated directory of Claude Code plugins installable from within Claude Code."
+      "reviewed": "2026-11-29",
+      "description": "Anthropic's official curated directory of Claude Code plugins installable from within Claude Code.",
+      "compatibility": {
+        "claim": "The official plugin catalog uses Claude Code's native plugin marketplace and includes plugin manifests and optional MCP configuration.",
+        "source": "https://github.com/anthropics/claude-plugins-official/blob/0fbfda5a91f4adc311daca25acc99132f40f0b6e/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for the repository; separately sourced plugins may have their own terms.",
+      "license_source": "https://github.com/anthropics/claude-plugins-official/blob/0fbfda5a91f4adc311daca25acc99132f40f0b6e/LICENSE"
     },
     "nvidia-skillspector": {
       "title": "NVIDIA/skillspector",
