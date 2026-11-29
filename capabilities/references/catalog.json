@@ -7323,7 +7323,15 @@
         "licensing-check"
       ],
       "group": "Media and scientific libraries",
-      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows."
+      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "MinerU declares Python 3.11 or newer, below 3.15.",
+        "source": "https://github.com/opendatalab/MinerU/blob/master/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "Custom MinerU Open Source License. Read the project terms for scope and conditions.",
+      "license_source": "https://github.com/opendatalab/MinerU/blob/master/LICENSE.md"
     },
     "paddlepaddle-paddleocr": {
       "title": "PaddlePaddle/PaddleOCR",
