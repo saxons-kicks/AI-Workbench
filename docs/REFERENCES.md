@@ -637,7 +637,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | Dev utilities: [Replit](https://replit.com/) | site | api-integration, frontend | - | - |
 | Dev utilities: [Swagger Editor](https://editor.swagger.io/) | site | api-integration, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/swagger-api/swagger-editor/blob/main/LICENSES/Apache-2.0.txt)) |
 | Dev utilities: [XPath cheatsheet](https://devhints.io/xpath) | site | api-integration, frontend | - | - |
-| Follow the traffic: [Wireshark](https://github.com/wireshark/wireshark) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([GNU GPL version 2 or later.](https://www.wireshark.org/faq.html)) |
+| Follow the traffic: [Wireshark](https://github.com/wireshark/wireshark) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([GNU GPL version 2 or later.](https://www.wireshark.org/docs/wsdg_html_chunked/ChSrcContribute.html)) |
 
 ## Shader and PC gaming tools
 
