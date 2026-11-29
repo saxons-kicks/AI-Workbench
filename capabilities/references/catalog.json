@@ -7509,7 +7509,15 @@
         "licensing-check"
       ],
       "group": "Media and scientific libraries",
-      "description": "Implementation of Nougat Neural Optical Understanding for Academic Documents"
+      "description": "Implementation of Nougat Neural Optical Understanding for Academic Documents",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Nougat uses PyTorch and documents a GPU-specific PyTorch installation for Windows GPU use.",
+        "source": "https://github.com/facebookresearch/nougat/blob/5a92920d342fb6acf05fc9b594ccb4053dbe8e7a/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for code. The README documents separate CC-BY-NC terms for the model weights.",
+      "license_source": "https://github.com/facebookresearch/nougat/blob/5a92920d342fb6acf05fc9b594ccb4053dbe8e7a/README.md"
     },
     "datalab-to-surya": {
       "title": "datalab-to/surya",
