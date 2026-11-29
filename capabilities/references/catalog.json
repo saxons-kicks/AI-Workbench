@@ -2904,7 +2904,15 @@
       ],
       "risk": [],
       "group": "Observe",
-      "description": "Drop in a screenshot and convert it to clean code (HTML/Tailwind/React/Vue)"
+      "description": "Drop in a screenshot and convert it to clean code (HTML/Tailwind/React/Vue)",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Screenshot to Code documents a React/Vite frontend and a FastAPI backend. Local operation requires a supported provider API key.",
+        "source": "https://github.com/abi/screenshot-to-code/blob/f2e5bbdd1dd5d93c259548d9bccf54e2a5f06a30/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the project source.",
+      "license_source": "https://github.com/abi/screenshot-to-code/blob/f2e5bbdd1dd5d93c259548d9bccf54e2a5f06a30/LICENSE"
     },
     "capsoftware-cap": {
       "title": "Cap",
