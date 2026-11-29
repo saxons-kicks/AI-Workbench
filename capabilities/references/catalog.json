@@ -3154,7 +3154,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "description": "End-to-end, code-first tutorials for building production-grade GenAI agents. From prototype to enterprise deployment."
+      "description": "End-to-end, code-first tutorials for building production-grade GenAI agents. From prototype to enterprise deployment.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The tutorials can be browsed on GitHub. The README documents running interactive examples with Jupyter and example-specific dependencies.",
+        "source": "https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Custom noncommercial license requiring attribution, with prior written permission for commercial use of repository material.",
+      "license_source": "https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/LICENSE"
     },
     "adamawolf-apple-device-model-ids": {
       "title": "Apple device model IDs",

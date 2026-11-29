@@ -159,7 +159,7 @@ Areas: `ai-automation`
 
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
-| [agents-towards-production](https://github.com/NirDiamant/agents-towards-production) | repository | ai-automation | - | - |
+| [agents-towards-production](https://github.com/NirDiamant/agents-towards-production) | repository | ai-automation | - | 2026-11-29 ([Custom noncommercial license requiring attribution, with prior written permission for commercial use of repository material.](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/LICENSE)) |
 | [alesha-pro/tools](https://github.com/alesha-pro/tools) | repository | ai-automation, operations | experimental | 2026-11-28 |
 | [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) | guide | ai-automation | - | 2026-11-28 |
 | Courses: [ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) | list | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/LICENSE)) |
@@ -801,6 +801,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - 0xCodez/DuoDesk — Upstream documentation checked 2026-11-29 — DuoDesk documents desktop support on macOS, Windows and Linux and an Android app. ([source](https://github.com/0xCodez/DuoDesk/blob/main/README.md))
 - ace-step/ACE-Step-1.5 — Upstream documentation checked 2026-11-29 — The ACE-Step 1.5 package declares Python 3.11 or 3.12. ([source](https://github.com/ace-step/ACE-Step-1.5/blob/main/pyproject.toml))
 - agent-desktop — Upstream documentation checked 2026-11-29 — The Agent Desktop package includes native x64 and ARM64 helpers and documents macOS, Windows and Linux support. ([source](https://github.com/vercel-labs/agent-desktop/blob/e3d65c25fd9a5271b6cbc0c98b7761a4815377c0/README.md))
+- agents-towards-production — Upstream documentation checked 2026-11-29 — The tutorials can be browsed on GitHub. The README documents running interactive examples with Jupyter and example-specific dependencies. ([source](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/README.md))
 - ai-agents-for-beginners — Upstream documentation checked 2026-11-29 — The course setup specifies Python 3.12 or newer and a Microsoft Foundry project with a deployed model for its Python notebooks. ([source](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#requirements))
 - ai-memory — Upstream documentation checked 2026-11-29 — The ai-memory source build declares Rust 1.95 as its minimum compiler version. ([source](https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/Cargo.toml))
 - alchaincyf/huashu-design — Upstream documentation checked 2026-11-29 — Huashu Design 3.5.0 documents support for Claude Code, Codex, Cursor, OpenClaw and Hermes. ([source](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/README.en.md))
