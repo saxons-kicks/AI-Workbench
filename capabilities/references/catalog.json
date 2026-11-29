@@ -9560,8 +9560,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Agent skill for building motion graphics, 3D scenes and games in HTML/JS rendered frame-by-frame to MP4."
+      "reviewed": "2026-11-29",
+      "description": "Agent skill for building motion graphics, 3D scenes and games in HTML/JS rendered frame-by-frame to MP4.",
+      "compatibility": {
+        "claim": "The Motion Kit documents Claude Code and Codex, with Node.js 18 or newer, Google Chrome and FFmpeg for MP4 rendering.",
+        "source": "https://github.com/kiselas/every-frame-is-code/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/kiselas/every-frame-is-code/blob/main/LICENSE"
     },
     "leonxlnx-escapement": {
       "title": "Leonxlnx/escapement",

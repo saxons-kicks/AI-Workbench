@@ -188,7 +188,7 @@ Areas: `content-creation`, `marketing`
 | [gongnyang/reelforge](https://github.com/gongnyang/reelforge) | repository | content-creation, ai-automation | experimental | 2026-11-29 ([Apache-2.0.](https://github.com/gongnyang/reelforge/blob/main/LICENSE)) |
 | [gradium-ai/xn-ptts](https://github.com/gradium-ai/xn-ptts) | repository | content-creation, ai-automation | experimental | 2026-11-17 |
 | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) | repository | content-creation, operations | - | 2026-11-29 ([MIT \(PPT Master 6.10.0 repository code\)](https://github.com/hugohe3/ppt-master/blob/v6.10.0/LICENSE)) |
-| [kiselas/every-frame-is-code](https://github.com/kiselas/every-frame-is-code) | repository | content-creation, frontend, ai-automation | experimental | 2026-11-28 |
+| [kiselas/every-frame-is-code](https://github.com/kiselas/every-frame-is-code) | repository | content-creation, frontend, ai-automation | experimental | 2026-11-29 ([MIT.](https://github.com/kiselas/every-frame-is-code/blob/main/LICENSE)) |
 | [kyutai-labs/pocket-tts](https://github.com/kyutai-labs/pocket-tts) | repository | content-creation, ai-automation | - | 2026-11-29 ([MIT \(code\). CC-BY-4.0 \(official model weights listed in the linked model card\).](https://huggingface.co/kyutai/pocket-tts)) |
 | [Leonxlnx/escapement](https://github.com/Leonxlnx/escapement) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
 | [lllyasviel/Fooocus](https://github.com/lllyasviel/Fooocus) | repository | content-creation | licensing-check | 2026-11-23 |
@@ -917,6 +917,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - kaankiziltug/logo-design-skill — Upstream documentation checked 2026-11-29 — Logo Design uses the Agent Skills format and documents both native Claude Code plugin integration and direct skill discovery. ([source](https://github.com/kaankiziltug/logo-design-skill/blob/e9eaddc07895575253d6663320354a708f53e955/README.md))
 - kadykov/mcp-openapi-schema-explorer — Upstream documentation checked 2026-11-29 — MCP OpenAPI Schema Explorer 1.3.5 declares Node.js ^20.19.0, ^22.13.0, or &gt;=24. ([source](https://github.com/kadykov/mcp-openapi-schema-explorer/blob/4bb6e8808d3a87b50f6717cec6aa5850f3856904/package.json))
 - Kaitai Struct — Upstream documentation checked 2026-11-29 — The Kaitai Struct 0.11 universal compiler supports Windows, macOS and Linux and requires Java 8 or later. ([source](https://kaitai.io/#download))
+- kiselas/every-frame-is-code — Upstream documentation checked 2026-11-29 — The Motion Kit documents Claude Code and Codex, with Node.js 18 or newer, Google Chrome and FFmpeg for MP4 rendering. ([source](https://github.com/kiselas/every-frame-is-code/blob/main/README.md))
 - kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))
 - kripken/ammo.js — Upstream documentation checked 2026-11-29 — Building ammo.js from source requires CMake and Emscripten. ([source](https://github.com/kripken/ammo.js/blob/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/README.md))
 - Kronos — Upstream documentation checked 2026-11-29 — The Kronos project documents Python 3.10 or newer for local setup. ([source](https://github.com/shiyu-coder/Kronos/blob/master/README.md))
