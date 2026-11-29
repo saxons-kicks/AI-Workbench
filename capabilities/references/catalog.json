@@ -448,7 +448,15 @@
       ],
       "risk": [],
       "group": "Continuity and cost",
-      "description": "Experience-Driven Black-Box Cost Control for Coding Agents"
+      "description": "Experience-Driven Black-Box Cost Control for Coding Agents",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "TokenEconomizer documents Python 3.10 or newer and supports Claude Code, Codex, GitHub Copilot CLI and Pi.",
+        "source": "https://github.com/microsoft/TokenEconomizer/blob/747b8016538c13da7ba9d455b89e5e6595bf5294/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/microsoft/TokenEconomizer/blob/747b8016538c13da7ba9d455b89e5e6595bf5294/LICENSE"
     },
     "garrytan-gbrain": {
       "title": "gbrain",
