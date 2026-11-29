@@ -6085,7 +6085,15 @@
       ],
       "risk": [],
       "group": "Skill collections",
-      "description": "Public repository for Agent Skills"
+      "description": "Public repository for Agent Skills",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Anthropic documents use through the Claude Code plugin marketplace, Claude.ai and Claude API, with instructions and metadata in SKILL.md files.",
+        "source": "https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for many examples and the DOCX, PDF, PPTX and XLSX skills in this revision. Check the individual skill's license.",
+      "license_source": "https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/README.md#about-this-repository"
     },
     "conardli-garden-skills": {
       "title": "ConardLi/garden-skills",
