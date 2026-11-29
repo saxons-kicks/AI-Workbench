@@ -296,7 +296,7 @@ Areas: `content-creation`, `marketing`
 | Short-form clipping: [mutonby/openshorts](https://github.com/mutonby/openshorts) | repository | content-creation, marketing | tos-check | 2026-11-29 ([MIT for the project source.](https://github.com/mutonby/openshorts/blob/main/LICENSE)) |
 | Short-form clipping: [NaufalRizqullah/opensource-clipping](https://github.com/NaufalRizqullah/opensource-clipping) | repository | content-creation | licensing-check | 2026-11-23 |
 | Short-form clipping: [YILS-LIN/short-video-factory](https://github.com/YILS-LIN/short-video-factory) | repository | content-creation, marketing | tos-check | - |
-| Short-form clipping: [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | repository | content-creation, marketing | tos-check | - |
+| Short-form clipping: [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | repository | content-creation, marketing | tos-check | 2026-11-29 ([MIT for the project source.](https://github.com/zhouxiaoka/autoclip/blob/main/LICENSE)) |
 | Video/media: [anatomy](https://github.com/wheresryan22/anatomy) | repository | content-creation, marketing | - | 2026-11-29 ([MIT.](https://github.com/wheresryan22/anatomy/blob/main/LICENSE)) |
 | Video/media: [black-forest-labs/flux2](https://github.com/black-forest-labs/flux2) | repository | content-creation, marketing | licensing-check | - |
 | Video/media: [Editar vídeo com o Claude — Matheus Gobbi](https://matheusgobbi.com/edit) | site | content-creation, ai-automation | - | - |
@@ -988,3 +988,4 @@ These requirements come from upstream documentation. Local runtime verification 
 - zapfast — Upstream documentation checked 2026-11-29 — ZapFast documents native client builds for Linux, macOS and Windows. ([source](https://github.com/crmne/zapfast/blob/main/README.md))
 - zarazhangrui/frontend-slides — Upstream documentation checked 2026-11-29 — Frontend Slides 2.1.0 generates standalone HTML. PowerPoint conversion uses Python with python-pptx, and PDF export uses Node.js and Playwright. ([source](https://github.com/zarazhangrui/frontend-slides/blob/v2.1.0/README.md#requirements))
 - zeux/meshoptimizer — Upstream documentation checked 2026-11-29 — The meshoptimizer 1.3 build declares CMake 3.5 as its minimum version. ([source](https://github.com/zeux/meshoptimizer/blob/v1.3/CMakeLists.txt))
+- zhouxiaoka/autoclip — Upstream documentation checked 2026-11-29 — The AutoClip Python package declares Python 3.11 or newer. ([source](https://github.com/zhouxiaoka/autoclip/blob/main/pyproject.toml))
