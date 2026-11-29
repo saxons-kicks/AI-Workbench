@@ -876,7 +876,15 @@
       ],
       "risk": [],
       "group": "Courses",
-      "description": "Course to get into Large Language Models (LLMs) with roadmaps and Colab notebooks."
+      "description": "Course to get into Large Language Models (LLMs) with roadmaps and Colab notebooks.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The GitHub Markdown course links to learning resources for local LLMs and hosted APIs. Runtime requirements depend on the linked example.",
+        "source": "https://github.com/mlabonne/llm-course/blob/7abd96e8284bfae232048fdb77b52397a2114847/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for the course repository.",
+      "license_source": "https://github.com/mlabonne/llm-course/blob/7abd96e8284bfae232048fdb77b52397a2114847/LICENSE"
     },
     "microsoft-ai-agents-for-beginners": {
       "title": "ai-agents-for-beginners",

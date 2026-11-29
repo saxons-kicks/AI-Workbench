@@ -163,7 +163,7 @@ Areas: `ai-automation`
 | [alesha-pro/tools](https://github.com/alesha-pro/tools) | repository | ai-automation, operations | experimental | 2026-11-28 |
 | [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) | guide | ai-automation | - | 2026-11-28 |
 | Courses: [ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) | list | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/LICENSE)) |
-| Courses: [llm-course](https://github.com/mlabonne/llm-course) | list | ai-automation | - | - |
+| Courses: [llm-course](https://github.com/mlabonne/llm-course) | list | ai-automation | - | 2026-11-29 ([Apache-2.0 for the course repository.](https://github.com/mlabonne/llm-course/blob/7abd96e8284bfae232048fdb77b52397a2114847/LICENSE)) |
 | Courses: [RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) | list | ai-automation | - | 2026-11-29 ([Custom noncommercial license with attribution. Commercial use requires prior written permission.](https://github.com/NirDiamant/RAG_Techniques/blob/2fd7bd0ffe5b8520cfd1a6ee75fcb86fc41bf8c6/LICENSE)) |
 | Local inference: [kimi-k3-in-c](https://github.com/FareedKhan-dev/kimi-k3-in-c) | repository | ai-automation | experimental | - |
 | Local inference: [kokoro](https://github.com/hexgrad/kokoro) | repository | ai-automation | - | 2026-11-29 ([Apache-2.0 \(code and Kokoro-82M weights\)](https://huggingface.co/hexgrad/Kokoro-82M)) |
@@ -887,6 +887,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - librosa/librosa — Upstream documentation checked 2026-11-29 — librosa 1.0.1 declares Python 3.12 or newer, NumPy 2.1 or newer, and SciPy 1.15 or newer. ([source](https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml))
 - LIEF — Upstream documentation checked 2026-11-29 — The LIEF 1.0.0 Python package requires Python 3.9 or later and publishes Windows x86-64 wheels. ([source](https://pypi.org/project/lief/1.0.0/))
 - Lightpanda — Upstream documentation checked 2026-11-29 — The Lightpanda 1.0.6 guide lists Linux and macOS nightly builds for x64 and ARM64. On Windows, it uses WSL2 for the browser. ([source](https://github.com/lightpanda-io/browser/blob/1.0.6/README.md#install))
+- llm-course — Upstream documentation checked 2026-11-29 — The GitHub Markdown course links to learning resources for local LLMs and hosted APIs. Runtime requirements depend on the linked example. ([source](https://github.com/mlabonne/llm-course/blob/7abd96e8284bfae232048fdb77b52397a2114847/README.md))
 - localsend/localsend — Upstream documentation checked 2026-11-29 — LocalSend 1.19.0 lists Windows 10 as the minimum Windows version and uses TCP and UDP port 53317 by default. ([source](https://github.com/localsend/localsend/blob/v1.19.0/README.md))
 - lume/lume — Upstream documentation checked 2026-11-29 — LUME 0.3.0-alpha.44 declares Node.js 14 or newer and Three.js 0.139.0 or newer as a peer dependency. ([source](https://github.com/lume/lume/blob/v0.3.0-alpha.44/package.json))
 - m-bain/whisperX — Upstream documentation checked 2026-11-29 — WhisperX 3.8.6 declares Python 3.10 or newer, below 3.14. ([source](https://github.com/m-bain/whisperX/blob/v3.8.6/pyproject.toml))
