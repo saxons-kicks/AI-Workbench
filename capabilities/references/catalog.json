@@ -7037,8 +7037,15 @@
         "data-engineering"
       ],
       "risk": [],
-      "reviewed": "2026-11-17",
-      "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store."
+      "reviewed": "2026-11-29",
+      "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+      "compatibility": {
+        "claim": "Graphify 0.9.123 requires Python 3.11.5 or newer, below 3.15.",
+        "source": "https://github.com/Graphify-Labs/graphify/blob/v0.9.123/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/Graphify-Labs/graphify/blob/v0.9.123/LICENSE"
     },
     "blader-humanizer": {
       "title": "blader/humanizer",
@@ -7958,8 +7965,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Indexes local code into a graph database to give AI assistants context, with visualizations for humans."
+      "reviewed": "2026-11-29",
+      "description": "Indexes local code into a graph database to give AI assistants context, with visualizations for humans.",
+      "compatibility": {
+        "claim": "CodeGraphContext 0.5.7 declares Python 3.10 or newer.",
+        "source": "https://github.com/CodeGraphContext/CodeGraphContext/blob/v0.5.7/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/CodeGraphContext/CodeGraphContext/blob/v0.5.7/LICENSE"
     },
     "jetbrains-mcpproxy": {
       "title": "JetBrains/mcpProxy",
