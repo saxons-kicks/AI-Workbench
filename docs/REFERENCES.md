@@ -113,7 +113,7 @@ Areas: `ai-automation`
 | Skill collections: [mattpocock/skills](https://github.com/mattpocock/skills) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE)) |
 | Skill collections: [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) | repository | ai-automation | - | 2026-11-29 ([MIT for the repository.](https://github.com/msitarzewski/agency-agents/blob/8ae6164602c95ca78828b148b9052460ee426885/LICENSE)) |
 | Skill collections: [senlindesign/taste-skill](https://github.com/senlindesign/taste-skill) | repository | ai-automation, ux-design, frontend | - | 2026-11-17 |
-| Skill collections: [TechNomadCode/AI-Product-Development-Toolkit](https://github.com/TechNomadCode/AI-Product-Development-Toolkit) | repository | ai-automation | - | - |
+| Skill collections: [TechNomadCode/AI-Product-Development-Toolkit](https://github.com/TechNomadCode/AI-Product-Development-Toolkit) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/TechNomadCode/AI-Product-Development-Toolkit/blob/cb7956e66a7ad2c4cd3c8ca07e399c2d1c269607/LICENSE)) |
 
 ## Code review and security
 
@@ -933,6 +933,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - supabase-community/supabase-mcp — Upstream documentation checked 2026-11-29 — The hosted Supabase MCP uses an HTTPS endpoint and prompts the user to sign in. The local CLI and self-hosted MCP offer fewer tools and do not provide OAuth 2.1. ([source](https://github.com/supabase/mcp/blob/mcp-server-supabase-v0.21.0/README.md#setup))
 - Swagger Editor — Upstream documentation checked 2026-11-29 — Swagger Editor is available as a prebuilt Docker image for local browser use. ([source](https://github.com/swagger-api/swagger-editor/blob/main/README.md#docker))
 - SYSTRAN/faster-whisper — Upstream documentation checked 2026-11-28 — Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12. ([source](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements))
+- TechNomadCode/AI-Product-Development-Toolkit — Upstream documentation checked 2026-11-29 — The toolkit distinguishes copyable planning prompts from skills documented for Claude Code and Codex. ([source](https://github.com/TechNomadCode/AI-Product-Development-Toolkit/blob/cb7956e66a7ad2c4cd3c8ca07e399c2d1c269607/README.md))
 - three.js — Upstream documentation checked 2026-11-29 — Three.js WebGLRenderer requires WebGL 2 starting with r163. ([source](https://threejs.org/docs/pages/WebGLRenderer))
 - Tonejs/Tone.js — Upstream documentation checked 2026-11-29 — Tone.js 15.1.22 uses the Web Audio API. Its browser setup starts audio after a user gesture. ([source](https://github.com/Tonejs/Tone.js/blob/15.1.22/README.md#starting-audio))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
