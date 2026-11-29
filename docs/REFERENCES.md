@@ -65,7 +65,7 @@ Areas: `ai-automation`
 | Code understanding: [craft-anything](https://github.com/storytold/craft-anything) | repository | ai-automation | - | - |
 | Code understanding: [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | repository | ai-automation | - | - |
 | Computer/browser use: [agent-desktop](https://github.com/vercel-labs/agent-desktop) | repository | ai-automation, qa-testing | - | - |
-| Computer/browser use: [Lightpanda](https://github.com/lightpanda-io/browser) | repository | ai-automation, qa-testing | - | - |
+| Computer/browser use: [Lightpanda](https://github.com/lightpanda-io/browser) | repository | ai-automation, qa-testing | - | 2026-11-29 ([GNU AGPL v3 \(Lightpanda 1.0.6 browser code\)](https://github.com/lightpanda-io/browser/blob/1.0.6/LICENSE)) |
 | Computer/browser use: [oxylabs/web-api-mcp](https://github.com/oxylabs/web-api-mcp) | repository | ai-automation, api-integration | tos-check | - |
 | Continuity and cost: [agent-second-brain](https://github.com/smixs/agent-second-brain) | repository | ai-automation | tos-check | 2026-11-10 (MIT) |
 | Continuity and cost: [ai-memory](https://github.com/akitaonrails/ai-memory) | repository | ai-automation | - | 2026-11-10 (MIT) |
@@ -274,7 +274,7 @@ Areas: `content-creation`, `marketing`
 | Motion and video generation: [oil-oil/oil-motion](https://github.com/oil-oil/oil-motion) | repository | content-creation, frontend | - | - |
 | Motion and video generation: [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | repository | content-creation, frontend | - | - |
 | Motion and video generation: [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) | repository | content-creation, frontend | - | - |
-| Motion and video generation: [remotion-dev/remotion](https://github.com/remotion-dev/remotion) | repository | content-creation, frontend | - | - |
+| Motion and video generation: [remotion-dev/remotion](https://github.com/remotion-dev/remotion) | repository | content-creation, frontend | - | 2026-11-29 ([Remotion License \(v4.0.547\). Free for eligible users, including individuals and for-profit organizations with up to three employees. Other users need a Company License.](https://github.com/remotion-dev/remotion/blob/v4.0.547/LICENSE.md)) |
 | Motion and video generation: [remotion-dev/skills](https://github.com/remotion-dev/skills) | repository | content-creation, frontend | - | - |
 | Motion and video generation: [Vincentwei1021/anything2explainer](https://github.com/Vincentwei1021/anything2explainer) | repository | content-creation, frontend | - | - |
 | Motion and video generation: [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | repository | content-creation, frontend | - | - |
@@ -365,7 +365,7 @@ Areas: `qa-testing`
 | QA tools: [PageSpeed Insights](https://pagespeed.web.dev/) | site | qa-testing | - | - |
 | QA tools: [Pairwise testing tools](https://www.pairwise.org/tools.html) | site | qa-testing | - | - |
 | QA tools: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | repository | qa-testing, security, ai-automation | - | 2026-11-28 ([MIT \(open-source toolkit\)](https://github.com/promptfoo/promptfoo/blob/main/LICENSE)) |
-| QA tools: [puppeteer/puppeteer](https://github.com/puppeteer/puppeteer) | repository | qa-testing, frontend | - | - |
+| QA tools: [puppeteer/puppeteer](https://github.com/puppeteer/puppeteer) | repository | qa-testing, frontend | - | 2026-11-29 ([Apache-2.0 \(Puppeteer 25.19.0 repository code\)](https://github.com/puppeteer/puppeteer/blob/puppeteer-v25.19.0/LICENSE)) |
 | QA tools: [SonarQube](https://www.sonarqube.org/) | site | qa-testing | - | - |
 | QA tools: [T-PAIN Android test heuristic](https://medium.com/revista-tspi/t-pain-heur%C3%ADstica-de-testes-para-aplica%C3%A7%C3%B5es-android-11260f9f98c1) | site | qa-testing | - | - |
 | QA tools: [TestDataHub](https://testdatahub.com/generate_files) | site | qa-testing | - | - |
@@ -726,7 +726,7 @@ Areas: `content-creation`, `frontend`, `ux-design`
 | Find an open-source base: [awesome-oss-alternatives](https://github.com/RunaCapital/awesome-oss-alternatives) | list | product-management, ux-design | - | - |
 | Observe: [Cap](https://github.com/CapSoftware/Cap) | repository | content-creation, desktop | - | - |
 | Observe: [screenshot-to-code](https://github.com/abi/screenshot-to-code) | tool | frontend, ux-design | - | - |
-| Rebuild: [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) | tool | frontend, content-creation | - | - |
+| Rebuild: [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) | tool | frontend, content-creation | - | 2026-11-29 ([MIT \(JavaScript wrapper\). The WebAssembly core follows FFmpeg and the licenses of the external libraries it includes.](https://ffmpegwasm.netlify.app/docs/faq/#what-is-the-license-of-ffmpegwasm)) |
 | Rebuild: [postprocessing](https://github.com/pmndrs/postprocessing) | tool | frontend | - | - |
 | Rebuild: [three.js](https://github.com/mrdoob/three.js) | tool | frontend, game-modding | - | - |
 | Rebuild: [transformers.js](https://github.com/huggingface/transformers.js) | tool | frontend, ai-automation | - | - |
@@ -810,6 +810,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - exa-labs/exa-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 20 or newer. ([source](https://github.com/exa-labs/exa-mcp-server/blob/main/package.json))
 - executeautomation/mcp-playwright — Upstream documentation checked 2026-11-28 — The upstream stdio setup uses npx with an MCP client. Missing Chromium, Firefox, or WebKit binaries are installed on first use. ([source](https://github.com/executeautomation/mcp-playwright#browser-installation))
 - facebookresearch/audiocraft — Upstream documentation checked 2026-11-29 — The AudioCraft 1.3.0 installation guide specifies Python 3.9 and PyTorch 2.1.0. ([source](https://pypi.org/project/audiocraft/1.3.0/))
+- ffmpeg.wasm — Upstream documentation checked 2026-11-29 — ffmpeg.wasm 0.12 and later target browsers. Node.js support ended with 0.12.0, and upstream documents a 2 GB input limit. ([source](https://ffmpegwasm.netlify.app/docs/faq/))
 - FFmpeg/FFmpeg — Upstream documentation checked 2026-11-28 — Upstream documents native Windows builds with MinGW-w64 or MSVC 2019 \(16.8\) and later. The MSVC build uses MSYS2 and NASM. ([source](https://ffmpeg.org/platform.html#Windows))
 - firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
@@ -819,6 +820,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))
 - kyutai-labs/pocket-tts — Upstream documentation checked 2026-11-29 — The Pocket TTS 4.0.1 Python package supports Python 3.10 through 3.14 and requires PyTorch 2.5 or newer. CPU inference is supported. ([source](https://pypi.org/project/pocket-tts/4.0.1/))
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
+- Lightpanda — Upstream documentation checked 2026-11-29 — The Lightpanda 1.0.6 guide lists Linux and macOS nightly builds for x64 and ARM64. On Windows, it uses WSL2 for the browser. ([source](https://github.com/lightpanda-io/browser/blob/1.0.6/README.md#install))
 - ManimCommunity/manim — Upstream documentation checked 2026-11-29 — The published Manim Community 0.22.1 package declares Python 3.11 or newer. ([source](https://pypi.org/project/manim/0.22.1/))
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
 - microsoft/playwright-mcp — Upstream documentation checked 2026-11-28 — Requires Node.js 20 or newer and an MCP client. ([source](https://github.com/microsoft/playwright-mcp#requirements))
@@ -830,7 +832,9 @@ These requirements come from upstream documentation. Local runtime verification 
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
 - PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
 - promptfoo/promptfoo — Upstream documentation checked 2026-11-28 — The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS. ([source](https://www.promptfoo.dev/docs/installation/))
+- puppeteer/puppeteer — Upstream documentation checked 2026-11-29 — Puppeteer 25.19.0 requires Node.js 22.12 or newer. Its Chrome for Testing system requirements list x64 on Windows. ([source](https://github.com/puppeteer/puppeteer/blob/puppeteer-v25.19.0/docs/guides/system-requirements.md))
 - python-pillow/Pillow — Upstream documentation checked 2026-11-29 — Upstream lists Python 3.11 through 3.15 for Pillow 13 and Python 3.10 through 3.14 for Pillow 12. ([source](https://pillow.readthedocs.io/en/stable/installation/python-support.html))
+- remotion-dev/remotion — Upstream documentation checked 2026-11-29 — The Remotion setup guide lists Node.js 16 or Bun 1.0.3 as runtime minimums. macOS requires version 15 or newer. ([source](https://www.remotion.dev/docs/#system-requirements))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
 - suno-ai/bark — Upstream documentation checked 2026-11-29 — Upstream reports testing Bark on CPU and GPU with PyTorch 2.0 or newer. Its GPU tests used CUDA 11.7 and 12.0. ([source](https://github.com/suno-ai/bark/blob/main/README.md))
 - SYSTRAN/faster-whisper — Upstream documentation checked 2026-11-28 — Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12. ([source](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements))
