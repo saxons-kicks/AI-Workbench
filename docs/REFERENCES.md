@@ -86,7 +86,7 @@ Areas: `ai-automation`
 | Design skills: [Cocoon-AI/architecture-diagram-generator](https://github.com/Cocoon-AI/architecture-diagram-generator) | repository | ux-design, frontend | - | - |
 | Design skills: [dominikmartn/nothing-design-skill](https://github.com/dominikmartn/nothing-design-skill) | repository | ux-design, frontend | - | 2026-11-29 ([MIT.](https://github.com/dominikmartn/nothing-design-skill/blob/6bec3c79022db860c739531e1c3bcecef3922d89/LICENSE)) |
 | Design skills: [emilkowalski/skills](https://github.com/emilkowalski/skills) | repository | ux-design, frontend | - | - |
-| Design skills: [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | repository | ux-design, frontend | - | - |
+| Design skills: [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | repository | ux-design, frontend | - | 2026-11-29 ([MIT.](https://github.com/kaankiziltug/logo-design-skill/blob/e9eaddc07895575253d6663320354a708f53e955/LICENSE)) |
 | Design skills: [nexu-io/open-design](https://github.com/nexu-io/open-design) | repository | ux-design, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/nexu-io/open-design/blob/open-design-v0.27.2/LICENSE)) |
 | Design skills: [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | repository | ux-design, frontend | - | 2026-11-29 ([MIT for project source.](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/LICENSE)) |
 | Design skills: [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) | repository | ux-design, frontend | - | - |
@@ -880,6 +880,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - jiaaro/pydub — Upstream documentation checked 2026-11-29 — Pydub 0.25.1 handles WAV in pure Python and uses FFmpeg or libav for formats such as MP3. ([source](https://github.com/jiaaro/pydub/blob/v0.25.1/README.markdown))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
 - juliangarnier/anime — Upstream documentation checked 2026-11-29 — Anime.js provides ES module and CommonJS entry points and a UMD bundle for loading in a browser. ([source](https://animejs.com/documentation/getting-started/installation))
+- kaankiziltug/logo-design-skill — Upstream documentation checked 2026-11-29 — Logo Design uses the Agent Skills format and documents both native Claude Code plugin integration and direct skill discovery. ([source](https://github.com/kaankiziltug/logo-design-skill/blob/e9eaddc07895575253d6663320354a708f53e955/README.md))
 - Kaitai Struct — Upstream documentation checked 2026-11-29 — The Kaitai Struct 0.11 universal compiler supports Windows, macOS and Linux and requires Java 8 or later. ([source](https://kaitai.io/#download))
 - kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))
 - kripken/ammo.js — Upstream documentation checked 2026-11-29 — Building ammo.js from source requires CMake and Emscripten. ([source](https://github.com/kripken/ammo.js/blob/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/README.md))

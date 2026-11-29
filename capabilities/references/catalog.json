@@ -5616,7 +5616,15 @@
       ],
       "risk": [],
       "group": "Design skills",
-      "description": "A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,400+ logo reference library."
+      "description": "A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,400+ logo reference library.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Logo Design uses the Agent Skills format and documents both native Claude Code plugin integration and direct skill discovery.",
+        "source": "https://github.com/kaankiziltug/logo-design-skill/blob/e9eaddc07895575253d6663320354a708f53e955/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/kaankiziltug/logo-design-skill/blob/e9eaddc07895575253d6663320354a708f53e955/LICENSE"
     },
     "nutlope-hallmark": {
       "title": "Nutlope/hallmark",
