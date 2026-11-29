@@ -112,7 +112,7 @@ Areas: `ai-automation`
 | Skill collections: [improve](https://github.com/shadcn/improve) | repository | ai-automation, qa-testing | - | 2026-11-29 ([MIT.](https://github.com/shadcn/improve/blob/cac56e1ebd3c279aa9153616cfeac7b174ab90f9/LICENSE.md)) |
 | Skill collections: [mattpocock/skills](https://github.com/mattpocock/skills) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE)) |
 | Skill collections: [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) | repository | ai-automation | - | 2026-11-29 ([MIT for the repository.](https://github.com/msitarzewski/agency-agents/blob/8ae6164602c95ca78828b148b9052460ee426885/LICENSE)) |
-| Skill collections: [senlindesign/taste-skill](https://github.com/senlindesign/taste-skill) | repository | ai-automation, ux-design, frontend | - | 2026-11-17 |
+| Skill collections: [senlindesign/taste-skill](https://github.com/senlindesign/taste-skill) | repository | ai-automation, ux-design, frontend | - | 2026-11-29 ([MIT as declared in the repository README.](https://github.com/senlindesign/taste-skill/blob/6dce223f2f5665d3636ca9a44ec3a7aa1322a9b8/README.md)) |
 | Skill collections: [TechNomadCode/AI-Product-Development-Toolkit](https://github.com/TechNomadCode/AI-Product-Development-Toolkit) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/TechNomadCode/AI-Product-Development-Toolkit/blob/cb7956e66a7ad2c4cd3c8ca07e399c2d1c269607/LICENSE)) |
 
 ## Code review and security
@@ -1050,6 +1050,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - scrapy/scrapy — Upstream documentation checked 2026-11-29 — Scrapy 2.20.0 declares Python 3.11 or newer. ([source](https://pypi.org/project/Scrapy/2.20.0/))
 - screenshot-to-code — Upstream documentation checked 2026-11-29 — Screenshot to Code documents a React/Vite frontend and a FastAPI backend. Local operation requires a supported provider API key. ([source](https://github.com/abi/screenshot-to-code/blob/f2e5bbdd1dd5d93c259548d9bccf54e2a5f06a30/README.md))
 - semgrep/semgrep — Upstream documentation checked 2026-11-29 — The Semgrep 1.187.0 Python package requires Python 3.10 or later. ([source](https://pypi.org/project/semgrep/1.187.0/))
+- senlindesign/taste-skill — Upstream documentation checked 2026-11-29 — Taste documents Claude Code and Gemini CLI as supported hosts with Playwright MCP as a dependency. ([source](https://github.com/senlindesign/taste-skill/blob/6dce223f2f5665d3636ca9a44ec3a7aa1322a9b8/README.md))
 - shashankss1205/CodeGraphContext — Upstream documentation checked 2026-11-29 — CodeGraphContext 0.5.7 declares Python 3.10 or newer. ([source](https://github.com/CodeGraphContext/CodeGraphContext/blob/v0.5.7/pyproject.toml))
 - snyk/studio-mcp — Upstream documentation checked 2026-11-29 — The Snyk Studio MCP Server Go module declares Go 1.26.10. ([source](https://github.com/snyk/studio-mcp/blob/b1b085a68f43e748d8eda4dbdede105c6a70bf60/go.mod))
 - SonarQube — Upstream documentation checked 2026-11-29 — The SonarQube Community Build ZIP server installation requires JDK 21 or 25. ([source](https://docs.sonarsource.com/sonarqube-community-build/server-installation/server-host-requirements))
