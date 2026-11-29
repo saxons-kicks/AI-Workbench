@@ -1937,7 +1937,15 @@
         "security"
       ],
       "risk": [],
-      "description": "Automagically reverse-engineer REST APIs via capturing traffic"
+      "description": "Automagically reverse-engineer REST APIs via capturing traffic",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The mitmproxy2swagger 0.15.0 package requires Python 3.12 or later.",
+        "source": "https://pypi.org/project/mitmproxy2swagger/0.15.0/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT as declared by the package manifest.",
+      "license_source": "https://github.com/alufers/mitmproxy2swagger/blob/master/pyproject.toml"
     },
     "d4vinci-scrapling": {
       "title": "Scrapling",

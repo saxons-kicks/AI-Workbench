@@ -617,7 +617,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | repository | ai-automation, data-engineering, api-integration | tos-check | 2026-11-28 |
 | [kadykov/mcp-openapi-schema-explorer](https://github.com/kadykov/mcp-openapi-schema-explorer) | repository | api-integration | - | 2026-11-23 |
 | [mitmproxy](https://github.com/mitmproxy/mitmproxy) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([MIT.](https://github.com/mitmproxy/mitmproxy/blob/main/LICENSE)) |
-| [mitmproxy2swagger](https://github.com/alufers/mitmproxy2swagger) | tool | reverse-engineering, api-integration, security | - | - |
+| [mitmproxy2swagger](https://github.com/alufers/mitmproxy2swagger) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([MIT as declared by the package manifest.](https://github.com/alufers/mitmproxy2swagger/blob/master/pyproject.toml)) |
 | [NaiboWang/EasySpider](https://github.com/NaiboWang/EasySpider) | repository | data-engineering, qa-testing | tos-check | 2026-11-28 |
 | [plausible/analytics](https://github.com/plausible/analytics) | repository | data-analytics, marketing | - | 2026-11-29 ([AGPL-3.0 for the Plausible Analytics application.](https://github.com/plausible/analytics/blob/master/LICENSE.md)) |
 | [Scrapling](https://github.com/D4Vinci/Scrapling) | tool | reverse-engineering, api-integration, security | - | - |
@@ -883,6 +883,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
 - microsoft/playwright-mcp — Upstream documentation checked 2026-11-28 — Requires Node.js 20 or newer and an MCP client. ([source](https://github.com/microsoft/playwright-mcp#requirements))
 - mitmproxy — Upstream documentation checked 2026-11-29 — The mitmproxy 12.3.1 Python package requires Python 3.12 or later. ([source](https://pypi.org/project/mitmproxy/12.3.1/))
+- mitmproxy2swagger — Upstream documentation checked 2026-11-29 — The mitmproxy2swagger 0.15.0 package requires Python 3.12 or later. ([source](https://pypi.org/project/mitmproxy2swagger/0.15.0/))
 - mkkellogg/GaussianSplats3D — Upstream documentation checked 2026-11-29 — GaussianSplats3D 0.4.7 declares Three.js 0.160.0 or newer as a peer dependency. ([source](https://github.com/mkkellogg/GaussianSplats3D/blob/v0.4.7/package.json))
 - mobile-next/mobile-mcp — Upstream documentation checked 2026-11-29 — Mobile MCP 1.0.20 requires Node.js 20 or newer. Android targets need Android Platform Tools. iOS targets need macOS and Xcode command-line tools. ([source](https://github.com/mobile-next/mobile-mcp/blob/1.0.20/llms-install.md#prerequisites))
 - motion-canvas/motion-canvas — Upstream documentation checked 2026-11-29 — The Motion Canvas quickstart lists Node.js 16 or newer for setup and runs the editor in a web browser. ([source](https://motioncanvas.io/docs/quickstart/))
