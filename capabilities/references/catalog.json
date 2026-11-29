@@ -9490,8 +9490,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-24",
-      "description": "Skill and local proxy that trims agent response and tool-output verbosity while keeping the original recoverable."
+      "reviewed": "2026-11-29",
+      "description": "Skill and local proxy that trims agent response and tool-output verbosity while keeping the original recoverable.",
+      "compatibility": {
+        "claim": "The Caveman installer README lists macOS, Linux and Windows and specifies Node.js 22.13 or newer for the full runtime.",
+        "source": "https://github.com/JuliusBrussee/caveman/blob/e74a11ccdb38b98d15c9f9545787c907dd15f0ab/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for this revision. The project documents separate terms for older releases and third-party material.",
+      "license_source": "https://github.com/JuliusBrussee/caveman/blob/e74a11ccdb38b98d15c9f9545787c907dd15f0ab/README.md"
     },
     "rtk-ai-rtk": {
       "title": "rtk-ai/rtk",
