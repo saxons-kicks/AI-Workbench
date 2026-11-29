@@ -10192,8 +10192,15 @@
       "risk": [
         "tos-check"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Lightweight Python library that learns web scraping rules from example outputs."
+      "reviewed": "2026-11-29",
+      "description": "Lightweight Python library that learns web scraping rules from example outputs.",
+      "compatibility": {
+        "claim": "AutoScraper 1.1.14 declares Python 3.6 or newer.",
+        "source": "https://pypi.org/project/autoscraper/1.1.14/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/alirezamika/autoscraper/blob/master/LICENSE"
     },
     "babylonjs-babylon-js": {
       "title": "BabylonJS/Babylon.js",

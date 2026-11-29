@@ -610,7 +610,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
-| [alirezamika/autoscraper](https://github.com/alirezamika/autoscraper) | repository | data-engineering | tos-check | 2026-11-28 |
+| [alirezamika/autoscraper](https://github.com/alirezamika/autoscraper) | repository | data-engineering | tos-check | 2026-11-29 ([MIT.](https://github.com/alirezamika/autoscraper/blob/master/LICENSE)) |
 | [apify/crawlee](https://github.com/apify/crawlee) | repository | data-engineering, qa-testing, ai-automation | tos-check | 2026-11-29 ([Apache-2.0.](https://github.com/apify/crawlee/blob/master/LICENSE.md)) |
 | [asar](https://github.com/electron/asar) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([MIT.](https://github.com/electron/asar/blob/v4.2.1/LICENSE.md)) |
 | [calcom/cal.diy](https://github.com/calcom/cal.diy) | repository | backend, api-integration | - | 2026-11-29 ([MIT.](https://github.com/calcom/cal.diy/blob/main/LICENSE)) |
@@ -805,6 +805,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - ai-agents-for-beginners — Upstream documentation checked 2026-11-29 — The course setup specifies Python 3.12 or newer and a Microsoft Foundry project with a deployed model for its Python notebooks. ([source](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#requirements))
 - ai-memory — Upstream documentation checked 2026-11-29 — The ai-memory source build declares Rust 1.95 as its minimum compiler version. ([source](https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/Cargo.toml))
 - alchaincyf/huashu-design — Upstream documentation checked 2026-11-29 — Huashu Design 3.5.0 documents support for Claude Code, Codex, Cursor, OpenClaw and Hermes. ([source](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/README.en.md))
+- alirezamika/autoscraper — Upstream documentation checked 2026-11-29 — AutoScraper 1.1.14 declares Python 3.6 or newer. ([source](https://pypi.org/project/autoscraper/1.1.14/))
 - alirezarezvani/claude-skills — Upstream documentation checked 2026-11-29 — The collection documents support for Claude Code, Codex, Gemini CLI and other coding agents. ([source](https://github.com/alirezarezvani/claude-skills/blob/d3cc4c620288c571a95efc898edc91f522acaa7f/README.md))
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
 - alztrk/opentaskbar — Upstream documentation checked 2026-11-29 — OpenTaskbar requires Windows 10 version 2004 or later or Windows 11. ([source](https://github.com/alztrk/opentaskbar/blob/master/README.md))
