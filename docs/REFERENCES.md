@@ -328,7 +328,7 @@ Areas: `quant-finance`
 |---|---|---|---|---|
 | [awesome-quant](https://github.com/wilsonfreitas/awesome-quant) | list | quant-finance | financial-risk | - |
 | [daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT.](https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/LICENSE)) |
-| [day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) | repository | quant-finance | financial-risk | - |
+| [day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT.](https://github.com/Jakeschincariol/day-trader-skill/blob/3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd/LICENSE)) |
 | [freqtrade](https://github.com/freqtrade/freqtrade) | repository | quant-finance | financial-risk | 2026-11-29 ([GPL-3.0.](https://github.com/freqtrade/freqtrade/blob/develop/LICENSE)) |
 | [Kronos](https://github.com/shiyu-coder/Kronos) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT for the source repository.](https://github.com/shiyu-coder/Kronos/blob/master/LICENSE)) |
 | [OpenBB](https://github.com/openbq-org/OpenBB) | repository | quant-finance | financial-risk | 2026-11-29 ([Apache-2.0 for repository files.](https://github.com/openbq-org/OpenBB/blob/develop/LICENSE)) |
@@ -864,6 +864,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - dair-ai/Prompt-Engineering-Guide — Upstream documentation checked 2026-11-29 — Building the Prompt Engineering Guide website locally requires Node.js 18 or newer and pnpm according to its README. ([source](https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/README.md))
 - danielgatis/rembg — Upstream documentation checked 2026-11-29 — The rembg 2.0.88 README documents Python 3.11 through 3.13 and backend-specific ONNX Runtime requirements. ([source](https://github.com/danielgatis/rembg/blob/v2.0.88/README.md))
 - datalab-to/surya — Upstream documentation checked 2026-11-29 — The Surya Python package declares Python 3.10 or newer, below 4. ([source](https://github.com/datalab-to/surya/blob/master/pyproject.toml))
+- day-trader-skill — Upstream documentation checked 2026-11-29 — The optional data tools require Python 3.8 or newer and use the standard library. ([source](https://github.com/Jakeschincariol/day-trader-skill/blob/3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd/README.md))
 - deenukhan/animation-styles — Upstream documentation checked 2026-11-29 — Animation Styles is documented as a Claude Code skill for macOS, Windows or Linux. Its rendering workflow requires Node.js 18 or newer. ([source](https://github.com/deenukhan/animation-styles/blob/main/README.md))
 - deepseek-harness — Upstream documentation checked 2026-11-29 — DeepSeek Harness 0.2.3-alpha.3 declares Node.js ^24.22.3 or &gt;=26.13.1 and pins pnpm 11.28.5 for the workspace. ([source](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/package.json))
 - Detect-It-Easy — Upstream documentation checked 2026-11-29 — Detect It Easy 4.0.0 provides Win32, Windows x64 and Windows ARM64 builds, plus macOS x86-64 and ARM64 packages. ([source](https://github.com/horsicq/DIE-engine/releases/tag/4.0.0))

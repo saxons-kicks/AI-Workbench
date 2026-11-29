@@ -1386,7 +1386,15 @@
       "risk": [
         "financial-risk"
       ],
-      "description": "11 Claude skills for day trading: scan thousands of charts, track breaking news, time every entry and exit, and replay every outcome before you risk a dollar."
+      "description": "11 Claude skills for day trading: scan thousands of charts, track breaking news, time every entry and exit, and replay every outcome before you risk a dollar.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The optional data tools require Python 3.8 or newer and use the standard library.",
+        "source": "https://github.com/Jakeschincariol/day-trader-skill/blob/3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/Jakeschincariol/day-trader-skill/blob/3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd/LICENSE"
     },
     "wilsonfreitas-awesome-quant": {
       "title": "awesome-quant",
