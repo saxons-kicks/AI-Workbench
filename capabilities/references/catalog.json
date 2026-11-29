@@ -10089,8 +10089,15 @@
       "risk": [
         "tos-check"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Visual no-code browser automation and web crawling tool."
+      "reviewed": "2026-11-29",
+      "description": "Visual no-code browser automation and web crawling tool.",
+      "compatibility": {
+        "claim": "EasySpider documents desktop support for Windows, Linux and macOS.",
+        "source": "https://github.com/NaiboWang/EasySpider/wiki",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0.",
+      "license_source": "https://github.com/NaiboWang/EasySpider/blob/master/LICENSE"
     },
     "genymobile-scrcpy": {
       "title": "Genymobile/scrcpy",
