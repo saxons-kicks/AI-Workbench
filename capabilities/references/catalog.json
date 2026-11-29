@@ -1209,7 +1209,15 @@
       "risk": [
         "financial-risk"
       ],
-      "description": "\"Vibe-Trading: Your Personal Trading Agent\""
+      "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Vibe-Trading declares Python 3.11 or newer in its package manifest.",
+        "source": "https://github.com/HKUDS/Vibe-Trading/blob/main/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/HKUDS/Vibe-Trading/blob/main/LICENSE"
     },
     "shiyu-coder-kronos": {
       "title": "Kronos",

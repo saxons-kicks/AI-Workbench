@@ -335,7 +335,7 @@ Areas: `quant-finance`
 | [tick-stock-panel](https://github.com/shy3130/tick-stock-panel) | repository | quant-finance | financial-risk | - |
 | [trader-skill](https://github.com/Jakeschincariol/trader-skill) | repository | quant-finance | financial-risk | - |
 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | repository | quant-finance | financial-risk | - |
-| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | repository | quant-finance | financial-risk | - |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT.](https://github.com/HKUDS/Vibe-Trading/blob/main/LICENSE)) |
 
 ## QA (Portuguese-language)
 
@@ -999,6 +999,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - upscayl/upscayl — Upstream documentation checked 2026-11-29 — Upscayl 2.15.0 requires a Vulkan-compatible GPU. ([source](https://github.com/upscayl/upscayl/blob/v2.15.0/README.md))
 - upstash/context7 — Upstream documentation checked 2026-11-28 — The local Context7 MCP npm package declares Node.js 20.18.1 or newer. ([source](https://github.com/upstash/context7/blob/master/packages/mcp/package.json))
 - veltman/flubber — Upstream documentation checked 2026-11-29 — Flubber 0.4.2 exposes a browser global and documents npm usage with require or ES module imports. Its interpolator accepts rings or SVG path strings. ([source](https://www.npmjs.com/package/flubber/v/0.4.2))
+- Vibe-Trading — Upstream documentation checked 2026-11-29 — Vibe-Trading declares Python 3.11 or newer in its package manifest. ([source](https://github.com/HKUDS/Vibe-Trading/blob/main/pyproject.toml))
 - Vincentwei1021/video-shotcraft — Upstream documentation checked 2026-11-29 — Video ShotCraft uses Node.js and npm for the Remotion workflow and FFmpeg and FFprobe for video verification. ([source](https://github.com/Vincentwei1021/video-shotcraft/blob/main/README.md))
 - vivekVells/mcp-pandoc — Upstream documentation checked 2026-11-29 — The published mcp-pandoc 0.11.1 package declares Python 3.11 or newer. Its setup guide lists a separate Pandoc installation. ([source](https://pypi.org/project/mcp-pandoc/0.11.1/))
 - web-infra-dev/midscene — Upstream documentation checked 2026-11-29 — The published @midscene/web 1.18.3 package declares Node.js 20.19 or later within 20.x, 22.12 or later within 22.x, or 24.0.0 or newer. ([source](https://registry.npmjs.org/@midscene%2Fweb/1.18.3))
