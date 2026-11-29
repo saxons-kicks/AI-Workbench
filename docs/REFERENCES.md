@@ -477,7 +477,7 @@ Areas: `desktop`, `mobile-app`
 | Windows setup: [HeiDoc Windows/Office ISO downloader](https://www.heidoc.net/joomla/technology-science/microsoft/67-microsoft-windows-and-office-iso-download-tool) | site | desktop | tos-check | - |
 | Windows setup: [Microsoft Activation Scripts](https://github.com/massgravel/microsoft-activation-scripts) | repository | desktop | licensing-check, tos-check | - |
 | Windows setup: [Offline NT Password & Registry Editor](https://pogostick.net/~pnh/ntpasswd/) | site | desktop | authorized-only | - |
-| Windows setup: [Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat) | repository | desktop | experimental | - |
+| Windows setup: [Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat) | repository | desktop | experimental | 2026-11-29 ([MIT.](https://github.com/Raphire/Win11Debloat/blob/master/LICENSE)) |
 | Windows setup: [Schneegans unattend generator](https://schneegans.de/windows/unattend-generator/) | site | desktop | - | - |
 | Windows setup: [winstall](https://winstall.app/) | site | desktop | - | - |
 | Windows/PC: [alztrk/opentaskbar](https://github.com/alztrk/opentaskbar) | repository | desktop | - | 2026-11-29 ([MIT.](https://github.com/alztrk/opentaskbar/blob/master/LICENSE)) |
@@ -939,6 +939,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - python-pillow/Pillow — Upstream documentation checked 2026-11-29 — Upstream lists Python 3.11 through 3.15 for Pillow 13 and Python 3.10 through 3.14 for Pillow 12. ([source](https://pillow.readthedocs.io/en/stable/installation/python-support.html))
 - QAInsights/k6-mcp-server — Upstream documentation checked 2026-11-29 — QAInsights k6 MCP Server declares Python 3.12 or newer and uses a separately installed Grafana k6 executable. ([source](https://github.com/QAInsights/k6-mcp-server/blob/883c1157ed7318afe5702546bf12b5688ab83d18/README.md))
 - RAG_Techniques — Upstream documentation checked 2026-11-29 — The Basic RAG example uses a Python 3 Jupyter kernel and requires an OpenAI API key for its hosted model calls. ([source](https://github.com/NirDiamant/RAG_Techniques/blob/2fd7bd0ffe5b8520cfd1a6ee75fcb86fc41bf8c6/all_rag_techniques/simple_rag.ipynb))
+- Raphire/Win11Debloat — Upstream documentation checked 2026-11-29 — Win11Debloat documents Windows 10 and Windows 11 support and requires an administrator session for its PowerShell workflow. ([source](https://github.com/Raphire/Win11Debloat/blob/master/README.md))
 - remotion-dev/remotion — Upstream documentation checked 2026-11-29 — The Remotion setup guide lists Node.js 16 or Bun 1.0.3 as runtime minimums. macOS requires version 15 or newer. ([source](https://www.remotion.dev/docs/#system-requirements))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
 - scipy/scipy — Upstream documentation checked 2026-11-29 — SciPy 1.18.1 declares Python 3.12 or newer and NumPy 2.0 or newer, below 2.8. ([source](https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml))
