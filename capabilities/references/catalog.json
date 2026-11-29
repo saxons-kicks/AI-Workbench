@@ -7516,7 +7516,15 @@
         "licensing-check"
       ],
       "group": "Video/media",
-      "description": "Official inference repo for FLUX.2 models"
+      "description": "Official inference repo for FLUX.2 models",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The FLUX.2 inference package declares Python 3.10 or newer, below 3.13.",
+        "source": "https://github.com/black-forest-labs/flux2/blob/main/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for the inference code. Model weights have model-specific terms.",
+      "license_source": "https://github.com/black-forest-labs/flux2/blob/main/LICENSE.md"
     },
     "flashml-org-freevideo": {
       "title": "FlashML-org/FreeVideo",

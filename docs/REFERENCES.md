@@ -298,7 +298,7 @@ Areas: `content-creation`, `marketing`
 | Short-form clipping: [YILS-LIN/short-video-factory](https://github.com/YILS-LIN/short-video-factory) | repository | content-creation, marketing | tos-check | - |
 | Short-form clipping: [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | repository | content-creation, marketing | tos-check | 2026-11-29 ([MIT for the project source.](https://github.com/zhouxiaoka/autoclip/blob/main/LICENSE)) |
 | Video/media: [anatomy](https://github.com/wheresryan22/anatomy) | repository | content-creation, marketing | - | 2026-11-29 ([MIT.](https://github.com/wheresryan22/anatomy/blob/main/LICENSE)) |
-| Video/media: [black-forest-labs/flux2](https://github.com/black-forest-labs/flux2) | repository | content-creation, marketing | licensing-check | - |
+| Video/media: [black-forest-labs/flux2](https://github.com/black-forest-labs/flux2) | repository | content-creation, marketing | licensing-check | 2026-11-29 ([Apache-2.0 for the inference code. Model weights have model-specific terms.](https://github.com/black-forest-labs/flux2/blob/main/LICENSE.md)) |
 | Video/media: [Editar vídeo com o Claude — Matheus Gobbi](https://matheusgobbi.com/edit) | site | content-creation, ai-automation | - | - |
 | Video/media: [HeliosGen](https://github.com/SegFault42/HeliosGen) | repository | content-creation, marketing | - | - |
 | Video/media: [iv-org/invidious](https://github.com/iv-org/invidious) | repository | content-creation | tos-check | - |
@@ -824,6 +824,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - BabylonJS/Babylon.js — Upstream documentation checked 2026-11-29 — Babylon.js has supported WebGPU since 5.0 and maintains WebGL alongside it. WebGPU engine initialization is asynchronous. ([source](https://doc.babylonjs.com/setup/support/webGPU/))
 - binwalk — Upstream documentation checked 2026-11-29 — Binwalk 3.1.0 documents Docker as an installation option that bundles its dependencies. ([source](https://github.com/ReFirmLabs/binwalk/blob/v3.1.0/README.md))
 - bitwarden/server — Upstream documentation checked 2026-11-29 — Bitwarden&#x27;s standard Linux deployment requires x64, at least 2 GB RAM, 12 GB storage, Docker Engine 26 or newer, and Docker Compose. ([source](https://bitwarden.com/help/install-on-premise-linux/#system-specifications))
+- black-forest-labs/flux2 — Upstream documentation checked 2026-11-29 — The FLUX.2 inference package declares Python 3.10 or newer, below 3.13. ([source](https://github.com/black-forest-labs/flux2/blob/main/pyproject.toml))
 - blender/blender — Upstream documentation checked 2026-11-29 — Blender 4.5.17 LTS provides Windows x64 and ARM64 installers and portable ZIP packages. ([source](https://mirror.blender.org/release/Blender4.5/))
 - browser-use/browser-use — Upstream documentation checked 2026-11-29 — The published browser-use 1.0.9 Python package declares Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/browser-use/1.0.9/))
 - calcom/cal.diy — Upstream documentation checked 2026-11-29 — The Cal.diy container deployment requires Docker and Docker Compose, with separate ARM image tags. ([source](https://github.com/calcom/cal.diy/blob/main/README.md#docker))
