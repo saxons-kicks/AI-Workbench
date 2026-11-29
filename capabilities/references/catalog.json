@@ -1675,7 +1675,15 @@
       ],
       "risk": [],
       "group": "Messaging",
-      "description": "ZapFast: a fast, native WhatsApp client in Rust and egui"
+      "description": "ZapFast: a fast, native WhatsApp client in Rust and egui",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "ZapFast documents native client builds for Linux, macOS and Windows.",
+        "source": "https://github.com/crmne/zapfast/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/crmne/zapfast/blob/main/LICENSE"
     },
     "mrifqidaffaaditya-wa-akg": {
       "title": "WA-AKG",

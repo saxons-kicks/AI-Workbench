@@ -473,7 +473,7 @@ Areas: `desktop`, `mobile-app`
 | Media and file utilities: [immich-app/immich](https://github.com/immich-app/immich) | repository | operations | - | 2026-11-29 ([AGPL-3.0 for Immich 3.4.2.](https://github.com/immich-app/immich/blob/v3.4.2/LICENSE)) |
 | Media and file utilities: [Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF) | repository | operations | - | 2026-11-29 ([MIT for repository content outside the designated directories. The engine and specified proprietary, SaaS, desktop, cloud and processor directories carry separate terms.](https://github.com/Stirling-Tools/Stirling-PDF/blob/v3.5.0/LICENSE)) |
 | Messaging: [WA-AKG](https://github.com/mrifqidaffaaditya/WA-AKG) | repository | desktop, mobile-app, api-integration | - | - |
-| Messaging: [zapfast](https://github.com/crmne/zapfast) | repository | desktop, mobile-app, api-integration | - | - |
+| Messaging: [zapfast](https://github.com/crmne/zapfast) | repository | desktop, mobile-app, api-integration | - | 2026-11-29 ([MIT.](https://github.com/crmne/zapfast/blob/main/LICENSE)) |
 | Windows setup: [HeiDoc Windows/Office ISO downloader](https://www.heidoc.net/joomla/technology-science/microsoft/67-microsoft-windows-and-office-iso-download-tool) | site | desktop | tos-check | - |
 | Windows setup: [Microsoft Activation Scripts](https://github.com/massgravel/microsoft-activation-scripts) | repository | desktop | licensing-check, tos-check | - |
 | Windows setup: [Offline NT Password & Registry Editor](https://pogostick.net/~pnh/ntpasswd/) | site | desktop | authorized-only | - |
@@ -968,5 +968,6 @@ These requirements come from upstream documentation. Local runtime verification 
 - webcrack — Upstream documentation checked 2026-11-29 — The Webcrack guide lists Node.js 22 or 24. ([source](https://webcrack.netlify.app/docs/guide/introduction.html))
 - whisper.cpp — Upstream documentation checked 2026-11-28 — whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional. ([source](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md))
 - Wireshark — Upstream documentation checked 2026-11-29 — Wireshark 4.6.10 publishes Windows x64 and ARM64 executables. ([source](https://www.wireshark.org/download/win64/))
+- zapfast — Upstream documentation checked 2026-11-29 — ZapFast documents native client builds for Linux, macOS and Windows. ([source](https://github.com/crmne/zapfast/blob/main/README.md))
 - zarazhangrui/frontend-slides — Upstream documentation checked 2026-11-29 — Frontend Slides 2.1.0 generates standalone HTML. PowerPoint conversion uses Python with python-pptx, and PDF export uses Node.js and Playwright. ([source](https://github.com/zarazhangrui/frontend-slides/blob/v2.1.0/README.md#requirements))
 - zeux/meshoptimizer — Upstream documentation checked 2026-11-29 — The meshoptimizer 1.3 build declares CMake 3.5 as its minimum version. ([source](https://github.com/zeux/meshoptimizer/blob/v1.3/CMakeLists.txt))
