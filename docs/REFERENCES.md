@@ -219,7 +219,7 @@ Areas: `content-creation`, `marketing`
 | Audio and speech: [jamiepine/voicebox](https://github.com/jamiepine/voicebox) | repository | content-creation | - | - |
 | Audio and speech: [jiaaro/pydub](https://github.com/jiaaro/pydub) | repository | content-creation | - | 2026-11-29 ([MIT.](https://github.com/jiaaro/pydub/blob/v0.25.1/LICENSE)) |
 | Audio and speech: [librosa/librosa](https://github.com/librosa/librosa) | repository | content-creation | - | 2026-11-29 ([ISC \(librosa 1.0.1 code\).](https://github.com/librosa/librosa/blob/1.0.1/LICENSE.md)) |
-| Audio and speech: [m-bain/whisperX](https://github.com/m-bain/whisperX) | repository | content-creation | - | - |
+| Audio and speech: [m-bain/whisperX](https://github.com/m-bain/whisperX) | repository | content-creation | - | 2026-11-29 ([BSD-2-Clause.](https://github.com/m-bain/whisperX/blob/v3.8.6/LICENSE)) |
 | Audio and speech: [myshell-ai/OpenVoice](https://github.com/myshell-ai/OpenVoice) | repository | content-creation | tos-check | - |
 | Audio and speech: [openai/whisper](https://github.com/openai/whisper) | repository | content-creation | - | 2026-11-28 ([MIT \(code and released model weights\)](https://github.com/openai/whisper/blob/v20250625/README.md#license)) |
 | Audio and speech: [pyannote/pyannote-audio](https://github.com/pyannote/pyannote-audio) | repository | content-creation | - | - |
@@ -232,7 +232,7 @@ Areas: `content-creation`, `marketing`
 | Audio and speech: [Tonejs/Tone.js](https://github.com/Tonejs/Tone.js) | repository | content-creation | - | 2026-11-29 ([MIT \(Tone.js 15.1.22 repository code\).](https://github.com/Tonejs/Tone.js/blob/15.1.22/LICENSE.md)) |
 | Downloads/media: [OpenSelena/libreget](https://github.com/OpenSelena/libreget) | repository | content-creation | tos-check, licensing-check | - |
 | Media and file utilities: [AnyConv](https://anyconv.com/) | site | content-creation | - | - |
-| Media and file utilities: [chidiwilliams/buzz](https://github.com/chidiwilliams/buzz) | repository | content-creation | - | - |
+| Media and file utilities: [chidiwilliams/buzz](https://github.com/chidiwilliams/buzz) | repository | content-creation | - | 2026-11-29 ([MIT.](https://github.com/chidiwilliams/buzz/blob/v1.4.5/LICENSE)) |
 | Media and file utilities: [ClipConverter](https://www.clipconverter.cc/) | site | content-creation | tos-check | - |
 | Media and file utilities: [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | repository | content-creation, ai-automation | - | 2026-11-29 ([GNU GPL v3 \(ComfyUI repository code\)](https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE)) |
 | Media and file utilities: [danielgatis/rembg](https://github.com/danielgatis/rembg) | repository | content-creation, ux-design | - | - |
@@ -806,6 +806,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - blender/blender — Upstream documentation checked 2026-11-29 — Blender 4.5.17 LTS provides Windows x64 and ARM64 installers and portable ZIP packages. ([source](https://mirror.blender.org/release/Blender4.5/))
 - browser-use/browser-use — Upstream documentation checked 2026-11-29 — The published browser-use 1.0.9 Python package declares Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/browser-use/1.0.9/))
 - ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
+- chidiwilliams/buzz — Upstream documentation checked 2026-11-29 — Buzz 1.4.5 provides desktop installers for macOS and Windows, and documents Flatpak and Snap on Linux. ([source](https://github.com/chidiwilliams/buzz/blob/v1.4.5/README.md))
 - colbymchenry/codegraph — Upstream documentation checked 2026-11-28 — Release bundles include a Node.js runtime and support x64 and ARM64 on Windows, macOS and Linux. ([source](https://github.com/colbymchenry/codegraph/blob/main/README.md#supported-platforms))
 - Comfy-Org/ComfyUI — Upstream documentation checked 2026-11-29 — ComfyUI Portable for Windows bundles Python. Upstream documents a CPU-only launcher and separate GPU builds. ([source](https://docs.comfy.org/installation/comfyui_portable_windows))
 - CreateJS/TweenJS — Upstream documentation checked 2026-11-29 — TweenJS 1.0.0 documents browser JavaScript animation of numeric object properties and CSS styles. ([source](https://createjs.com/docs/tweenjs/modules/TweenJS.html))
@@ -834,6 +835,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
 - librosa/librosa — Upstream documentation checked 2026-11-29 — librosa 1.0.1 declares Python 3.12 or newer, NumPy 2.1 or newer, and SciPy 1.15 or newer. ([source](https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml))
 - Lightpanda — Upstream documentation checked 2026-11-29 — The Lightpanda 1.0.6 guide lists Linux and macOS nightly builds for x64 and ARM64. On Windows, it uses WSL2 for the browser. ([source](https://github.com/lightpanda-io/browser/blob/1.0.6/README.md#install))
+- m-bain/whisperX — Upstream documentation checked 2026-11-29 — WhisperX 3.8.6 declares Python 3.10 or newer, below 3.14. ([source](https://github.com/m-bain/whisperX/blob/v3.8.6/pyproject.toml))
 - ManimCommunity/manim — Upstream documentation checked 2026-11-29 — The published Manim Community 0.22.1 package declares Python 3.11 or newer. ([source](https://pypi.org/project/manim/0.22.1/))
 - mem0ai/mem0 — Upstream documentation checked 2026-11-29 — The published mem0ai 2.2.1 Python package declares Python 3.10 or newer, below 4.0. ([source](https://pypi.org/project/mem0ai/2.2.1/))
 - metafizzy/zdog — Upstream documentation checked 2026-11-29 — Zdog runs in a browser and renders through HTML canvas or SVG. ([source](https://zzz.dog/))

@@ -3993,7 +3993,15 @@
       ],
       "risk": [],
       "group": "Media and file utilities",
-      "description": "Buzz transcribes and translates audio offline on your personal computer. Powered by OpenAI's Whisper."
+      "description": "Buzz transcribes and translates audio offline on your personal computer. Powered by OpenAI's Whisper.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Buzz 1.4.5 provides desktop installers for macOS and Windows, and documents Flatpak and Snap on Linux.",
+        "source": "https://github.com/chidiwilliams/buzz/blob/v1.4.5/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/chidiwilliams/buzz/blob/v1.4.5/LICENSE"
     },
     "rembg": {
       "title": "danielgatis/rembg",
@@ -5608,7 +5616,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "WhisperX: Automatic Speech Recognition with Word-level Timestamps (& Diarization)"
+      "description": "WhisperX: Automatic Speech Recognition with Word-level Timestamps (& Diarization)",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "WhisperX 3.8.6 declares Python 3.10 or newer, below 3.14.",
+        "source": "https://github.com/m-bain/whisperX/blob/v3.8.6/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "BSD-2-Clause.",
+      "license_source": "https://github.com/m-bain/whisperX/blob/v3.8.6/LICENSE"
     },
     "openai-whisper": {
       "title": "openai/whisper",
