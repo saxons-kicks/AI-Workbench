@@ -7493,7 +7493,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "An Open Source Python alternative to NotebookLM's podcast feature: Transforming Multimodal Content into Captivating Multilingual Audio Conversations with GenAI"
+      "description": "An Open Source Python alternative to NotebookLM's podcast feature: Transforming Multimodal Content into Captivating Multilingual Audio Conversations with GenAI",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Podcastfy declares Python 3.11 or newer within the Python 3 series.",
+        "source": "https://github.com/souzatharsis/podcastfy/blob/main/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/souzatharsis/podcastfy/blob/main/LICENSE"
     },
     "black-forest-labs-flux2": {
       "title": "black-forest-labs/flux2",
