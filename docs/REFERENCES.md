@@ -124,7 +124,7 @@ Areas: `security`, `qa-testing`
 | [anthropics/claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | repository | security, qa-testing | - | 2026-11-23 |
 | [bitwarden/server](https://github.com/bitwarden/server) | repository | security, backend | - | 2026-11-29 ([AGPL-3.0 by default, with the Bitwarden License v1.0 applying to code in the bitwarden_license directory.](https://github.com/bitwarden/server/blob/main/LICENSE.txt)) |
 | [NVIDIA/skillspector](https://github.com/NVIDIA/skillspector) | repository | security, ai-automation | - | 2026-11-23 |
-| [semgrep/semgrep](https://github.com/semgrep/semgrep) | repository | security, qa-testing | - | 2026-11-23 |
+| [semgrep/semgrep](https://github.com/semgrep/semgrep) | repository | security, qa-testing | - | 2026-11-29 ([LGPL-2.1-or-later for this package.](https://pypi.org/project/semgrep/1.187.0/)) |
 | [snyk/studio-mcp](https://github.com/snyk/studio-mcp) | repository | security | - | 2026-11-23 |
 | [StacklokLabs/osv-mcp](https://github.com/StacklokLabs/osv-mcp) | repository | security | - | 2026-11-23 |
 | [zaproxy/zaproxy](https://github.com/zaproxy/zaproxy) | tool | security, qa-testing, api-integration | authorized-only | 2026-11-17 |
@@ -916,6 +916,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - remotion-dev/remotion — Upstream documentation checked 2026-11-29 — The Remotion setup guide lists Node.js 16 or Bun 1.0.3 as runtime minimums. macOS requires version 15 or newer. ([source](https://www.remotion.dev/docs/#system-requirements))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
 - scipy/scipy — Upstream documentation checked 2026-11-29 — SciPy 1.18.1 declares Python 3.12 or newer and NumPy 2.0 or newer, below 2.8. ([source](https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml))
+- semgrep/semgrep — Upstream documentation checked 2026-11-29 — The Semgrep 1.187.0 Python package requires Python 3.10 or later. ([source](https://pypi.org/project/semgrep/1.187.0/))
 - shashankss1205/CodeGraphContext — Upstream documentation checked 2026-11-29 — CodeGraphContext 0.5.7 declares Python 3.10 or newer. ([source](https://github.com/CodeGraphContext/CodeGraphContext/blob/v0.5.7/pyproject.toml))
 - spotify/basic-pitch — Upstream documentation checked 2026-11-29 — Basic Pitch 0.4.0 documents Python 3.7 through 3.11. Its inference dependencies vary by operating system and Python version. ([source](https://github.com/spotify/basic-pitch/blob/v0.4.0/README.md))
 - spotify/pedalboard — Upstream documentation checked 2026-11-29 — Pedalboard 0.9.26 documents testing with Python 3.10 through 3.15 and supports VST3 on macOS, Windows, and Linux. ([source](https://github.com/spotify/pedalboard/blob/v0.9.26/README.md))

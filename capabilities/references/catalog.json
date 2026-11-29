@@ -8324,8 +8324,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Semgrep static analysis; its CLI ships an MCP server that lets agents scan code for security vulnerabilities."
+      "reviewed": "2026-11-29",
+      "description": "Semgrep static analysis; its CLI ships an MCP server that lets agents scan code for security vulnerabilities.",
+      "compatibility": {
+        "claim": "The Semgrep 1.187.0 Python package requires Python 3.10 or later.",
+        "source": "https://pypi.org/project/semgrep/1.187.0/",
+        "checked": "2026-11-29"
+      },
+      "license": "LGPL-2.1-or-later for this package.",
+      "license_source": "https://pypi.org/project/semgrep/1.187.0/"
     },
     "snyk-studio-mcp": {
       "title": "snyk/studio-mcp",
