@@ -9645,8 +9645,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "HyperFrames templates, motion-graphics cards and 14 agent skills for editing videos, reels and shorts with coding agents."
+      "reviewed": "2026-11-29",
+      "description": "HyperFrames templates, motion-graphics cards and 14 agent skills for editing videos, reels and shorts with coding agents.",
+      "compatibility": {
+        "claim": "The HyperFrames Student Kit documents Codex or Claude Code, Node.js 22 or newer, Git, FFmpeg and FFprobe, and Chrome or Chromium.",
+        "source": "https://github.com/cryomon/hyperframes-student-kit/blob/0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for project code. The license file lists separate conditions for brand assets.",
+      "license_source": "https://github.com/cryomon/hyperframes-student-kit/blob/0d30152a82b9ceb93cfdd9bdbf46f0d5ab3cde86/LICENSE"
     },
     "dair-ai-prompt-engineering-guide": {
       "title": "dair-ai/Prompt-Engineering-Guide",
