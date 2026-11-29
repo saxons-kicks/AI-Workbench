@@ -8141,9 +8141,16 @@
       "risk": [
         "licensing-check"
       ],
-      "reviewed": "2026-11-23",
+      "reviewed": "2026-11-29",
       "group": "Short-form clipping",
-      "description": "Open-source AI video clipper with Web Studio, CLI & Colab/Kaggle notebooks. Turn long videos and podcasts into shorts with face tracking, karaoke captions, split-screen, B-roll, voiceovers, and scheduled YouTube/Facebook uploads. Supports Gemini, NVIDIA NIM & self-hosted vLLM."
+      "description": "Open-source AI video clipper with Web Studio, CLI & Colab/Kaggle notebooks. Turn long videos and podcasts into shorts with face tracking, karaoke captions, split-screen, B-roll, voiceovers, and scheduled YouTube/Facebook uploads. Supports Gemini, NVIDIA NIM & self-hosted vLLM.",
+      "compatibility": {
+        "claim": "OpenSource Clipping requires Python 3.10 or newer and FFmpeg, with Gemini, NVIDIA NIM or self-hosted vLLM as the model provider.",
+        "source": "https://github.com/NaufalRizqullah/opensource-clipping/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for project code.",
+      "license_source": "https://github.com/NaufalRizqullah/opensource-clipping/blob/main/LICENSE"
     },
     "hacck3y-gtavi-claudecode": {
       "title": "Hacck3y/gtavi-claudecode",
