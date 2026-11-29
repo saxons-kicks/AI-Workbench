@@ -8378,8 +8378,15 @@
       "risk": [
         "licensing-check"
       ],
-      "reviewed": "2026-11-23",
-      "description": "Focus on prompting and generating"
+      "reviewed": "2026-11-29",
+      "description": "Focus on prompting and generating",
+      "compatibility": {
+        "claim": "The Fooocus Linux setup documents Python 3.10. Its macOS setup covers Apple silicon with PyTorch.",
+        "source": "https://github.com/lllyasviel/Fooocus/blob/ae05379cc97bc4361ec8b4ec90193dab21be763f/readme.md",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-3.0 for project code.",
+      "license_source": "https://github.com/lllyasviel/Fooocus/blob/ae05379cc97bc4361ec8b4ec90193dab21be763f/LICENSE"
     },
     "x-com-0xmovez-status-2104216919033192746": {
       "title": "Movez: motion design studio with Opus 5.5 (thread)",
