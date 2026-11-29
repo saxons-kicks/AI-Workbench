@@ -622,7 +622,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | [plausible/analytics](https://github.com/plausible/analytics) | repository | data-analytics, marketing | - | 2026-11-29 ([AGPL-3.0 for the Plausible Analytics application.](https://github.com/plausible/analytics/blob/master/LICENSE.md)) |
 | [Scrapling](https://github.com/D4Vinci/Scrapling) | tool | reverse-engineering, api-integration, security | - | - |
 | [scrapy/scrapy](https://github.com/scrapy/scrapy) | repository | data-engineering, backend | tos-check | 2026-11-29 ([BSD-3-Clause.](https://github.com/scrapy/scrapy/blob/master/LICENSE)) |
-| [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) | repository | ai-automation, data-engineering | tos-check | 2026-11-28 |
+| [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) | repository | ai-automation, data-engineering | tos-check | 2026-11-29 ([Apache-2.0 with an attribution clause in the repository license.](https://github.com/unclecode/crawl4ai/blob/main/LICENSE)) |
 | [webcrack](https://github.com/j4k0xb/webcrack) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([MIT.](https://github.com/j4k0xb/webcrack/blob/master/LICENSE)) |
 | Dev utilities: [ARM converter](https://armconverter.com/) | site | reverse-engineering | - | - |
 | Dev utilities: [Base64 decode](https://www.base64decode.org/) | site | api-integration, frontend | - | - |
@@ -989,6 +989,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Tonejs/Tone.js — Upstream documentation checked 2026-11-29 — Tone.js 15.1.22 uses the Web Audio API. Its browser setup starts audio after a user gesture. ([source](https://github.com/Tonejs/Tone.js/blob/15.1.22/README.md#starting-audio))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
 - transformers.js — Upstream documentation checked 2026-11-29 — Transformers.js 4.3.2 uses ONNX Runtime to run models in the browser. ([source](https://github.com/huggingface/transformers.js/blob/4.3.2/README.md))
+- unclecode/crawl4ai — Upstream documentation checked 2026-11-29 — Crawl4AI 0.9.6 declares Python 3.10 or newer. ([source](https://pypi.org/project/Crawl4AI/0.9.6/))
 - Understand-Anything — Upstream documentation checked 2026-11-29 — Understand Anything offers a native Claude Code plugin and documents integration with Codex, Cursor and Gemini CLI. ([source](https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/README.md))
 - Unstructured-IO/unstructured — Upstream documentation checked 2026-11-28 — For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility. ([source](https://docs.unstructured.io/open-source/installation/full-installation))
 - upscayl/upscayl — Upstream documentation checked 2026-11-29 — Upscayl 2.15.0 requires a Vulkan-compatible GPU. ([source](https://github.com/upscayl/upscayl/blob/v2.15.0/README.md))

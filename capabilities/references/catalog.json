@@ -9685,8 +9685,15 @@
       "risk": [
         "tos-check"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Open-source Apache-2.0 web crawler and markdown extraction library tailored for LLMs and RAG."
+      "reviewed": "2026-11-29",
+      "description": "Open-source Apache-2.0 web crawler and markdown extraction library tailored for LLMs and RAG.",
+      "compatibility": {
+        "claim": "Crawl4AI 0.9.6 declares Python 3.10 or newer.",
+        "source": "https://pypi.org/project/Crawl4AI/0.9.6/",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 with an attribution clause in the repository license.",
+      "license_source": "https://github.com/unclecode/crawl4ai/blob/main/LICENSE"
     },
     "fortography-prism-download-manager": {
       "title": "FortoGraphy/prism-download-manager",
