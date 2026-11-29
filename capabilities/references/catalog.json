@@ -7582,7 +7582,15 @@
         "tos-check"
       ],
       "group": "Short-form clipping",
-      "description": "一键生成产品营销与泛内容短视频，AI批量自动剪辑，高颜值跨平台桌面端工具 One click generation of product marketing and general content short videos, AI batch automatic cliping, beautiful cross platform desktop tool"
+      "description": "一键生成产品营销与泛内容短视频，AI批量自动剪辑，高颜值跨平台桌面端工具 One click generation of product marketing and general content short videos, AI batch automatic cliping, beautiful cross platform desktop tool",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Short Video Factory declares Node.js 22.17.0 or newer for its package tooling.",
+        "source": "https://github.com/YILS-LIN/short-video-factory/blob/main/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0.",
+      "license_source": "https://github.com/YILS-LIN/short-video-factory/blob/main/LICENSE"
     },
     "renanleonel-windows-taskbar-battery": {
       "title": "renanleonel/windows-taskbar-battery",
