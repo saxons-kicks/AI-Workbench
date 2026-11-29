@@ -457,7 +457,7 @@ Areas: `desktop`, `mobile-app`
 |---|---|---|---|---|
 | [FortoGraphy/prism-download-manager](https://github.com/FortoGraphy/prism-download-manager) | repository | desktop | experimental | 2026-11-28 |
 | [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | repository | mobile-app, desktop | - | 2026-11-29 ([Apache-2.0.](https://github.com/Genymobile/scrcpy/blob/v5.0.1/LICENSE)) |
-| [renanleonel/windows-taskbar-battery](https://github.com/renanleonel/windows-taskbar-battery) | tool | desktop | - | 2026-11-17 |
+| [renanleonel/windows-taskbar-battery](https://github.com/renanleonel/windows-taskbar-battery) | tool | desktop | - | 2026-11-29 ([MIT.](https://github.com/renanleonel/windows-taskbar-battery/blob/main/LICENSE)) |
 | [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | repository | desktop, content-creation | - | 2026-11-29 ([MIT OR Apache-2.0 \(PdfCraft 0.22.0 code\). Bundled assets and project branding carry separate terms.](https://github.com/storytold/pdfcraft/blob/v0.22.0/README.md#license-and-credits)) |
 | [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) | tool | desktop | licensing-check | 2026-11-23 |
 | Android/TV: [blockads-android](https://github.com/pass-with-high-score/blockads-android) | repository | desktop, mobile-app | - | - |
@@ -962,6 +962,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - RAG_Techniques — Upstream documentation checked 2026-11-29 — The Basic RAG example uses a Python 3 Jupyter kernel and requires an OpenAI API key for its hosted model calls. ([source](https://github.com/NirDiamant/RAG_Techniques/blob/2fd7bd0ffe5b8520cfd1a6ee75fcb86fc41bf8c6/all_rag_techniques/simple_rag.ipynb))
 - Raphire/Win11Debloat — Upstream documentation checked 2026-11-29 — Win11Debloat documents Windows 10 and Windows 11 support and requires an administrator session for its PowerShell workflow. ([source](https://github.com/Raphire/Win11Debloat/blob/master/README.md))
 - remotion-dev/remotion — Upstream documentation checked 2026-11-29 — The Remotion setup guide lists Node.js 16 or Bun 1.0.3 as runtime minimums. macOS requires version 15 or newer. ([source](https://www.remotion.dev/docs/#system-requirements))
+- renanleonel/windows-taskbar-battery — Upstream documentation checked 2026-11-29 — Taskbar Battery targets Windows 11 and ships a standalone executable without a separate Visual C++ runtime dependency. ([source](https://github.com/renanleonel/windows-taskbar-battery/blob/main/README.md))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
 - scipy/scipy — Upstream documentation checked 2026-11-29 — SciPy 1.18.1 declares Python 3.12 or newer and NumPy 2.0 or newer, below 2.8. ([source](https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml))
 - semgrep/semgrep — Upstream documentation checked 2026-11-29 — The Semgrep 1.187.0 Python package requires Python 3.10 or later. ([source](https://pypi.org/project/semgrep/1.187.0/))

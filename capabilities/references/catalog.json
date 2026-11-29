@@ -7601,8 +7601,15 @@
         "desktop"
       ],
       "risk": [],
-      "reviewed": "2026-11-17",
-      "description": "Battery levels of your wireless mouse, headset, earbuds and keyboard on the Windows 11 taskbar. Logitech (HID++) and Bluetooth. Tiny Rust app."
+      "reviewed": "2026-11-29",
+      "description": "Battery levels of your wireless mouse, headset, earbuds and keyboard on the Windows 11 taskbar. Logitech (HID++) and Bluetooth. Tiny Rust app.",
+      "compatibility": {
+        "claim": "Taskbar Battery targets Windows 11 and ships a standalone executable without a separate Visual C++ runtime dependency.",
+        "source": "https://github.com/renanleonel/windows-taskbar-battery/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/renanleonel/windows-taskbar-battery/blob/main/LICENSE"
     },
     "smoovplay-smoovplay": {
       "title": "smoovplay/smoovplay",
