@@ -594,7 +594,7 @@ Areas: `reverse-engineering`, `mobile-app`
 |---|---|---|---|---|
 | [apk-reverse](https://github.com/newliver666/apk-reverse) | repository | reverse-engineering, mobile-app | authorized-only, experimental | - |
 | [apk.sh](https://github.com/ax/apk.sh) | tool | reverse-engineering, mobile-app | - | - |
-| [APKEditor](https://github.com/REAndroid/APKEditor) | tool | reverse-engineering, mobile-app | - | - |
+| [APKEditor](https://github.com/REAndroid/APKEditor) | tool | reverse-engineering, mobile-app | - | 2026-11-29 ([Apache-2.0.](https://github.com/REAndroid/APKEditor/blob/master/LICENSE)) |
 | [Apktool](https://github.com/iBotPeaches/Apktool) | tool | reverse-engineering, mobile-app | - | 2026-11-29 ([Apache-2.0.](https://github.com/iBotPeaches/Apktool/blob/main/LICENSE.md)) |
 | [ILSpy](https://github.com/icsharpcode/ILSpy) | tool | reverse-engineering, mobile-app | - | 2026-11-29 ([MIT.](https://github.com/icsharpcode/ILSpy/blob/v11.0/LICENSE)) |
 | [jadx](https://github.com/skylot/jadx) | tool | reverse-engineering, mobile-app | - | 2026-11-29 ([Apache-2.0.](https://github.com/skylot/jadx/blob/v1.5.7/LICENSE)) |
@@ -804,6 +804,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - alztrk/opentaskbar — Upstream documentation checked 2026-11-29 — OpenTaskbar requires Windows 10 version 2004 or later or Windows 11. ([source](https://github.com/alztrk/opentaskbar/blob/master/README.md))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
 - Apache JMeter — Upstream documentation checked 2026-11-29 — Apache JMeter 5.6.3 requires Java 8 or later to run. ([source](https://jmeter.apache.org/download_jmeter.cgi))
+- APKEditor — Upstream documentation checked 2026-11-29 — APKEditor 1.4.9 ships as a Java JAR. ([source](https://github.com/REAndroid/APKEditor/releases/tag/V1.4.9))
 - Apktool — Upstream documentation checked 2026-11-29 — Apktool 3.x documents Java 8 or later. ([source](https://apktool.org/docs/install/))
 - AppFlowy-IO/AppFlowy — Upstream documentation checked 2026-11-29 — AppFlowy 0.15.1 publishes x86-64 builds for Windows and Linux and Intel and Apple Silicon builds for macOS. ([source](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.1))
 - Appium Inspector — Upstream documentation checked 2026-11-29 — The Appium Inspector 2026.11 desktop app is published for Windows, macOS and Linux and connects to a running Appium server. ([source](https://appium.github.io/appium-inspector/2026.11/getting-started/))

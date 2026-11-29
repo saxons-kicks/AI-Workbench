@@ -1853,7 +1853,15 @@
         "mobile-app"
       ],
       "risk": [],
-      "description": "Powerful android apk editor - aapt/aapt2 independent"
+      "description": "Powerful android apk editor - aapt/aapt2 independent",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "APKEditor 1.4.9 ships as a Java JAR.",
+        "source": "https://github.com/REAndroid/APKEditor/releases/tag/V1.4.9",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/REAndroid/APKEditor/blob/master/LICENSE"
     },
     "j4k0xb-webcrack": {
       "title": "webcrack",
