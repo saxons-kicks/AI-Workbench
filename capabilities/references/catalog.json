@@ -4247,7 +4247,15 @@
         "desktop"
       ],
       "risk": [],
-      "group": "Windows setup"
+      "group": "Windows setup",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "winstall runs in a browser and produces installation commands for WinGet on Windows 10 and Windows 11.",
+        "source": "https://github.com/SplashtopInc/winstall#how-does-it-work",
+        "checked": "2026-11-29"
+      },
+      "license": "GNU GPL version 3 for the web app source.",
+      "license_source": "https://github.com/SplashtopInc/winstall/blob/master/LICENSE"
     },
     "heidoc-windows-office-iso-downloader": {
       "title": "HeiDoc Windows/Office ISO downloader",

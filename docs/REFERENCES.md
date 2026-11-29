@@ -479,7 +479,7 @@ Areas: `desktop`, `mobile-app`
 | Windows setup: [Offline NT Password & Registry Editor](https://pogostick.net/~pnh/ntpasswd/) | site | desktop | authorized-only | - |
 | Windows setup: [Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat) | repository | desktop | experimental | 2026-11-29 ([MIT.](https://github.com/Raphire/Win11Debloat/blob/master/LICENSE)) |
 | Windows setup: [Schneegans unattend generator](https://schneegans.de/windows/unattend-generator/) | site | desktop | - | 2026-11-29 ([MIT for the upstream answer-file generation library.](https://github.com/cschneegans/unattend-generator/blob/master/LICENSE.txt)) |
-| Windows setup: [winstall](https://winstall.app/) | site | desktop | - | - |
+| Windows setup: [winstall](https://winstall.app/) | site | desktop | - | 2026-11-29 ([GNU GPL version 3 for the web app source.](https://github.com/SplashtopInc/winstall/blob/master/LICENSE)) |
 | Windows/PC: [alztrk/opentaskbar](https://github.com/alztrk/opentaskbar) | repository | desktop | - | 2026-11-29 ([MIT.](https://github.com/alztrk/opentaskbar/blob/master/LICENSE)) |
 | Windows/PC: [DosukaSOL/PushFPS](https://github.com/DosukaSOL/PushFPS) | repository | desktop | - | - |
 | Windows/PC: [g-helper](https://github.com/seerge/g-helper) | repository | desktop, mobile-app | - | 2026-11-29 ([GPL-3.0 for G-Helper 0.291.](https://github.com/seerge/g-helper/blob/v0.291/LICENSE)) |
@@ -1085,6 +1085,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - web-infra-dev/midscene — Upstream documentation checked 2026-11-29 — The published @midscene/web 1.18.3 package declares Node.js 20.19 or later within 20.x, 22.12 or later within 22.x, or 24.0.0 or newer. ([source](https://registry.npmjs.org/@midscene%2Fweb/1.18.3))
 - webcrack — Upstream documentation checked 2026-11-29 — The Webcrack guide lists Node.js 22 or 24. ([source](https://webcrack.netlify.app/docs/guide/introduction.html))
 - whisper.cpp — Upstream documentation checked 2026-11-28 — whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional. ([source](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md))
+- winstall — Upstream documentation checked 2026-11-29 — winstall runs in a browser and produces installation commands for WinGet on Windows 10 and Windows 11. ([source](https://github.com/SplashtopInc/winstall#how-does-it-work))
 - Wireshark — Upstream documentation checked 2026-11-29 — Wireshark 4.6.10 publishes Windows x64 and ARM64 executables. ([source](https://www.wireshark.org/download/win64/))
 - XiaoYouChR/Ghost-Downloader-3 — Upstream documentation checked 2026-11-29 — Ghost Downloader documents Windows 10 or newer, macOS 13 or newer, Linux with glibc 2.35 or newer, and Android 9 or newer. ([source](https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/main/README.md))
 - YILS-LIN/short-video-factory — Upstream documentation checked 2026-11-29 — Short Video Factory declares Node.js 22.17.0 or newer for its package tooling. ([source](https://github.com/YILS-LIN/short-video-factory/blob/main/package.json))
