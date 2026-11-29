@@ -7110,7 +7110,15 @@
       ],
       "risk": [],
       "group": "Media and file utilities",
-      "description": "Zimatise Docs and Tutorials"
+      "description": "Zimatise Docs and Tutorials",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Zimatise guide documents 64-bit Windows 10 and 11 and Linux, with Python and FFmpeg among its prerequisites.",
+        "source": "https://github.com/fknt-dev/zimatise_docs/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the documentation repository.",
+      "license_source": "https://github.com/fknt-dev/zimatise_docs/blob/main/LICENSE"
     },
     "x-com-celticmatheus-status-2121649610951110914": {
       "title": "CelticMatheus: AI-only YouTube channel walkthrough (X thread)",

@@ -236,7 +236,7 @@ Areas: `content-creation`, `marketing`
 | Media and file utilities: [ClipConverter](https://www.clipconverter.cc/) | site | content-creation | tos-check | - |
 | Media and file utilities: [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | repository | content-creation, ai-automation | - | 2026-11-29 ([GNU GPL v3 \(ComfyUI repository code\)](https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE)) |
 | Media and file utilities: [danielgatis/rembg](https://github.com/danielgatis/rembg) | repository | content-creation, ux-design | - | 2026-11-29 ([MIT.](https://github.com/danielgatis/rembg/blob/v2.0.88/LICENSE.txt)) |
-| Media and file utilities: [fknt-dev/zimatise_docs](https://github.com/fknt-dev/zimatise_docs) | repository | content-creation | - | - |
+| Media and file utilities: [fknt-dev/zimatise_docs](https://github.com/fknt-dev/zimatise_docs) | repository | content-creation | - | 2026-11-29 ([MIT for the documentation repository.](https://github.com/fknt-dev/zimatise_docs/blob/main/LICENSE)) |
 | Media and file utilities: [Imagy poster print](https://imagy.app/pt/print-image-on-multiple-pages/) | site | content-creation | - | - |
 | Media and file utilities: [jsvine/pdfplumber](https://github.com/jsvine/pdfplumber) | repository | data-engineering, data-analytics | - | 2026-11-28 ([MIT](https://github.com/jsvine/pdfplumber/blob/stable/LICENSE.txt)) |
 | Media and file utilities: [MP3Cut](https://mp3cut.net/) | site | content-creation | - | - |
@@ -857,6 +857,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - FFmpeg/FFmpeg — Upstream documentation checked 2026-11-28 — Upstream documents native Windows builds with MinGW-w64 or MSVC 2019 \(16.8\) and later. The MSVC build uses MSYS2 and NASM. ([source](https://ffmpeg.org/platform.html#Windows))
 - FilmCraft — Upstream documentation checked 2026-11-29 — FilmCraft 0.21.0 publishes Windows MSI and portable ZIP builds for x64 and ARM64. ([source](https://github.com/storytold/filmcraft/releases/tag/v0.21.0))
 - firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
+- fknt-dev/zimatise_docs — Upstream documentation checked 2026-11-29 — The Zimatise guide documents 64-bit Windows 10 and 11 and Linux, with Python and FFmpeg among its prerequisites. ([source](https://github.com/fknt-dev/zimatise_docs/blob/main/README.md))
 - flawless-ui-ux — Upstream documentation checked 2026-11-29 — Flawless UI/UX 3.0.0 declares Node.js 22.12.0 or newer for its CLI. ([source](https://github.com/smokeeaasd/flawless-ui-ux/blob/51306a66a8e7419e9eab2cd2b42fef097b632b07/package.json))
 - g-helper — Upstream documentation checked 2026-11-29 — G-Helper documents the .NET 10 Desktop Runtime and ASUS System Control Interface as required. ([source](https://github.com/seerge/g-helper/wiki/Requirements#requirements-mandatory))
 - gabrielbuzziv/emissor-nfse-nacional — Upstream documentation checked 2026-11-29 — Emissor NFS-e Nacional 1.0.0 requires Node.js 22.12.0 or newer according to its package manifest. ([source](https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/c3f54e87ba9f52e4b28e62a8955149ecb63ee851/package.json))
