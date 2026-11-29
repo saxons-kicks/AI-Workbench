@@ -7300,7 +7300,15 @@
       ],
       "risk": [],
       "group": "Design skills",
-      "description": "Skills for Designers and Engineers."
+      "description": "Skills for Designers and Engineers.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The repository documents adding its UI design skills with the npx-based Skills CLI.",
+        "source": "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/LICENSE"
     },
     "elder-plinius-cl4r1t4s": {
       "title": "elder-plinius/CL4R1T4S",
