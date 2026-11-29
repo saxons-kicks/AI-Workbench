@@ -8467,8 +8467,15 @@
       "risk": [
         "licensing-check"
       ],
-      "reviewed": "2026-11-23",
-      "description": "The only downloader you need. 下载器的集大成者。"
+      "reviewed": "2026-11-29",
+      "description": "The only downloader you need. 下载器的集大成者。",
+      "compatibility": {
+        "claim": "Ghost Downloader documents Windows 10 or newer, macOS 13 or newer, Linux with glibc 2.35 or newer, and Android 9 or newer.",
+        "source": "https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-3.0.",
+      "license_source": "https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/main/LICENSE"
     },
     "capture0x-bug-hunter": {
       "title": "capture0x/Bug-Hunter",

@@ -459,7 +459,7 @@ Areas: `desktop`, `mobile-app`
 | [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | repository | mobile-app, desktop | - | 2026-11-29 ([Apache-2.0.](https://github.com/Genymobile/scrcpy/blob/v5.0.1/LICENSE)) |
 | [renanleonel/windows-taskbar-battery](https://github.com/renanleonel/windows-taskbar-battery) | tool | desktop | - | 2026-11-29 ([MIT.](https://github.com/renanleonel/windows-taskbar-battery/blob/main/LICENSE)) |
 | [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | repository | desktop, content-creation | - | 2026-11-29 ([MIT OR Apache-2.0 \(PdfCraft 0.22.0 code\). Bundled assets and project branding carry separate terms.](https://github.com/storytold/pdfcraft/blob/v0.22.0/README.md#license-and-credits)) |
-| [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) | tool | desktop | licensing-check | 2026-11-23 |
+| [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) | tool | desktop | licensing-check | 2026-11-29 ([GPL-3.0.](https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/main/LICENSE)) |
 | Android/TV: [blockads-android](https://github.com/pass-with-high-score/blockads-android) | repository | desktop, mobile-app | - | - |
 | Android/TV: [cleanyourtv](https://github.com/Gathin23/cleanyourtv) | repository | desktop, mobile-app | - | - |
 | Android/TV: [FreeMyTvWebOS](https://github.com/danielthejoker18/FreeMyTvWebOS) | repository | desktop, mobile-app | - | - |
@@ -1029,6 +1029,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - webcrack — Upstream documentation checked 2026-11-29 — The Webcrack guide lists Node.js 22 or 24. ([source](https://webcrack.netlify.app/docs/guide/introduction.html))
 - whisper.cpp — Upstream documentation checked 2026-11-28 — whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional. ([source](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md))
 - Wireshark — Upstream documentation checked 2026-11-29 — Wireshark 4.6.10 publishes Windows x64 and ARM64 executables. ([source](https://www.wireshark.org/download/win64/))
+- XiaoYouChR/Ghost-Downloader-3 — Upstream documentation checked 2026-11-29 — Ghost Downloader documents Windows 10 or newer, macOS 13 or newer, Linux with glibc 2.35 or newer, and Android 9 or newer. ([source](https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/main/README.md))
 - YILS-LIN/short-video-factory — Upstream documentation checked 2026-11-29 — Short Video Factory declares Node.js 22.17.0 or newer for its package tooling. ([source](https://github.com/YILS-LIN/short-video-factory/blob/main/package.json))
 - zapfast — Upstream documentation checked 2026-11-29 — ZapFast documents native client builds for Linux, macOS and Windows. ([source](https://github.com/crmne/zapfast/blob/main/README.md))
 - zarazhangrui/frontend-slides — Upstream documentation checked 2026-11-29 — Frontend Slides 2.1.0 generates standalone HTML. PowerPoint conversion uses Python with python-pptx, and PDF export uses Node.js and Playwright. ([source](https://github.com/zarazhangrui/frontend-slides/blob/v2.1.0/README.md#requirements))
