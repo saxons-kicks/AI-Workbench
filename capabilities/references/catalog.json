@@ -1821,7 +1821,15 @@
         "mobile-app"
       ],
       "risk": [],
-      "description": "A tool for reverse engineering Android apk files"
+      "description": "A tool for reverse engineering Android apk files",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Apktool 3.x documents Java 8 or later.",
+        "source": "https://apktool.org/docs/install/",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/iBotPeaches/Apktool/blob/main/LICENSE.md"
     },
     "ax-apk-sh": {
       "title": "apk.sh",

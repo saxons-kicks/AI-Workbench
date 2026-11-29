@@ -595,7 +595,7 @@ Areas: `reverse-engineering`, `mobile-app`
 | [apk-reverse](https://github.com/newliver666/apk-reverse) | repository | reverse-engineering, mobile-app | authorized-only, experimental | - |
 | [apk.sh](https://github.com/ax/apk.sh) | tool | reverse-engineering, mobile-app | - | - |
 | [APKEditor](https://github.com/REAndroid/APKEditor) | tool | reverse-engineering, mobile-app | - | - |
-| [Apktool](https://github.com/iBotPeaches/Apktool) | tool | reverse-engineering, mobile-app | - | - |
+| [Apktool](https://github.com/iBotPeaches/Apktool) | tool | reverse-engineering, mobile-app | - | 2026-11-29 ([Apache-2.0.](https://github.com/iBotPeaches/Apktool/blob/main/LICENSE.md)) |
 | [ILSpy](https://github.com/icsharpcode/ILSpy) | tool | reverse-engineering, mobile-app | - | 2026-11-29 ([MIT.](https://github.com/icsharpcode/ILSpy/blob/v11.0/LICENSE)) |
 | [jadx](https://github.com/skylot/jadx) | tool | reverse-engineering, mobile-app | - | 2026-11-29 ([Apache-2.0.](https://github.com/skylot/jadx/blob/v1.5.7/LICENSE)) |
 | [pullkitsan/mobsf-mcp-server](https://github.com/pullkitsan/mobsf-mcp-server) | repository | reverse-engineering, security, mobile-app | authorized-only | 2026-11-23 |
@@ -804,6 +804,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - alztrk/opentaskbar — Upstream documentation checked 2026-11-29 — OpenTaskbar requires Windows 10 version 2004 or later or Windows 11. ([source](https://github.com/alztrk/opentaskbar/blob/master/README.md))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
 - Apache JMeter — Upstream documentation checked 2026-11-29 — Apache JMeter 5.6.3 requires Java 8 or later to run. ([source](https://jmeter.apache.org/download_jmeter.cgi))
+- Apktool — Upstream documentation checked 2026-11-29 — Apktool 3.x documents Java 8 or later. ([source](https://apktool.org/docs/install/))
 - AppFlowy-IO/AppFlowy — Upstream documentation checked 2026-11-29 — AppFlowy 0.15.1 publishes x86-64 builds for Windows and Linux and Intel and Apple Silicon builds for macOS. ([source](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.1))
 - Appium Inspector — Upstream documentation checked 2026-11-29 — The Appium Inspector 2026.11 desktop app is published for Windows, macOS and Linux and connects to a running Appium server. ([source](https://appium.github.io/appium-inspector/2026.11/getting-started/))
 - asar — Upstream documentation checked 2026-11-29 — The @electron/asar 4.2.1 package requires Node.js 22.12.0 or later. ([source](https://github.com/electron/asar/blob/v4.2.1/package.json))
