@@ -1147,7 +1147,15 @@
       ],
       "risk": [],
       "group": "Research skills",
-      "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary"
+      "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Last 30 Days package declares Python 3.12 or newer.",
+        "source": "https://github.com/mvanhorn/last30days-skill/blob/2107c767942af0e3b15c387f6ef3509179c5e91d/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/mvanhorn/last30days-skill/blob/2107c767942af0e3b15c387f6ef3509179c5e91d/LICENSE"
     },
     "scrapecreators-social-media-research-skills": {
       "title": "social-media-research-skills",
