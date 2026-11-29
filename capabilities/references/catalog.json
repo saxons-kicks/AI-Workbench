@@ -9582,8 +9582,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Example short film produced by a coding agent driving headless Blender from Python."
+      "reviewed": "2026-11-29",
+      "description": "Example short film produced by a coding agent driving headless Blender from Python.",
+      "compatibility": {
+        "claim": "The Escapement render workflow documents Windows, Blender 5.2 and FFmpeg, and uses Blender's bundled Python.",
+        "source": "https://github.com/Leonxlnx/escapement/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the repository.",
+      "license_source": "https://github.com/Leonxlnx/escapement/blob/main/LICENSE"
     },
     "mem0ai-mem0": {
       "title": "mem0ai/mem0",
