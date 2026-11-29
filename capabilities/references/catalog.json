@@ -9916,8 +9916,15 @@
       "risk": [
         "tos-check"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Web crawling, scraping and structured extraction API for LLM and AI agent workflows."
+      "reviewed": "2026-11-29",
+      "description": "Web crawling, scraping and structured extraction API for LLM and AI agent workflows.",
+      "compatibility": {
+        "claim": "Firecrawl's self-hosting guide for v2.11.162 uses Docker Compose.",
+        "source": "https://docs.firecrawl.dev/contributing/self-host",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0 for the self-hosted project source.",
+      "license_source": "https://github.com/firecrawl/firecrawl/blob/v2.11.162/LICENSE"
     },
     "jackwener-opencli": {
       "title": "jackwener/OpenCLI",
