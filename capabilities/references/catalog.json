@@ -9226,8 +9226,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-24",
-      "description": "Compresses tool outputs, logs, files and RAG chunks before the LLM; library, proxy and MCP server with offline mode."
+      "reviewed": "2026-11-29",
+      "description": "Compresses tool outputs, logs, files and RAG chunks before the LLM; library, proxy and MCP server with offline mode.",
+      "compatibility": {
+        "claim": "The Headroom Python package declares Python 3.11 or newer. Optional extras can introduce additional dependency constraints.",
+        "source": "https://github.com/headroomlabs-ai/headroom/blob/403e2d4fdc3721b86ee2f8cb01797078f8da8c70/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/headroomlabs-ai/headroom/blob/403e2d4fdc3721b86ee2f8cb01797078f8da8c70/LICENSE"
     },
     "colbymchenry-codegraph": {
       "title": "colbymchenry/codegraph",
