@@ -770,7 +770,15 @@
       ],
       "risk": [],
       "group": "Local inference",
-      "description": "An app that brings language models directly to your phone."
+      "description": "An app that brings language models directly to your phone.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "PocketPal AI 1.24.0 supports iOS, iPadOS and Android and runs downloaded GGUF language models offline.",
+        "source": "https://github.com/a-ghorbani/pocketpal-ai/blob/v1.24.0/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the app source.",
+      "license_source": "https://github.com/a-ghorbani/pocketpal-ai/blob/v1.24.0/LICENSE"
     },
     "fareedkhan-dev-kimi-k3-in-c": {
       "title": "kimi-k3-in-c",
@@ -2513,7 +2521,15 @@
       ],
       "risk": [],
       "group": "Rebuild",
-      "description": "State-of-the-art Machine Learning for the web. Run 🤗 Transformers directly in your browser, with no need for a server!"
+      "description": "State-of-the-art Machine Learning for the web. Run 🤗 Transformers directly in your browser, with no need for a server!",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Transformers.js 4.3.2 uses ONNX Runtime to run models in the browser.",
+        "source": "https://github.com/huggingface/transformers.js/blob/4.3.2/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for the library source.",
+      "license_source": "https://github.com/huggingface/transformers.js/blob/4.3.2/LICENSE"
     },
     "ffmpegwasm-ffmpeg-wasm": {
       "title": "ffmpeg.wasm",

@@ -167,7 +167,7 @@ Areas: `ai-automation`
 | Courses: [RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) | list | ai-automation | - | - |
 | Local inference: [kimi-k3-in-c](https://github.com/FareedKhan-dev/kimi-k3-in-c) | repository | ai-automation | experimental | - |
 | Local inference: [kokoro](https://github.com/hexgrad/kokoro) | repository | ai-automation | - | 2026-11-29 ([Apache-2.0 \(code and Kokoro-82M weights\)](https://huggingface.co/hexgrad/Kokoro-82M)) |
-| Local inference: [pocketpal-ai](https://github.com/a-ghorbani/pocketpal-ai) | repository | ai-automation | - | - |
+| Local inference: [pocketpal-ai](https://github.com/a-ghorbani/pocketpal-ai) | repository | ai-automation | - | 2026-11-29 ([MIT for the app source.](https://github.com/a-ghorbani/pocketpal-ai/blob/v1.24.0/LICENSE)) |
 | Local inference: [VoiceStudio](https://github.com/debpalash/VoiceStudio) | repository | ai-automation | - | - |
 
 ## Content, media and marketing
@@ -729,7 +729,7 @@ Areas: `content-creation`, `frontend`, `ux-design`
 | Rebuild: [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) | tool | frontend, content-creation | - | 2026-11-29 ([MIT \(JavaScript wrapper\). The WebAssembly core follows FFmpeg and the licenses of the external libraries it includes.](https://ffmpegwasm.netlify.app/docs/faq/#what-is-the-license-of-ffmpegwasm)) |
 | Rebuild: [postprocessing](https://github.com/pmndrs/postprocessing) | tool | frontend | - | 2026-11-29 ([Zlib.](https://github.com/pmndrs/postprocessing/blob/v6.39.6/LICENSE.md)) |
 | Rebuild: [three.js](https://github.com/mrdoob/three.js) | tool | frontend, game-modding | - | 2026-11-29 ([MIT.](https://github.com/mrdoob/three.js/blob/dev/LICENSE)) |
-| Rebuild: [transformers.js](https://github.com/huggingface/transformers.js) | tool | frontend, ai-automation | - | - |
+| Rebuild: [transformers.js](https://github.com/huggingface/transformers.js) | tool | frontend, ai-automation | - | 2026-11-29 ([Apache-2.0 for the library source.](https://github.com/huggingface/transformers.js/blob/4.3.2/LICENSE)) |
 | Rebuild: [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | tool | content-creation, ai-automation | - | 2026-11-28 ([MIT \(repository code\)](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/LICENSE)) |
 
 ## Piracy indexes and communities (high risk)
@@ -884,6 +884,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - photocraft — Upstream documentation checked 2026-11-29 — PhotoCraft 0.23.1 publishes Windows x64 and ARM64 packages, a universal macOS DMG, and x86-64 and ARM64 builds for Linux and FreeBSD. ([source](https://github.com/storytold/photocraft/releases/tag/v0.23.1))
 - pi-hole/pi-hole — Upstream documentation checked 2026-11-29 — Pi-hole supports actively maintained versions of its listed Linux distributions and documents minimums of 512 MB RAM and 2 GB free space. ([source](https://docs.pi-hole.net/main/prerequesites/))
 - plausible/analytics — Upstream documentation checked 2026-11-29 — Plausible Community Edition 3.2.2 requires Docker and Docker Compose, plus SSE 4.2 or NEON for ClickHouse. Upstream recommends at least 2 GB RAM. ([source](https://github.com/plausible/community-edition/blob/v3.2.2/README.md#prerequisites))
+- pocketpal-ai — Upstream documentation checked 2026-11-29 — PocketPal AI 1.24.0 supports iOS, iPadOS and Android and runs downloaded GGUF language models offline. ([source](https://github.com/a-ghorbani/pocketpal-ai/blob/v1.24.0/README.md))
 - postprocessing — Upstream documentation checked 2026-11-29 — Postprocessing 6.39.6 declares Three.js 0.168.0 or newer, below 0.188.0, as a peer dependency. ([source](https://github.com/pmndrs/postprocessing/blob/v6.39.6/package.json))
 - promptfoo/promptfoo — Upstream documentation checked 2026-11-28 — The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS. ([source](https://www.promptfoo.dev/docs/installation/))
 - puppeteer/puppeteer — Upstream documentation checked 2026-11-29 — Puppeteer 25.19.0 requires Node.js 22.12 or newer. Its Chrome for Testing system requirements list x64 on Windows. ([source](https://github.com/puppeteer/puppeteer/blob/puppeteer-v25.19.0/docs/guides/system-requirements.md))
@@ -905,6 +906,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - three.js — Upstream documentation checked 2026-11-29 — Three.js WebGLRenderer requires WebGL 2 starting with r163. ([source](https://threejs.org/docs/pages/WebGLRenderer))
 - Tonejs/Tone.js — Upstream documentation checked 2026-11-29 — Tone.js 15.1.22 uses the Web Audio API. Its browser setup starts audio after a user gesture. ([source](https://github.com/Tonejs/Tone.js/blob/15.1.22/README.md#starting-audio))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
+- transformers.js — Upstream documentation checked 2026-11-29 — Transformers.js 4.3.2 uses ONNX Runtime to run models in the browser. ([source](https://github.com/huggingface/transformers.js/blob/4.3.2/README.md))
 - Unstructured-IO/unstructured — Upstream documentation checked 2026-11-28 — For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility. ([source](https://docs.unstructured.io/open-source/installation/full-installation))
 - upscayl/upscayl — Upstream documentation checked 2026-11-29 — Upscayl 2.15.0 requires a Vulkan-compatible GPU. ([source](https://github.com/upscayl/upscayl/blob/v2.15.0/README.md))
 - upstash/context7 — Upstream documentation checked 2026-11-28 — The local Context7 MCP npm package declares Node.js 20.18.1 or newer. ([source](https://github.com/upstash/context7/blob/master/packages/mcp/package.json))
