@@ -396,7 +396,15 @@
       ],
       "risk": [],
       "group": "Harnesses",
-      "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows"
+      "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "JCode documents installation for macOS and Linux, with its live-update prerelease channel limited to Linux x86-64.",
+        "source": "https://github.com/1jehuang/jcode/blob/093a9e70acf31465bad69a486a6350a5014c7cf1/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/1jehuang/jcode/blob/093a9e70acf31465bad69a486a6350a5014c7cf1/LICENSE"
     },
     "deepseek-ai-deepseek-harness": {
       "title": "deepseek-harness",
