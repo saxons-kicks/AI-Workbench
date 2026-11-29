@@ -1262,7 +1262,15 @@
       ],
       "risk": [],
       "group": "Windows/PC",
-      "description": "Lightweight Armoury Crate alternative for Asus laptops with nearly the same functionality. Works with ROG Zephyrus, Flow, TUF, Strix, Scar, ProArt, Vivobook, Zenbook, Expertbook, ROG Ally, and more."
+      "description": "Lightweight Armoury Crate alternative for Asus laptops with nearly the same functionality. Works with ROG Zephyrus, Flow, TUF, Strix, Scar, ProArt, Vivobook, Zenbook, Expertbook, ROG Ally, and more.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "G-Helper documents the .NET 10 Desktop Runtime and ASUS System Control Interface as required.",
+        "source": "https://github.com/seerge/g-helper/wiki/Requirements#requirements-mandatory",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-3.0 for G-Helper 0.291.",
+      "license_source": "https://github.com/seerge/g-helper/blob/v0.291/LICENSE"
     },
     "blinue-magpie": {
       "title": "Magpie",
@@ -1275,7 +1283,15 @@
       ],
       "risk": [],
       "group": "Windows/PC",
-      "description": "A general-purpose window upscaler for Windows 10/11."
+      "description": "A general-purpose window upscaler for Windows 10/11.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Magpie 0.13.0 requires Windows 10 version 1903 or newer or Windows 11, with a GPU supporting DirectX feature level 11.",
+        "source": "https://github.com/Blinue/Magpie/blob/v0.13.0/README.md#system-requirements",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-3.0.",
+      "license_source": "https://github.com/Blinue/Magpie/blob/v0.13.0/LICENSE"
     },
     "zagitta-gpu-unlock": {
       "title": "gpu-unlock",

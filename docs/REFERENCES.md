@@ -482,10 +482,10 @@ Areas: `desktop`, `mobile-app`
 | Windows setup: [winstall](https://winstall.app/) | site | desktop | - | - |
 | Windows/PC: [alztrk/opentaskbar](https://github.com/alztrk/opentaskbar) | repository | desktop | - | - |
 | Windows/PC: [DosukaSOL/PushFPS](https://github.com/DosukaSOL/PushFPS) | repository | desktop | - | - |
-| Windows/PC: [g-helper](https://github.com/seerge/g-helper) | repository | desktop, mobile-app | - | - |
+| Windows/PC: [g-helper](https://github.com/seerge/g-helper) | repository | desktop, mobile-app | - | 2026-11-29 ([GPL-3.0 for G-Helper 0.291.](https://github.com/seerge/g-helper/blob/v0.291/LICENSE)) |
 | Windows/PC: [gpu-unlock](https://github.com/Zagitta/gpu-unlock) | repository | desktop, mobile-app | experimental | - |
 | Windows/PC: [hatchzip](https://github.com/xevrion/hatchzip) | repository | desktop, mobile-app | - | - |
-| Windows/PC: [Magpie](https://github.com/Blinue/Magpie) | repository | desktop, mobile-app | - | - |
+| Windows/PC: [Magpie](https://github.com/Blinue/Magpie) | repository | desktop, mobile-app | - | 2026-11-29 ([GPL-3.0.](https://github.com/Blinue/Magpie/blob/v0.13.0/LICENSE)) |
 | Windows/PC: [MFG-SUPER-MOTION](https://github.com/NODIX-TECH/MFG-SUPER-MOTION) | repository | desktop, mobile-app | experimental | - |
 | Windows/PC: [photocraft](https://github.com/storytold/photocraft) | repository | desktop, mobile-app | - | - |
 
@@ -823,6 +823,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - ffmpeg.wasm — Upstream documentation checked 2026-11-29 — ffmpeg.wasm 0.12 and later target browsers. Node.js support ended with 0.12.0, and upstream documents a 2 GB input limit. ([source](https://ffmpegwasm.netlify.app/docs/faq/))
 - FFmpeg/FFmpeg — Upstream documentation checked 2026-11-28 — Upstream documents native Windows builds with MinGW-w64 or MSVC 2019 \(16.8\) and later. The MSVC build uses MSYS2 and NASM. ([source](https://ffmpeg.org/platform.html#Windows))
 - firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
+- g-helper — Upstream documentation checked 2026-11-29 — G-Helper documents the .NET 10 Desktop Runtime and ASUS System Control Interface as required. ([source](https://github.com/seerge/g-helper/wiki/Requirements#requirements-mandatory))
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
 - github/github-mcp-server — Upstream documentation checked 2026-11-28 — The documented local setup uses a running Docker engine and GitHub authentication. ([source](https://github.com/github/github-mcp-server#local-github-mcp-server))
 - GLips/Figma-Context-MCP — Upstream documentation checked 2026-11-29 — The published figma-developer-mcp 0.13.2 package declares Node.js 20.20.0 or newer. ([source](https://github.com/GLips/Figma-Context-MCP/blob/v0.13.2/package.json))
@@ -842,6 +843,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Lightpanda — Upstream documentation checked 2026-11-29 — The Lightpanda 1.0.6 guide lists Linux and macOS nightly builds for x64 and ARM64. On Windows, it uses WSL2 for the browser. ([source](https://github.com/lightpanda-io/browser/blob/1.0.6/README.md#install))
 - localsend/localsend — Upstream documentation checked 2026-11-29 — LocalSend 1.19.0 lists Windows 10 as the minimum Windows version and uses TCP and UDP port 53317 by default. ([source](https://github.com/localsend/localsend/blob/v1.19.0/README.md))
 - m-bain/whisperX — Upstream documentation checked 2026-11-29 — WhisperX 3.8.6 declares Python 3.10 or newer, below 3.14. ([source](https://github.com/m-bain/whisperX/blob/v3.8.6/pyproject.toml))
+- Magpie — Upstream documentation checked 2026-11-29 — Magpie 0.13.0 requires Windows 10 version 1903 or newer or Windows 11, with a GPU supporting DirectX feature level 11. ([source](https://github.com/Blinue/Magpie/blob/v0.13.0/README.md#system-requirements))
 - ManimCommunity/manim — Upstream documentation checked 2026-11-29 — The published Manim Community 0.22.1 package declares Python 3.11 or newer. ([source](https://pypi.org/project/manim/0.22.1/))
 - mem0ai/mem0 — Upstream documentation checked 2026-11-29 — The published mem0ai 2.2.1 Python package declares Python 3.10 or newer, below 4.0. ([source](https://pypi.org/project/mem0ai/2.2.1/))
 - metafizzy/zdog — Upstream documentation checked 2026-11-29 — Zdog runs in a browser and renders through HTML canvas or SVG. ([source](https://zzz.dog/))
