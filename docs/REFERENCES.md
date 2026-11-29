@@ -572,7 +572,7 @@ Areas: `reverse-engineering`, `decompilation`
 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | tool | reverse-engineering, decompilation | - | - |
 | [ImHex](https://github.com/WerWolv/ImHex) | tool | reverse-engineering, decompilation | - | - |
 | [jtang613/GhidrAssistMCP](https://github.com/jtang613/GhidrAssistMCP) | repository | reverse-engineering, decompilation | authorized-only | 2026-11-23 |
-| [Kaitai Struct](https://github.com/kaitai-io/kaitai_struct) | tool | reverse-engineering, decompilation | - | - |
+| [Kaitai Struct](https://github.com/kaitai-io/kaitai_struct) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([GPL-3.0-or-later for the compiler and visualizer. Runtime licenses vary by language.](https://kaitai.io/#licensing)) |
 | [LaurieWired/GhidraMCP](https://github.com/LaurieWired/GhidraMCP) | repository | reverse-engineering, decompilation | authorized-only | 2026-11-23 |
 | [radareorg/radare2-mcp](https://github.com/radareorg/radare2-mcp) | repository | reverse-engineering, decompilation | authorized-only | 2026-11-23 |
 | [rison1337/x64dbgMCP](https://github.com/rison1337/x64dbgMCP) | repository | reverse-engineering, security | authorized-only | 2026-11-23 |
@@ -612,7 +612,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 |---|---|---|---|---|
 | [alirezamika/autoscraper](https://github.com/alirezamika/autoscraper) | repository | data-engineering | tos-check | 2026-11-28 |
 | [apify/crawlee](https://github.com/apify/crawlee) | repository | data-engineering, qa-testing, ai-automation | tos-check | 2026-11-28 |
-| [asar](https://github.com/electron/asar) | tool | reverse-engineering, api-integration, security | - | - |
+| [asar](https://github.com/electron/asar) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([MIT.](https://github.com/electron/asar/blob/v4.2.1/LICENSE.md)) |
 | [calcom/cal.diy](https://github.com/calcom/cal.diy) | repository | backend, api-integration | - | 2026-11-29 ([MIT.](https://github.com/calcom/cal.diy/blob/main/LICENSE)) |
 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | repository | ai-automation, data-engineering, api-integration | tos-check | 2026-11-28 |
 | [kadykov/mcp-openapi-schema-explorer](https://github.com/kadykov/mcp-openapi-schema-explorer) | repository | api-integration | - | 2026-11-23 |
@@ -803,6 +803,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Apache JMeter — Upstream documentation checked 2026-11-29 — Apache JMeter 5.6.3 requires Java 8 or later to run. ([source](https://jmeter.apache.org/download_jmeter.cgi))
 - AppFlowy-IO/AppFlowy — Upstream documentation checked 2026-11-29 — AppFlowy 0.15.1 publishes x86-64 builds for Windows and Linux and Intel and Apple Silicon builds for macOS. ([source](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.1))
 - Appium Inspector — Upstream documentation checked 2026-11-29 — The Appium Inspector 2026.11 desktop app is published for Windows, macOS and Linux and connects to a running Appium server. ([source](https://appium.github.io/appium-inspector/2026.11/getting-started/))
+- asar — Upstream documentation checked 2026-11-29 — The @electron/asar 4.2.1 package requires Node.js 22.12.0 or later. ([source](https://github.com/electron/asar/blob/v4.2.1/package.json))
 - ashima/webgl-noise — Upstream documentation checked 2026-11-29 — The WebGL and OpenGL ES shader functions require highp floating-point precision. ([source](https://github.com/stegu/webgl-noise/blob/master/README.md))
 - audacity/audacity — Upstream documentation checked 2026-11-29 — Audacity 4.0.2 publishes Windows x86-64 and ARM64 MSI installers, macOS disk images, and Linux x86-64 and ARM64 AppImages. ([source](https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2))
 - BabylonJS/Babylon.js — Upstream documentation checked 2026-11-29 — Babylon.js has supported WebGPU since 5.0 and maintains WebGL alongside it. WebGPU engine initialization is asynchronous. ([source](https://doc.babylonjs.com/setup/support/webGPU/))
@@ -847,6 +848,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - jiaaro/pydub — Upstream documentation checked 2026-11-29 — Pydub 0.25.1 handles WAV in pure Python and uses FFmpeg or libav for formats such as MP3. ([source](https://github.com/jiaaro/pydub/blob/v0.25.1/README.markdown))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
 - juliangarnier/anime — Upstream documentation checked 2026-11-29 — Anime.js provides ES module and CommonJS entry points and a UMD bundle for loading in a browser. ([source](https://animejs.com/documentation/getting-started/installation))
+- Kaitai Struct — Upstream documentation checked 2026-11-29 — The Kaitai Struct 0.11 universal compiler supports Windows, macOS and Linux and requires Java 8 or later. ([source](https://kaitai.io/#download))
 - kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))
 - kripken/ammo.js — Upstream documentation checked 2026-11-29 — Building ammo.js from source requires CMake and Emscripten. ([source](https://github.com/kripken/ammo.js/blob/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/README.md))
 - kyutai-labs/pocket-tts — Upstream documentation checked 2026-11-29 — The Pocket TTS 4.0.1 Python package supports Python 3.10 through 3.14 and requires PyTorch 2.5 or newer. CPU inference is supported. ([source](https://pypi.org/project/pocket-tts/4.0.1/))

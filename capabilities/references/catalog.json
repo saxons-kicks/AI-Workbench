@@ -1693,7 +1693,15 @@
         "decompilation"
       ],
       "risk": [],
-      "description": "Kaitai Struct: declarative language to generate binary data parsers in C++ / C# / Go / Java / JavaScript / Lua / Nim / Perl / PHP / Python / Ruby / Rust"
+      "description": "Kaitai Struct: declarative language to generate binary data parsers in C++ / C# / Go / Java / JavaScript / Lua / Nim / Perl / PHP / Python / Ruby / Rust",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Kaitai Struct 0.11 universal compiler supports Windows, macOS and Linux and requires Java 8 or later.",
+        "source": "https://kaitai.io/#download",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-3.0-or-later for the compiler and visualizer. Runtime licenses vary by language.",
+      "license_source": "https://kaitai.io/#licensing"
     },
     "refirmlabs-binwalk": {
       "title": "binwalk",
@@ -1791,7 +1799,15 @@
         "security"
       ],
       "risk": [],
-      "description": "Simple extensive tar-like archive format with indexing"
+      "description": "Simple extensive tar-like archive format with indexing",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The @electron/asar 4.2.1 package requires Node.js 22.12.0 or later.",
+        "source": "https://github.com/electron/asar/blob/v4.2.1/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/electron/asar/blob/v4.2.1/LICENSE.md"
     },
     "mitmproxy-mitmproxy": {
       "title": "mitmproxy",
