@@ -9343,8 +9343,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Official GitHub Action that uses Claude to analyze pull-request diffs for security vulnerabilities."
+      "reviewed": "2026-11-29",
+      "description": "Official GitHub Action that uses Claude to analyze pull-request diffs for security vulnerabilities.",
+      "compatibility": {
+        "claim": "The project documents GitHub Actions integration for defensive review of pull-request changes.",
+        "source": "https://github.com/anthropics/claude-code-security-review/blob/0c6a49f1fa56a1d472575da86a94dbc1edb78eda/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/anthropics/claude-code-security-review/blob/0c6a49f1fa56a1d472575da86a94dbc1edb78eda/LICENSE"
     },
     "anthropics-claude-code-action": {
       "title": "anthropics/claude-code-action",

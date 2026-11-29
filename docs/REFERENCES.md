@@ -121,7 +121,7 @@ Areas: `security`, `qa-testing`
 
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
-| [anthropics/claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | repository | security, qa-testing | - | 2026-11-23 |
+| [anthropics/claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | repository | security, qa-testing | - | 2026-11-29 ([MIT.](https://github.com/anthropics/claude-code-security-review/blob/0c6a49f1fa56a1d472575da86a94dbc1edb78eda/LICENSE)) |
 | [bitwarden/server](https://github.com/bitwarden/server) | repository | security, backend | - | 2026-11-29 ([AGPL-3.0 by default, with the Bitwarden License v1.0 applying to code in the bitwarden_license directory.](https://github.com/bitwarden/server/blob/main/LICENSE.txt)) |
 | [NVIDIA/skillspector](https://github.com/NVIDIA/skillspector) | repository | security, ai-automation | - | 2026-11-29 ([Apache-2.0.](https://github.com/NVIDIA/SkillSpector/blob/main/LICENSE)) |
 | [semgrep/semgrep](https://github.com/semgrep/semgrep) | repository | security, qa-testing | - | 2026-11-29 ([LGPL-2.1-or-later for this package.](https://pypi.org/project/semgrep/1.187.0/)) |
@@ -818,6 +818,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Android core app quality — Upstream documentation checked 2026-11-29 — The Android Core App Quality checklist covers the current public Android platform and separates platform compatibility from app performance and stability criteria. ([source](https://developer.android.com/docs/quality-guidelines/core-app-quality))
 - Anil-matcha/AI-Youtube-Shorts-Generator — Upstream documentation checked 2026-11-29 — The shorts generator documents Python 3.10 or newer and an FFmpeg executable for its local processing mode. ([source](https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator/blob/main/README.md))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
+- anthropics/claude-code-security-review — Upstream documentation checked 2026-11-29 — The project documents GitHub Actions integration for defensive review of pull-request changes. ([source](https://github.com/anthropics/claude-code-security-review/blob/0c6a49f1fa56a1d472575da86a94dbc1edb78eda/README.md))
 - anthropics/claude-plugins-official — Upstream documentation checked 2026-11-29 — The official plugin catalog uses Claude Code&#x27;s native plugin marketplace and includes plugin manifests and optional MCP configuration. ([source](https://github.com/anthropics/claude-plugins-official/blob/0fbfda5a91f4adc311daca25acc99132f40f0b6e/README.md))
 - anthropics/skills — Upstream documentation checked 2026-11-29 — Anthropic documents use through the Claude Code plugin marketplace, Claude.ai and Claude API, with instructions and metadata in SKILL.md files. ([source](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/README.md))
 - Apache JMeter — Upstream documentation checked 2026-11-29 — Apache JMeter 5.6.3 requires Java 8 or later to run. ([source](https://jmeter.apache.org/download_jmeter.cgi))
