@@ -4224,7 +4224,15 @@
       ],
       "risk": [],
       "group": "General utilities",
-      "description": "A black hole for Internet advertisements"
+      "description": "A black hole for Internet advertisements",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Pi-hole supports actively maintained versions of its listed Linux distributions and documents minimums of 512 MB RAM and 2 GB free space.",
+        "source": "https://docs.pi-hole.net/main/prerequesites/",
+        "checked": "2026-11-29"
+      },
+      "license": "EUPL-1.2 for Pi-hole Core, with historical pre-3.0 commits excluded.",
+      "license_source": "https://github.com/pi-hole/pi-hole/blob/master/LICENSE"
     },
     "win11debloat": {
       "title": "Raphire/Win11Debloat",
@@ -7423,8 +7431,15 @@
         "marketing"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Open source, privacy-first web analytics. Lightweight, cookie-free Google Analytics alternative. Self-hosted or cloud."
+      "reviewed": "2026-11-29",
+      "description": "Open source, privacy-first web analytics. Lightweight, cookie-free Google Analytics alternative. Self-hosted or cloud.",
+      "compatibility": {
+        "claim": "Plausible Community Edition 3.2.2 requires Docker and Docker Compose, plus SSE 4.2 or NEON for ClickHouse. Upstream recommends at least 2 GB RAM.",
+        "source": "https://github.com/plausible/community-edition/tree/v3.2.2#prerequisites",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0 for the Plausible Analytics application.",
+      "license_source": "https://github.com/plausible/analytics/blob/master/LICENSE.md"
     },
     "bitwarden-server": {
       "title": "bitwarden/server",

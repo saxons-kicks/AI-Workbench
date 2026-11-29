@@ -469,7 +469,7 @@ Areas: `desktop`, `mobile-app`
 | Downloads/media: [yoinks](https://github.com/pablostanley/yoinks) | repository | desktop, mobile-app | licensing-check, tos-check | - |
 | General utilities: [0xCodez/DuoDesk](https://github.com/0xCodez/DuoDesk) | repository | desktop | experimental | - |
 | General utilities: [localsend/localsend](https://github.com/localsend/localsend) | repository | desktop | - | 2026-11-29 ([Apache-2.0.](https://github.com/localsend/localsend/blob/v1.19.0/LICENSE)) |
-| General utilities: [pi-hole/pi-hole](https://github.com/pi-hole/pi-hole) | repository | operations, security | - | - |
+| General utilities: [pi-hole/pi-hole](https://github.com/pi-hole/pi-hole) | repository | operations, security | - | 2026-11-29 ([EUPL-1.2 for Pi-hole Core, with historical pre-3.0 commits excluded.](https://github.com/pi-hole/pi-hole/blob/master/LICENSE)) |
 | Media and file utilities: [immich-app/immich](https://github.com/immich-app/immich) | repository | operations | - | 2026-11-29 ([AGPL-3.0 for Immich 3.4.2.](https://github.com/immich-app/immich/blob/v3.4.2/LICENSE)) |
 | Media and file utilities: [Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF) | repository | operations | - | 2026-11-29 ([MIT for repository content outside the designated directories. The engine and specified proprietary, SaaS, desktop, cloud and processor directories carry separate terms.](https://github.com/Stirling-Tools/Stirling-PDF/blob/v3.5.0/LICENSE)) |
 | Messaging: [WA-AKG](https://github.com/mrifqidaffaaditya/WA-AKG) | repository | desktop, mobile-app, api-integration | - | - |
@@ -619,7 +619,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | [mitmproxy](https://github.com/mitmproxy/mitmproxy) | tool | reverse-engineering, api-integration, security | - | - |
 | [mitmproxy2swagger](https://github.com/alufers/mitmproxy2swagger) | tool | reverse-engineering, api-integration, security | - | - |
 | [NaiboWang/EasySpider](https://github.com/NaiboWang/EasySpider) | repository | data-engineering, qa-testing | tos-check | 2026-11-28 |
-| [plausible/analytics](https://github.com/plausible/analytics) | repository | data-analytics, marketing | - | 2026-11-23 |
+| [plausible/analytics](https://github.com/plausible/analytics) | repository | data-analytics, marketing | - | 2026-11-29 ([AGPL-3.0 for the Plausible Analytics application.](https://github.com/plausible/analytics/blob/master/LICENSE.md)) |
 | [Scrapling](https://github.com/D4Vinci/Scrapling) | tool | reverse-engineering, api-integration, security | - | - |
 | [scrapy/scrapy](https://github.com/scrapy/scrapy) | repository | data-engineering, backend | tos-check | 2026-11-28 |
 | [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) | repository | ai-automation, data-engineering | tos-check | 2026-11-28 |
@@ -865,6 +865,8 @@ These requirements come from upstream documentation. Local runtime verification 
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
 - PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
 - penpot/penpot — Upstream documentation checked 2026-11-29 — Penpot runs in the browser and documents Docker Compose for self-hosting. ([source](https://help.penpot.app/technical-guide/getting-started/))
+- pi-hole/pi-hole — Upstream documentation checked 2026-11-29 — Pi-hole supports actively maintained versions of its listed Linux distributions and documents minimums of 512 MB RAM and 2 GB free space. ([source](https://docs.pi-hole.net/main/prerequesites/))
+- plausible/analytics — Upstream documentation checked 2026-11-29 — Plausible Community Edition 3.2.2 requires Docker and Docker Compose, plus SSE 4.2 or NEON for ClickHouse. Upstream recommends at least 2 GB RAM. ([source](https://github.com/plausible/community-edition/tree/v3.2.2#prerequisites))
 - postprocessing — Upstream documentation checked 2026-11-29 — Postprocessing 6.39.6 declares Three.js 0.168.0 or newer, below 0.188.0, as a peer dependency. ([source](https://github.com/pmndrs/postprocessing/blob/v6.39.6/package.json))
 - promptfoo/promptfoo — Upstream documentation checked 2026-11-28 — The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS. ([source](https://www.promptfoo.dev/docs/installation/))
 - puppeteer/puppeteer — Upstream documentation checked 2026-11-29 — Puppeteer 25.19.0 requires Node.js 22.12 or newer. Its Chrome for Testing system requirements list x64 on Windows. ([source](https://github.com/puppeteer/puppeteer/blob/puppeteer-v25.19.0/docs/guides/system-requirements.md))
