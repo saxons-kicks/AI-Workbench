@@ -7300,7 +7300,15 @@
       ],
       "risk": [],
       "group": "Research skills",
-      "description": "~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted."
+      "description": "~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Local Deep Research Python package declares Python 3.12 or newer, below 3.15.",
+        "source": "https://github.com/LearningCircuit/local-deep-research/blob/6e4488233529c404e663121b764132d4b7399455/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/LearningCircuit/local-deep-research/blob/6e4488233529c404e663121b764132d4b7399455/LICENSE"
     },
     "dosukasol-pushfps": {
       "title": "DosukaSOL/PushFPS",

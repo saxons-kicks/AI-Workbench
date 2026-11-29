@@ -100,7 +100,7 @@ Areas: `ai-automation`
 | Motion and video generation: [cth9191/animate](https://github.com/cth9191/animate) | repository | ux-design, content-creation | - | - |
 | Motion and video generation: [studioigor/3d-animator-skill](https://github.com/studioigor/3d-animator-skill) | repository | ux-design, content-creation | - | - |
 | Research skills: [dansugc/reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | repository | marketing, ai-automation | tos-check | - |
-| Research skills: [LearningCircuit/local-deep-research](https://github.com/LearningCircuit/local-deep-research) | repository | ai-automation | - | - |
+| Research skills: [LearningCircuit/local-deep-research](https://github.com/LearningCircuit/local-deep-research) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/LearningCircuit/local-deep-research/blob/6e4488233529c404e663121b764132d4b7399455/LICENSE)) |
 | Skill collections: [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | repository | ai-automation | - | 2026-11-29 ([MIT for the collection.](https://github.com/alirezarezvani/claude-skills/blob/d3cc4c620288c571a95efc898edc91f522acaa7f/LICENSE)) |
 | Skill collections: [anthropics/skills](https://github.com/anthropics/skills) | repository | ai-automation | - | - |
 | Skill collections: [blader/humanizer](https://github.com/blader/humanizer) | repository | ai-automation, content-creation | - | 2026-11-17 |
@@ -911,6 +911,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Kronos — Upstream documentation checked 2026-11-29 — The Kronos project documents Python 3.10 or newer for local setup. ([source](https://github.com/shiyu-coder/Kronos/blob/master/README.md))
 - kyutai-labs/pocket-tts — Upstream documentation checked 2026-11-29 — The Pocket TTS 4.0.1 Python package supports Python 3.10 through 3.14 and requires PyTorch 2.5 or newer. CPU inference is supported. ([source](https://pypi.org/project/pocket-tts/4.0.1/))
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
+- LearningCircuit/local-deep-research — Upstream documentation checked 2026-11-29 — The Local Deep Research Python package declares Python 3.12 or newer, below 3.15. ([source](https://github.com/LearningCircuit/local-deep-research/blob/6e4488233529c404e663121b764132d4b7399455/pyproject.toml))
 - LibreTranslate/LibreTranslate — Upstream documentation checked 2026-11-29 — LibreTranslate 1.10.0 declares Python 3.8 or newer in its package metadata. ([source](https://github.com/LibreTranslate/LibreTranslate/blob/v1.10.0/pyproject.toml))
 - librosa/librosa — Upstream documentation checked 2026-11-29 — librosa 1.0.1 declares Python 3.12 or newer, NumPy 2.1 or newer, and SciPy 1.15 or newer. ([source](https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml))
 - LIEF — Upstream documentation checked 2026-11-29 — The LIEF 1.0.0 Python package requires Python 3.9 or later and publishes Windows x86-64 wheels. ([source](https://pypi.org/project/lief/1.0.0/))
