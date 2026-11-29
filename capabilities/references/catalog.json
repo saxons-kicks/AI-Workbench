@@ -9973,8 +9973,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Single CLAUDE.md instruction set derived from Andrej Karpathy's observations on LLM coding pitfalls."
+      "reviewed": "2026-11-29",
+      "description": "Single CLAUDE.md instruction set derived from Andrej Karpathy's observations on LLM coding pitfalls.",
+      "compatibility": {
+        "claim": "The repository provides a CLAUDE.md for Claude Code and a project rule for Cursor that reflects the same guidelines.",
+        "source": "https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT as declared in the repository README.",
+      "license_source": "https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/README.md#license"
     },
     "mylxsw-cinematic-video-skill": {
       "title": "mylxsw/cinematic-video-skill",
