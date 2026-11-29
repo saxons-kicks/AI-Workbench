@@ -111,7 +111,7 @@ Areas: `ai-automation`
 | Skill collections: [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | repository | ai-automation | - | - |
 | Skill collections: [improve](https://github.com/shadcn/improve) | repository | ai-automation, qa-testing | - | 2026-11-10 (MIT) |
 | Skill collections: [mattpocock/skills](https://github.com/mattpocock/skills) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/mattpocock/skills/blob/bbadaa631c37af594e5a05c9cefacd9956136b18/LICENSE)) |
-| Skill collections: [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) | repository | ai-automation | - | - |
+| Skill collections: [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) | repository | ai-automation | - | 2026-11-29 ([MIT for the repository.](https://github.com/msitarzewski/agency-agents/blob/8ae6164602c95ca78828b148b9052460ee426885/LICENSE)) |
 | Skill collections: [senlindesign/taste-skill](https://github.com/senlindesign/taste-skill) | repository | ai-automation, ux-design, frontend | - | 2026-11-17 |
 | Skill collections: [TechNomadCode/AI-Product-Development-Toolkit](https://github.com/TechNomadCode/AI-Product-Development-Toolkit) | repository | ai-automation | - | - |
 
@@ -890,6 +890,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - mobile-next/mobile-mcp — Upstream documentation checked 2026-11-29 — Mobile MCP 1.0.20 requires Node.js 20 or newer. Android targets need Android Platform Tools. iOS targets need macOS and Xcode command-line tools. ([source](https://github.com/mobile-next/mobile-mcp/blob/1.0.20/llms-install.md#prerequisites))
 - motion-canvas/motion-canvas — Upstream documentation checked 2026-11-29 — The Motion Canvas quickstart lists Node.js 16 or newer for setup and runs the editor in a web browser. ([source](https://motioncanvas.io/docs/quickstart/))
 - motiondivision/motion — Upstream documentation checked 2026-11-29 — The Motion for React installation guide lists React 18.2 or newer. ([source](https://motion.dev/docs/react-installation#prerequisites))
+- msitarzewski/agency-agents — Upstream documentation checked 2026-11-29 — The Agency Agents desktop app is documented for macOS, Linux and Windows and can add the roster to Claude Code, Codex and Gemini CLI. ([source](https://github.com/msitarzewski/agency-agents/blob/8ae6164602c95ca78828b148b9052460ee426885/README.md))
 - n8n-io/n8n — Upstream documentation checked 2026-11-29 — The published n8n 2.49.8 CLI package declares Node.js 24.0.0 or newer. ([source](https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/package.json))
 - N8python/n8ao — Upstream documentation checked 2026-11-29 — N8AO 2.1.0 declares Three.js 0.137 or newer and postprocessing 6.30.0 or newer as peer dependencies. ([source](https://github.com/N8python/n8ao/blob/v2.1.0/package.json))
 - nexu-io/open-design — Upstream documentation checked 2026-11-29 — The OpenDesign 0.27.2 release checkout declares Node.js 24.x and pnpm 10.33.2 or newer, below 11. ([source](https://github.com/nexu-io/open-design/blob/open-design-v0.27.2/package.json))

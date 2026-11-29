@@ -196,7 +196,15 @@
       ],
       "risk": [],
       "group": "Skill collections",
-      "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables."
+      "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Agency Agents desktop app is documented for macOS, Linux and Windows and can add the roster to Claude Code, Codex and Gemini CLI.",
+        "source": "https://github.com/msitarzewski/agency-agents/blob/8ae6164602c95ca78828b148b9052460ee426885/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the repository.",
+      "license_source": "https://github.com/msitarzewski/agency-agents/blob/8ae6164602c95ca78828b148b9052460ee426885/LICENSE"
     },
     "dietrichgebert-ponytail": {
       "title": "DietrichGebert/ponytail",
