@@ -316,7 +316,15 @@
       ],
       "risk": [],
       "group": "Curated lists",
-      "description": "A collection of MCP servers."
+      "description": "A collection of MCP servers.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The directory flags MCP server entries for macOS and Windows and links to a separate directory for hosted servers.",
+        "source": "https://github.com/punkpeye/awesome-mcp-servers/blob/27551f13dd8ae3929f1cdff66724e2e64e49da7f/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the directory repository. Individual servers have their own terms.",
+      "license_source": "https://github.com/punkpeye/awesome-mcp-servers/blob/27551f13dd8ae3929f1cdff66724e2e64e49da7f/LICENSE"
     },
     "shubhamsaboo-awesome-llm-apps": {
       "title": "awesome-llm-apps",
