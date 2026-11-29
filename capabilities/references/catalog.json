@@ -8164,8 +8164,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-17",
-      "description": "Phonon TTS inference using xn"
+      "reviewed": "2026-11-29",
+      "description": "Phonon TTS inference using xn",
+      "compatibility": {
+        "claim": "The Phonon Python bindings document CPython 3.9 or newer for supported platform wheels.",
+        "source": "https://github.com/gradium-ai/xn-ptts/blob/ece09255bee59e877e42ee50884a38ece8867738/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT OR Apache-2.0 for the code. The published voice models have separate terms.",
+      "license_source": "https://github.com/gradium-ai/xn-ptts/blob/ece09255bee59e877e42ee50884a38ece8867738/README.md"
     },
     "anil-matcha-ai-youtube-shorts-generator": {
       "title": "Anil-matcha/AI-Youtube-Shorts-Generator",
