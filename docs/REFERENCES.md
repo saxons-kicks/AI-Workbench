@@ -311,7 +311,7 @@ Areas: `content-creation`, `marketing`
 | Video/media: [RafaelGodoyEbert/ViralCutter](https://github.com/RafaelGodoyEbert/ViralCutter) | repository | content-creation, marketing | tos-check | - |
 | Video/media: [rea-video](https://github.com/JuneYaooo/rea-video) | repository | content-creation, marketing | - | - |
 | Web 3D and graphics libraries: [ashima/webgl-noise](https://github.com/ashima/webgl-noise) | repository | frontend, content-creation | - | - |
-| Web 3D and graphics libraries: [elalish/manifold](https://github.com/elalish/manifold) | repository | frontend, content-creation | - | - |
+| Web 3D and graphics libraries: [elalish/manifold](https://github.com/elalish/manifold) | repository | frontend, content-creation | - | 2026-11-29 ([Apache-2.0.](https://github.com/elalish/manifold/blob/v3.5.5/LICENSE)) |
 | Web 3D and graphics libraries: [finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx) | repository | frontend, ux-design | - | - |
 | Web 3D and graphics libraries: [kripken/ammo.js](https://github.com/kripken/ammo.js) | repository | frontend, content-creation | - | - |
 | Web 3D and graphics libraries: [metafizzy/zdog](https://github.com/metafizzy/zdog) | repository | frontend, content-creation | - | 2026-11-29 ([MIT \(Zdog 1.1.3 package\).](https://github.com/metafizzy/zdog/blob/v1.1.3/package.json)) |
@@ -510,7 +510,7 @@ Areas: `game-modding`, `game-port`
 | 3D and game-engine agents: [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) | repository | game-modding, ai-automation | - | - |
 | 3D and game-engine agents: [DLR-RM/BlenderProc](https://github.com/DLR-RM/BlenderProc) | repository | game-modding, ai-automation | - | 2026-11-29 ([GNU GPL v3 \(BlenderProc 2.8.0 repository code\)](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/LICENSE)) |
 | 3D and game-engine agents: [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | repository | game-modding, ai-automation | - | - |
-| 3D and game-engine agents: [JannisX11/blockbench](https://github.com/JannisX11/blockbench) | repository | game-modding, ux-design | - | - |
+| 3D and game-engine agents: [JannisX11/blockbench](https://github.com/JannisX11/blockbench) | repository | game-modding, ux-design | - | 2026-11-29 ([GPL-3.0.](https://github.com/JannisX11/blockbench/blob/v5.2.3/LICENSE.MD)) |
 | Additional ports/runtimes: [cuesta4/shadPS4](https://github.com/cuesta4/shadPS4) | repository | game-modding, game-port | experimental | - |
 | Additional ports/runtimes: [Supermedo/bloodborne_pc](https://github.com/Supermedo/bloodborne_pc) | repository | game-modding, game-port | experimental | - |
 | Launchers/catalogs (verify content licensing): [Hydra Launcher](https://github.com/hydralauncher/hydra) | repository | game-modding, game-port | licensing-check | - |
@@ -815,6 +815,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - danielgatis/rembg — Upstream documentation checked 2026-11-29 — The rembg 2.0.88 README documents Python 3.11 through 3.13 and backend-specific ONNX Runtime requirements. ([source](https://github.com/danielgatis/rembg/blob/v2.0.88/README.md))
 - DLR-RM/BlenderProc — Upstream documentation checked 2026-11-29 — The BlenderProc 2.8.0 automatic installer targets Blender 4.2.1 and selects its x64 build on Windows. ([source](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/blenderproc/python/utility/InstallUtility.py))
 - docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
+- elalish/manifold — Upstream documentation checked 2026-11-29 — The Manifold 3.5.5 Python bindings require Python 3.9 or newer and publish wheels for Windows, macOS, and Linux. ([source](https://pypi.org/project/manifold3d/3.5.5/))
 - exa-labs/exa-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 20 or newer. ([source](https://github.com/exa-labs/exa-mcp-server/blob/main/package.json))
 - executeautomation/mcp-playwright — Upstream documentation checked 2026-11-28 — The upstream stdio setup uses npx with an MCP client. Missing Chromium, Firefox, or WebKit binaries are installed on first use. ([source](https://github.com/executeautomation/mcp-playwright#browser-installation))
 - facebookresearch/audiocraft — Upstream documentation checked 2026-11-29 — The AudioCraft 1.3.0 installation guide specifies Python 3.9 and PyTorch 2.1.0. ([source](https://pypi.org/project/audiocraft/1.3.0/))
@@ -828,6 +829,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - godotengine/godot — Upstream documentation checked 2026-11-29 — For its desktop editor, Godot 4.7 lists Vulkan 1.0 graphics for Forward+ and Mobile and OpenGL 3.3 graphics for Compatibility. ([source](https://docs.godotengine.org/en/4.7/about/system_requirements.html#godot-editor))
 - hermes-agent — Upstream documentation checked 2026-11-29 — The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer. ([source](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows))
 - hugohe3/ppt-master — Upstream documentation checked 2026-11-29 — The PPT Master 6.10.0 Windows setup guide lists Python 3.10 through 3.14. ([source](https://github.com/hugohe3/ppt-master/blob/v6.10.0/docs/windows-installation.md))
+- JannisX11/blockbench — Upstream documentation checked 2026-11-29 — Blockbench 5.2.3 publishes Windows x64 and ARM64 builds, Intel and Apple Silicon macOS builds, and AppImage, deb, and rpm packages for Linux. ([source](https://github.com/JannisX11/blockbench/releases/tag/v5.2.3))
 - jeremyckahn/shifty — Upstream documentation checked 2026-11-29 — Shifty 3.0.9 ships a browser build and separate Node.js entry points for ES modules and CommonJS. ([source](https://github.com/jeremyckahn/shifty/blob/v3.0.9/README.md#loading-shifty))
 - jiaaro/pydub — Upstream documentation checked 2026-11-29 — Pydub 0.25.1 handles WAV in pure Python and uses FFmpeg or libav for formats such as MP3. ([source](https://github.com/jiaaro/pydub/blob/v0.25.1/README.markdown))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))

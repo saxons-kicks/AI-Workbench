@@ -6088,7 +6088,15 @@
       ],
       "risk": [],
       "group": "Web 3D and graphics libraries",
-      "description": "Geometry library for topological robustness"
+      "description": "Geometry library for topological robustness",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Manifold 3.5.5 Python bindings require Python 3.9 or newer and publish wheels for Windows, macOS, and Linux.",
+        "source": "https://pypi.org/project/manifold3d/3.5.5/",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/elalish/manifold/blob/v3.5.5/LICENSE"
     },
     "kripken-ammo-js": {
       "title": "kripken/ammo.js",
@@ -6195,7 +6203,15 @@
       ],
       "risk": [],
       "group": "3D and game-engine agents",
-      "description": "Blockbench - A low poly 3D model editor"
+      "description": "Blockbench - A low poly 3D model editor",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Blockbench 5.2.3 publishes Windows x64 and ARM64 builds, Intel and Apple Silicon macOS builds, and AppImage, deb, and rpm packages for Linux.",
+        "source": "https://github.com/JannisX11/blockbench/releases/tag/v5.2.3",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-3.0.",
+      "license_source": "https://github.com/JannisX11/blockbench/blob/v5.2.3/LICENSE.MD"
     },
     "dlr-rm-blenderproc": {
       "title": "DLR-RM/BlenderProc",
