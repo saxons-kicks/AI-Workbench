@@ -9098,8 +9098,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Security scanner for AI agent skills: detects vulnerabilities, malicious patterns and security risks."
+      "reviewed": "2026-11-29",
+      "description": "Security scanner for AI agent skills: detects vulnerabilities, malicious patterns and security risks.",
+      "compatibility": {
+        "claim": "The SkillSpector 2.13.7 manifest declares Python 3.12 or newer, below 3.16.",
+        "source": "https://github.com/NVIDIA/SkillSpector/blob/main/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/NVIDIA/SkillSpector/blob/main/LICENSE"
     },
     "lauriewired-ghidramcp": {
       "title": "LaurieWired/GhidraMCP",

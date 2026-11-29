@@ -123,7 +123,7 @@ Areas: `security`, `qa-testing`
 |---|---|---|---|---|
 | [anthropics/claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | repository | security, qa-testing | - | 2026-11-23 |
 | [bitwarden/server](https://github.com/bitwarden/server) | repository | security, backend | - | 2026-11-29 ([AGPL-3.0 by default, with the Bitwarden License v1.0 applying to code in the bitwarden_license directory.](https://github.com/bitwarden/server/blob/main/LICENSE.txt)) |
-| [NVIDIA/skillspector](https://github.com/NVIDIA/skillspector) | repository | security, ai-automation | - | 2026-11-23 |
+| [NVIDIA/skillspector](https://github.com/NVIDIA/skillspector) | repository | security, ai-automation | - | 2026-11-29 ([Apache-2.0.](https://github.com/NVIDIA/SkillSpector/blob/main/LICENSE)) |
 | [semgrep/semgrep](https://github.com/semgrep/semgrep) | repository | security, qa-testing | - | 2026-11-29 ([LGPL-2.1-or-later for this package.](https://pypi.org/project/semgrep/1.187.0/)) |
 | [snyk/studio-mcp](https://github.com/snyk/studio-mcp) | repository | security | - | 2026-11-23 |
 | [StacklokLabs/osv-mcp](https://github.com/StacklokLabs/osv-mcp) | repository | security | - | 2026-11-23 |
@@ -968,6 +968,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - numpy/numpy — Upstream documentation checked 2026-11-29 — The published NumPy 2.5.5 package declares Python 3.12 or newer. ([source](https://pypi.org/project/numpy/2.5.5/))
 - nutllwhy/hyperframes-motion-library — Upstream documentation checked 2026-11-29 — The local motion template library uses HyperFrames, Chrome and FFmpeg for rendering. ([source](https://github.com/nutllwhy/hyperframes-motion-library/blob/main/README.md))
 - Nutlope/hallmark — Upstream documentation checked 2026-11-29 — Hallmark documents integration with Claude Code, Codex CLI, Cursor and OpenCode. ([source](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/README.md))
+- NVIDIA/skillspector — Upstream documentation checked 2026-11-29 — The SkillSpector 2.13.7 manifest declares Python 3.12 or newer, below 3.16. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/pyproject.toml))
 - obra/superpowers — Upstream documentation checked 2026-11-29 — Superpowers documents separate plugin installation for Claude Code, Codex App and Codex CLI, among other supported hosts. ([source](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/README.md))
 - ocrmypdf/OCRmyPDF — Upstream documentation checked 2026-11-28 — OCRmyPDF 17.14.2 requires Python 3.11 or newer, Tesseract 4.1.1 or newer for the default OCR engine, and either pypdfium2 or Ghostscript 9.54 or newer for rasterization. ([source](https://github.com/ocrmypdf/OCRmyPDF/blob/v17.14.2/docs/installation.md#requirements-for-uv-and-source-installs))
 - oil-oil/oil-motion — Upstream documentation checked 2026-11-29 — OIL Motion requires Python 3.10 or newer and FFmpeg for local processing of existing video and frame sequences. ([source](https://github.com/oil-oil/oil-motion/blob/main/README.md))
