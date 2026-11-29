@@ -1761,7 +1761,15 @@
         "decompilation"
       ],
       "risk": [],
-      "description": "Firmware Analysis Tool"
+      "description": "Firmware Analysis Tool",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Binwalk 3.1.0 documents Docker as an installation option that bundles its dependencies.",
+        "source": "https://github.com/ReFirmLabs/binwalk/blob/v3.1.0/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/ReFirmLabs/binwalk/blob/v3.1.0/LICENSE"
     },
     "icsharpcode-ilspy": {
       "title": "ILSpy",

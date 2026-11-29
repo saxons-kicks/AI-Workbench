@@ -565,7 +565,7 @@ Areas: `reverse-engineering`, `decompilation`
 
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
-| [binwalk](https://github.com/ReFirmLabs/binwalk) | tool | reverse-engineering, decompilation | - | - |
+| [binwalk](https://github.com/ReFirmLabs/binwalk) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([MIT.](https://github.com/ReFirmLabs/binwalk/blob/v3.1.0/LICENSE)) |
 | [bx33661/Wireshark-MCP](https://github.com/bx33661/Wireshark-MCP) | repository | reverse-engineering, security | authorized-only | 2026-11-23 |
 | [Frida](https://github.com/frida/frida) | tool | reverse-engineering, decompilation | - | - |
 | [Gaffx/volatility-mcp](https://github.com/Gaffx/volatility-mcp) | repository | reverse-engineering, security | authorized-only | 2026-11-23 |
@@ -810,6 +810,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - ashima/webgl-noise — Upstream documentation checked 2026-11-29 — The WebGL and OpenGL ES shader functions require highp floating-point precision. ([source](https://github.com/stegu/webgl-noise/blob/master/README.md))
 - audacity/audacity — Upstream documentation checked 2026-11-29 — Audacity 4.0.2 publishes Windows x86-64 and ARM64 MSI installers, macOS disk images, and Linux x86-64 and ARM64 AppImages. ([source](https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2))
 - BabylonJS/Babylon.js — Upstream documentation checked 2026-11-29 — Babylon.js has supported WebGPU since 5.0 and maintains WebGL alongside it. WebGPU engine initialization is asynchronous. ([source](https://doc.babylonjs.com/setup/support/webGPU/))
+- binwalk — Upstream documentation checked 2026-11-29 — Binwalk 3.1.0 documents Docker as an installation option that bundles its dependencies. ([source](https://github.com/ReFirmLabs/binwalk/blob/v3.1.0/README.md))
 - bitwarden/server — Upstream documentation checked 2026-11-29 — Bitwarden&#x27;s standard Linux deployment requires x64, at least 2 GB RAM, 12 GB storage, Docker Engine 26 or newer, and Docker Compose. ([source](https://bitwarden.com/help/install-on-premise-linux/#system-specifications))
 - blender/blender — Upstream documentation checked 2026-11-29 — Blender 4.5.17 LTS provides Windows x64 and ARM64 installers and portable ZIP packages. ([source](https://mirror.blender.org/release/Blender4.5/))
 - browser-use/browser-use — Upstream documentation checked 2026-11-29 — The published browser-use 1.0.9 Python package declares Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/browser-use/1.0.9/))
