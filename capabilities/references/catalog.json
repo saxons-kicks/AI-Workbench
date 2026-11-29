@@ -5876,7 +5876,15 @@
       ],
       "risk": [],
       "group": "Design skills",
-      "description": "AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image prompts, social covers, and a WebGL/low-power presentation runtime."
+      "description": "AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image prompts, social covers, and a WebGL/low-power presentation runtime.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Guizang presentation skill documents Claude Code and Codex support and generates a presentation deck as a single HTML file.",
+        "source": "https://github.com/op7418/guizang-ppt-skill/blob/93d21bf4a73a851907a6eb00acbf30618236667a/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0.",
+      "license_source": "https://github.com/op7418/guizang-ppt-skill/blob/93d21bf4a73a851907a6eb00acbf30618236667a/LICENSE"
     },
     "cocoon-ai-architecture-diagram-generator": {
       "title": "Cocoon-AI/architecture-diagram-generator",
