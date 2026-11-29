@@ -22,7 +22,7 @@ Areas: `ai-automation`
 
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
-| [AgentsORG/design-engineering](https://github.com/AgentsORG/design-engineering) | repository | ux-design, frontend, ai-automation | experimental | 2026-11-28 |
+| [AgentsORG/design-engineering](https://github.com/AgentsORG/design-engineering) | repository | ux-design, frontend, ai-automation | experimental | 2026-11-29 ([MIT.](https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/LICENSE)) |
 | [alibaba/page-agent](https://github.com/alibaba/page-agent) | repository | ai-automation, frontend | experimental | 2026-11-28 |
 | [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) | repository | devops, qa-testing | - | 2026-11-28 ([MIT](https://github.com/anthropics/claude-code-action/blob/main/LICENSE)) |
 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | repository | ai-automation | - | 2026-11-29 ([Apache-2.0 for the repository; separately sourced plugins may have their own terms.](https://github.com/anthropics/claude-plugins-official/blob/0fbfda5a91f4adc311daca25acc99132f40f0b6e/LICENSE)) |
@@ -802,6 +802,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - ace-step/ACE-Step-1.5 — Upstream documentation checked 2026-11-29 — The ACE-Step 1.5 package declares Python 3.11 or 3.12. ([source](https://github.com/ace-step/ACE-Step-1.5/blob/main/pyproject.toml))
 - agent-desktop — Upstream documentation checked 2026-11-29 — The Agent Desktop package includes native x64 and ARM64 helpers and documents macOS, Windows and Linux support. ([source](https://github.com/vercel-labs/agent-desktop/blob/e3d65c25fd9a5271b6cbc0c98b7761a4815377c0/README.md))
 - agents-towards-production — Upstream documentation checked 2026-11-29 — The tutorials can be browsed on GitHub. The README documents running interactive examples with Jupyter and example-specific dependencies. ([source](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/README.md))
+- AgentsORG/design-engineering — Upstream documentation checked 2026-11-29 — The Design Engineering plugin requires Claude Code 2.1.275 or newer. The README also documents other skill hosts. ([source](https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/README.md))
 - ahujasid/mcp-for-blender — Upstream documentation checked 2026-11-29 — The mcp-for-blender Python package declares Python 3.10 or newer. ([source](https://github.com/ahujasid/mcp-for-blender/blob/61054367896ada03694f71591fdbacedb05a5e76/pyproject.toml))
 - ai-agents-for-beginners — Upstream documentation checked 2026-11-29 — The course setup specifies Python 3.12 or newer and a Microsoft Foundry project with a deployed model for its Python notebooks. ([source](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#requirements))
 - ai-memory — Upstream documentation checked 2026-11-29 — The ai-memory source build declares Rust 1.95 as its minimum compiler version. ([source](https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/Cargo.toml))

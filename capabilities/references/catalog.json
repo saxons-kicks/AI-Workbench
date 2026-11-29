@@ -9722,8 +9722,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Design engineering skill graph, multi-agent critique loop, taste forks and local benchmarks for coding agents."
+      "reviewed": "2026-11-29",
+      "description": "Design engineering skill graph, multi-agent critique loop, taste forks and local benchmarks for coding agents.",
+      "compatibility": {
+        "claim": "The Design Engineering plugin requires Claude Code 2.1.275 or newer. The README also documents other skill hosts.",
+        "source": "https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/AgentsORG/design-engineering/blob/a79af5c5161dfa36a5cf2ab6423528936bc76df3/LICENSE"
     },
     "berlinify-motion-lab": {
       "title": "berlinify/motion-lab",
