@@ -829,7 +829,15 @@
       ],
       "risk": [],
       "group": "Video/media",
-      "description": "The open-source CapCut alternative"
+      "description": "The open-source CapCut alternative",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "OpenCut 0.3.0 uses Bun for local development and documents Docker Compose for self-hosting.",
+        "source": "https://github.com/OpenCut-app/OpenCut/blob/v0.3.0/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/OpenCut-app/OpenCut/blob/v0.3.0/LICENSE"
     },
     "harry0703-moneyprinterturbo": {
       "title": "MoneyPrinterTurbo",
@@ -2431,7 +2439,15 @@
       ],
       "risk": [],
       "group": "Observe",
-      "description": "Open source Loom alternative. Beautiful, shareable screen recordings."
+      "description": "Open source Loom alternative. Beautiful, shareable screen recordings.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Cap 0.6.3 documents native desktop support on macOS, Windows, and Linux, and Docker Compose for self-hosting Cap Web.",
+        "source": "https://github.com/CapSoftware/Cap/blob/cap-v0.6.3/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0 by default, with MIT for the cap-camera and scap crate families and separate third-party terms.",
+      "license_source": "https://github.com/CapSoftware/Cap/blob/cap-v0.6.3/LICENSE"
     },
     "ggml-org-whisper-cpp": {
       "title": "whisper.cpp",

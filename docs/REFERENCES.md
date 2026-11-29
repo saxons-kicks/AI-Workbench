@@ -307,7 +307,7 @@ Areas: `content-creation`, `marketing`
 | Video/media: [Likely7/Veyra-NRVideo](https://github.com/Likely7/Veyra-NRVideo) | repository | content-creation | experimental | - |
 | Video/media: [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | repository | content-creation, marketing | licensing-check | - |
 | Video/media: [motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | repository | content-creation, marketing | - | - |
-| Video/media: [OpenCut](https://github.com/OpenCut-app/OpenCut) | repository | content-creation, marketing | - | - |
+| Video/media: [OpenCut](https://github.com/OpenCut-app/OpenCut) | repository | content-creation, marketing | - | 2026-11-29 ([MIT.](https://github.com/OpenCut-app/OpenCut/blob/v0.3.0/LICENSE)) |
 | Video/media: [RafaelGodoyEbert/ViralCutter](https://github.com/RafaelGodoyEbert/ViralCutter) | repository | content-creation, marketing | tos-check | - |
 | Video/media: [rea-video](https://github.com/JuneYaooo/rea-video) | repository | content-creation, marketing | - | - |
 | Web 3D and graphics libraries: [ashima/webgl-noise](https://github.com/ashima/webgl-noise) | repository | frontend, content-creation | - | 2026-11-29 ([MIT.](https://github.com/ashima/webgl-noise/blob/6abed1e77ed1e18b181627c35f688eb30c9fe75e/LICENSE)) |
@@ -724,7 +724,7 @@ Areas: `content-creation`, `frontend`, `ux-design`
 | Clean-room examples: [FilmCraft](https://github.com/storytold/filmcraft) | repository | content-creation | - | 2026-11-29 ([MIT OR Apache-2.0.](https://github.com/storytold/filmcraft/blob/v0.21.0/Cargo.toml)) |
 | Clean-room examples: [LightCraft](https://github.com/storytold/lightcraft) | repository | content-creation | - | - |
 | Find an open-source base: [awesome-oss-alternatives](https://github.com/RunaCapital/awesome-oss-alternatives) | list | product-management, ux-design | - | - |
-| Observe: [Cap](https://github.com/CapSoftware/Cap) | repository | content-creation, desktop | - | - |
+| Observe: [Cap](https://github.com/CapSoftware/Cap) | repository | content-creation, desktop | - | 2026-11-29 ([AGPL-3.0 by default, with MIT for the cap-camera and scap crate families and separate third-party terms.](https://github.com/CapSoftware/Cap/blob/cap-v0.6.3/LICENSE)) |
 | Observe: [screenshot-to-code](https://github.com/abi/screenshot-to-code) | tool | frontend, ux-design | - | - |
 | Rebuild: [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) | tool | frontend, content-creation | - | 2026-11-29 ([MIT \(JavaScript wrapper\). The WebAssembly core follows FFmpeg and the licenses of the external libraries it includes.](https://ffmpegwasm.netlify.app/docs/faq/#what-is-the-license-of-ffmpegwasm)) |
 | Rebuild: [postprocessing](https://github.com/pmndrs/postprocessing) | tool | frontend | - | 2026-11-29 ([Zlib.](https://github.com/pmndrs/postprocessing/blob/v6.39.6/LICENSE.md)) |
@@ -809,6 +809,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - blender/blender — Upstream documentation checked 2026-11-29 — Blender 4.5.17 LTS provides Windows x64 and ARM64 installers and portable ZIP packages. ([source](https://mirror.blender.org/release/Blender4.5/))
 - browser-use/browser-use — Upstream documentation checked 2026-11-29 — The published browser-use 1.0.9 Python package declares Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/browser-use/1.0.9/))
 - calcom/cal.diy — Upstream documentation checked 2026-11-29 — The Cal.diy container deployment requires Docker and Docker Compose, with separate ARM image tags. ([source](https://github.com/calcom/cal.diy/blob/main/README.md#docker))
+- Cap — Upstream documentation checked 2026-11-29 — Cap 0.6.3 documents native desktop support on macOS, Windows, and Linux, and Docker Compose for self-hosting Cap Web. ([source](https://github.com/CapSoftware/Cap/blob/cap-v0.6.3/README.md))
 - ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
 - chidiwilliams/buzz — Upstream documentation checked 2026-11-29 — Buzz 1.4.5 provides desktop installers for macOS and Windows, and documents Flatpak and Snap on Linux. ([source](https://github.com/chidiwilliams/buzz/blob/v1.4.5/README.md))
 - colbymchenry/codegraph — Upstream documentation checked 2026-11-28 — Release bundles include a Node.js runtime and support x64 and ARM64 on Windows, macOS and Linux. ([source](https://github.com/colbymchenry/codegraph/blob/main/README.md#supported-platforms))
@@ -867,6 +868,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - open-webui/open-webui — Upstream documentation checked 2026-11-28 — Upstream documents Python 3.11 and 3.12 for local installs and recommends Linux for production. ([source](https://docs.openwebui.com/getting-started/quick-start/))
 - openai/whisper — Upstream documentation checked 2026-11-28 — The openai-whisper 20250625 distribution declares Python 3.8 or newer. Its setup guide requires the FFmpeg command-line executable. ([source](https://pypi.org/project/openai-whisper/20250625/))
 - opencode — Upstream documentation checked 2026-11-28 — OpenCode 1 documents native Windows installs via Chocolatey, Scoop and npm. Upstream recommends WSL for full feature compatibility. ([source](https://opencode.ai/v1/docs/))
+- OpenCut — Upstream documentation checked 2026-11-29 — OpenCut 0.3.0 uses Bun for local development and documents Docker Compose for self-hosting. ([source](https://github.com/OpenCut-app/OpenCut/blob/v0.3.0/README.md))
 - opencv/opencv — Upstream documentation checked 2026-11-29 — The published opencv-python 5.1.0.95 release offers wheels for Windows x64, x86 and ARM64. Its macOS wheels require macOS 15.0 or newer. ([source](https://pypi.org/project/opencv-python/5.1.0.95/#files))
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
 - PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
