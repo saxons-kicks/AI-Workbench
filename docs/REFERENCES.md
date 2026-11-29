@@ -727,8 +727,8 @@ Areas: `content-creation`, `frontend`, `ux-design`
 | Observe: [Cap](https://github.com/CapSoftware/Cap) | repository | content-creation, desktop | - | - |
 | Observe: [screenshot-to-code](https://github.com/abi/screenshot-to-code) | tool | frontend, ux-design | - | - |
 | Rebuild: [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) | tool | frontend, content-creation | - | 2026-11-29 ([MIT \(JavaScript wrapper\). The WebAssembly core follows FFmpeg and the licenses of the external libraries it includes.](https://ffmpegwasm.netlify.app/docs/faq/#what-is-the-license-of-ffmpegwasm)) |
-| Rebuild: [postprocessing](https://github.com/pmndrs/postprocessing) | tool | frontend | - | - |
-| Rebuild: [three.js](https://github.com/mrdoob/three.js) | tool | frontend, game-modding | - | - |
+| Rebuild: [postprocessing](https://github.com/pmndrs/postprocessing) | tool | frontend | - | 2026-11-29 ([Zlib.](https://github.com/pmndrs/postprocessing/blob/v6.39.6/LICENSE.md)) |
+| Rebuild: [three.js](https://github.com/mrdoob/three.js) | tool | frontend, game-modding | - | 2026-11-29 ([MIT.](https://github.com/mrdoob/three.js/blob/dev/LICENSE)) |
 | Rebuild: [transformers.js](https://github.com/huggingface/transformers.js) | tool | frontend, ai-automation | - | - |
 | Rebuild: [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | tool | content-creation, ai-automation | - | 2026-11-28 ([MIT \(repository code\)](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/LICENSE)) |
 
@@ -865,6 +865,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
 - PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
 - penpot/penpot — Upstream documentation checked 2026-11-29 — Penpot runs in the browser and documents Docker Compose for self-hosting. ([source](https://help.penpot.app/technical-guide/getting-started/))
+- postprocessing — Upstream documentation checked 2026-11-29 — Postprocessing 6.39.6 declares Three.js 0.168.0 or newer, below 0.188.0, as a peer dependency. ([source](https://github.com/pmndrs/postprocessing/blob/v6.39.6/package.json))
 - promptfoo/promptfoo — Upstream documentation checked 2026-11-28 — The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS. ([source](https://www.promptfoo.dev/docs/installation/))
 - puppeteer/puppeteer — Upstream documentation checked 2026-11-29 — Puppeteer 25.19.0 requires Node.js 22.12 or newer. Its Chrome for Testing system requirements list x64 on Windows. ([source](https://github.com/puppeteer/puppeteer/blob/puppeteer-v25.19.0/docs/guides/system-requirements.md))
 - python-pillow/Pillow — Upstream documentation checked 2026-11-29 — Upstream lists Python 3.11 through 3.15 for Pillow 13 and Python 3.10 through 3.14 for Pillow 12. ([source](https://pillow.readthedocs.io/en/stable/installation/python-support.html))
@@ -880,6 +881,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - suno-ai/bark — Upstream documentation checked 2026-11-29 — Upstream reports testing Bark on CPU and GPU with PyTorch 2.0 or newer. Its GPU tests used CUDA 11.7 and 12.0. ([source](https://github.com/suno-ai/bark/blob/main/README.md))
 - supabase-community/supabase-mcp — Upstream documentation checked 2026-11-29 — The hosted Supabase MCP uses an HTTPS endpoint and prompts the user to sign in. The local CLI and self-hosted MCP offer fewer tools and do not provide OAuth 2.1. ([source](https://github.com/supabase/mcp/blob/mcp-server-supabase-v0.21.0/README.md#setup))
 - SYSTRAN/faster-whisper — Upstream documentation checked 2026-11-28 — Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12. ([source](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements))
+- three.js — Upstream documentation checked 2026-11-29 — Three.js WebGLRenderer requires WebGL 2 starting with r163. ([source](https://threejs.org/docs/pages/WebGLRenderer))
 - Tonejs/Tone.js — Upstream documentation checked 2026-11-29 — Tone.js 15.1.22 uses the Web Audio API. Its browser setup starts audio after a user gesture. ([source](https://github.com/Tonejs/Tone.js/blob/15.1.22/README.md#starting-audio))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
 - Unstructured-IO/unstructured — Upstream documentation checked 2026-11-28 — For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility. ([source](https://docs.unstructured.io/open-source/installation/full-installation))
