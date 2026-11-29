@@ -7896,8 +7896,15 @@
       "risk": [
         "licensing-check"
       ],
-      "reviewed": "2026-11-17",
-      "description": "compact zero-shot voice-cloning TTS with state-of-the-art performance, leading voice control, real-time on-device."
+      "reviewed": "2026-11-29",
+      "description": "compact zero-shot voice-cloning TTS with state-of-the-art performance, leading voice control, real-time on-device.",
+      "compatibility": {
+        "claim": "ZONOS3-Mini documents an in-browser WebGPU mode and an offline Python API. The project pins Python 3.12.",
+        "source": "https://github.com/Zyphra/ZONOS3-Mini/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the repository source.",
+      "license_source": "https://github.com/Zyphra/ZONOS3-Mini/blob/main/LICENSE"
     },
     "gradium-ai-xn-ptts": {
       "title": "gradium-ai/xn-ptts",
