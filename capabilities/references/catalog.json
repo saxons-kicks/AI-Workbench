@@ -3630,7 +3630,15 @@
       "risk": [
         "authorized-only"
       ],
-      "group": "QA tools"
+      "group": "QA tools",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "ZAP 2.16.0 and later require Java 17 or newer when installed without a bundled runtime.",
+        "source": "https://www.zaproxy.org/faq/what-versions-of-java-are-supported/",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for the ZAP application.",
+      "license_source": "https://github.com/zaproxy/zaproxy/blob/v2.17.0/LICENSE"
     },
     "pagespeed-insights": {
       "title": "PageSpeed Insights",

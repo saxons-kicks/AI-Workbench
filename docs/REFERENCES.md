@@ -361,7 +361,7 @@ Areas: `qa-testing`
 | QA tools: [Chaos Monkey](https://netflix.github.io/chaosmonkey/) | site | qa-testing | - | 2026-11-29 ([Apache-2.0.](https://github.com/Netflix/chaosmonkey/blob/master/LICENSE)) |
 | QA tools: [Hotjar](https://www.hotjar.com/) | site | qa-testing | - | - |
 | QA tools: [LambdaTest](https://www.lambdatest.com/) | site | qa-testing | - | - |
-| QA tools: [OWASP ZAP](https://www.zaproxy.org/) | site | qa-testing | authorized-only | - |
+| QA tools: [OWASP ZAP](https://www.zaproxy.org/) | site | qa-testing | authorized-only | 2026-11-29 ([Apache-2.0 for the ZAP application.](https://github.com/zaproxy/zaproxy/blob/v2.17.0/LICENSE)) |
 | QA tools: [PageSpeed Insights](https://pagespeed.web.dev/) | site | qa-testing | - | 2026-11-29 ([Google licenses this API documentation under CC-BY-4.0 and its code samples under Apache-2.0, except where otherwise noted.](https://developers.google.com/speed/docs/insights/v5/get-started)) |
 | QA tools: [Pairwise testing tools](https://www.pairwise.org/tools.html) | site | qa-testing | - | - |
 | QA tools: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | repository | qa-testing, security, ai-automation | - | 2026-11-28 ([MIT \(open-source toolkit\)](https://github.com/promptfoo/promptfoo/blob/main/LICENSE)) |
@@ -933,6 +933,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - opencv/opencv — Upstream documentation checked 2026-11-29 — The published opencv-python 5.1.0.95 release offers wheels for Windows x64, x86 and ARM64. Its macOS wheels require macOS 15.0 or newer. ([source](https://pypi.org/project/opencv-python/5.1.0.95/#files))
 - OpenMontageInc/OpenMontage — Upstream documentation checked 2026-11-29 — OpenMontage documents Python 3.10 or newer, FFmpeg, and patched Node.js releases in the 22, 24, or 26 series. ([source](https://github.com/OpenMontageInc/OpenMontage/blob/main/README.md))
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
+- OWASP ZAP — Upstream documentation checked 2026-11-29 — ZAP 2.16.0 and later require Java 17 or newer when installed without a bundled runtime. ([source](https://www.zaproxy.org/faq/what-versions-of-java-are-supported/))
 - PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
 - PageSpeed Insights — Upstream documentation checked 2026-11-29 — PageSpeed Insights API v5 runs without an API key for basic requests. Google recommends an API key for frequent automated queries. ([source](https://developers.google.com/speed/docs/insights/v5/get-started))
 - patch-gg/pixelfx — Upstream documentation checked 2026-11-29 — PixelFX declares Node.js 18 or newer for its package tooling. ([source](https://github.com/patch-gg/pixelfx/blob/main/package.json))
