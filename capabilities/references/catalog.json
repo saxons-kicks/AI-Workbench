@@ -176,7 +176,15 @@
       ],
       "risk": [],
       "group": "Skill collections",
-      "description": "410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for Claude Code, Codex, Gemini CLI, Cursor, and 8 more coding agents — engineering, marketing, product, compliance, C-level advisory, research, business operations, commercial"
+      "description": "410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for Claude Code, Codex, Gemini CLI, Cursor, and 8 more coding agents — engineering, marketing, product, compliance, C-level advisory, research, business operations, commercial",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The collection documents support for Claude Code, Codex, Gemini CLI and other coding agents.",
+        "source": "https://github.com/alirezarezvani/claude-skills/blob/d3cc4c620288c571a95efc898edc91f522acaa7f/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the collection.",
+      "license_source": "https://github.com/alirezarezvani/claude-skills/blob/d3cc4c620288c571a95efc898edc91f522acaa7f/LICENSE"
     },
     "msitarzewski-agency-agents": {
       "title": "msitarzewski/agency-agents",

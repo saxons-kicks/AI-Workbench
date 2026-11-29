@@ -101,7 +101,7 @@ Areas: `ai-automation`
 | Motion and video generation: [studioigor/3d-animator-skill](https://github.com/studioigor/3d-animator-skill) | repository | ux-design, content-creation | - | - |
 | Research skills: [dansugc/reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | repository | marketing, ai-automation | tos-check | - |
 | Research skills: [LearningCircuit/local-deep-research](https://github.com/LearningCircuit/local-deep-research) | repository | ai-automation | - | - |
-| Skill collections: [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | repository | ai-automation | - | - |
+| Skill collections: [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | repository | ai-automation | - | 2026-11-29 ([MIT for the collection.](https://github.com/alirezarezvani/claude-skills/blob/d3cc4c620288c571a95efc898edc91f522acaa7f/LICENSE)) |
 | Skill collections: [anthropics/skills](https://github.com/anthropics/skills) | repository | ai-automation | - | - |
 | Skill collections: [blader/humanizer](https://github.com/blader/humanizer) | repository | ai-automation, content-creation | - | 2026-11-17 |
 | Skill collections: [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | repository | ai-automation, frontend, ux-design | - | 2026-11-17 |
@@ -800,6 +800,7 @@ These requirements come from upstream documentation. Local runtime verification 
 
 - ai-agents-for-beginners — Upstream documentation checked 2026-11-29 — The course setup specifies Python 3.12 or newer and a Microsoft Foundry project with a deployed model for its Python notebooks. ([source](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#requirements))
 - alchaincyf/huashu-design — Upstream documentation checked 2026-11-29 — Huashu Design 3.5.0 documents support for Claude Code, Codex, Cursor, OpenClaw and Hermes. ([source](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/README.en.md))
+- alirezarezvani/claude-skills — Upstream documentation checked 2026-11-29 — The collection documents support for Claude Code, Codex, Gemini CLI and other coding agents. ([source](https://github.com/alirezarezvani/claude-skills/blob/d3cc4c620288c571a95efc898edc91f522acaa7f/README.md))
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
 - alztrk/opentaskbar — Upstream documentation checked 2026-11-29 — OpenTaskbar requires Windows 10 version 2004 or later or Windows 11. ([source](https://github.com/alztrk/opentaskbar/blob/master/README.md))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
