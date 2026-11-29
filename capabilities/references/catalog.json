@@ -3947,7 +3947,15 @@
         "frontend"
       ],
       "risk": [],
-      "group": "Dev utilities"
+      "group": "Dev utilities",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "CSS Diner is a browser game for practicing CSS selectors.",
+        "source": "https://github.com/flukeout/css-diner/blob/develop/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MPL-2.0 for the project source.",
+      "license_source": "https://github.com/flukeout/css-diner/blob/develop/LICENSE"
     },
     "replit": {
       "title": "Replit",

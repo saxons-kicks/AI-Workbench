@@ -628,7 +628,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | Dev utilities: [Base64 decode](https://www.base64decode.org/) | site | api-integration, frontend | - | - |
 | Dev utilities: [CodeSandbox](https://codesandbox.io/) | site | api-integration, frontend | - | - |
 | Dev utilities: [ConvertCSV](https://www.convertcsv.com/) | site | api-integration, frontend | - | - |
-| Dev utilities: [CSS Diner](https://flukeout.github.io/) | site | api-integration, frontend | - | - |
+| Dev utilities: [CSS Diner](https://flukeout.github.io/) | site | api-integration, frontend | - | 2026-11-29 ([MPL-2.0 for the project source.](https://github.com/flukeout/css-diner/blob/develop/LICENSE)) |
 | Dev utilities: [Diffchecker](https://www.diffchecker.com/) | site | api-integration, frontend | - | - |
 | Dev utilities: [gabrielbuzziv/emissor-nfse-nacional](https://github.com/gabrielbuzziv/emissor-nfse-nacional) | repository | api-integration | - | 2026-11-29 ([MIT.](https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/c3f54e87ba9f52e4b28e62a8955149ecb63ee851/LICENSE)) |
 | Dev utilities: [JSON Formatter](https://jsonformatter.org/) | site | api-integration, frontend | - | - |
@@ -852,6 +852,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - ConardLi/garden-skills — Upstream documentation checked 2026-11-29 — Garden Skills follows the Agent Skills format and lists Claude Code, Cursor and Codex CLI among its documented hosts. ([source](https://github.com/ConardLi/garden-skills/blob/f2d7adeaf53dcce3d0eb19cbffe8c04f4c636c2a/README.md))
 - craft-anything — Upstream documentation checked 2026-11-29 — The Craft Anything workspace declares Rust 1.97 as the minimum source-build compiler version. ([source](https://github.com/storytold/craft-anything/blob/14c502c55751b04a7ed15833cbd2cfe8296f60f0/Cargo.toml))
 - CreateJS/TweenJS — Upstream documentation checked 2026-11-29 — TweenJS 1.0.0 documents browser JavaScript animation of numeric object properties and CSS styles. ([source](https://createjs.com/docs/tweenjs/modules/TweenJS.html))
+- CSS Diner — Upstream documentation checked 2026-11-29 — CSS Diner is a browser game for practicing CSS selectors. ([source](https://github.com/flukeout/css-diner/blob/develop/README.md))
 - csteinmetz1/pyloudnorm — Upstream documentation checked 2026-11-29 — The published pyloudnorm 0.2.0 package declares Python 3.9 or newer. ([source](https://pypi.org/project/pyloudnorm/0.2.0/))
 - Cutter — Upstream documentation checked 2026-11-29 — Cutter documents precompiled releases for Windows, macOS and Linux. ([source](https://cutter.re/getting-started/))
 - daily_stock_analysis — Upstream documentation checked 2026-11-29 — Daily Stock Analysis documents Python 3.10 or newer for the project. ([source](https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/README.md))
