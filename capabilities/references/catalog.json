@@ -5936,7 +5936,15 @@
       ],
       "risk": [],
       "group": "Motion and video generation",
-      "description": "Free Claude skill: viral animated story shorts (2D characters in a 3D world) with three.js + Remotion"
+      "description": "Free Claude skill: viral animated story shorts (2D characters in a 3D world) with three.js + Remotion",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Claude Code animation skill documents Remotion with @remotion/three, Node.js, Python 3 and FFmpeg.",
+        "source": "https://github.com/mromidev/claude-animated-shorts/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/mromidev/claude-animated-shorts/blob/main/LICENSE"
     },
     "vincentwei1021-anything2explainer": {
       "title": "Vincentwei1021/anything2explainer",
