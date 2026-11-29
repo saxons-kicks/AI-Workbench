@@ -1073,7 +1073,15 @@
       ],
       "risk": [],
       "group": "Video/media",
-      "description": "13 Claude Code skills for launch-grade motion graphics. Every frame is code. No After Effects, no video generator."
+      "description": "13 Claude Code skills for launch-grade motion graphics. Every frame is code. No After Effects, no video generator.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The motion graphics skill collection documents Claude Code and Codex skill discovery and uses HyperFrames for its rendering workflow.",
+        "source": "https://github.com/charlie947/motion-graphics-skills/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the skill repository.",
+      "license_source": "https://github.com/charlie947/motion-graphics-skills/blob/main/LICENSE"
     },
     "wheresryan22-anatomy": {
       "title": "anatomy",

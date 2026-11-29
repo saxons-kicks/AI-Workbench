@@ -306,7 +306,7 @@ Areas: `content-creation`, `marketing`
 | Video/media: [krillinai/OpenCreator](https://github.com/krillinai/OpenCreator) | repository | content-creation, marketing | tos-check | - |
 | Video/media: [Likely7/Veyra-NRVideo](https://github.com/Likely7/Veyra-NRVideo) | repository | content-creation | experimental | - |
 | Video/media: [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | repository | content-creation, marketing | licensing-check | 2026-11-29 ([MIT for the project source.](https://github.com/harry0703/MoneyPrinterTurbo/blob/main/LICENSE)) |
-| Video/media: [motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | repository | content-creation, marketing | - | - |
+| Video/media: [motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | repository | content-creation, marketing | - | 2026-11-29 ([MIT for the skill repository.](https://github.com/charlie947/motion-graphics-skills/blob/main/LICENSE)) |
 | Video/media: [OpenCut](https://github.com/OpenCut-app/OpenCut) | repository | content-creation, marketing | - | 2026-11-29 ([MIT.](https://github.com/OpenCut-app/OpenCut/blob/v0.3.0/LICENSE)) |
 | Video/media: [RafaelGodoyEbert/ViralCutter](https://github.com/RafaelGodoyEbert/ViralCutter) | repository | content-creation, marketing | tos-check | - |
 | Video/media: [rea-video](https://github.com/JuneYaooo/rea-video) | repository | content-creation, marketing | - | - |
@@ -907,6 +907,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - mobile-next/mobile-mcp — Upstream documentation checked 2026-11-29 — Mobile MCP 1.0.20 requires Node.js 20 or newer. Android targets need Android Platform Tools. iOS targets need macOS and Xcode command-line tools. ([source](https://github.com/mobile-next/mobile-mcp/blob/1.0.20/llms-install.md#prerequisites))
 - MoneyPrinterTurbo — Upstream documentation checked 2026-11-29 — The MoneyPrinterTurbo Python package requires Python 3.11 or later. ([source](https://github.com/harry0703/MoneyPrinterTurbo/blob/main/pyproject.toml))
 - motion-canvas/motion-canvas — Upstream documentation checked 2026-11-29 — The Motion Canvas quickstart lists Node.js 16 or newer for setup and runs the editor in a web browser. ([source](https://motioncanvas.io/docs/quickstart/))
+- motion-graphics-skills — Upstream documentation checked 2026-11-29 — The motion graphics skill collection documents Claude Code and Codex skill discovery and uses HyperFrames for its rendering workflow. ([source](https://github.com/charlie947/motion-graphics-skills/blob/main/README.md))
 - motiondivision/motion — Upstream documentation checked 2026-11-29 — The Motion for React installation guide lists React 18.2 or newer. ([source](https://motion.dev/docs/react-installation#prerequisites))
 - msitarzewski/agency-agents — Upstream documentation checked 2026-11-29 — The Agency Agents desktop app is documented for macOS, Linux and Windows and can add the roster to Claude Code, Codex and Gemini CLI. ([source](https://github.com/msitarzewski/agency-agents/blob/8ae6164602c95ca78828b148b9052460ee426885/README.md))
 - n8n-io/n8n — Upstream documentation checked 2026-11-29 — The published n8n 2.49.8 CLI package declares Node.js 24.0.0 or newer. ([source](https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/package.json))
