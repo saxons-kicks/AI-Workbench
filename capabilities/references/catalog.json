@@ -2008,7 +2008,15 @@
       ],
       "risk": [],
       "group": "Identify",
-      "description": "LIEF - Library to Instrument Executable Formats (C++, Python, Rust)"
+      "description": "LIEF - Library to Instrument Executable Formats (C++, Python, Rust)",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The LIEF 1.0.0 Python package requires Python 3.9 or later and publishes Windows x86-64 wheels.",
+        "source": "https://pypi.org/project/lief/1.0.0/",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for the open-source LIEF project.",
+      "license_source": "https://github.com/lief-project/LIEF/blob/main/LICENSE"
     },
     "angr-angr": {
       "title": "angr",

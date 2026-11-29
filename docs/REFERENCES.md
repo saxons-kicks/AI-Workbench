@@ -579,7 +579,7 @@ Areas: `reverse-engineering`, `decompilation`
 | [x64dbg](https://github.com/x64dbg/x64dbg) | tool | reverse-engineering, decompilation | - | - |
 | Identify: [capa](https://github.com/mandiant/capa) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([Apache-2.0.](https://github.com/mandiant/capa/blob/v10.0.0/LICENSE.txt)) |
 | Identify: [Detect-It-Easy](https://github.com/horsicq/Detect-It-Easy) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([MIT for the application repository.](https://github.com/horsicq/Detect-It-Easy/blob/master/LICENSE)) |
-| Identify: [LIEF](https://github.com/lief-project/LIEF) | tool | reverse-engineering, decompilation | - | - |
+| Identify: [LIEF](https://github.com/lief-project/LIEF) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([Apache-2.0 for the open-source LIEF project.](https://github.com/lief-project/LIEF/blob/main/LICENSE)) |
 | REA ecosystem: [1llu50ry/Decompile](https://github.com/1llu50ry/Decompile) | repository | reverse-engineering, decompilation, ai-automation | authorized-only, experimental | - |
 | Read the logic: [angr](https://github.com/angr/angr) | tool | reverse-engineering, decompilation | - | - |
 | Read the logic: [Cutter](https://github.com/rizinorg/cutter) | tool | reverse-engineering, decompilation | - | - |
@@ -870,6 +870,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
 - LibreTranslate/LibreTranslate — Upstream documentation checked 2026-11-29 — LibreTranslate 1.10.0 declares Python 3.8 or newer in its package metadata. ([source](https://github.com/LibreTranslate/LibreTranslate/blob/v1.10.0/pyproject.toml))
 - librosa/librosa — Upstream documentation checked 2026-11-29 — librosa 1.0.1 declares Python 3.12 or newer, NumPy 2.1 or newer, and SciPy 1.15 or newer. ([source](https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml))
+- LIEF — Upstream documentation checked 2026-11-29 — The LIEF 1.0.0 Python package requires Python 3.9 or later and publishes Windows x86-64 wheels. ([source](https://pypi.org/project/lief/1.0.0/))
 - Lightpanda — Upstream documentation checked 2026-11-29 — The Lightpanda 1.0.6 guide lists Linux and macOS nightly builds for x64 and ARM64. On Windows, it uses WSL2 for the browser. ([source](https://github.com/lightpanda-io/browser/blob/1.0.6/README.md#install))
 - localsend/localsend — Upstream documentation checked 2026-11-29 — LocalSend 1.19.0 lists Windows 10 as the minimum Windows version and uses TCP and UDP port 53317 by default. ([source](https://github.com/localsend/localsend/blob/v1.19.0/README.md))
 - lume/lume — Upstream documentation checked 2026-11-29 — LUME 0.3.0-alpha.44 declares Node.js 14 or newer and Three.js 0.139.0 or newer as a peer dependency. ([source](https://github.com/lume/lume/blob/v0.3.0-alpha.44/package.json))
