@@ -681,7 +681,15 @@
       ],
       "risk": [],
       "group": "AI PR review",
-      "description": "Source-available AI code review for GitHub pull requests. Runs Claude Code, OpenCode or Codex on your own machine with the plan you already pay for."
+      "description": "Source-available AI code review for GitHub pull requests. Runs Claude Code, OpenCode or Codex on your own machine with the plan you already pay for.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Docker deployment of OpenCodeReview documents Docker Engine 28.3.3 or newer and Docker Compose v2.",
+        "source": "https://github.com/BridgLabs/opencodereview/blob/main/README.md#requirements",
+        "checked": "2026-11-29"
+      },
+      "license": "PolyForm Small Business License 1.0.0.",
+      "license_source": "https://github.com/BridgLabs/opencodereview/blob/main/LICENSE"
     },
     "alibaba-open-code-review": {
       "title": "alibaba/open-code-review",

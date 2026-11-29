@@ -129,7 +129,7 @@ Areas: `security`, `qa-testing`
 | [StacklokLabs/osv-mcp](https://github.com/StacklokLabs/osv-mcp) | repository | security | - | 2026-11-29 ([Apache-2.0.](https://github.com/StacklokLabs/osv-mcp/blob/main/LICENSE)) |
 | [zaproxy/zaproxy](https://github.com/zaproxy/zaproxy) | tool | security, qa-testing, api-integration | authorized-only | 2026-11-17 |
 | AI PR review: [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | repository | security, qa-testing | - | - |
-| AI PR review: [opencodereview](https://github.com/BridgLabs/opencodereview) | repository | security, qa-testing | - | - |
+| AI PR review: [opencodereview](https://github.com/BridgLabs/opencodereview) | repository | security, qa-testing | - | 2026-11-29 ([PolyForm Small Business License 1.0.0.](https://github.com/BridgLabs/opencodereview/blob/main/LICENSE)) |
 | Anti-AI reverse-engineering hardening: [BLA (Blind LLM Agents)](https://github.com/qybaihe/bla) | repository | security, reverse-engineering, desktop | experimental | - |
 | Audits and pentest automation: [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | repository | security, qa-testing | - | - |
 | Audits and pentest automation: [guardian-cli](https://github.com/zakirkun/guardian-cli) | repository | security, qa-testing | authorized-only | - |
@@ -980,6 +980,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - openai/whisper — Upstream documentation checked 2026-11-28 — The openai-whisper 20250625 distribution declares Python 3.8 or newer. Its setup guide requires the FFmpeg command-line executable. ([source](https://pypi.org/project/openai-whisper/20250625/))
 - OpenBB — Upstream documentation checked 2026-11-29 — The OpenBB 5.0.0 package declares Python 3.10 or newer, below 4. ([source](https://pypi.org/project/openbb/5.0.0/))
 - opencode — Upstream documentation checked 2026-11-28 — OpenCode 1 documents native Windows installs via Chocolatey, Scoop and npm. Upstream recommends WSL for full feature compatibility. ([source](https://opencode.ai/v1/docs/))
+- opencodereview — Upstream documentation checked 2026-11-29 — The Docker deployment of OpenCodeReview documents Docker Engine 28.3.3 or newer and Docker Compose v2. ([source](https://github.com/BridgLabs/opencodereview/blob/main/README.md#requirements))
 - OpenCut — Upstream documentation checked 2026-11-29 — OpenCut 0.3.0 uses Bun for local development and documents Docker Compose for self-hosting. ([source](https://github.com/OpenCut-app/OpenCut/blob/v0.3.0/README.md))
 - opencv/opencv — Upstream documentation checked 2026-11-29 — The published opencv-python 5.1.0.95 release offers wheels for Windows x64, x86 and ARM64. Its macOS wheels require macOS 15.0 or newer. ([source](https://pypi.org/project/opencv-python/5.1.0.95/#files))
 - opendatalab/MinerU — Upstream documentation checked 2026-11-29 — MinerU declares Python 3.11 or newer, below 3.15. ([source](https://github.com/opendatalab/MinerU/blob/master/pyproject.toml))
