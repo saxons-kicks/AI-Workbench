@@ -366,7 +366,7 @@ Areas: `qa-testing`
 | QA tools: [Pairwise testing tools](https://www.pairwise.org/tools.html) | site | qa-testing | - | - |
 | QA tools: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | repository | qa-testing, security, ai-automation | - | 2026-11-28 ([MIT \(open-source toolkit\)](https://github.com/promptfoo/promptfoo/blob/main/LICENSE)) |
 | QA tools: [puppeteer/puppeteer](https://github.com/puppeteer/puppeteer) | repository | qa-testing, frontend | - | 2026-11-29 ([Apache-2.0 \(Puppeteer 25.19.0 repository code\)](https://github.com/puppeteer/puppeteer/blob/puppeteer-v25.19.0/LICENSE)) |
-| QA tools: [SonarQube](https://www.sonarqube.org/) | site | qa-testing | - | - |
+| QA tools: [SonarQube](https://www.sonarqube.org/) | site | qa-testing | - | 2026-11-29 ([LGPL-3.0 for Community Build without analyzers. Bundled analyzers use the Sonar Source-Available License v1.0.](https://www.sonarsource.com/license/)) |
 | QA tools: [T-PAIN Android test heuristic](https://medium.com/revista-tspi/t-pain-heur%C3%ADstica-de-testes-para-aplica%C3%A7%C3%B5es-android-11260f9f98c1) | site | qa-testing | - | - |
 | QA tools: [TestDataHub](https://testdatahub.com/generate_files) | site | qa-testing | - | - |
 | QA tools: [xDecision](https://juliodelima.com.br/xdecision/pt) | site | qa-testing | - | - |
@@ -952,6 +952,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - scipy/scipy — Upstream documentation checked 2026-11-29 — SciPy 1.18.1 declares Python 3.12 or newer and NumPy 2.0 or newer, below 2.8. ([source](https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml))
 - semgrep/semgrep — Upstream documentation checked 2026-11-29 — The Semgrep 1.187.0 Python package requires Python 3.10 or later. ([source](https://pypi.org/project/semgrep/1.187.0/))
 - shashankss1205/CodeGraphContext — Upstream documentation checked 2026-11-29 — CodeGraphContext 0.5.7 declares Python 3.10 or newer. ([source](https://github.com/CodeGraphContext/CodeGraphContext/blob/v0.5.7/pyproject.toml))
+- SonarQube — Upstream documentation checked 2026-11-29 — The SonarQube Community Build ZIP server installation requires JDK 21 or 25. ([source](https://docs.sonarsource.com/sonarqube-community-build/server-installation/server-host-requirements))
 - spotify/basic-pitch — Upstream documentation checked 2026-11-29 — Basic Pitch 0.4.0 documents Python 3.7 through 3.11. Its inference dependencies vary by operating system and Python version. ([source](https://github.com/spotify/basic-pitch/blob/v0.4.0/README.md))
 - spotify/pedalboard — Upstream documentation checked 2026-11-29 — Pedalboard 0.9.26 documents testing with Python 3.10 through 3.15 and supports VST3 on macOS, Windows, and Linux. ([source](https://github.com/spotify/pedalboard/blob/v0.9.26/README.md))
 - stanfordnlp/dspy — Upstream documentation checked 2026-11-29 — The published DSPy 3.5.0 package declares Python 3.10 or newer, below 3.16. ([source](https://pypi.org/project/dspy/3.5.0/))

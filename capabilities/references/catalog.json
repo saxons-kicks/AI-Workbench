@@ -3647,7 +3647,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "group": "QA tools"
+      "group": "QA tools",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The SonarQube Community Build ZIP server installation requires JDK 21 or 25.",
+        "source": "https://docs.sonarsource.com/sonarqube-community-build/server-installation/server-host-requirements",
+        "checked": "2026-11-29"
+      },
+      "license": "LGPL-3.0 for Community Build without analyzers. Bundled analyzers use the Sonar Source-Available License v1.0.",
+      "license_source": "https://www.sonarsource.com/license/"
     },
     "testdatahub": {
       "title": "TestDataHub",
