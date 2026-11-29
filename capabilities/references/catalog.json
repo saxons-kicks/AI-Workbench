@@ -10169,8 +10169,15 @@
         "tos-check",
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Open-source self-hostable browser automation library for AI agents."
+      "reviewed": "2026-11-29",
+      "description": "Open-source self-hostable browser automation library for AI agents.",
+      "compatibility": {
+        "claim": "The Browserable local development setup requires Docker and Docker Compose.",
+        "source": "https://github.com/browserable/browserable/blob/a3af19a66560d8bc3ff2c4ed4f9570eb6a66649c/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/browserable/browserable/blob/a3af19a66560d8bc3ff2c4ed4f9570eb6a66649c/LICENSE"
     },
     "browseros-ai-browseros": {
       "title": "browseros-ai/BrowserOS",
