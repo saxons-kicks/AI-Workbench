@@ -8245,8 +8245,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "The best way to control Claude Code, Codex and more from any computer or phone"
+      "reviewed": "2026-11-29",
+      "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "compatibility": {
+        "claim": "T3 Code publishes macOS, Windows and Linux builds and requires at least one configured coding agent for its local workflow.",
+        "source": "https://github.com/pingdotgg/t3code/blob/e8f398b589027e756ef2ae9e078829374bfc8c19/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the source code.",
+      "license_source": "https://github.com/pingdotgg/t3code/blob/e8f398b589027e756ef2ae9e078829374bfc8c19/LICENSE"
     },
     "el4cteo-fast-anything": {
       "title": "EL4CTEO/fast-anything",
