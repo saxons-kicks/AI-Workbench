@@ -455,7 +455,7 @@ Areas: `desktop`, `mobile-app`
 
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
-| [FortoGraphy/prism-download-manager](https://github.com/FortoGraphy/prism-download-manager) | repository | desktop | experimental | 2026-11-28 |
+| [FortoGraphy/prism-download-manager](https://github.com/FortoGraphy/prism-download-manager) | repository | desktop | experimental | 2026-11-29 ([MIT for the project source.](https://github.com/FortoGraphy/prism-download-manager/blob/main/LICENSE)) |
 | [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | repository | mobile-app, desktop | - | 2026-11-29 ([Apache-2.0.](https://github.com/Genymobile/scrcpy/blob/v5.0.1/LICENSE)) |
 | [renanleonel/windows-taskbar-battery](https://github.com/renanleonel/windows-taskbar-battery) | tool | desktop | - | 2026-11-29 ([MIT.](https://github.com/renanleonel/windows-taskbar-battery/blob/main/LICENSE)) |
 | [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | repository | desktop, content-creation | - | 2026-11-29 ([MIT OR Apache-2.0 \(PdfCraft 0.22.0 code\). Bundled assets and project branding carry separate terms.](https://github.com/storytold/pdfcraft/blob/v0.22.0/README.md#license-and-credits)) |
@@ -879,6 +879,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - fknt-dev/zimatise_docs — Upstream documentation checked 2026-11-29 — The Zimatise guide documents 64-bit Windows 10 and 11 and Linux, with Python and FFmpeg among its prerequisites. ([source](https://github.com/fknt-dev/zimatise_docs/blob/main/README.md))
 - FlashML-org/FreeVideo — Upstream documentation checked 2026-11-29 — The FreeVideo engine declares Python 3.12. ([source](https://github.com/FlashML-org/FreeVideo/blob/main/pyproject.toml))
 - flawless-ui-ux — Upstream documentation checked 2026-11-29 — Flawless UI/UX 3.0.0 declares Node.js 22.12.0 or newer for its CLI. ([source](https://github.com/smokeeaasd/flawless-ui-ux/blob/51306a66a8e7419e9eab2cd2b42fef097b632b07/package.json))
+- FortoGraphy/prism-download-manager — Upstream documentation checked 2026-11-29 — Prism documents Windows 10 and 11 x64, macOS 11 or newer on Intel or Apple Silicon, and an amd64 AppImage for Linux. ([source](https://github.com/FortoGraphy/prism-download-manager/blob/main/README.md))
 - freqtrade — Upstream documentation checked 2026-11-29 — Freqtrade 2026.10 declares Python 3.12 or newer. ([source](https://pypi.org/project/freqtrade/2026.10/))
 - g-helper — Upstream documentation checked 2026-11-29 — G-Helper documents the .NET 10 Desktop Runtime and ASUS System Control Interface as required. ([source](https://github.com/seerge/g-helper/wiki/Requirements#requirements-mandatory))
 - gabrielbuzziv/emissor-nfse-nacional — Upstream documentation checked 2026-11-29 — Emissor NFS-e Nacional 1.0.0 requires Node.js 22.12.0 or newer according to its package manifest. ([source](https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/c3f54e87ba9f52e4b28e62a8955149ecb63ee851/package.json))

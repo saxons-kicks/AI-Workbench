@@ -9985,8 +9985,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Open-source cross-platform download manager with multi-connection resume, browser integration and torrent support."
+      "reviewed": "2026-11-29",
+      "description": "Open-source cross-platform download manager with multi-connection resume, browser integration and torrent support.",
+      "compatibility": {
+        "claim": "Prism documents Windows 10 and 11 x64, macOS 11 or newer on Intel or Apple Silicon, and an amd64 AppImage for Linux.",
+        "source": "https://github.com/FortoGraphy/prism-download-manager/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the project source.",
+      "license_source": "https://github.com/FortoGraphy/prism-download-manager/blob/main/LICENSE"
     },
     "dazacode-vilauncher": {
       "title": "dazacode/vilauncher",
