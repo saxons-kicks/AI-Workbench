@@ -3112,7 +3112,15 @@
         "experimental"
       ],
       "group": "Continuity and cost",
-      "description": "A context-compression plugin for month-long single sessions (billions of tokens) and small context windows (a 100K context is enough), billion-context is all you need ."
+      "description": "A context-compression plugin for month-long single sessions (billions of tokens) and small context windows (a 100K context is enough), billion-context is all you need .",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The billion-context 0.1.217 npm package declares Node.js 20 or newer.",
+        "source": "https://github.com/ranxianglei/billion-context/blob/ba038cd463b3a093e8dacb7a5ecc851c4a16a4ef/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT as declared by the npm package manifest.",
+      "license_source": "https://github.com/ranxianglei/billion-context/blob/ba038cd463b3a093e8dacb7a5ecc851c4a16a4ef/package.json"
     },
     "qybaihe-bla": {
       "title": "BLA (Blind LLM Agents)",
