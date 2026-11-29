@@ -9537,8 +9537,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Agent-native AI video pipeline turning a brief into narrated, subtitled, scene-editable videos via deterministic HTML rendering."
+      "reviewed": "2026-11-29",
+      "description": "Agent-native AI video pipeline turning a brief into narrated, subtitled, scene-editable videos via deterministic HTML rendering.",
+      "compatibility": {
+        "claim": "ReelForge declares Node.js 20 or newer.",
+        "source": "https://github.com/gongnyang/reelforge/blob/main/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/gongnyang/reelforge/blob/main/LICENSE"
     },
     "kiselas-every-frame-is-code": {
       "title": "kiselas/every-frame-is-code",
