@@ -32,7 +32,7 @@ Areas: `ai-automation`
 | [ccusage/ccusage](https://github.com/ccusage/ccusage) | repository | ai-automation | - | 2026-11-28 ([MIT](https://github.com/ccusage/ccusage/blob/main/LICENSE)) |
 | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | repository | ai-automation | - | 2026-11-28 ([MIT](https://github.com/colbymchenry/codegraph/blob/main/LICENSE)) |
 | [CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot) | repository | ai-automation, fullstack | experimental | 2026-11-28 |
-| [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) | repository | ai-automation, backend | experimental | 2026-11-23 |
+| [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) | repository | ai-automation, backend | experimental | 2026-11-29 ([MIT.](https://github.com/EL4CTEO/fast-anything/blob/c3e3dc5b5530ae158509b1208bafce6bc8d97643/LICENSE)) |
 | [EL4CTEO/shrink-anything](https://github.com/EL4CTEO/shrink-anything) | repository | qa-testing, ai-automation | experimental | 2026-11-24 |
 | [exa-labs/exa-mcp-server](https://github.com/exa-labs/exa-mcp-server) | repository | ai-automation | - | 2026-11-28 ([MIT](https://github.com/exa-labs/exa-mcp-server/blob/main/LICENSE)) |
 | [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) | repository | ai-automation, data-engineering | tos-check | 2026-11-28 ([MIT](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/LICENSE)) |
@@ -877,6 +877,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Dolly \(screen recorder rebuilt from a spec\) — Upstream documentation checked 2026-11-29 — Dolly documents support for Apple silicon on macOS 13.3 or newer and 64-bit Windows. It labels the Windows version as beta. ([source](https://github.com/percyitchy/dolly/blob/d839dee984b6fae903976505fbc1f6284b0e3f31/README.md))
 - dominikmartn/nothing-design-skill — Upstream documentation checked 2026-11-29 — Nothing Design supplies a SKILL.md design guide for the Claude Code skills directory. ([source](https://github.com/dominikmartn/nothing-design-skill/blob/6bec3c79022db860c739531e1c3bcecef3922d89/README.md))
 - drawcall/Proton — Upstream documentation checked 2026-11-29 — Proton 5.4.3 documents Canvas and WebGL renderers for browser effects. ([source](https://github.com/drawcall/Proton/blob/v5.4.3/README.md))
+- EL4CTEO/fast-anything — Upstream documentation checked 2026-11-29 — The fast-anything 0.9.1 Cargo manifest declares Rust 1.88 as its minimum compiler version. ([source](https://github.com/EL4CTEO/fast-anything/blob/c3e3dc5b5530ae158509b1208bafce6bc8d97643/Cargo.toml))
 - elalish/manifold — Upstream documentation checked 2026-11-29 — The Manifold 3.5.5 Python bindings require Python 3.9 or newer and publish wheels for Windows, macOS, and Linux. ([source](https://pypi.org/project/manifold3d/3.5.5/))
 - emilkowalski/skills — Upstream documentation checked 2026-11-29 — The repository documents adding its UI design skills with the npx-based Skills CLI. ([source](https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/README.md))
 - exa-labs/exa-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 20 or newer. ([source](https://github.com/exa-labs/exa-mcp-server/blob/main/package.json))

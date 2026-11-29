@@ -8530,8 +8530,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-23",
-      "description": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile Python, Node or Ruby apps, port the hot functions with your coding agent, prove they behave the same."
+      "reviewed": "2026-11-29",
+      "description": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile Python, Node or Ruby apps, port the hot functions with your coding agent, prove they behave the same.",
+      "compatibility": {
+        "claim": "The fast-anything 0.9.1 Cargo manifest declares Rust 1.88 as its minimum compiler version.",
+        "source": "https://github.com/EL4CTEO/fast-anything/blob/c3e3dc5b5530ae158509b1208bafce6bc8d97643/Cargo.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/EL4CTEO/fast-anything/blob/c3e3dc5b5530ae158509b1208bafce6bc8d97643/LICENSE"
     },
     "n8n-io-n8n": {
       "title": "n8n-io/n8n",
