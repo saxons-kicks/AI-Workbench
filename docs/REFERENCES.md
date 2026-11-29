@@ -302,7 +302,7 @@ Areas: `content-creation`, `marketing`
 | Video/media: [Editar vídeo com o Claude — Matheus Gobbi](https://matheusgobbi.com/edit) | site | content-creation, ai-automation | - | - |
 | Video/media: [HeliosGen](https://github.com/SegFault42/HeliosGen) | repository | content-creation, marketing | - | - |
 | Video/media: [iv-org/invidious](https://github.com/iv-org/invidious) | repository | content-creation | tos-check | - |
-| Video/media: [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | repository | operations | licensing-check | - |
+| Video/media: [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | repository | operations | licensing-check | 2026-11-29 ([GPL-2.0 for the server source.](https://github.com/jellyfin/jellyfin/blob/master/LICENSE)) |
 | Video/media: [krillinai/OpenCreator](https://github.com/krillinai/OpenCreator) | repository | content-creation, marketing | tos-check | - |
 | Video/media: [Likely7/Veyra-NRVideo](https://github.com/Likely7/Veyra-NRVideo) | repository | content-creation | experimental | - |
 | Video/media: [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | repository | content-creation, marketing | licensing-check | 2026-11-29 ([MIT for the project source.](https://github.com/harry0703/MoneyPrinterTurbo/blob/main/LICENSE)) |
@@ -877,6 +877,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - jadx — Upstream documentation checked 2026-11-29 — Jadx 1.5.7 requires 64-bit Java 11 or later when it uses a system runtime. ([source](https://github.com/skylot/jadx/blob/v1.5.7/README.md))
 - jamiepine/voicebox — Upstream documentation checked 2026-11-29 — Voicebox 0.6.1 publishes Windows x64 installers and macOS disk images for Intel and Apple Silicon. ([source](https://github.com/jamiepine/voicebox/releases/tag/v0.6.1))
 - JannisX11/blockbench — Upstream documentation checked 2026-11-29 — Blockbench 5.2.3 publishes Windows x64 and ARM64 builds, Intel and Apple Silicon macOS builds, and AppImage, deb, and rpm packages for Linux. ([source](https://github.com/JannisX11/blockbench/releases/tag/v5.2.3))
+- jellyfin/jellyfin — Upstream documentation checked 2026-11-29 — Building Jellyfin Server from source requires the .NET 10 SDK. Running the development server also requires FFmpeg. ([source](https://github.com/jellyfin/jellyfin/blob/master/README.md))
 - jeremyckahn/shifty — Upstream documentation checked 2026-11-29 — Shifty 3.0.9 ships a browser build and separate Node.js entry points for ES modules and CommonJS. ([source](https://github.com/jeremyckahn/shifty/blob/v3.0.9/README.md#loading-shifty))
 - jiaaro/pydub — Upstream documentation checked 2026-11-29 — Pydub 0.25.1 handles WAV in pure Python and uses FFmpeg or libav for formats such as MP3. ([source](https://github.com/jiaaro/pydub/blob/v0.25.1/README.markdown))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))

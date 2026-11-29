@@ -4562,7 +4562,15 @@
         "licensing-check"
       ],
       "group": "Video/media",
-      "description": "The Free Software Media System - Server Backend & API"
+      "description": "The Free Software Media System - Server Backend & API",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Building Jellyfin Server from source requires the .NET 10 SDK. Running the development server also requires FFmpeg.",
+        "source": "https://github.com/jellyfin/jellyfin/blob/master/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-2.0 for the server source.",
+      "license_source": "https://github.com/jellyfin/jellyfin/blob/master/LICENSE"
     },
     "invidious": {
       "title": "iv-org/invidious",
