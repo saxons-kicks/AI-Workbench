@@ -10476,8 +10476,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "JavaScript in-page GUI agent for controlling web interfaces with natural language."
+      "reviewed": "2026-11-29",
+      "description": "JavaScript in-page GUI agent for controlling web interfaces with natural language.",
+      "compatibility": {
+        "claim": "The Page Agent 1.12.4 workspace declares Node.js 22.22.1 or newer in the 22.x line, 24.x, or 26 and newer, plus npm 11.6.3 or newer in the 11.x line.",
+        "source": "https://github.com/alibaba/page-agent/blob/d8dd334487cb2de14206aa8ca939a1613cd612dc/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/alibaba/page-agent/blob/d8dd334487cb2de14206aa8ca939a1613cd612dc/LICENSE"
     },
     "alirezamika-autoscraper": {
       "title": "alirezamika/autoscraper",
