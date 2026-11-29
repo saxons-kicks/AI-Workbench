@@ -5488,7 +5488,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "Flexible audio loudness meter in Python with implementation of ITU-R BS.1770-4 loudness algorithm"
+      "description": "Flexible audio loudness meter in Python with implementation of ITU-R BS.1770-4 loudness algorithm",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The published pyloudnorm 0.2.0 package declares Python 3.9 or newer.",
+        "source": "https://pypi.org/project/pyloudnorm/0.2.0/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (pyloudnorm 0.2.0 code).",
+      "license_source": "https://github.com/csteinmetz1/pyloudnorm/blob/v0.2.0/LICENSE"
     },
     "facebookresearch-audiocraft": {
       "title": "facebookresearch/audiocraft",
@@ -5556,7 +5564,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "Python library for audio and music analysis"
+      "description": "Python library for audio and music analysis",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "librosa 1.0.1 declares Python 3.12 or newer, NumPy 2.1 or newer, and SciPy 1.15 or newer.",
+        "source": "https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "ISC (librosa 1.0.1 code).",
+      "license_source": "https://github.com/librosa/librosa/blob/1.0.1/LICENSE.md"
     },
     "m-bain-whisperx": {
       "title": "m-bain/whisperX",
@@ -5632,7 +5648,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "A lightweight yet powerful audio-to-MIDI converter with pitch bend detection"
+      "description": "A lightweight yet powerful audio-to-MIDI converter with pitch bend detection",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Basic Pitch 0.4.0 documents Python 3.7 through 3.11. Its inference dependencies vary by operating system and Python version.",
+        "source": "https://github.com/spotify/basic-pitch/blob/v0.4.0/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 (Basic Pitch 0.4.0 repository code).",
+      "license_source": "https://github.com/spotify/basic-pitch/blob/v0.4.0/LICENSE"
     },
     "spotify-pedalboard": {
       "title": "spotify/pedalboard",
@@ -5776,7 +5800,15 @@
       ],
       "risk": [],
       "group": "Media and scientific libraries",
-      "description": "The fundamental package for scientific computing with Python."
+      "description": "The fundamental package for scientific computing with Python.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The published NumPy 2.5.5 package declares Python 3.12 or newer.",
+        "source": "https://pypi.org/project/numpy/2.5.5/",
+        "checked": "2026-11-29"
+      },
+      "license": "BSD-3-Clause (NumPy 2.5.5 code). Bundled components carry additional terms.",
+      "license_source": "https://github.com/numpy/numpy/blob/v2.5.5/LICENSE.txt"
     },
     "scipy-scipy": {
       "title": "scipy/scipy",
@@ -5788,7 +5820,15 @@
       ],
       "risk": [],
       "group": "Media and scientific libraries",
-      "description": "SciPy library main repository"
+      "description": "SciPy library main repository",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "SciPy 1.18.1 declares Python 3.12 or newer and NumPy 2.0 or newer, below 2.8.",
+        "source": "https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "BSD-3-Clause (SciPy 1.18.1 code).",
+      "license_source": "https://github.com/scipy/scipy/blob/v1.18.1/LICENSE.txt"
     },
     "numba-numba": {
       "title": "numba/numba",
@@ -5800,7 +5840,15 @@
       ],
       "risk": [],
       "group": "Media and scientific libraries",
-      "description": "NumPy aware dynamic Python compiler using LLVM"
+      "description": "NumPy aware dynamic Python compiler using LLVM",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Numba 0.68.1 support table lists Python 3.10 through 3.15, NumPy 1.22 through 1.26 or 2.0 through 2.5, and llvmlite 0.50.x.",
+        "source": "https://numba.readthedocs.io/en/stable/user/installing.html#version-support-information",
+        "checked": "2026-11-29"
+      },
+      "license": "BSD-2-Clause (Numba 0.68.1 repository code).",
+      "license_source": "https://github.com/numba/numba/blob/0.68.1/LICENSE"
     },
     "puppeteer-puppeteer": {
       "title": "puppeteer/puppeteer",
