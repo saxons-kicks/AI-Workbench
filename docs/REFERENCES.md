@@ -596,8 +596,8 @@ Areas: `reverse-engineering`, `mobile-app`
 | [apk.sh](https://github.com/ax/apk.sh) | tool | reverse-engineering, mobile-app | - | - |
 | [APKEditor](https://github.com/REAndroid/APKEditor) | tool | reverse-engineering, mobile-app | - | - |
 | [Apktool](https://github.com/iBotPeaches/Apktool) | tool | reverse-engineering, mobile-app | - | - |
-| [ILSpy](https://github.com/icsharpcode/ILSpy) | tool | reverse-engineering, mobile-app | - | - |
-| [jadx](https://github.com/skylot/jadx) | tool | reverse-engineering, mobile-app | - | - |
+| [ILSpy](https://github.com/icsharpcode/ILSpy) | tool | reverse-engineering, mobile-app | - | 2026-11-29 ([MIT.](https://github.com/icsharpcode/ILSpy/blob/v11.0/LICENSE)) |
+| [jadx](https://github.com/skylot/jadx) | tool | reverse-engineering, mobile-app | - | 2026-11-29 ([Apache-2.0.](https://github.com/skylot/jadx/blob/v1.5.7/LICENSE)) |
 | [pullkitsan/mobsf-mcp-server](https://github.com/pullkitsan/mobsf-mcp-server) | repository | reverse-engineering, security, mobile-app | authorized-only | 2026-11-23 |
 | [zinja-coder/apktool-mcp-server](https://github.com/zinja-coder/apktool-mcp-server) | repository | reverse-engineering, mobile-app | authorized-only | 2026-11-23 |
 | [zinja-coder/jadx-ai-mcp](https://github.com/zinja-coder/jadx-ai-mcp) | repository | reverse-engineering, decompilation, mobile-app | authorized-only | 2026-11-23 |
@@ -841,8 +841,10 @@ These requirements come from upstream documentation. Local runtime verification 
 - hermes-agent — Upstream documentation checked 2026-11-29 — The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer. ([source](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows))
 - heygen-com/hyperframes — Upstream documentation checked 2026-11-29 — The HyperFrames 0.9.104 CLI requires Node.js 22 or newer and FFmpeg. ([source](https://github.com/heygen-com/hyperframes/blob/v0.9.104/README.md))
 - hugohe3/ppt-master — Upstream documentation checked 2026-11-29 — The PPT Master 6.10.0 Windows setup guide lists Python 3.10 through 3.14. ([source](https://github.com/hugohe3/ppt-master/blob/v6.10.0/docs/windows-installation.md))
+- ILSpy — Upstream documentation checked 2026-11-29 — ILSpy 11.0 requires .NET 10 and its Avalonia desktop UI supports Windows, Linux and macOS. ([source](https://github.com/icsharpcode/ILSpy/releases/tag/v11.0))
 - ImageToolbox — Upstream documentation checked 2026-11-29 — Image Toolbox 4.2.0 sets a minimum of Android API 24 in its Gradle version catalog. ([source](https://github.com/T8RIN/ImageToolbox/blob/4.2.0/gradle/libs.versions.toml))
 - immich-app/immich — Upstream documentation checked 2026-11-29 — Immich documents Docker with the Compose plugin and at least 6 GB RAM, or 4 GB if machine learning features are disabled. ([source](https://docs.immich.app/install/requirements/))
+- jadx — Upstream documentation checked 2026-11-29 — Jadx 1.5.7 requires 64-bit Java 11 or later when it uses a system runtime. ([source](https://github.com/skylot/jadx/blob/v1.5.7/README.md))
 - jamiepine/voicebox — Upstream documentation checked 2026-11-29 — Voicebox 0.6.1 publishes Windows x64 installers and macOS disk images for Intel and Apple Silicon. ([source](https://github.com/jamiepine/voicebox/releases/tag/v0.6.1))
 - JannisX11/blockbench — Upstream documentation checked 2026-11-29 — Blockbench 5.2.3 publishes Windows x64 and ARM64 builds, Intel and Apple Silicon macOS builds, and AppImage, deb, and rpm packages for Linux. ([source](https://github.com/JannisX11/blockbench/releases/tag/v5.2.3))
 - jeremyckahn/shifty — Upstream documentation checked 2026-11-29 — Shifty 3.0.9 ships a browser build and separate Node.js entry points for ES modules and CommonJS. ([source](https://github.com/jeremyckahn/shifty/blob/v3.0.9/README.md#loading-shifty))

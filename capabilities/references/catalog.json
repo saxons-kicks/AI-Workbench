@@ -1733,7 +1733,15 @@
         "mobile-app"
       ],
       "risk": [],
-      "description": ".NET Decompiler with support for PDB generation, ReadyToRun, Metadata (&more) - cross-platform!"
+      "description": ".NET Decompiler with support for PDB generation, ReadyToRun, Metadata (&more) - cross-platform!",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "ILSpy 11.0 requires .NET 10 and its Avalonia desktop UI supports Windows, Linux and macOS.",
+        "source": "https://github.com/icsharpcode/ILSpy/releases/tag/v11.0",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/icsharpcode/ILSpy/blob/v11.0/LICENSE"
     },
     "skylot-jadx": {
       "title": "jadx",
@@ -1745,7 +1753,15 @@
         "mobile-app"
       ],
       "risk": [],
-      "description": "Dex to Java decompiler"
+      "description": "Dex to Java decompiler",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Jadx 1.5.7 requires 64-bit Java 11 or later when it uses a system runtime.",
+        "source": "https://github.com/skylot/jadx/blob/v1.5.7/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/skylot/jadx/blob/v1.5.7/LICENSE"
     },
     "ibotpeaches-apktool": {
       "title": "Apktool",
