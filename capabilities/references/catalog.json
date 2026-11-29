@@ -10191,8 +10191,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Open-source browser built specifically for local and cloud AI agents."
+      "reviewed": "2026-11-29",
+      "description": "Open-source browser built specifically for local and cloud AI agents.",
+      "compatibility": {
+        "claim": "The BrowserOS neo README provides desktop installers for macOS and Windows and documents support for MCP clients.",
+        "source": "https://github.com/browseros-ai/BrowserOS/blob/02c1c63ae30c31c1ff1c797fbf8a5a5fe6154b52/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0 for BrowserOS project code.",
+      "license_source": "https://github.com/browseros-ai/BrowserOS/blob/02c1c63ae30c31c1ff1c797fbf8a5a5fe6154b52/LICENSE"
     },
     "firecrawl-firecrawl": {
       "title": "firecrawl/firecrawl",
