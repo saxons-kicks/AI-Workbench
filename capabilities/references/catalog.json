@@ -7259,7 +7259,15 @@
       ],
       "risk": [],
       "group": "Motion and video generation",
-      "description": "Procedural animation in any style for Claude Code: short single-file canvas videos with story, look and storyboard check-ins. 7 built-in styles or one matched from your references, your own music (beat-mapped), real product screenshots, every format from one piece."
+      "description": "Procedural animation in any style for Claude Code: short single-file canvas videos with story, look and storyboard check-ins. 7 built-in styles or one matched from your references, your own music (beat-mapped), real product screenshots, every format from one piece.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Animate skill documents Claude Code, Node.js 18 or newer, Playwright with Chromium and FFmpeg as prerequisites.",
+        "source": "https://github.com/cth9191/animate/blob/7e5eb56feb2dd573f890e1b7b34748af43d58263/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/cth9191/animate/blob/7e5eb56feb2dd573f890e1b7b34748af43d58263/LICENSE"
     },
     "studioigor-3d-animator-skill": {
       "title": "studioigor/3d-animator-skill",
