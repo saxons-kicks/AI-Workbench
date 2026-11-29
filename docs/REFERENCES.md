@@ -293,7 +293,7 @@ Areas: `content-creation`, `marketing`
 | Short-form clipping: [kamilstanuch/Autocrop-vertical](https://github.com/kamilstanuch/Autocrop-vertical) | repository | content-creation, marketing | tos-check | - |
 | Short-form clipping: [mehbul/chopify](https://github.com/mehbul/chopify) | repository | content-creation | licensing-check | 2026-11-23 |
 | Short-form clipping: [MinightDev/Autoshorts](https://github.com/MinightDev/Autoshorts) | repository | content-creation, marketing | tos-check | - |
-| Short-form clipping: [mutonby/openshorts](https://github.com/mutonby/openshorts) | repository | content-creation, marketing | tos-check | - |
+| Short-form clipping: [mutonby/openshorts](https://github.com/mutonby/openshorts) | repository | content-creation, marketing | tos-check | 2026-11-29 ([MIT for the project source.](https://github.com/mutonby/openshorts/blob/main/LICENSE)) |
 | Short-form clipping: [NaufalRizqullah/opensource-clipping](https://github.com/NaufalRizqullah/opensource-clipping) | repository | content-creation | licensing-check | 2026-11-23 |
 | Short-form clipping: [YILS-LIN/short-video-factory](https://github.com/YILS-LIN/short-video-factory) | repository | content-creation, marketing | tos-check | - |
 | Short-form clipping: [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | repository | content-creation, marketing | tos-check | - |
@@ -918,6 +918,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - motiondivision/motion — Upstream documentation checked 2026-11-29 — The Motion for React installation guide lists React 18.2 or newer. ([source](https://motion.dev/docs/react-installation#prerequisites))
 - mromidev/claude-animated-shorts — Upstream documentation checked 2026-11-29 — The Claude Code animation skill documents Remotion with @remotion/three, Node.js, Python 3 and FFmpeg. ([source](https://github.com/mromidev/claude-animated-shorts/blob/main/README.md))
 - msitarzewski/agency-agents — Upstream documentation checked 2026-11-29 — The Agency Agents desktop app is documented for macOS, Linux and Windows and can add the roster to Claude Code, Codex and Gemini CLI. ([source](https://github.com/msitarzewski/agency-agents/blob/8ae6164602c95ca78828b148b9052460ee426885/README.md))
+- mutonby/openshorts — Upstream documentation checked 2026-11-29 — OpenShorts documents self-hosting with Docker Compose and recommends at least 8 GB RAM. NVIDIA NVENC rendering is optional. ([source](https://github.com/mutonby/openshorts/blob/main/README.md))
 - n8n-io/n8n — Upstream documentation checked 2026-11-29 — The published n8n 2.49.8 CLI package declares Node.js 24.0.0 or newer. ([source](https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/package.json))
 - N8python/n8ao — Upstream documentation checked 2026-11-29 — N8AO 2.1.0 declares Three.js 0.137 or newer and postprocessing 6.30.0 or newer as peer dependencies. ([source](https://github.com/N8python/n8ao/blob/v2.1.0/package.json))
 - nexu-io/open-design — Upstream documentation checked 2026-11-29 — The OpenDesign 0.27.2 release checkout declares Node.js 24.x and pnpm 10.33.2 or newer, below 11. ([source](https://github.com/nexu-io/open-design/blob/open-design-v0.27.2/package.json))
