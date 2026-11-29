@@ -7457,7 +7457,15 @@
         "tos-check"
       ],
       "group": "Harnesses",
-      "description": "📲 An agent for sourcing, curating, and scheduling social media posts with human-in-the-loop."
+      "description": "📲 An agent for sourcing, curating, and scheduling social media posts with human-in-the-loop.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Social Media Agent Python package declares Python 3.11 or newer.",
+        "source": "https://github.com/langchain-ai/social-media-agent/blob/3fa82d88507a375b768dbdf1fcb895b40b0bf1f1/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/langchain-ai/social-media-agent/blob/3fa82d88507a375b768dbdf1fcb895b40b0bf1f1/LICENSE"
     },
     "oxylabs-web-api-mcp": {
       "title": "oxylabs/web-api-mcp",
