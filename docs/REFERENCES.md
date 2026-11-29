@@ -283,7 +283,7 @@ Areas: `content-creation`, `marketing`
 | Research skills: [last30days-skill](https://github.com/mvanhorn/last30days-skill) | repository | content-creation, marketing | - | - |
 | Research skills: [social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | repository | content-creation, marketing | - | - |
 | Short-form clipping: [Anil-matcha/AI-Youtube-Shorts-Generator](https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator) | repository | content-creation, ai-automation | licensing-check | 2026-11-29 ([MIT.](https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator/blob/main/LICENSE)) |
-| Short-form clipping: [artbyjazi/autoclip](https://github.com/artbyjazi/autoclip) | repository | content-creation, ai-automation | licensing-check | 2026-11-23 |
+| Short-form clipping: [artbyjazi/autoclip](https://github.com/artbyjazi/autoclip) | repository | content-creation, ai-automation | licensing-check | 2026-11-29 ([MIT for project code.](https://github.com/artbyjazi/autoclip/blob/main/LICENSE)) |
 | Short-form clipping: [CelticMatheus: AI-only YouTube channel walkthrough (X thread)](https://x.com/CelticMatheus/status/2121649610951110914) | guide | content-creation, marketing | experimental | - |
 | Short-form clipping: [davixavier-coder/skill-clips](https://github.com/davixavier-coder/skill-clips) | repository | content-creation, marketing | licensing-check, experimental | - |
 | Short-form clipping: [divyaprakash0426/autoshorts](https://github.com/divyaprakash0426/autoshorts) | repository | content-creation, marketing | tos-check | 2026-11-29 ([Apache-2.0.](https://github.com/divyaprakash0426/autoshorts/blob/main/LICENSE)) |
@@ -819,6 +819,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Apktool — Upstream documentation checked 2026-11-29 — Apktool 3.x documents Java 8 or later. ([source](https://apktool.org/docs/install/))
 - AppFlowy-IO/AppFlowy — Upstream documentation checked 2026-11-29 — AppFlowy 0.15.1 publishes x86-64 builds for Windows and Linux and Intel and Apple Silicon builds for macOS. ([source](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.1))
 - Appium Inspector — Upstream documentation checked 2026-11-29 — The Appium Inspector 2026.11 desktop app is published for Windows, macOS and Linux and connects to a running Appium server. ([source](https://appium.github.io/appium-inspector/2026.11/getting-started/))
+- artbyjazi/autoclip — Upstream documentation checked 2026-11-29 — The AutoClip Python package declares Python 3.11 or 3.12. ([source](https://github.com/artbyjazi/autoclip/blob/main/pyproject.toml))
 - asar — Upstream documentation checked 2026-11-29 — The @electron/asar 4.2.1 package requires Node.js 22.12.0 or later. ([source](https://github.com/electron/asar/blob/v4.2.1/package.json))
 - ashima/webgl-noise — Upstream documentation checked 2026-11-29 — The WebGL and OpenGL ES shader functions require highp floating-point precision. ([source](https://github.com/stegu/webgl-noise/blob/master/README.md))
 - audacity/audacity — Upstream documentation checked 2026-11-29 — Audacity 4.0.2 publishes Windows x86-64 and ARM64 MSI installers, macOS disk images, and Linux x86-64 and ARM64 AppImages. ([source](https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2))

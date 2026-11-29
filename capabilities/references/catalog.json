@@ -8082,9 +8082,16 @@
       "risk": [
         "licensing-check"
       ],
-      "reviewed": "2026-11-23",
+      "reviewed": "2026-11-29",
       "group": "Short-form clipping",
-      "description": "Open-source, local-first AI video clipper. Long video in, caption-burned speaker-tracked 9:16 clips out. Fully offline with Whisper + Ollama, or bring your own API key."
+      "description": "Open-source, local-first AI video clipper. Long video in, caption-burned speaker-tracked 9:16 clips out. Fully offline with Whisper + Ollama, or bring your own API key.",
+      "compatibility": {
+        "claim": "The AutoClip Python package declares Python 3.11 or 3.12.",
+        "source": "https://github.com/artbyjazi/autoclip/blob/main/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for project code.",
+      "license_source": "https://github.com/artbyjazi/autoclip/blob/main/LICENSE"
     },
     "fujiwarachoki-supoclip": {
       "title": "FujiwaraChoki/supoclip",
