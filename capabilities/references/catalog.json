@@ -468,9 +468,15 @@
       ],
       "risk": [],
       "group": "Continuity and cost",
-      "reviewed": "2026-11-10",
-      "license": "MIT",
-      "description": "Garry's Opinionated OpenClaw/Hermes Agent Brain"
+      "reviewed": "2026-11-29",
+      "license": "MIT.",
+      "description": "Garry's Opinionated OpenClaw/Hermes Agent Brain",
+      "compatibility": {
+        "claim": "GBrain 0.60.785.0 declares Bun 1.4.4 or newer in the package manifest.",
+        "source": "https://github.com/garrytan/gbrain/blob/aac04a4f9ecec0f54d14e77da35005c0ee4572f8/package.json",
+        "checked": "2026-11-29"
+      },
+      "license_source": "https://github.com/garrytan/gbrain/blob/aac04a4f9ecec0f54d14e77da35005c0ee4572f8/LICENSE"
     },
     "karpathy-llm-wiki": {
       "title": "LLM Wiki",

@@ -71,7 +71,7 @@ Areas: `ai-automation`
 | Continuity and cost: [ai-memory](https://github.com/akitaonrails/ai-memory) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/LICENSE)) |
 | Continuity and cost: [billion-context](https://github.com/ranxianglei/billion-context) | repository | ai-automation | experimental | - |
 | Continuity and cost: [COG-second-brain](https://github.com/huytieu/COG-second-brain) | repository | ai-automation | - | 2026-11-10 (MIT) |
-| Continuity and cost: [gbrain](https://github.com/garrytan/gbrain) | repository | ai-automation | - | 2026-11-10 (MIT) |
+| Continuity and cost: [gbrain](https://github.com/garrytan/gbrain) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/garrytan/gbrain/blob/aac04a4f9ecec0f54d14e77da35005c0ee4572f8/LICENSE)) |
 | Continuity and cost: [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | guide | ai-automation | - | 2026-11-10 |
 | Continuity and cost: [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/microsoft/TokenEconomizer/blob/747b8016538c13da7ba9d455b89e5e6595bf5294/LICENSE)) |
 | Curated lists: [10 Claude Code plugins to install on day one (X thread)](https://x.com/yurshevv/status/2115880049379364982) | guide | ai-automation | - | - |
@@ -850,6 +850,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - FilmCraft — Upstream documentation checked 2026-11-29 — FilmCraft 0.21.0 publishes Windows MSI and portable ZIP builds for x64 and ARM64. ([source](https://github.com/storytold/filmcraft/releases/tag/v0.21.0))
 - firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
 - g-helper — Upstream documentation checked 2026-11-29 — G-Helper documents the .NET 10 Desktop Runtime and ASUS System Control Interface as required. ([source](https://github.com/seerge/g-helper/wiki/Requirements#requirements-mandatory))
+- gbrain — Upstream documentation checked 2026-11-29 — GBrain 0.60.785.0 declares Bun 1.4.4 or newer in the package manifest. ([source](https://github.com/garrytan/gbrain/blob/aac04a4f9ecec0f54d14e77da35005c0ee4572f8/package.json))
 - Genymobile/scrcpy — Upstream documentation checked 2026-11-29 — scrcpy 5.0.1 requires Android 5.0 \(API 21\) or newer for mirroring. Audio forwarding requires Android 11 \(API 30\) or newer. ([source](https://github.com/Genymobile/scrcpy/blob/v5.0.1/README.md#prerequisites))
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
 - Ghidra — Upstream documentation checked 2026-11-29 — Ghidra 12.1.4 requires a 64-bit JDK 21. Its debugger and PyGhidra document Python 3.9 through 3.14. ([source](https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.1.4_build/GhidraDocs/GettingStarted.md#minimum-requirements))
