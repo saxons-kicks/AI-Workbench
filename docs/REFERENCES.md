@@ -162,9 +162,9 @@ Areas: `ai-automation`
 | [agents-towards-production](https://github.com/NirDiamant/agents-towards-production) | repository | ai-automation | - | - |
 | [alesha-pro/tools](https://github.com/alesha-pro/tools) | repository | ai-automation, operations | experimental | 2026-11-28 |
 | [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) | guide | ai-automation | - | 2026-11-28 |
-| Courses: [ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) | list | ai-automation | - | - |
+| Courses: [ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) | list | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/LICENSE)) |
 | Courses: [llm-course](https://github.com/mlabonne/llm-course) | list | ai-automation | - | - |
-| Courses: [RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) | list | ai-automation | - | - |
+| Courses: [RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) | list | ai-automation | - | 2026-11-29 ([Custom noncommercial license with attribution. Commercial use requires prior written permission.](https://github.com/NirDiamant/RAG_Techniques/blob/2fd7bd0ffe5b8520cfd1a6ee75fcb86fc41bf8c6/LICENSE)) |
 | Local inference: [kimi-k3-in-c](https://github.com/FareedKhan-dev/kimi-k3-in-c) | repository | ai-automation | experimental | - |
 | Local inference: [kokoro](https://github.com/hexgrad/kokoro) | repository | ai-automation | - | 2026-11-29 ([Apache-2.0 \(code and Kokoro-82M weights\)](https://huggingface.co/hexgrad/Kokoro-82M)) |
 | Local inference: [pocketpal-ai](https://github.com/a-ghorbani/pocketpal-ai) | repository | ai-automation | - | 2026-11-29 ([MIT for the app source.](https://github.com/a-ghorbani/pocketpal-ai/blob/v1.24.0/LICENSE)) |
@@ -798,6 +798,7 @@ Areas: `game-modding`, `mobile-app`, `content-creation`
 
 These requirements come from upstream documentation. Local runtime verification is tracked separately.
 
+- ai-agents-for-beginners — Upstream documentation checked 2026-11-29 — The course setup specifies Python 3.12 or newer and a Microsoft Foundry project with a deployed model for its Python notebooks. ([source](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#requirements))
 - alchaincyf/huashu-design — Upstream documentation checked 2026-11-29 — Huashu Design 3.5.0 documents support for Claude Code, Codex, Cursor, OpenClaw and Hermes. ([source](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/README.en.md))
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
@@ -900,6 +901,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - pyannote/pyannote-audio — Upstream documentation checked 2026-11-29 — pyannote.audio 4.1.1 declares Python 3.11 or newer. ([source](https://github.com/pyannote/pyannote-audio/blob/4.1.1/pyproject.toml))
 - python-pillow/Pillow — Upstream documentation checked 2026-11-29 — Upstream lists Python 3.11 through 3.15 for Pillow 13 and Python 3.10 through 3.14 for Pillow 12. ([source](https://pillow.readthedocs.io/en/stable/installation/python-support.html))
 - QAInsights/k6-mcp-server — Upstream documentation checked 2026-11-29 — QAInsights k6 MCP Server declares Python 3.12 or newer and uses a separately installed Grafana k6 executable. ([source](https://github.com/QAInsights/k6-mcp-server/blob/883c1157ed7318afe5702546bf12b5688ab83d18/README.md))
+- RAG_Techniques — Upstream documentation checked 2026-11-29 — The Basic RAG example uses a Python 3 Jupyter kernel and requires an OpenAI API key for its hosted model calls. ([source](https://github.com/NirDiamant/RAG_Techniques/blob/2fd7bd0ffe5b8520cfd1a6ee75fcb86fc41bf8c6/all_rag_techniques/simple_rag.ipynb))
 - remotion-dev/remotion — Upstream documentation checked 2026-11-29 — The Remotion setup guide lists Node.js 16 or Bun 1.0.3 as runtime minimums. macOS requires version 15 or newer. ([source](https://www.remotion.dev/docs/#system-requirements))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
 - scipy/scipy — Upstream documentation checked 2026-11-29 — SciPy 1.18.1 declares Python 3.12 or newer and NumPy 2.0 or newer, below 2.8. ([source](https://github.com/scipy/scipy/blob/v1.18.1/pyproject.toml))

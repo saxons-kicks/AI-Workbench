@@ -746,7 +746,15 @@
       ],
       "risk": [],
       "group": "Courses",
-      "description": "18 Lessons to Get Started Building AI Agents"
+      "description": "18 Lessons to Get Started Building AI Agents",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The course setup specifies Python 3.12 or newer and a Microsoft Foundry project with a deployed model for its Python notebooks.",
+        "source": "https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#requirements",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/LICENSE"
     },
     "nirdiamant-rag-techniques": {
       "title": "RAG_Techniques",
@@ -758,7 +766,15 @@
       ],
       "risk": [],
       "group": "Courses",
-      "description": "This repository showcases various advanced techniques for Retrieval-Augmented Generation (RAG) systems. Each technique has a detailed notebook tutorial."
+      "description": "This repository showcases various advanced techniques for Retrieval-Augmented Generation (RAG) systems. Each technique has a detailed notebook tutorial.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Basic RAG example uses a Python 3 Jupyter kernel and requires an OpenAI API key for its hosted model calls.",
+        "source": "https://github.com/NirDiamant/RAG_Techniques/blob/2fd7bd0ffe5b8520cfd1a6ee75fcb86fc41bf8c6/all_rag_techniques/simple_rag.ipynb",
+        "checked": "2026-11-29"
+      },
+      "license": "Custom noncommercial license with attribution. Commercial use requires prior written permission.",
+      "license_source": "https://github.com/NirDiamant/RAG_Techniques/blob/2fd7bd0ffe5b8520cfd1a6ee75fcb86fc41bf8c6/LICENSE"
     },
     "a-ghorbani-pocketpal-ai": {
       "title": "pocketpal-ai",
