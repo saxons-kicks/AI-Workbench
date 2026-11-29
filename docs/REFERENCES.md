@@ -615,7 +615,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | [asar](https://github.com/electron/asar) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([MIT.](https://github.com/electron/asar/blob/v4.2.1/LICENSE.md)) |
 | [calcom/cal.diy](https://github.com/calcom/cal.diy) | repository | backend, api-integration | - | 2026-11-29 ([MIT.](https://github.com/calcom/cal.diy/blob/main/LICENSE)) |
 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | repository | ai-automation, data-engineering, api-integration | tos-check | 2026-11-28 |
-| [kadykov/mcp-openapi-schema-explorer](https://github.com/kadykov/mcp-openapi-schema-explorer) | repository | api-integration | - | 2026-11-23 |
+| [kadykov/mcp-openapi-schema-explorer](https://github.com/kadykov/mcp-openapi-schema-explorer) | repository | api-integration | - | 2026-11-29 ([MIT.](https://github.com/kadykov/mcp-openapi-schema-explorer/blob/4bb6e8808d3a87b50f6717cec6aa5850f3856904/LICENSE)) |
 | [mitmproxy](https://github.com/mitmproxy/mitmproxy) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([MIT.](https://github.com/mitmproxy/mitmproxy/blob/main/LICENSE)) |
 | [mitmproxy2swagger](https://github.com/alufers/mitmproxy2swagger) | tool | reverse-engineering, api-integration, security | - | 2026-11-29 ([MIT as declared by the package manifest.](https://github.com/alufers/mitmproxy2swagger/blob/master/pyproject.toml)) |
 | [NaiboWang/EasySpider](https://github.com/NaiboWang/EasySpider) | repository | data-engineering, qa-testing | tos-check | 2026-11-28 |
@@ -908,6 +908,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
 - juliangarnier/anime — Upstream documentation checked 2026-11-29 — Anime.js provides ES module and CommonJS entry points and a UMD bundle for loading in a browser. ([source](https://animejs.com/documentation/getting-started/installation))
 - kaankiziltug/logo-design-skill — Upstream documentation checked 2026-11-29 — Logo Design uses the Agent Skills format and documents both native Claude Code plugin integration and direct skill discovery. ([source](https://github.com/kaankiziltug/logo-design-skill/blob/e9eaddc07895575253d6663320354a708f53e955/README.md))
+- kadykov/mcp-openapi-schema-explorer — Upstream documentation checked 2026-11-29 — MCP OpenAPI Schema Explorer 1.3.5 declares Node.js ^20.19.0, ^22.13.0, or &gt;=24. ([source](https://github.com/kadykov/mcp-openapi-schema-explorer/blob/4bb6e8808d3a87b50f6717cec6aa5850f3856904/package.json))
 - Kaitai Struct — Upstream documentation checked 2026-11-29 — The Kaitai Struct 0.11 universal compiler supports Windows, macOS and Linux and requires Java 8 or later. ([source](https://kaitai.io/#download))
 - kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))
 - kripken/ammo.js — Upstream documentation checked 2026-11-29 — Building ammo.js from source requires CMake and Emscripten. ([source](https://github.com/kripken/ammo.js/blob/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/README.md))

@@ -8866,8 +8866,15 @@
         "api-integration"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Token-efficient access to OpenAPI/Swagger specs through MCP resources."
+      "reviewed": "2026-11-29",
+      "description": "Token-efficient access to OpenAPI/Swagger specs through MCP resources.",
+      "compatibility": {
+        "claim": "MCP OpenAPI Schema Explorer 1.3.5 declares Node.js ^20.19.0, ^22.13.0, or >=24.",
+        "source": "https://github.com/kadykov/mcp-openapi-schema-explorer/blob/4bb6e8808d3a87b50f6717cec6aa5850f3856904/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/kadykov/mcp-openapi-schema-explorer/blob/4bb6e8808d3a87b50f6717cec6aa5850f3856904/LICENSE"
     },
     "supabase-community-supabase-mcp": {
       "title": "supabase-community/supabase-mcp",
