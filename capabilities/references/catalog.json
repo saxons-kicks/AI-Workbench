@@ -5929,7 +5929,15 @@
       ],
       "risk": [],
       "group": "Skill collections",
-      "description": "ConardLi's open-source Skills collection, featuring web design, knowledge retrieval, image generation, and more."
+      "description": "ConardLi's open-source Skills collection, featuring web design, knowledge retrieval, image generation, and more.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Garden Skills follows the Agent Skills format and lists Claude Code, Cursor and Codex CLI among its documented hosts.",
+        "source": "https://github.com/ConardLi/garden-skills/blob/f2d7adeaf53dcce3d0eb19cbffe8c04f4c636c2a/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the collection.",
+      "license_source": "https://github.com/ConardLi/garden-skills/blob/f2d7adeaf53dcce3d0eb19cbffe8c04f4c636c2a/LICENSE"
     },
     "google-labs-code-stitch-skills": {
       "title": "google-labs-code/stitch-skills",
