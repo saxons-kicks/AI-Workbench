@@ -6869,7 +6869,15 @@
       ],
       "risk": [],
       "group": "3D and game-engine agents",
-      "description": "Community plugin to control Blender 3D with any LLM of your choice. Not affiliated with the official Blender Foundation."
+      "description": "Community plugin to control Blender 3D with any LLM of your choice. Not affiliated with the official Blender Foundation.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The mcp-for-blender Python package declares Python 3.10 or newer.",
+        "source": "https://github.com/ahujasid/mcp-for-blender/blob/61054367896ada03694f71591fdbacedb05a5e76/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/ahujasid/mcp-for-blender/blob/61054367896ada03694f71591fdbacedb05a5e76/LICENSE"
     },
     "coplaydev-unity-mcp": {
       "title": "CoplayDev/unity-mcp",
