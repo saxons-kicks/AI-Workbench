@@ -82,12 +82,12 @@ Areas: `ai-automation`
 | Curated lists: [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) | list | ai-automation | - | - |
 | Curated lists: [elder-plinius/CL4R1T4S](https://github.com/elder-plinius/CL4R1T4S) | repository | ai-automation | licensing-check | - |
 | Curated lists: [krillinai/awesome-opus-animation](https://github.com/krillinai/awesome-opus-animation) | list | content-creation, frontend | - | - |
-| Design skills: [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | repository | ux-design, frontend | - | - |
+| Design skills: [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | repository | ux-design, frontend | - | 2026-11-29 ([MIT.](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/LICENSE)) |
 | Design skills: [Cocoon-AI/architecture-diagram-generator](https://github.com/Cocoon-AI/architecture-diagram-generator) | repository | ux-design, frontend | - | - |
 | Design skills: [dominikmartn/nothing-design-skill](https://github.com/dominikmartn/nothing-design-skill) | repository | ux-design, frontend | - | - |
 | Design skills: [emilkowalski/skills](https://github.com/emilkowalski/skills) | repository | ux-design, frontend | - | - |
 | Design skills: [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | repository | ux-design, frontend | - | - |
-| Design skills: [nexu-io/open-design](https://github.com/nexu-io/open-design) | repository | ux-design, frontend | - | - |
+| Design skills: [nexu-io/open-design](https://github.com/nexu-io/open-design) | repository | ux-design, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/nexu-io/open-design/blob/open-design-v0.27.2/LICENSE)) |
 | Design skills: [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | repository | ux-design, frontend | - | 2026-11-29 ([MIT for project source.](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/LICENSE)) |
 | Design skills: [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) | repository | ux-design, frontend | - | - |
 | Design skills: [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | repository | ux-design, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/pbakaus/impeccable/blob/skill-v4.12.0/LICENSE)) |
@@ -798,6 +798,7 @@ Areas: `game-modding`, `mobile-app`, `content-creation`
 
 These requirements come from upstream documentation. Local runtime verification is tracked separately.
 
+- alchaincyf/huashu-design — Upstream documentation checked 2026-11-29 — Huashu Design 3.5.0 documents support for Claude Code, Codex, Cursor, OpenClaw and Hermes. ([source](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/README.en.md))
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
 - Apache JMeter — Upstream documentation checked 2026-11-29 — Apache JMeter 5.6.3 requires Java 8 or later to run. ([source](https://jmeter.apache.org/download_jmeter.cgi))
@@ -875,6 +876,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - motiondivision/motion — Upstream documentation checked 2026-11-29 — The Motion for React installation guide lists React 18.2 or newer. ([source](https://motion.dev/docs/react-installation#prerequisites))
 - n8n-io/n8n — Upstream documentation checked 2026-11-29 — The published n8n 2.49.8 CLI package declares Node.js 24.0.0 or newer. ([source](https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/package.json))
 - N8python/n8ao — Upstream documentation checked 2026-11-29 — N8AO 2.1.0 declares Three.js 0.137 or newer and postprocessing 6.30.0 or newer as peer dependencies. ([source](https://github.com/N8python/n8ao/blob/v2.1.0/package.json))
+- nexu-io/open-design — Upstream documentation checked 2026-11-29 — The OpenDesign 0.27.2 release checkout declares Node.js 24.x and pnpm 10.33.2 or newer, below 11. ([source](https://github.com/nexu-io/open-design/blob/open-design-v0.27.2/package.json))
 - numba/numba — Upstream documentation checked 2026-11-29 — The Numba 0.68.1 support table lists Python 3.10 through 3.15, NumPy 1.22 through 1.26 or 2.0 through 2.5, and llvmlite 0.50.x. ([source](https://numba.readthedocs.io/en/stable/user/installing.html#version-support-information))
 - numpy/numpy — Upstream documentation checked 2026-11-29 — The published NumPy 2.5.5 package declares Python 3.12 or newer. ([source](https://pypi.org/project/numpy/2.5.5/))
 - Nutlope/hallmark — Upstream documentation checked 2026-11-29 — Hallmark documents integration with Claude Code, Codex CLI, Cursor and OpenCode. ([source](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/README.md))

@@ -5288,7 +5288,15 @@
       ],
       "risk": [],
       "group": "Design skills",
-      "description": "Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 92 种带样张的风格库 · 该是图的地方放真图 · HTML-native design skill for Claude Code, Codex, Cursor & any agent"
+      "description": "Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 92 种带样张的风格库 · 该是图的地方放真图 · HTML-native design skill for Claude Code, Codex, Cursor & any agent",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Huashu Design 3.5.0 documents support for Claude Code, Codex, Cursor, OpenClaw and Hermes.",
+        "source": "https://github.com/alchaincyf/huashu-design/blob/v3.5.0/README.en.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/alchaincyf/huashu-design/blob/v3.5.0/LICENSE"
     },
     "dominikmartn-nothing-design-skill": {
       "title": "dominikmartn/nothing-design-skill",
@@ -5369,7 +5377,15 @@
       ],
       "risk": [],
       "group": "Design skills",
-      "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace."
+      "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The OpenDesign 0.27.2 release checkout declares Node.js 24.x and pnpm 10.33.2 or newer, below 11.",
+        "source": "https://github.com/nexu-io/open-design/blob/open-design-v0.27.2/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/nexu-io/open-design/blob/open-design-v0.27.2/LICENSE"
     },
     "op7418-guizang-ppt-skill": {
       "title": "op7418/guizang-ppt-skill",
