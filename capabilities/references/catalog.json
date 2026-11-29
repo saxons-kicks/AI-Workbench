@@ -7559,7 +7559,15 @@
       ],
       "risk": [],
       "group": "Web 3D and graphics libraries",
-      "description": "Twelve ordinary UI controls that react like anime. One file each, no dependencies."
+      "description": "Twelve ordinary UI controls that react like anime. One file each, no dependencies.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Sakuga VFX documents a Claude Code skill and uses a Python tracing tool to regenerate its JavaScript vector paths.",
+        "source": "https://github.com/finktheartist/sakuga-vfx/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for project code.",
+      "license_source": "https://github.com/finktheartist/sakuga-vfx/blob/main/LICENSE"
     },
     "yils-lin-short-video-factory": {
       "title": "YILS-LIN/short-video-factory",
