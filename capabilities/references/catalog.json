@@ -7300,7 +7300,15 @@
         "licensing-check"
       ],
       "group": "Media and scientific libraries",
-      "description": "OCR, layout analysis, reading order, table recognition in 90+ languages"
+      "description": "OCR, layout analysis, reading order, table recognition in 90+ languages",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Surya Python package declares Python 3.10 or newer, below 4.",
+        "source": "https://github.com/datalab-to/surya/blob/master/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for project code. Model weights use a separate modified AI Pubs Open Rail-M license.",
+      "license_source": "https://github.com/datalab-to/surya/blob/master/README.md#commercial-usage"
     },
     "opendatalab-mineru": {
       "title": "opendatalab/MinerU",
