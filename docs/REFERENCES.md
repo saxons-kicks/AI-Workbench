@@ -79,7 +79,7 @@ Areas: `ai-automation`
 | Curated lists: [awesome-claude-code-toolkit](https://github.com/rohitg00/awesome-claude-code-toolkit) | list | ai-automation | - | 2026-11-29 ([Apache-2.0 for the toolkit repository.](https://github.com/rohitg00/awesome-claude-code-toolkit/blob/ebdf1d596d2cde5c5cceb32177e8d1cf4829e7d9/LICENSE)) |
 | Curated lists: [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | list | ai-automation | - | - |
 | Curated lists: [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | list | ai-automation | - | - |
-| Curated lists: [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) | list | ai-automation | - | - |
+| Curated lists: [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) | list | ai-automation | - | 2026-11-29 ([MIT for the examples repository.](https://github.com/shanraisshan/claude-code-best-practice/blob/8baffc51d0f1d4721f81a8016e7bff68ea4661b5/LICENSE)) |
 | Curated lists: [elder-plinius/CL4R1T4S](https://github.com/elder-plinius/CL4R1T4S) | repository | ai-automation | licensing-check | - |
 | Curated lists: [krillinai/awesome-opus-animation](https://github.com/krillinai/awesome-opus-animation) | list | content-creation, frontend | - | - |
 | Design skills: [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | repository | ux-design, frontend | - | 2026-11-29 ([MIT.](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/LICENSE)) |
@@ -824,6 +824,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - capa — Upstream documentation checked 2026-11-29 — The capa 10.0.0 Python package requires Python 3.10 or later. ([source](https://github.com/mandiant/capa/blob/v10.0.0/pyproject.toml))
 - ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
 - chidiwilliams/buzz — Upstream documentation checked 2026-11-29 — Buzz 1.4.5 provides desktop installers for macOS and Windows, and documents Flatpak and Snap on Linux. ([source](https://github.com/chidiwilliams/buzz/blob/v1.4.5/README.md))
+- claude-code-best-practice — Upstream documentation checked 2026-11-29 — The guide maps Claude Code examples to native files, including .claude/settings.json and .mcp.json for MCP configuration. ([source](https://github.com/shanraisshan/claude-code-best-practice/blob/8baffc51d0f1d4721f81a8016e7bff68ea4661b5/README.md))
 - colbymchenry/codegraph — Upstream documentation checked 2026-11-28 — Release bundles include a Node.js runtime and support x64 and ARM64 on Windows, macOS and Linux. ([source](https://github.com/colbymchenry/codegraph/blob/main/README.md#supported-platforms))
 - Comfy-Org/ComfyUI — Upstream documentation checked 2026-11-29 — ComfyUI Portable for Windows bundles Python. Upstream documents a CPU-only launcher and separate GPU builds. ([source](https://docs.comfy.org/installation/comfyui_portable_windows))
 - CreateJS/TweenJS — Upstream documentation checked 2026-11-29 — TweenJS 1.0.0 documents browser JavaScript animation of numeric object properties and CSS styles. ([source](https://createjs.com/docs/tweenjs/modules/TweenJS.html))

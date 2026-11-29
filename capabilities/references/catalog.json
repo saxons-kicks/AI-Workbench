@@ -296,7 +296,15 @@
       ],
       "risk": [],
       "group": "Curated lists",
-      "description": "from vibe coding to agentic engineering - practice makes claude perfect"
+      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The guide maps Claude Code examples to native files, including .claude/settings.json and .mcp.json for MCP configuration.",
+        "source": "https://github.com/shanraisshan/claude-code-best-practice/blob/8baffc51d0f1d4721f81a8016e7bff68ea4661b5/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the examples repository.",
+      "license_source": "https://github.com/shanraisshan/claude-code-best-practice/blob/8baffc51d0f1d4721f81a8016e7bff68ea4661b5/LICENSE"
     },
     "punkpeye-awesome-mcp-servers": {
       "title": "awesome-mcp-servers",
