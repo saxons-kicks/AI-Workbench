@@ -64,7 +64,7 @@ Areas: `ai-automation`
 | Code understanding: [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | list | ai-automation | - | - |
 | Code understanding: [craft-anything](https://github.com/storytold/craft-anything) | repository | ai-automation | - | 2026-11-29 ([MIT OR Apache-2.0, with both license texts shipped in the repository.](https://github.com/storytold/craft-anything/blob/14c502c55751b04a7ed15833cbd2cfe8296f60f0/Cargo.toml)) |
 | Code understanding: [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/LICENSE)) |
-| Computer/browser use: [agent-desktop](https://github.com/vercel-labs/agent-desktop) | repository | ai-automation, qa-testing | - | - |
+| Computer/browser use: [agent-desktop](https://github.com/vercel-labs/agent-desktop) | repository | ai-automation, qa-testing | - | 2026-11-29 ([Apache-2.0.](https://github.com/vercel-labs/agent-desktop/blob/e3d65c25fd9a5271b6cbc0c98b7761a4815377c0/LICENSE)) |
 | Computer/browser use: [Lightpanda](https://github.com/lightpanda-io/browser) | repository | ai-automation, qa-testing | - | 2026-11-29 ([GNU AGPL v3 \(Lightpanda 1.0.6 browser code\)](https://github.com/lightpanda-io/browser/blob/1.0.6/LICENSE)) |
 | Computer/browser use: [oxylabs/web-api-mcp](https://github.com/oxylabs/web-api-mcp) | repository | ai-automation, api-integration | tos-check | - |
 | Continuity and cost: [agent-second-brain](https://github.com/smixs/agent-second-brain) | repository | ai-automation | tos-check | 2026-11-10 (MIT) |
@@ -800,6 +800,7 @@ These requirements come from upstream documentation. Local runtime verification 
 
 - 0xCodez/DuoDesk — Upstream documentation checked 2026-11-29 — DuoDesk documents desktop support on macOS, Windows and Linux and an Android app. ([source](https://github.com/0xCodez/DuoDesk/blob/main/README.md))
 - ace-step/ACE-Step-1.5 — Upstream documentation checked 2026-11-29 — The ACE-Step 1.5 package declares Python 3.11 or 3.12. ([source](https://github.com/ace-step/ACE-Step-1.5/blob/main/pyproject.toml))
+- agent-desktop — Upstream documentation checked 2026-11-29 — The Agent Desktop package includes native x64 and ARM64 helpers and documents macOS, Windows and Linux support. ([source](https://github.com/vercel-labs/agent-desktop/blob/e3d65c25fd9a5271b6cbc0c98b7761a4815377c0/README.md))
 - ai-agents-for-beginners — Upstream documentation checked 2026-11-29 — The course setup specifies Python 3.12 or newer and a Microsoft Foundry project with a deployed model for its Python notebooks. ([source](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#requirements))
 - ai-memory — Upstream documentation checked 2026-11-29 — The ai-memory source build declares Rust 1.95 as its minimum compiler version. ([source](https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/Cargo.toml))
 - alchaincyf/huashu-design — Upstream documentation checked 2026-11-29 — Huashu Design 3.5.0 documents support for Claude Code, Codex, Cursor, OpenClaw and Hermes. ([source](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/README.en.md))

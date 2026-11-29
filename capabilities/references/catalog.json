@@ -639,7 +639,15 @@
       ],
       "risk": [],
       "group": "Computer/browser use",
-      "description": "Computer use CLI for AI agents"
+      "description": "Computer use CLI for AI agents",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Agent Desktop package includes native x64 and ARM64 helpers and documents macOS, Windows and Linux support.",
+        "source": "https://github.com/vercel-labs/agent-desktop/blob/e3d65c25fd9a5271b6cbc0c98b7761a4815377c0/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/vercel-labs/agent-desktop/blob/e3d65c25fd9a5271b6cbc0c98b7761a4815377c0/LICENSE"
     },
     "lightpanda-io-browser": {
       "title": "Lightpanda",
