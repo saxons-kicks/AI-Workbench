@@ -4791,7 +4791,15 @@
         "tos-check"
       ],
       "group": "Video/media",
-      "description": "Free tool to create viral videos from YouTube, generating clips optimized for TikTok and Instagram with automatic transcription and 9:16 editing."
+      "description": "Free tool to create viral videos from YouTube, generating clips optimized for TikTok and Instagram with automatic transcription and 9:16 editing.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "ViralCutter's Windows setup recommends Python 3.10 or 3.11 and requires FFmpeg.",
+        "source": "https://github.com/RafaelGodoyEbert/ViralCutter/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-3.0.",
+      "license_source": "https://github.com/RafaelGodoyEbert/ViralCutter/blob/main/LICENSE"
     },
     "piracy-1337x-to": {
       "title": "1337x — general torrent index",
