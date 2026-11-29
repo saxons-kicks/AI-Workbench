@@ -362,7 +362,7 @@ Areas: `qa-testing`
 | QA tools: [Hotjar](https://www.hotjar.com/) | site | qa-testing | - | - |
 | QA tools: [LambdaTest](https://www.lambdatest.com/) | site | qa-testing | - | - |
 | QA tools: [OWASP ZAP](https://www.zaproxy.org/) | site | qa-testing | authorized-only | - |
-| QA tools: [PageSpeed Insights](https://pagespeed.web.dev/) | site | qa-testing | - | - |
+| QA tools: [PageSpeed Insights](https://pagespeed.web.dev/) | site | qa-testing | - | 2026-11-29 ([Google licenses this API documentation under CC-BY-4.0 and its code samples under Apache-2.0, except where otherwise noted.](https://developers.google.com/speed/docs/insights/v5/get-started)) |
 | QA tools: [Pairwise testing tools](https://www.pairwise.org/tools.html) | site | qa-testing | - | - |
 | QA tools: [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | repository | qa-testing, security, ai-automation | - | 2026-11-28 ([MIT \(open-source toolkit\)](https://github.com/promptfoo/promptfoo/blob/main/LICENSE)) |
 | QA tools: [puppeteer/puppeteer](https://github.com/puppeteer/puppeteer) | repository | qa-testing, frontend | - | 2026-11-29 ([Apache-2.0 \(Puppeteer 25.19.0 repository code\)](https://github.com/puppeteer/puppeteer/blob/puppeteer-v25.19.0/LICENSE)) |
@@ -933,6 +933,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - OpenMontageInc/OpenMontage — Upstream documentation checked 2026-11-29 — OpenMontage documents Python 3.10 or newer, FFmpeg, and patched Node.js releases in the 22, 24, or 26 series. ([source](https://github.com/OpenMontageInc/OpenMontage/blob/main/README.md))
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
 - PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
+- PageSpeed Insights — Upstream documentation checked 2026-11-29 — PageSpeed Insights API v5 runs without an API key for basic requests. Google recommends an API key for frequent automated queries. ([source](https://developers.google.com/speed/docs/insights/v5/get-started))
 - patch-gg/pixelfx — Upstream documentation checked 2026-11-29 — PixelFX declares Node.js 18 or newer for its package tooling. ([source](https://github.com/patch-gg/pixelfx/blob/main/package.json))
 - pbakaus/impeccable — Upstream documentation checked 2026-11-29 — Impeccable 4.12.0 requires Node.js 18.19 or newer for the npm launcher and uses a standalone engine binary. ([source](https://github.com/pbakaus/impeccable/blob/skill-v4.12.0/README.npm.md))
 - penpot/penpot — Upstream documentation checked 2026-11-29 — Penpot runs in the browser and documents Docker Compose for self-hosting. ([source](https://help.penpot.app/technical-guide/getting-started/))

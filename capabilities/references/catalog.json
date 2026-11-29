@@ -3641,7 +3641,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "group": "QA tools"
+      "group": "QA tools",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "PageSpeed Insights API v5 runs without an API key for basic requests. Google recommends an API key for frequent automated queries.",
+        "source": "https://developers.google.com/speed/docs/insights/v5/get-started",
+        "checked": "2026-11-29"
+      },
+      "license": "Google licenses this API documentation under CC-BY-4.0 and its code samples under Apache-2.0, except where otherwise noted.",
+      "license_source": "https://developers.google.com/speed/docs/insights/v5/get-started"
     },
     "pairwise-testing-tools": {
       "title": "Pairwise testing tools",
