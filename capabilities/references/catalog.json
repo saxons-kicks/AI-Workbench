@@ -7788,7 +7788,15 @@
       ],
       "risk": [],
       "group": "Curated lists",
-      "description": "A curated collection of AI-assisted animations, interactive scenes, and playable projects, with previews, prompts, and creator credits. Starting with Claude Opus 5.5."
+      "description": "A curated collection of AI-assisted animations, interactive scenes, and playable projects, with previews, prompts, and creator credits. Starting with Claude Opus 5.5.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The showcase is a GitHub Markdown index linking to original animation posts, case write-ups and live demos when available.",
+        "source": "https://github.com/krillinai/awesome-opus-animation/blob/d22b8d1379bc4a194fed2aee945e6e9e6bcb828a/README.md#how-to-use",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for repository files. Linked third-party works and assets have their own terms.",
+      "license_source": "https://github.com/krillinai/awesome-opus-animation/blob/d22b8d1379bc4a194fed2aee945e6e9e6bcb828a/README.md"
     },
     "davixavier-coder-skill-clips": {
       "title": "davixavier-coder/skill-clips",
