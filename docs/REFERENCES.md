@@ -57,7 +57,7 @@ Areas: `ai-automation`
 | [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | repository | ai-automation, devops | licensing-check | 2026-11-28 ([Default build bundles Apache-2.0 and BUSL-1.1 components. The rtk-oss edition is Apache-2.0.](https://www.rtk-ai.app/docs/resources/editions/#licence-terms)) |
 | [shashankss1205/CodeGraphContext](https://github.com/shashankss1205/CodeGraphContext) | repository | ai-automation | - | 2026-11-23 |
 | [stanfordnlp/dspy](https://github.com/stanfordnlp/dspy) | repository | ai-automation, backend | - | 2026-11-29 ([MIT \(DSPy 3.5.0 framework code\)](https://github.com/stanfordnlp/dspy/blob/3.5.0/LICENSE)) |
-| [supabase-community/supabase-mcp](https://github.com/supabase-community/supabase-mcp) | repository | backend, data-engineering | - | 2026-11-23 |
+| [supabase-community/supabase-mcp](https://github.com/supabase-community/supabase-mcp) | repository | backend, data-engineering | - | 2026-11-29 ([Apache-2.0 \(Supabase MCP server repository code\)](https://github.com/supabase/mcp/blob/mcp-server-supabase-v0.21.0/LICENSE)) |
 | [toon-format/toon](https://github.com/toon-format/toon) | repository | ai-automation, data-engineering | - | 2026-11-28 ([MIT](https://github.com/toon-format/toon/blob/main/LICENSE)) |
 | [upstash/context7](https://github.com/upstash/context7) | repository | ai-automation | - | 2026-11-28 ([MIT \(MCP package\)](https://github.com/upstash/context7/blob/master/packages/mcp/LICENSE)) |
 | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | repository | qa-testing, ai-automation, frontend | - | 2026-11-28 |
@@ -184,7 +184,7 @@ Areas: `content-creation`, `marketing`
 | [cobalt](https://cobalt.tools/) | tool | content-creation | licensing-check, tos-check | 2026-11-28 |
 | [cryomon/hyperframes-student-kit](https://github.com/cryomon/hyperframes-student-kit) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
 | [deenukhan/animation-styles](https://github.com/deenukhan/animation-styles) | repository | content-creation, frontend | - | 2026-11-23 |
-| [GLips/Figma-Context-MCP](https://github.com/GLips/Figma-Context-MCP) | repository | ux-design, frontend | - | 2026-11-23 |
+| [GLips/Figma-Context-MCP](https://github.com/GLips/Figma-Context-MCP) | repository | ux-design, frontend | - | 2026-11-29 ([MIT \(Figma Context MCP 0.13.2 repository code\)](https://github.com/GLips/Figma-Context-MCP/blob/v0.13.2/LICENSE)) |
 | [gongnyang/reelforge](https://github.com/gongnyang/reelforge) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
 | [gradium-ai/xn-ptts](https://github.com/gradium-ai/xn-ptts) | repository | content-creation, ai-automation | experimental | 2026-11-17 |
 | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) | repository | content-creation, operations | - | 2026-11-17 |
@@ -205,7 +205,7 @@ Areas: `content-creation`, `marketing`
 | [sub-level/marketing-videos](https://github.com/sub-level/marketing-videos) | repository | content-creation, marketing, ai-automation | experimental | 2026-11-28 |
 | [TubeLabHQ/youtube-research-skills](https://github.com/TubeLabHQ/youtube-research-skills) | repository | content-creation, marketing | tos-check | 2026-11-23 |
 | [tugrawork-creator/saas-motion-kit](https://github.com/tugrawork-creator/saas-motion-kit) | repository | content-creation, marketing, ai-automation | experimental | 2026-11-28 |
-| [vivekVells/mcp-pandoc](https://github.com/vivekVells/mcp-pandoc) | repository | content-creation | - | 2026-11-23 |
+| [vivekVells/mcp-pandoc](https://github.com/vivekVells/mcp-pandoc) | repository | content-creation | - | 2026-11-29 ([MIT \(mcp-pandoc 0.11.1 repository code\)](https://github.com/vivekVells/mcp-pandoc/blob/v0.11.1/LICENSE)) |
 | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | repository | frontend, content-creation | - | 2026-11-17 |
 | [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) | repository | content-creation, ai-automation | - | 2026-11-23 |
 | [Zyphra/ZONOS3-Mini](https://github.com/Zyphra/ZONOS3-Mini) | repository | content-creation, ai-automation | licensing-check | 2026-11-17 |
@@ -347,7 +347,7 @@ Areas: `qa-testing`
 | [executeautomation/mcp-playwright](https://github.com/executeautomation/mcp-playwright) | repository | qa-testing, ai-automation | - | 2026-11-28 ([MIT](https://github.com/executeautomation/mcp-playwright/blob/main/LICENSE)) |
 | [gen-ai-para-produtividade-em-testes](https://github.com/juliodelimas/gen-ai-para-produtividade-em-testes) | repository | qa-testing | - | - |
 | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | repository | qa-testing, ai-automation | - | 2026-11-28 ([Apache-2.0](https://github.com/microsoft/playwright-mcp/blob/main/LICENSE)) |
-| [mobile-next/mobile-mcp](https://github.com/mobile-next/mobile-mcp) | repository | qa-testing, mobile-app | - | 2026-11-23 |
+| [mobile-next/mobile-mcp](https://github.com/mobile-next/mobile-mcp) | repository | qa-testing, mobile-app | - | 2026-11-29 ([Apache-2.0 \(Mobile MCP 1.0.20 repository code\)](https://github.com/mobile-next/mobile-mcp/blob/1.0.20/LICENSE)) |
 | [QAInsights/k6-mcp-server](https://github.com/QAInsights/k6-mcp-server) | repository | qa-testing | - | 2026-11-23 |
 | QA tools: [4Devs test data](https://www.4devs.com.br/) | site | qa-testing | - | - |
 | QA tools: [AChecker](https://achecker.achecks.ca/checker/index.php) | site | qa-testing | - | - |
@@ -815,6 +815,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
 - github/github-mcp-server — Upstream documentation checked 2026-11-28 — The documented local setup uses a running Docker engine and GitHub authentication. ([source](https://github.com/github/github-mcp-server#local-github-mcp-server))
+- GLips/Figma-Context-MCP — Upstream documentation checked 2026-11-29 — The published figma-developer-mcp 0.13.2 package declares Node.js 20.20.0 or newer. ([source](https://github.com/GLips/Figma-Context-MCP/blob/v0.13.2/package.json))
 - godotengine/godot — Upstream documentation checked 2026-11-29 — For its desktop editor, Godot 4.7 lists Vulkan 1.0 graphics for Forward+ and Mobile and OpenGL 3.3 graphics for Compatibility. ([source](https://docs.godotengine.org/en/4.7/about/system_requirements.html#godot-editor))
 - hermes-agent — Upstream documentation checked 2026-11-29 — The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer. ([source](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
@@ -826,6 +827,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - mem0ai/mem0 — Upstream documentation checked 2026-11-29 — The published mem0ai 2.2.1 Python package declares Python 3.10 or newer, below 4.0. ([source](https://pypi.org/project/mem0ai/2.2.1/))
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
 - microsoft/playwright-mcp — Upstream documentation checked 2026-11-28 — Requires Node.js 20 or newer and an MCP client. ([source](https://github.com/microsoft/playwright-mcp#requirements))
+- mobile-next/mobile-mcp — Upstream documentation checked 2026-11-29 — Mobile MCP 1.0.20 requires Node.js 20 or newer. Android targets need Android Platform Tools. iOS targets need macOS and Xcode command-line tools. ([source](https://github.com/mobile-next/mobile-mcp/blob/1.0.20/llms-install.md#prerequisites))
 - n8n-io/n8n — Upstream documentation checked 2026-11-29 — The published n8n 2.49.8 CLI package declares Node.js 24.0.0 or newer. ([source](https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/package.json))
 - ocrmypdf/OCRmyPDF — Upstream documentation checked 2026-11-28 — OCRmyPDF 17.14.2 requires Python 3.11 or newer, Tesseract 4.1.1 or newer for the default OCR engine, and either pypdfium2 or Ghostscript 9.54 or newer for rasterization. ([source](https://github.com/ocrmypdf/OCRmyPDF/blob/v17.14.2/docs/installation.md#requirements-for-uv-and-source-installs))
 - open-webui/open-webui — Upstream documentation checked 2026-11-28 — Upstream documents Python 3.11 and 3.12 for local installs and recommends Linux for production. ([source](https://docs.openwebui.com/getting-started/quick-start/))
@@ -841,8 +843,10 @@ These requirements come from upstream documentation. Local runtime verification 
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
 - stanfordnlp/dspy — Upstream documentation checked 2026-11-29 — The published DSPy 3.5.0 package declares Python 3.10 or newer, below 3.16. ([source](https://pypi.org/project/dspy/3.5.0/))
 - suno-ai/bark — Upstream documentation checked 2026-11-29 — Upstream reports testing Bark on CPU and GPU with PyTorch 2.0 or newer. Its GPU tests used CUDA 11.7 and 12.0. ([source](https://github.com/suno-ai/bark/blob/main/README.md))
+- supabase-community/supabase-mcp — Upstream documentation checked 2026-11-29 — The hosted Supabase MCP uses an HTTPS endpoint and prompts the user to sign in. The local CLI and self-hosted MCP offer fewer tools and do not provide OAuth 2.1. ([source](https://github.com/supabase/mcp/blob/mcp-server-supabase-v0.21.0/README.md#setup))
 - SYSTRAN/faster-whisper — Upstream documentation checked 2026-11-28 — Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12. ([source](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
 - Unstructured-IO/unstructured — Upstream documentation checked 2026-11-28 — For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility. ([source](https://docs.unstructured.io/open-source/installation/full-installation))
 - upstash/context7 — Upstream documentation checked 2026-11-28 — The local Context7 MCP npm package declares Node.js 20.18.1 or newer. ([source](https://github.com/upstash/context7/blob/master/packages/mcp/package.json))
+- vivekVells/mcp-pandoc — Upstream documentation checked 2026-11-29 — The published mcp-pandoc 0.11.1 package declares Python 3.11 or newer. Its setup guide lists a separate Pandoc installation. ([source](https://pypi.org/project/mcp-pandoc/0.11.1/))
 - whisper.cpp — Upstream documentation checked 2026-11-28 — whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional. ([source](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md))

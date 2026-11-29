@@ -7590,8 +7590,15 @@
         "content-creation"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "MCP server for document format conversion with Pandoc: Markdown, HTML, PDF, DOCX, CSV and more."
+      "reviewed": "2026-11-29",
+      "description": "MCP server for document format conversion with Pandoc: Markdown, HTML, PDF, DOCX, CSV and more.",
+      "compatibility": {
+        "claim": "The published mcp-pandoc 0.11.1 package declares Python 3.11 or newer. Its setup guide lists a separate Pandoc installation.",
+        "source": "https://pypi.org/project/mcp-pandoc/0.11.1/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (mcp-pandoc 0.11.1 repository code)",
+      "license_source": "https://github.com/vivekVells/mcp-pandoc/blob/v0.11.1/LICENSE"
     },
     "glips-figma-context-mcp": {
       "title": "GLips/Figma-Context-MCP",
@@ -7603,8 +7610,15 @@
         "frontend"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Gives coding agents direct access to Figma data so they can implement designs in one shot."
+      "reviewed": "2026-11-29",
+      "description": "Gives coding agents direct access to Figma data so they can implement designs in one shot.",
+      "compatibility": {
+        "claim": "The published figma-developer-mcp 0.13.2 package declares Node.js 20.20.0 or newer.",
+        "source": "https://github.com/GLips/Figma-Context-MCP/blob/v0.13.2/package.json",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Figma Context MCP 0.13.2 repository code)",
+      "license_source": "https://github.com/GLips/Figma-Context-MCP/blob/v0.13.2/LICENSE"
     },
     "kadykov-mcp-openapi-schema-explorer": {
       "title": "kadykov/mcp-openapi-schema-explorer",
@@ -7628,8 +7642,15 @@
         "data-engineering"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Official Supabase MCP server to manage tables, fetch config and query data in a Supabase project."
+      "reviewed": "2026-11-29",
+      "description": "Official Supabase MCP server to manage tables, fetch config and query data in a Supabase project.",
+      "compatibility": {
+        "claim": "The hosted Supabase MCP uses an HTTPS endpoint and prompts the user to sign in. The local CLI and self-hosted MCP offer fewer tools and do not provide OAuth 2.1.",
+        "source": "https://github.com/supabase/mcp/blob/mcp-server-supabase-v0.21.0/README.md#setup",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 (Supabase MCP server repository code)",
+      "license_source": "https://github.com/supabase/mcp/blob/mcp-server-supabase-v0.21.0/LICENSE"
     },
     "mobile-next-mobile-mcp": {
       "title": "mobile-next/mobile-mcp",
@@ -7641,8 +7662,15 @@
         "mobile-app"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Android and iOS app and device automation on simulators, emulators and physical devices, via MCP."
+      "reviewed": "2026-11-29",
+      "description": "Android and iOS app and device automation on simulators, emulators and physical devices, via MCP.",
+      "compatibility": {
+        "claim": "Mobile MCP 1.0.20 requires Node.js 20 or newer. Android targets need Android Platform Tools. iOS targets need macOS and Xcode command-line tools.",
+        "source": "https://github.com/mobile-next/mobile-mcp/blob/1.0.20/llms-install.md#prerequisites",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 (Mobile MCP 1.0.20 repository code)",
+      "license_source": "https://github.com/mobile-next/mobile-mcp/blob/1.0.20/LICENSE"
     },
     "qainsights-k6-mcp-server": {
       "title": "QAInsights/k6-mcp-server",
