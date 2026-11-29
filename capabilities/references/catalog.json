@@ -9656,8 +9656,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-28",
-      "description": "Agent skill turning a brief into a cinematic motion-graphics video in Remotion with generated audio and layout QA."
+      "reviewed": "2026-11-29",
+      "description": "Agent skill turning a brief into a cinematic motion-graphics video in Remotion with generated audio and layout QA.",
+      "compatibility": {
+        "claim": "Cinematic Video documents Claude Code and a rendering environment with Node.js 18 or newer, FFmpeg, Python 3.10 or newer, uv and Chromium.",
+        "source": "https://github.com/mylxsw/cinematic-video-skill/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/mylxsw/cinematic-video-skill/blob/main/LICENSE"
     },
     "nutllwhy-hyperframes-motion-library": {
       "title": "nutllwhy/hyperframes-motion-library",
