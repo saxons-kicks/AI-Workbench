@@ -317,7 +317,7 @@ Areas: `content-creation`, `marketing`
 | Web 3D and graphics libraries: [metafizzy/zdog](https://github.com/metafizzy/zdog) | repository | frontend, content-creation | - | 2026-11-29 ([MIT \(Zdog 1.1.3 package\).](https://github.com/metafizzy/zdog/blob/v1.1.3/package.json)) |
 | Web 3D and graphics libraries: [mkkellogg/GaussianSplats3D](https://github.com/mkkellogg/GaussianSplats3D) | repository | frontend, content-creation | - | - |
 | Web 3D and graphics libraries: [N8python/n8ao](https://github.com/N8python/n8ao) | repository | frontend, content-creation | - | - |
-| Web 3D and graphics libraries: [veltman/flubber](https://github.com/veltman/flubber) | repository | frontend, content-creation | - | - |
+| Web 3D and graphics libraries: [veltman/flubber](https://github.com/veltman/flubber) | repository | frontend, content-creation | - | 2026-11-29 ([MIT \(Flubber 0.4.2 library code\).](https://github.com/veltman/flubber/blob/ebe946765c13e6c92b2bc79567854cf5d5ffcf78/README.md#license)) |
 | Web 3D and graphics libraries: [zeux/meshoptimizer](https://github.com/zeux/meshoptimizer) | repository | frontend, content-creation | - | - |
 
 ## Quantitative finance
@@ -716,7 +716,7 @@ Areas: `content-creation`, `frontend`, `ux-design`
 | [franciscop/ola](https://github.com/franciscop/ola) | repository | frontend | - | 2026-11-28 |
 | [gkurt/tegaki](https://github.com/gkurt/tegaki) | repository | frontend, content-creation | - | 2026-11-28 |
 | [godotengine/godot](https://github.com/godotengine/godot) | repository | game-port, desktop | - | 2026-11-29 ([MIT \(engine\). Bundled third-party components have separate license notices.](https://godotengine.org/license/)) |
-| [jeremyckahn/shifty](https://github.com/jeremyckahn/shifty) | repository | frontend | - | 2026-11-28 |
+| [jeremyckahn/shifty](https://github.com/jeremyckahn/shifty) | repository | frontend | - | 2026-11-29 ([MIT \(Shifty 3.0.9 package\).](https://github.com/jeremyckahn/shifty/blob/v3.0.9/package.json)) |
 | [juliangarnier/anime](https://github.com/juliangarnier/anime) | repository | frontend, ux-design | - | 2026-11-29 ([MIT \(Anime.js 4.5.0 library code\).](https://github.com/juliangarnier/anime/blob/v4.5.0/LICENSE.md)) |
 | [lume/lume](https://github.com/lume/lume) | repository | frontend | - | 2026-11-28 |
 | [motiondivision/motion](https://github.com/motiondivision/motion) | repository | frontend, ux-design | - | 2026-11-29 ([MIT \(Motion 14.14.0 library code\).](https://github.com/motiondivision/motion/blob/v14.14.0/LICENSE.md)) |
@@ -823,6 +823,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - godotengine/godot — Upstream documentation checked 2026-11-29 — For its desktop editor, Godot 4.7 lists Vulkan 1.0 graphics for Forward+ and Mobile and OpenGL 3.3 graphics for Compatibility. ([source](https://docs.godotengine.org/en/4.7/about/system_requirements.html#godot-editor))
 - hermes-agent — Upstream documentation checked 2026-11-29 — The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer. ([source](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows))
 - hugohe3/ppt-master — Upstream documentation checked 2026-11-29 — The PPT Master 6.10.0 Windows setup guide lists Python 3.10 through 3.14. ([source](https://github.com/hugohe3/ppt-master/blob/v6.10.0/docs/windows-installation.md))
+- jeremyckahn/shifty — Upstream documentation checked 2026-11-29 — Shifty 3.0.9 ships a browser build and separate Node.js entry points for ES modules and CommonJS. ([source](https://github.com/jeremyckahn/shifty/blob/v3.0.9/README.md#loading-shifty))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
 - juliangarnier/anime — Upstream documentation checked 2026-11-29 — Anime.js provides ES module and CommonJS entry points and a UMD bundle for loading in a browser. ([source](https://animejs.com/documentation/getting-started/installation))
 - kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))
@@ -866,6 +867,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
 - Unstructured-IO/unstructured — Upstream documentation checked 2026-11-28 — For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility. ([source](https://docs.unstructured.io/open-source/installation/full-installation))
 - upstash/context7 — Upstream documentation checked 2026-11-28 — The local Context7 MCP npm package declares Node.js 20.18.1 or newer. ([source](https://github.com/upstash/context7/blob/master/packages/mcp/package.json))
+- veltman/flubber — Upstream documentation checked 2026-11-29 — Flubber 0.4.2 exposes a browser global and documents npm usage with require or ES module imports. Its interpolator accepts rings or SVG path strings. ([source](https://www.npmjs.com/package/flubber/v/0.4.2))
 - vivekVells/mcp-pandoc — Upstream documentation checked 2026-11-29 — The published mcp-pandoc 0.11.1 package declares Python 3.11 or newer. Its setup guide lists a separate Pandoc installation. ([source](https://pypi.org/project/mcp-pandoc/0.11.1/))
 - web-infra-dev/midscene — Upstream documentation checked 2026-11-29 — The published @midscene/web 1.18.3 package declares Node.js 20.19 or later within 20.x, 22.12 or later within 22.x, or 24.0.0 or newer. ([source](https://registry.npmjs.org/@midscene%2Fweb/1.18.3))
 - whisper.cpp — Upstream documentation checked 2026-11-28 — whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional. ([source](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md))

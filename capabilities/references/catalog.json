@@ -6097,7 +6097,15 @@
       ],
       "risk": [],
       "group": "Web 3D and graphics libraries",
-      "description": "Tools for smoother shape animations."
+      "description": "Tools for smoother shape animations.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Flubber 0.4.2 exposes a browser global and documents npm usage with require or ES module imports. Its interpolator accepts rings or SVG path strings.",
+        "source": "https://www.npmjs.com/package/flubber/v/0.4.2",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Flubber 0.4.2 library code).",
+      "license_source": "https://github.com/veltman/flubber/blob/ebe946765c13e6c92b2bc79567854cf5d5ffcf78/README.md#license"
     },
     "zeux-meshoptimizer": {
       "title": "zeux/meshoptimizer",
@@ -9003,8 +9011,15 @@
         "frontend"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Fast TypeScript and JavaScript tweening and animation engine."
+      "reviewed": "2026-11-29",
+      "description": "Fast TypeScript and JavaScript tweening and animation engine.",
+      "compatibility": {
+        "claim": "Shifty 3.0.9 ships a browser build and separate Node.js entry points for ES modules and CommonJS.",
+        "source": "https://github.com/jeremyckahn/shifty/blob/v3.0.9/README.md#loading-shifty",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Shifty 3.0.9 package).",
+      "license_source": "https://github.com/jeremyckahn/shifty/blob/v3.0.9/package.json"
     },
     "juliangarnier-anime": {
       "title": "juliangarnier/anime",
