@@ -179,7 +179,7 @@ Areas: `content-creation`, `marketing`
 | [AbubakrChan/product-launch-motion](https://github.com/AbubakrChan/product-launch-motion) | repository | content-creation, marketing, ai-automation | experimental | 2026-11-28 |
 | [berlinify/motion-lab](https://github.com/berlinify/motion-lab) | repository | content-creation, frontend, ai-automation | experimental | 2026-11-28 |
 | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) | repository | content-creation, ai-automation | experimental | 2026-11-17 |
-| [browser-use/video-use](https://github.com/browser-use/video-use) | repository | content-creation, ai-automation | experimental | 2026-11-17 |
+| [browser-use/video-use](https://github.com/browser-use/video-use) | repository | content-creation, ai-automation | experimental | 2026-11-29 ([MIT.](https://github.com/browser-use/video-use/blob/main/LICENSE)) |
 | [clonechat](https://github.com/felipeadeildo/clonechat) | repository | content-creation | tos-check, licensing-check | - |
 | [cobalt](https://cobalt.tools/) | tool | content-creation | licensing-check, tos-check | 2026-11-28 |
 | [cryomon/hyperframes-student-kit](https://github.com/cryomon/hyperframes-student-kit) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
@@ -827,6 +827,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - black-forest-labs/flux2 — Upstream documentation checked 2026-11-29 — The FLUX.2 inference package declares Python 3.10 or newer, below 3.13. ([source](https://github.com/black-forest-labs/flux2/blob/main/pyproject.toml))
 - blender/blender — Upstream documentation checked 2026-11-29 — Blender 4.5.17 LTS provides Windows x64 and ARM64 installers and portable ZIP packages. ([source](https://mirror.blender.org/release/Blender4.5/))
 - browser-use/browser-use — Upstream documentation checked 2026-11-29 — The published browser-use 1.0.9 Python package declares Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/browser-use/1.0.9/))
+- browser-use/video-use — Upstream documentation checked 2026-11-29 — Video-use requires Python 3.10 or newer. ([source](https://github.com/browser-use/video-use/blob/main/pyproject.toml))
 - calcom/cal.diy — Upstream documentation checked 2026-11-29 — The Cal.diy container deployment requires Docker and Docker Compose, with separate ARM image tags. ([source](https://github.com/calcom/cal.diy/blob/main/README.md#docker))
 - Cap — Upstream documentation checked 2026-11-29 — Cap 0.6.3 documents native desktop support on macOS, Windows, and Linux, and Docker Compose for self-hosting Cap Web. ([source](https://github.com/CapSoftware/Cap/blob/cap-v0.6.3/README.md))
 - capa — Upstream documentation checked 2026-11-29 — The capa 10.0.0 Python package requires Python 3.10 or later. ([source](https://github.com/mandiant/capa/blob/v10.0.0/pyproject.toml))

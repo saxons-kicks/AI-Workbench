@@ -7792,8 +7792,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-17",
-      "description": "Edit videos with coding agents"
+      "reviewed": "2026-11-29",
+      "description": "Edit videos with coding agents",
+      "compatibility": {
+        "claim": "Video-use requires Python 3.10 or newer.",
+        "source": "https://github.com/browser-use/video-use/blob/main/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/browser-use/video-use/blob/main/LICENSE"
     },
     "bradautomates-claude-video": {
       "title": "bradautomates/claude-video",
