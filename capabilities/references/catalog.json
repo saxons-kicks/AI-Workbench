@@ -4014,7 +4014,15 @@
       ],
       "risk": [],
       "group": "Media and file utilities",
-      "description": "Rembg is a tool to remove images background"
+      "description": "Rembg is a tool to remove images background",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The rembg 2.0.88 README documents Python 3.11 through 3.13 and backend-specific ONNX Runtime requirements.",
+        "source": "https://github.com/danielgatis/rembg/blob/v2.0.88/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/danielgatis/rembg/blob/v2.0.88/LICENSE.txt"
     },
     "upscayl": {
       "title": "upscayl/upscayl",
@@ -4026,7 +4034,15 @@
       ],
       "risk": [],
       "group": "Media and file utilities",
-      "description": "🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows."
+      "description": "🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Upscayl 2.15.0 requires a Vulkan-compatible GPU.",
+        "source": "https://github.com/upscayl/upscayl/blob/v2.15.0/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0.",
+      "license_source": "https://github.com/upscayl/upscayl/blob/v2.15.0/LICENSE"
     },
     "stirling-pdf": {
       "title": "Stirling-Tools/Stirling-PDF",

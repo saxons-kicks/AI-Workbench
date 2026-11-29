@@ -235,7 +235,7 @@ Areas: `content-creation`, `marketing`
 | Media and file utilities: [chidiwilliams/buzz](https://github.com/chidiwilliams/buzz) | repository | content-creation | - | 2026-11-29 ([MIT.](https://github.com/chidiwilliams/buzz/blob/v1.4.5/LICENSE)) |
 | Media and file utilities: [ClipConverter](https://www.clipconverter.cc/) | site | content-creation | tos-check | - |
 | Media and file utilities: [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | repository | content-creation, ai-automation | - | 2026-11-29 ([GNU GPL v3 \(ComfyUI repository code\)](https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE)) |
-| Media and file utilities: [danielgatis/rembg](https://github.com/danielgatis/rembg) | repository | content-creation, ux-design | - | - |
+| Media and file utilities: [danielgatis/rembg](https://github.com/danielgatis/rembg) | repository | content-creation, ux-design | - | 2026-11-29 ([MIT.](https://github.com/danielgatis/rembg/blob/v2.0.88/LICENSE.txt)) |
 | Media and file utilities: [fknt-dev/zimatise_docs](https://github.com/fknt-dev/zimatise_docs) | repository | content-creation | - | - |
 | Media and file utilities: [Imagy poster print](https://imagy.app/pt/print-image-on-multiple-pages/) | site | content-creation | - | - |
 | Media and file utilities: [jsvine/pdfplumber](https://github.com/jsvine/pdfplumber) | repository | data-engineering, data-analytics | - | 2026-11-28 ([MIT](https://github.com/jsvine/pdfplumber/blob/stable/LICENSE.txt)) |
@@ -248,7 +248,7 @@ Areas: `content-creation`, `marketing`
 | Media and file utilities: [SlideSaver](https://slidesaver.app/) | site | content-creation | tos-check | - |
 | Media and file utilities: [Smallpdf](https://smallpdf.com/) | site | content-creation | - | - |
 | Media and file utilities: [Unstructured-IO/unstructured](https://github.com/Unstructured-IO/unstructured) | repository | data-engineering, ai-automation | - | 2026-11-28 ([Apache-2.0 \(local Python library\)](https://github.com/Unstructured-IO/unstructured/blob/main/LICENSE.md)) |
-| Media and file utilities: [upscayl/upscayl](https://github.com/upscayl/upscayl) | repository | content-creation | - | - |
+| Media and file utilities: [upscayl/upscayl](https://github.com/upscayl/upscayl) | repository | content-creation | - | 2026-11-29 ([AGPL-3.0.](https://github.com/upscayl/upscayl/blob/v2.15.0/LICENSE)) |
 | Media and file utilities: [Watch2Gether](https://w2g.tv/) | site | content-creation | - | - |
 | Media and file utilities: [Y2meta](https://y2meta.is/) | site | content-creation | tos-check | - |
 | Media and scientific libraries: [allenai/olmocr](https://github.com/allenai/olmocr) | repository | data-engineering, ai-automation | - | 2026-11-28 ([Apache-2.0 \(toolkit\)](https://github.com/allenai/olmocr/blob/main/LICENSE)) |
@@ -812,6 +812,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Comfy-Org/ComfyUI — Upstream documentation checked 2026-11-29 — ComfyUI Portable for Windows bundles Python. Upstream documents a CPU-only launcher and separate GPU builds. ([source](https://docs.comfy.org/installation/comfyui_portable_windows))
 - CreateJS/TweenJS — Upstream documentation checked 2026-11-29 — TweenJS 1.0.0 documents browser JavaScript animation of numeric object properties and CSS styles. ([source](https://createjs.com/docs/tweenjs/modules/TweenJS.html))
 - csteinmetz1/pyloudnorm — Upstream documentation checked 2026-11-29 — The published pyloudnorm 0.2.0 package declares Python 3.9 or newer. ([source](https://pypi.org/project/pyloudnorm/0.2.0/))
+- danielgatis/rembg — Upstream documentation checked 2026-11-29 — The rembg 2.0.88 README documents Python 3.11 through 3.13 and backend-specific ONNX Runtime requirements. ([source](https://github.com/danielgatis/rembg/blob/v2.0.88/README.md))
 - DLR-RM/BlenderProc — Upstream documentation checked 2026-11-29 — The BlenderProc 2.8.0 automatic installer targets Blender 4.2.1 and selects its x64 build on Windows. ([source](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/blenderproc/python/utility/InstallUtility.py))
 - docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
 - exa-labs/exa-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 20 or newer. ([source](https://github.com/exa-labs/exa-mcp-server/blob/main/package.json))
@@ -874,6 +875,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Tonejs/Tone.js — Upstream documentation checked 2026-11-29 — Tone.js 15.1.22 uses the Web Audio API. Its browser setup starts audio after a user gesture. ([source](https://github.com/Tonejs/Tone.js/blob/15.1.22/README.md#starting-audio))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
 - Unstructured-IO/unstructured — Upstream documentation checked 2026-11-28 — For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility. ([source](https://docs.unstructured.io/open-source/installation/full-installation))
+- upscayl/upscayl — Upstream documentation checked 2026-11-29 — Upscayl 2.15.0 requires a Vulkan-compatible GPU. ([source](https://github.com/upscayl/upscayl/blob/v2.15.0/README.md))
 - upstash/context7 — Upstream documentation checked 2026-11-28 — The local Context7 MCP npm package declares Node.js 20.18.1 or newer. ([source](https://github.com/upstash/context7/blob/master/packages/mcp/package.json))
 - veltman/flubber — Upstream documentation checked 2026-11-29 — Flubber 0.4.2 exposes a browser global and documents npm usage with require or ES module imports. Its interpolator accepts rings or SVG path strings. ([source](https://www.npmjs.com/package/flubber/v/0.4.2))
 - vivekVells/mcp-pandoc — Upstream documentation checked 2026-11-29 — The published mcp-pandoc 0.11.1 package declares Python 3.11 or newer. Its setup guide lists a separate Pandoc installation. ([source](https://pypi.org/project/mcp-pandoc/0.11.1/))
