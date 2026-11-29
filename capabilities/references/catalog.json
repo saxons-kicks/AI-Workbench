@@ -8059,9 +8059,16 @@
       "risk": [
         "licensing-check"
       ],
-      "reviewed": "2026-11-23",
+      "reviewed": "2026-11-29",
       "group": "Short-form clipping",
-      "description": "Open-source alternative to Opus Clip, Vidyo.ai, Klap & SubMagic. Turn long-form YouTube videos into viral 9:16 shorts using LLM highlight detection, Whisper transcription, and auto vertical cropping — free, no watermarks, no per-clip credits."
+      "description": "Open-source alternative to Opus Clip, Vidyo.ai, Klap & SubMagic. Turn long-form YouTube videos into viral 9:16 shorts using LLM highlight detection, Whisper transcription, and auto vertical cropping — free, no watermarks, no per-clip credits.",
+      "compatibility": {
+        "claim": "The shorts generator documents Python 3.10 or newer and an FFmpeg executable for its local processing mode.",
+        "source": "https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator/blob/main/LICENSE"
     },
     "artbyjazi-autoclip": {
       "title": "artbyjazi/autoclip",
