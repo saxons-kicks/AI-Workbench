@@ -4086,7 +4086,15 @@
       ],
       "risk": [],
       "group": "Media and file utilities",
-      "description": "High performance self-hosted photo and video management solution."
+      "description": "High performance self-hosted photo and video management solution.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Immich documents Docker with the Compose plugin and at least 6 GB RAM, or 4 GB if machine learning features are disabled.",
+        "source": "https://docs.immich.app/install/requirements/",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0 for Immich 3.4.2.",
+      "license_source": "https://github.com/immich-app/immich/blob/v3.4.2/LICENSE"
     },
     "jellyfin": {
       "title": "jellyfin/jellyfin",
@@ -4155,7 +4163,15 @@
       ],
       "risk": [],
       "group": "General utilities",
-      "description": "An open-source cross-platform alternative to AirDrop"
+      "description": "An open-source cross-platform alternative to AirDrop",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "LocalSend 1.19.0 lists Windows 10 as the minimum Windows version and uses TCP and UDP port 53317 by default.",
+        "source": "https://github.com/localsend/localsend/blob/v1.19.0/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/localsend/localsend/blob/v1.19.0/LICENSE"
     },
     "pi-hole": {
       "title": "pi-hole/pi-hole",

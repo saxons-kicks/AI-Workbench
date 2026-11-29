@@ -468,9 +468,9 @@ Areas: `desktop`, `mobile-app`
 | Downloads/media: [omniget](https://github.com/OpenSelena/omniget) | repository | desktop, mobile-app | licensing-check, tos-check | - |
 | Downloads/media: [yoinks](https://github.com/pablostanley/yoinks) | repository | desktop, mobile-app | licensing-check, tos-check | - |
 | General utilities: [0xCodez/DuoDesk](https://github.com/0xCodez/DuoDesk) | repository | desktop | experimental | - |
-| General utilities: [localsend/localsend](https://github.com/localsend/localsend) | repository | desktop | - | - |
+| General utilities: [localsend/localsend](https://github.com/localsend/localsend) | repository | desktop | - | 2026-11-29 ([Apache-2.0.](https://github.com/localsend/localsend/blob/v1.19.0/LICENSE)) |
 | General utilities: [pi-hole/pi-hole](https://github.com/pi-hole/pi-hole) | repository | operations, security | - | - |
-| Media and file utilities: [immich-app/immich](https://github.com/immich-app/immich) | repository | operations | - | - |
+| Media and file utilities: [immich-app/immich](https://github.com/immich-app/immich) | repository | operations | - | 2026-11-29 ([AGPL-3.0 for Immich 3.4.2.](https://github.com/immich-app/immich/blob/v3.4.2/LICENSE)) |
 | Media and file utilities: [Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF) | repository | operations | - | 2026-11-29 ([MIT for repository content outside the designated directories. The engine and specified proprietary, SaaS, desktop, cloud and processor directories carry separate terms.](https://github.com/Stirling-Tools/Stirling-PDF/blob/v3.5.0/LICENSE)) |
 | Messaging: [WA-AKG](https://github.com/mrifqidaffaaditya/WA-AKG) | repository | desktop, mobile-app, api-integration | - | - |
 | Messaging: [zapfast](https://github.com/crmne/zapfast) | repository | desktop, mobile-app, api-integration | - | - |
@@ -829,6 +829,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - godotengine/godot — Upstream documentation checked 2026-11-29 — For its desktop editor, Godot 4.7 lists Vulkan 1.0 graphics for Forward+ and Mobile and OpenGL 3.3 graphics for Compatibility. ([source](https://docs.godotengine.org/en/4.7/about/system_requirements.html#godot-editor))
 - hermes-agent — Upstream documentation checked 2026-11-29 — The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer. ([source](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows))
 - hugohe3/ppt-master — Upstream documentation checked 2026-11-29 — The PPT Master 6.10.0 Windows setup guide lists Python 3.10 through 3.14. ([source](https://github.com/hugohe3/ppt-master/blob/v6.10.0/docs/windows-installation.md))
+- immich-app/immich — Upstream documentation checked 2026-11-29 — Immich documents Docker with the Compose plugin and at least 6 GB RAM, or 4 GB if machine learning features are disabled. ([source](https://docs.immich.app/install/requirements/))
 - JannisX11/blockbench — Upstream documentation checked 2026-11-29 — Blockbench 5.2.3 publishes Windows x64 and ARM64 builds, Intel and Apple Silicon macOS builds, and AppImage, deb, and rpm packages for Linux. ([source](https://github.com/JannisX11/blockbench/releases/tag/v5.2.3))
 - jeremyckahn/shifty — Upstream documentation checked 2026-11-29 — Shifty 3.0.9 ships a browser build and separate Node.js entry points for ES modules and CommonJS. ([source](https://github.com/jeremyckahn/shifty/blob/v3.0.9/README.md#loading-shifty))
 - jiaaro/pydub — Upstream documentation checked 2026-11-29 — Pydub 0.25.1 handles WAV in pure Python and uses FFmpeg or libav for formats such as MP3. ([source](https://github.com/jiaaro/pydub/blob/v0.25.1/README.markdown))
@@ -839,6 +840,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
 - librosa/librosa — Upstream documentation checked 2026-11-29 — librosa 1.0.1 declares Python 3.12 or newer, NumPy 2.1 or newer, and SciPy 1.15 or newer. ([source](https://github.com/librosa/librosa/blob/1.0.1/pyproject.toml))
 - Lightpanda — Upstream documentation checked 2026-11-29 — The Lightpanda 1.0.6 guide lists Linux and macOS nightly builds for x64 and ARM64. On Windows, it uses WSL2 for the browser. ([source](https://github.com/lightpanda-io/browser/blob/1.0.6/README.md#install))
+- localsend/localsend — Upstream documentation checked 2026-11-29 — LocalSend 1.19.0 lists Windows 10 as the minimum Windows version and uses TCP and UDP port 53317 by default. ([source](https://github.com/localsend/localsend/blob/v1.19.0/README.md))
 - m-bain/whisperX — Upstream documentation checked 2026-11-29 — WhisperX 3.8.6 declares Python 3.10 or newer, below 3.14. ([source](https://github.com/m-bain/whisperX/blob/v3.8.6/pyproject.toml))
 - ManimCommunity/manim — Upstream documentation checked 2026-11-29 — The published Manim Community 0.22.1 package declares Python 3.11 or newer. ([source](https://pypi.org/project/manim/0.22.1/))
 - mem0ai/mem0 — Upstream documentation checked 2026-11-29 — The published mem0ai 2.2.1 Python package declares Python 3.10 or newer, below 4.0. ([source](https://pypi.org/project/mem0ai/2.2.1/))
