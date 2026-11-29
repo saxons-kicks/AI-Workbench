@@ -7274,8 +7274,15 @@
         "desktop"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Bring projects, wikis, and teams together with AI. AppFlowy is the AI collaborative workspace where you achieve more without losing control of your data. The leading open source Notion alternative."
+      "reviewed": "2026-11-29",
+      "description": "Bring projects, wikis, and teams together with AI. AppFlowy is the AI collaborative workspace where you achieve more without losing control of your data. The leading open source Notion alternative.",
+      "compatibility": {
+        "claim": "AppFlowy 0.15.1 publishes x86-64 builds for Windows and Linux and Intel and Apple Silicon builds for macOS.",
+        "source": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.1",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0.",
+      "license_source": "https://github.com/AppFlowy-IO/AppFlowy/blob/0.15.1/LICENSE"
     },
     "penpot-penpot": {
       "title": "penpot/penpot",
@@ -7287,8 +7294,15 @@
         "frontend"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Penpot: The open-source design platform for Product teams that need scalable collaboration."
+      "reviewed": "2026-11-29",
+      "description": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
+      "compatibility": {
+        "claim": "Penpot runs in the browser and documents Docker Compose for self-hosting.",
+        "source": "https://help.penpot.app/technical-guide/getting-started/",
+        "checked": "2026-11-29"
+      },
+      "license": "MPL-2.0 for Penpot 2.19.5.",
+      "license_source": "https://github.com/penpot/penpot/blob/2.19.5/LICENSE"
     },
     "calcom-cal-diy": {
       "title": "calcom/cal.diy",

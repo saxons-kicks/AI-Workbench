@@ -537,7 +537,7 @@ Areas: `operations`
 
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
-| [AppFlowy-IO/AppFlowy](https://github.com/AppFlowy-IO/AppFlowy) | repository | product-management, desktop | - | 2026-11-23 |
+| [AppFlowy-IO/AppFlowy](https://github.com/AppFlowy-IO/AppFlowy) | repository | product-management, desktop | - | 2026-11-29 ([AGPL-3.0.](https://github.com/AppFlowy-IO/AppFlowy/blob/0.15.1/LICENSE)) |
 | [duwqijlk/google-trial-tool](https://github.com/duwqijlk/google-trial-tool) | tool | ai-automation | tos-check, experimental | 2026-11-23 |
 | [ebertti/awesome-telegram](https://github.com/ebertti/awesome-telegram) | list | api-integration | - | 2026-11-23 |
 | [gerenciador-viagens](https://github.com/AntonioMontanha/gerenciador-viagens) | repository | operations | - | - |
@@ -547,7 +547,7 @@ Areas: `operations`
 | [JenkinWoo/sheeridVerify](https://github.com/JenkinWoo/sheeridVerify) | tool | ai-automation | tos-check, experimental | 2026-11-23 |
 | [louvorja/desktop](https://github.com/louvorja/desktop) | repository | operations | - | - |
 | [matheusmongarde/pega-oferta](https://github.com/matheusmongarde/pega-oferta) | repository | ecommerce, marketing, fullstack | tos-check | 2026-11-28 |
-| [penpot/penpot](https://github.com/penpot/penpot) | repository | ux-design, frontend | - | 2026-11-23 |
+| [penpot/penpot](https://github.com/penpot/penpot) | repository | ux-design, frontend | - | 2026-11-29 ([MPL-2.0 for Penpot 2.19.5.](https://github.com/penpot/penpot/blob/2.19.5/LICENSE)) |
 | [stanlll-cloud/edu-verify-workbench](https://github.com/stanlll-cloud/edu-verify-workbench) | tool | ai-automation | tos-check, experimental | 2026-11-23 |
 | General utilities: [Cambridge Dictionary](https://dictionary.cambridge.org/) | site | content-creation | - | - |
 | General utilities: [Escola Virtual Gov](https://www.escolavirtual.gov.br/) | site | content-creation | - | - |
@@ -800,6 +800,7 @@ These requirements come from upstream documentation. Local runtime verification 
 
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
+- AppFlowy-IO/AppFlowy — Upstream documentation checked 2026-11-29 — AppFlowy 0.15.1 publishes x86-64 builds for Windows and Linux and Intel and Apple Silicon builds for macOS. ([source](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.1))
 - Appium Inspector — Upstream documentation checked 2026-11-29 — The Appium Inspector 2026.11 desktop app is published for Windows, macOS and Linux and connects to a running Appium server. ([source](https://appium.github.io/appium-inspector/2026.11/getting-started/))
 - audacity/audacity — Upstream documentation checked 2026-11-29 — Audacity 4.0.2 publishes Windows x86-64 and ARM64 MSI installers, macOS disk images, and Linux x86-64 and ARM64 AppImages. ([source](https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2))
 - BabylonJS/Babylon.js — Upstream documentation checked 2026-11-29 — Babylon.js has supported WebGPU since 5.0 and maintains WebGL alongside it. WebGPU engine initialization is asynchronous. ([source](https://doc.babylonjs.com/setup/support/webGPU/))
@@ -854,6 +855,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - opencv/opencv — Upstream documentation checked 2026-11-29 — The published opencv-python 5.1.0.95 release offers wheels for Windows x64, x86 and ARM64. Its macOS wheels require macOS 15.0 or newer. ([source](https://pypi.org/project/opencv-python/5.1.0.95/#files))
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
 - PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
+- penpot/penpot — Upstream documentation checked 2026-11-29 — Penpot runs in the browser and documents Docker Compose for self-hosting. ([source](https://help.penpot.app/technical-guide/getting-started/))
 - promptfoo/promptfoo — Upstream documentation checked 2026-11-28 — The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS. ([source](https://www.promptfoo.dev/docs/installation/))
 - puppeteer/puppeteer — Upstream documentation checked 2026-11-29 — Puppeteer 25.19.0 requires Node.js 22.12 or newer. Its Chrome for Testing system requirements list x64 on Windows. ([source](https://github.com/puppeteer/puppeteer/blob/puppeteer-v25.19.0/docs/guides/system-requirements.md))
 - python-pillow/Pillow — Upstream documentation checked 2026-11-29 — Upstream lists Python 3.11 through 3.15 for Pillow 13 and Python 3.10 through 3.14 for Pillow 12. ([source](https://pillow.readthedocs.io/en/stable/installation/python-support.html))
