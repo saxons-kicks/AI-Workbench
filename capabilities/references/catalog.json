@@ -5970,7 +5970,15 @@
       ],
       "risk": [],
       "group": "Motion and video generation",
-      "description": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) export."
+      "description": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) export.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Video ShotCraft uses Node.js and npm for the Remotion workflow and FFmpeg and FFprobe for video verification.",
+        "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/LICENSE"
     },
     "openmontageinc-openmontage": {
       "title": "OpenMontageInc/OpenMontage",
