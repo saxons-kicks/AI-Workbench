@@ -5991,7 +5991,15 @@
       ],
       "risk": [],
       "group": "Motion and video generation",
-      "description": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio."
+      "description": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "OpenMontage documents Python 3.10 or newer, FFmpeg, and patched Node.js releases in the 22, 24, or 26 series.",
+        "source": "https://github.com/OpenMontageInc/OpenMontage/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "AGPL-3.0.",
+      "license_source": "https://github.com/OpenMontageInc/OpenMontage/blob/main/LICENSE"
     },
     "patch-gg-pixelfx": {
       "title": "patch-gg/pixelfx",
