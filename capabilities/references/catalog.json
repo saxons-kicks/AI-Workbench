@@ -598,7 +598,15 @@
       ],
       "risk": [],
       "group": "Code understanding",
-      "description": "Craft Anything: understand how any software works, and craft your own."
+      "description": "Craft Anything: understand how any software works, and craft your own.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The Craft Anything workspace declares Rust 1.97 as the minimum source-build compiler version.",
+        "source": "https://github.com/storytold/craft-anything/blob/14c502c55751b04a7ed15833cbd2cfe8296f60f0/Cargo.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT OR Apache-2.0, with both license texts shipped in the repository.",
+      "license_source": "https://github.com/storytold/craft-anything/blob/14c502c55751b04a7ed15833cbd2cfe8296f60f0/Cargo.toml"
     },
     "codecrafters-io-build-your-own-x": {
       "title": "build-your-own-x",
