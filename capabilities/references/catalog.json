@@ -5804,7 +5804,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "Neural building blocks for speaker diarization: speech activity detection, speaker change detection, overlapped speech detection, speaker embedding"
+      "description": "Neural building blocks for speaker diarization: speech activity detection, speaker change detection, overlapped speech detection, speaker embedding",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "pyannote.audio 4.1.1 declares Python 3.11 or newer.",
+        "source": "https://github.com/pyannote/pyannote-audio/blob/4.1.1/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the library source.",
+      "license_source": "https://github.com/pyannote/pyannote-audio/blob/4.1.1/LICENSE"
     },
     "spotify-basic-pitch": {
       "title": "spotify/basic-pitch",
@@ -6492,7 +6500,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "The open-source AI voice studio. Clone, dictate, create."
+      "description": "The open-source AI voice studio. Clone, dictate, create.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Voicebox 0.6.1 publishes Windows x64 installers and macOS disk images for Intel and Apple Silicon.",
+        "source": "https://github.com/jamiepine/voicebox/releases/tag/v0.6.1",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the project source.",
+      "license_source": "https://github.com/jamiepine/voicebox/blob/v0.6.1/LICENSE"
     },
     "fknt-dev-zimatise-docs": {
       "title": "fknt-dev/zimatise_docs",
@@ -7522,7 +7538,7 @@
       "description": "Open source, privacy-first web analytics. Lightweight, cookie-free Google Analytics alternative. Self-hosted or cloud.",
       "compatibility": {
         "claim": "Plausible Community Edition 3.2.2 requires Docker and Docker Compose, plus SSE 4.2 or NEON for ClickHouse. Upstream recommends at least 2 GB RAM.",
-        "source": "https://github.com/plausible/community-edition/tree/v3.2.2#prerequisites",
+        "source": "https://github.com/plausible/community-edition/blob/v3.2.2/README.md#prerequisites",
         "checked": "2026-11-29"
       },
       "license": "AGPL-3.0 for the Plausible Analytics application.",
