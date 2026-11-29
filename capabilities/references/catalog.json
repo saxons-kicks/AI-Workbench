@@ -1355,7 +1355,15 @@
       ],
       "risk": [],
       "group": "Windows/PC",
-      "description": "PhotoCraft: An open-source photo editor written from scratch in pure Rust"
+      "description": "PhotoCraft: An open-source photo editor written from scratch in pure Rust",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "PhotoCraft 0.23.1 publishes Windows x64 and ARM64 packages, a universal macOS DMG, and x86-64 and ARM64 builds for Linux and FreeBSD.",
+        "source": "https://github.com/storytold/photocraft/releases/tag/v0.23.1",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT OR Apache-2.0 for project code and original assets, with separate terms for third-party assets.",
+      "license_source": "https://github.com/storytold/photocraft/blob/v0.23.1/ATTRIBUTION.md"
     },
     "openselena-omniget": {
       "title": "omniget",
@@ -1400,7 +1408,15 @@
       ],
       "risk": [],
       "group": "Android/TV",
-      "description": "🖼️ Image Toolbox is a powerful app for advanced image manipulation. It offers dozens of features, from basic tools like crop and draw to filters, OCR, and a wide range of image processing options"
+      "description": "🖼️ Image Toolbox is a powerful app for advanced image manipulation. It offers dozens of features, from basic tools like crop and draw to filters, OCR, and a wide range of image processing options",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Image Toolbox 4.2.0 sets a minimum of Android API 24 in its Gradle version catalog.",
+        "source": "https://github.com/T8RIN/ImageToolbox/blob/4.2.0/gradle/libs.versions.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/T8RIN/ImageToolbox/blob/4.2.0/LICENSE"
     },
     "pass-with-high-score-blockads-android": {
       "title": "blockads-android",

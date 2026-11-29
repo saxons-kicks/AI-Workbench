@@ -463,7 +463,7 @@ Areas: `desktop`, `mobile-app`
 | Android/TV: [blockads-android](https://github.com/pass-with-high-score/blockads-android) | repository | desktop, mobile-app | - | - |
 | Android/TV: [cleanyourtv](https://github.com/Gathin23/cleanyourtv) | repository | desktop, mobile-app | - | - |
 | Android/TV: [FreeMyTvWebOS](https://github.com/danielthejoker18/FreeMyTvWebOS) | repository | desktop, mobile-app | - | - |
-| Android/TV: [ImageToolbox](https://github.com/T8RIN/ImageToolbox) | repository | desktop, mobile-app | - | - |
+| Android/TV: [ImageToolbox](https://github.com/T8RIN/ImageToolbox) | repository | desktop, mobile-app | - | 2026-11-29 ([Apache-2.0.](https://github.com/T8RIN/ImageToolbox/blob/4.2.0/LICENSE)) |
 | Browser: [awesome-userscripts](https://github.com/awesome-scripts/awesome-userscripts) | list | desktop, mobile-app, browser-extension | - | - |
 | Downloads/media: [omniget](https://github.com/OpenSelena/omniget) | repository | desktop, mobile-app | licensing-check, tos-check | - |
 | Downloads/media: [yoinks](https://github.com/pablostanley/yoinks) | repository | desktop, mobile-app | licensing-check, tos-check | - |
@@ -487,7 +487,7 @@ Areas: `desktop`, `mobile-app`
 | Windows/PC: [hatchzip](https://github.com/xevrion/hatchzip) | repository | desktop, mobile-app | - | - |
 | Windows/PC: [Magpie](https://github.com/Blinue/Magpie) | repository | desktop, mobile-app | - | 2026-11-29 ([GPL-3.0.](https://github.com/Blinue/Magpie/blob/v0.13.0/LICENSE)) |
 | Windows/PC: [MFG-SUPER-MOTION](https://github.com/NODIX-TECH/MFG-SUPER-MOTION) | repository | desktop, mobile-app | experimental | - |
-| Windows/PC: [photocraft](https://github.com/storytold/photocraft) | repository | desktop, mobile-app | - | - |
+| Windows/PC: [photocraft](https://github.com/storytold/photocraft) | repository | desktop, mobile-app | - | 2026-11-29 ([MIT OR Apache-2.0 for project code and original assets, with separate terms for third-party assets.](https://github.com/storytold/photocraft/blob/v0.23.1/ATTRIBUTION.md)) |
 
 ## Gaming
 
@@ -838,6 +838,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - hermes-agent — Upstream documentation checked 2026-11-29 — The Hermes Agent 0.23.5 Windows desktop bundle requires Windows 11 22H2 or newer on x64 or ARM64. The macOS desktop bundle requires Apple Silicon and macOS 13 or newer. ([source](https://github.com/NousResearch/hermes-agent/blob/v0.23.5/website/docs/getting-started/installation.md#desktop-packages-on-macos-or-windows))
 - heygen-com/hyperframes — Upstream documentation checked 2026-11-29 — The HyperFrames 0.9.104 CLI requires Node.js 22 or newer and FFmpeg. ([source](https://github.com/heygen-com/hyperframes/blob/v0.9.104/README.md))
 - hugohe3/ppt-master — Upstream documentation checked 2026-11-29 — The PPT Master 6.10.0 Windows setup guide lists Python 3.10 through 3.14. ([source](https://github.com/hugohe3/ppt-master/blob/v6.10.0/docs/windows-installation.md))
+- ImageToolbox — Upstream documentation checked 2026-11-29 — Image Toolbox 4.2.0 sets a minimum of Android API 24 in its Gradle version catalog. ([source](https://github.com/T8RIN/ImageToolbox/blob/4.2.0/gradle/libs.versions.toml))
 - immich-app/immich — Upstream documentation checked 2026-11-29 — Immich documents Docker with the Compose plugin and at least 6 GB RAM, or 4 GB if machine learning features are disabled. ([source](https://docs.immich.app/install/requirements/))
 - JannisX11/blockbench — Upstream documentation checked 2026-11-29 — Blockbench 5.2.3 publishes Windows x64 and ARM64 builds, Intel and Apple Silicon macOS builds, and AppImage, deb, and rpm packages for Linux. ([source](https://github.com/JannisX11/blockbench/releases/tag/v5.2.3))
 - jeremyckahn/shifty — Upstream documentation checked 2026-11-29 — Shifty 3.0.9 ships a browser build and separate Node.js entry points for ES modules and CommonJS. ([source](https://github.com/jeremyckahn/shifty/blob/v3.0.9/README.md#loading-shifty))
@@ -876,6 +877,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
 - PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
 - penpot/penpot — Upstream documentation checked 2026-11-29 — Penpot runs in the browser and documents Docker Compose for self-hosting. ([source](https://help.penpot.app/technical-guide/getting-started/))
+- photocraft — Upstream documentation checked 2026-11-29 — PhotoCraft 0.23.1 publishes Windows x64 and ARM64 packages, a universal macOS DMG, and x86-64 and ARM64 builds for Linux and FreeBSD. ([source](https://github.com/storytold/photocraft/releases/tag/v0.23.1))
 - pi-hole/pi-hole — Upstream documentation checked 2026-11-29 — Pi-hole supports actively maintained versions of its listed Linux distributions and documents minimums of 512 MB RAM and 2 GB free space. ([source](https://docs.pi-hole.net/main/prerequesites/))
 - plausible/analytics — Upstream documentation checked 2026-11-29 — Plausible Community Edition 3.2.2 requires Docker and Docker Compose, plus SSE 4.2 or NEON for ClickHouse. Upstream recommends at least 2 GB RAM. ([source](https://github.com/plausible/community-edition/tree/v3.2.2#prerequisites))
 - postprocessing — Upstream documentation checked 2026-11-29 — Postprocessing 6.39.6 declares Three.js 0.168.0 or newer, below 0.188.0, as a peer dependency. ([source](https://github.com/pmndrs/postprocessing/blob/v6.39.6/package.json))
