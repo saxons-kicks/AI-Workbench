@@ -297,7 +297,7 @@ Areas: `content-creation`, `marketing`
 | Short-form clipping: [NaufalRizqullah/opensource-clipping](https://github.com/NaufalRizqullah/opensource-clipping) | repository | content-creation | licensing-check | 2026-11-23 |
 | Short-form clipping: [YILS-LIN/short-video-factory](https://github.com/YILS-LIN/short-video-factory) | repository | content-creation, marketing | tos-check | - |
 | Short-form clipping: [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | repository | content-creation, marketing | tos-check | - |
-| Video/media: [anatomy](https://github.com/wheresryan22/anatomy) | repository | content-creation, marketing | - | - |
+| Video/media: [anatomy](https://github.com/wheresryan22/anatomy) | repository | content-creation, marketing | - | 2026-11-29 ([MIT.](https://github.com/wheresryan22/anatomy/blob/main/LICENSE)) |
 | Video/media: [black-forest-labs/flux2](https://github.com/black-forest-labs/flux2) | repository | content-creation, marketing | licensing-check | - |
 | Video/media: [Editar vídeo com o Claude — Matheus Gobbi](https://matheusgobbi.com/edit) | site | content-creation, ai-automation | - | - |
 | Video/media: [HeliosGen](https://github.com/SegFault42/HeliosGen) | repository | content-creation, marketing | - | - |
@@ -804,6 +804,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - alirezarezvani/claude-skills — Upstream documentation checked 2026-11-29 — The collection documents support for Claude Code, Codex, Gemini CLI and other coding agents. ([source](https://github.com/alirezarezvani/claude-skills/blob/d3cc4c620288c571a95efc898edc91f522acaa7f/README.md))
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
 - alztrk/opentaskbar — Upstream documentation checked 2026-11-29 — OpenTaskbar requires Windows 10 version 2004 or later or Windows 11. ([source](https://github.com/alztrk/opentaskbar/blob/master/README.md))
+- anatomy — Upstream documentation checked 2026-11-29 — Anatomy documents Claude Code, Codex, Antigravity, OpenCode and MiniMax Code as skill hosts. ([source](https://github.com/wheresryan22/anatomy/blob/main/README.md))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
 - Apache JMeter — Upstream documentation checked 2026-11-29 — Apache JMeter 5.6.3 requires Java 8 or later to run. ([source](https://jmeter.apache.org/download_jmeter.cgi))
 - APKEditor — Upstream documentation checked 2026-11-29 — APKEditor 1.4.9 ships as a Java JAR. ([source](https://github.com/REAndroid/APKEditor/releases/tag/V1.4.9))

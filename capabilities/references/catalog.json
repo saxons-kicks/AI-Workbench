@@ -1094,7 +1094,15 @@
       ],
       "risk": [],
       "group": "Video/media",
-      "description": "An agent skill for creating detailed, interactive isometric illustrations of real-world machines and complex systems. Generates polished SVGs with optional WebGL shaders and 3D effects."
+      "description": "An agent skill for creating detailed, interactive isometric illustrations of real-world machines and complex systems. Generates polished SVGs with optional WebGL shaders and 3D effects.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Anatomy documents Claude Code, Codex, Antigravity, OpenCode and MiniMax Code as skill hosts.",
+        "source": "https://github.com/wheresryan22/anatomy/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/wheresryan22/anatomy/blob/main/LICENSE"
     },
     "mvanhorn-last30days-skill": {
       "title": "last30days-skill",
