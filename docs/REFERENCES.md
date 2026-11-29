@@ -333,7 +333,7 @@ Areas: `quant-finance`
 | [Kronos](https://github.com/shiyu-coder/Kronos) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT for the source repository.](https://github.com/shiyu-coder/Kronos/blob/master/LICENSE)) |
 | [OpenBB](https://github.com/openbq-org/OpenBB) | repository | quant-finance | financial-risk | 2026-11-29 ([Apache-2.0 for repository files.](https://github.com/openbq-org/OpenBB/blob/develop/LICENSE)) |
 | [tick-stock-panel](https://github.com/shy3130/tick-stock-panel) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT for the TSP Workbench. Separately licensed Tivelo artifacts have their own terms.](https://github.com/shy3130/tick-stock-panel/blob/main/README.md)) |
-| [trader-skill](https://github.com/Jakeschincariol/trader-skill) | repository | quant-finance | financial-risk | - |
+| [trader-skill](https://github.com/Jakeschincariol/trader-skill) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT.](https://github.com/Jakeschincariol/trader-skill/blob/5189e79b9a480755a3733ac9713f5353981dbe18/LICENSE)) |
 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | repository | quant-finance | financial-risk | 2026-11-29 ([Apache-2.0.](https://github.com/TauricResearch/TradingAgents/blob/v0.7.0/LICENSE)) |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT.](https://github.com/HKUDS/Vibe-Trading/blob/main/LICENSE)) |
 
@@ -1051,6 +1051,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - TokenEconomizer — Upstream documentation checked 2026-11-29 — TokenEconomizer documents Python 3.10 or newer and supports Claude Code, Codex, GitHub Copilot CLI and Pi. ([source](https://github.com/microsoft/TokenEconomizer/blob/747b8016538c13da7ba9d455b89e5e6595bf5294/README.md))
 - Tonejs/Tone.js — Upstream documentation checked 2026-11-29 — Tone.js 15.1.22 uses the Web Audio API. Its browser setup starts audio after a user gesture. ([source](https://github.com/Tonejs/Tone.js/blob/15.1.22/README.md#starting-audio))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
+- trader-skill — Upstream documentation checked 2026-11-29 — The optional data tools require Python 3.8 or newer and use the standard library. ([source](https://github.com/Jakeschincariol/trader-skill/blob/5189e79b9a480755a3733ac9713f5353981dbe18/README.md))
 - TradingAgents — Upstream documentation checked 2026-11-29 — The TradingAgents 0.7.0 Python package requires Python 3.11 or newer. ([source](https://github.com/TauricResearch/TradingAgents/blob/v0.7.0/pyproject.toml))
 - transformers.js — Upstream documentation checked 2026-11-29 — Transformers.js 4.3.2 uses ONNX Runtime to run models in the browser. ([source](https://github.com/huggingface/transformers.js/blob/4.3.2/README.md))
 - tugrawork-creator/saas-motion-kit — Upstream documentation checked 2026-11-29 — The SaaS Motion Kit documents Claude Code, Node.js 22 or newer, and FFmpeg for its HyperFrames workflow. ([source](https://github.com/tugrawork-creator/saas-motion-kit/blob/bc7a414d6b66ceb09dfaa511e6237f382571bc84/README.md))

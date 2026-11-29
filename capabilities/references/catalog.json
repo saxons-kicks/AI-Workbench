@@ -1365,7 +1365,15 @@
       "risk": [
         "financial-risk"
       ],
-      "description": "11 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, and never place an order without your yes."
+      "description": "11 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, and never place an order without your yes.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The optional data tools require Python 3.8 or newer and use the standard library.",
+        "source": "https://github.com/Jakeschincariol/trader-skill/blob/5189e79b9a480755a3733ac9713f5353981dbe18/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/Jakeschincariol/trader-skill/blob/5189e79b9a480755a3733ac9713f5353981dbe18/LICENSE"
     },
     "jakeschincariol-day-trader-skill": {
       "title": "day-trader-skill",
