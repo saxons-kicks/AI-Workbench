@@ -2515,7 +2515,15 @@
       ],
       "risk": [],
       "group": "Clean-room examples",
-      "description": "LightCraft: An open-source non-destructive photo editor written from scratch in pure Rust"
+      "description": "LightCraft: An open-source non-destructive photo editor written from scratch in pure Rust",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The LightCraft workspace requires Rust 1.95 to build from source.",
+        "source": "https://github.com/storytold/lightcraft/blob/2d62488dd26687ed61320e53ebb97332939cdbc3/Cargo.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT OR Apache-2.0 for project code.",
+      "license_source": "https://github.com/storytold/lightcraft/blob/2d62488dd26687ed61320e53ebb97332939cdbc3/Cargo.toml"
     },
     "storytold-filmcraft": {
       "title": "FilmCraft",
