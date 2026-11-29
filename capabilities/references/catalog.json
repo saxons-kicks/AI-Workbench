@@ -5754,7 +5754,15 @@
       ],
       "risk": [],
       "group": "3D and game-engine agents",
-      "description": "Official mirror of Blender"
+      "description": "Official mirror of Blender",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Blender 4.5.17 LTS provides Windows x64 and ARM64 installers and portable ZIP packages.",
+        "source": "https://mirror.blender.org/release/Blender4.5/",
+        "checked": "2026-11-29"
+      },
+      "license": "GPL-3.0-or-later (official Blender 4.5.17 distribution)",
+      "license_source": "https://github.com/blender/blender/blob/v4.5.17/release/license/license.md"
     },
     "ahujasid-mcp-for-blender": {
       "title": "ahujasid/mcp-for-blender",
@@ -8608,8 +8616,15 @@
         "game-port"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Open-source WebGL and WebGPU 3D game and rendering engine for JavaScript and TypeScript."
+      "reviewed": "2026-11-29",
+      "description": "Open-source WebGL and WebGPU 3D game and rendering engine for JavaScript and TypeScript.",
+      "compatibility": {
+        "claim": "Babylon.js has supported WebGPU since 5.0 and maintains WebGL alongside it. WebGPU engine initialization is asynchronous.",
+        "source": "https://doc.babylonjs.com/setup/support/webGPU/",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 (engine code)",
+      "license_source": "https://github.com/BabylonJS/Babylon.js/blob/master/license.md"
     },
     "cobalt-tools": {
       "title": "cobalt",
@@ -8703,8 +8718,15 @@
         "desktop"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Open-source multi-platform 2D and 3D game engine."
+      "reviewed": "2026-11-29",
+      "description": "Open-source multi-platform 2D and 3D game engine.",
+      "compatibility": {
+        "claim": "For its desktop editor, Godot 4.7 lists Vulkan 1.0 graphics for Forward+ and Mobile and OpenGL 3.3 graphics for Compatibility.",
+        "source": "https://docs.godotengine.org/en/4.7/about/system_requirements.html#godot-editor",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (engine). Bundled third-party components have separate license notices.",
+      "license_source": "https://godotengine.org/license/"
     },
     "grimkaaah-victory-grimkaaah": {
       "title": "Grimkaaah/Victory-Grimkaaah",
@@ -8785,8 +8807,15 @@
         "data-analytics"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Community-maintained Python animation engine for programmatic mathematical and explanatory videos."
+      "reviewed": "2026-11-29",
+      "description": "Community-maintained Python animation engine for programmatic mathematical and explanatory videos.",
+      "compatibility": {
+        "claim": "The published Manim Community 0.22.1 package declares Python 3.11 or newer.",
+        "source": "https://pypi.org/project/manim/0.22.1/",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT (Manim Community 0.22.1)",
+      "license_source": "https://github.com/ManimCommunity/manim/blob/v0.22.1/LICENSE"
     },
     "motion-canvas-motion-canvas": {
       "title": "motion-canvas/motion-canvas",

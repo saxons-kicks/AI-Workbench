@@ -96,6 +96,7 @@ Scope: src/aiwh/areas.py, src/aiwh/core.py, canonical capabilities and tests/tes
 - [x] RM-013e Add official compatibility and license sources for olmOCR, OCRmyPDF, PaddleOCR and Unstructured. Distinguish local and remote inference, OCR backends, and PDF-specific dependencies.
 - [x] RM-013f Add official compatibility and license sources for FFmpeg, OpenAI Whisper, Faster Whisper and whisper.cpp. Record FFmpeg's build-dependent license and distinguish the dependencies of the three transcription implementations.
 - [x] RM-013g Add official compatibility and license sources for Kokoro, Pocket TTS, AudioCraft and Bark. Record release-specific runtimes and distinguish repository code licenses from model-weight licenses.
+- [x] RM-013h Add official compatibility and license sources for Blender, Godot, Babylon.js and Manim Community. Record Windows architectures, desktop and web rendering requirements, and the Python floor for the reviewed Manim release.
 - [x] RM-014 Add synthetic labeled project scenarios and measure relevant-area hits, false positives and scan limits; improve ranking with explainable positive and negative signals. (`negative_keywords` in `areas.py` + `AreaBenchmarkTests` in `tests/test_areas.py`).
 - [x] RM-015 Deliver deterministic Contextual Resource Intelligence: rank a small shortlist (target 3-5) of relevant references/tools using project evidence, detected profiles and the user's stated task; explain why each item was selected, known compatibility, limits and a sensible first consultation/action. Add a Skill & MCP Advisor that compares relevant alternatives and flags likely redundancy or scope/approval requirements; suggestions never install or activate anything. (`shortlist`, `mcp_advisor`, `skill_advisor` in `src/aiwh/areas.py`).
 
@@ -320,6 +321,8 @@ RM-013e completed on 2026-11-28. The public catalog has 24 of 638 entries with b
 RM-013f completed on 2026-11-28. The public catalog has 28 of 638 entries with both evidence sources. The generated reference document is current, `aiwh doctor` passed and all 240 unit tests passed on Windows. Runtime checks for these references were outside this documentary review. Release status remains Unreleased. Continue RM-013 from the remaining evidence queue.
 
 RM-013g completed. The public catalog has 32 of 638 entries with both evidence sources. The generated reference document is current, `aiwh doctor` passed and all 240 unit tests passed on Windows. The compatibility findings reflect upstream release metadata and documentation. Runtime checks for these references were outside this pass. Release status remains Unreleased. Continue RM-013 from the remaining evidence queue.
+
+RM-013h completed. The public catalog has 36 of 638 entries with both evidence sources. The generated reference document is current, `aiwh doctor` passed and all 240 unit tests passed on Windows. Graphics and animation requirements were checked against official documentation and release metadata. Runtime checks for these references were outside this pass. Release status remains Unreleased. Continue RM-013 from the remaining evidence queue.
 
 When completing implementation work, append a short sanitized entry using: task ID; implemented behavior; checks and observed outcome; release status; blockers/risks; next task. Do not store raw private handoffs here.
 

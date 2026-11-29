@@ -192,7 +192,7 @@ Areas: `content-creation`, `marketing`
 | [kyutai-labs/pocket-tts](https://github.com/kyutai-labs/pocket-tts) | repository | content-creation, ai-automation | - | 2026-11-29 ([MIT \(code\). CC-BY-4.0 \(official model weights listed in the linked model card\).](https://huggingface.co/kyutai/pocket-tts)) |
 | [Leonxlnx/escapement](https://github.com/Leonxlnx/escapement) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
 | [lllyasviel/Fooocus](https://github.com/lllyasviel/Fooocus) | repository | content-creation | licensing-check | 2026-11-23 |
-| [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | repository | content-creation, data-analytics | - | 2026-11-28 |
+| [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | repository | content-creation, data-analytics | - | 2026-11-29 ([MIT \(Manim Community 0.22.1\)](https://github.com/ManimCommunity/manim/blob/v0.22.1/LICENSE)) |
 | [mir-ashiq/canvix](https://github.com/mir-ashiq/canvix) | repository | content-creation, ux-design, frontend | experimental | 2026-11-28 |
 | [motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas) | repository | content-creation, frontend | - | 2026-11-28 |
 | [mylxsw/cinematic-video-skill](https://github.com/mylxsw/cinematic-video-skill) | repository | content-creation, ai-automation | experimental | 2026-11-28 |
@@ -506,7 +506,7 @@ Areas: `game-modding`, `game-port`
 | [ZigZagBoi1/ScarlettPort](https://github.com/ZigZagBoi1/ScarlettPort) | repository | recompilation, game-port | licensing-check, experimental | 2026-11-28 |
 | [zortos293/XSEmu](https://github.com/zortos293/XSEmu) | repository | recompilation, game-port | licensing-check, experimental | 2026-11-28 |
 | 3D and game-engine agents: [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | repository | game-modding, ai-automation | - | - |
-| 3D and game-engine agents: [blender/blender](https://github.com/blender/blender) | repository | game-modding, ai-automation | - | - |
+| 3D and game-engine agents: [blender/blender](https://github.com/blender/blender) | repository | game-modding, ai-automation | - | 2026-11-29 ([GPL-3.0-or-later \(official Blender 4.5.17 distribution\)](https://github.com/blender/blender/blob/v4.5.17/release/license/license.md)) |
 | 3D and game-engine agents: [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) | repository | game-modding, ai-automation | - | - |
 | 3D and game-engine agents: [DLR-RM/BlenderProc](https://github.com/DLR-RM/BlenderProc) | repository | game-modding, ai-automation | - | - |
 | 3D and game-engine agents: [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | repository | game-modding, ai-automation | - | - |
@@ -709,13 +709,13 @@ Areas: `content-creation`, `frontend`, `ux-design`
 |---|---|---|---|---|
 | [apex-compute/ANR](https://github.com/apex-compute/ANR) | repository | ai-automation | experimental | - |
 | [apex-compute/unified-engine](https://github.com/apex-compute/unified-engine) | repository | ai-automation | experimental | - |
-| [BabylonJS/Babylon.js](https://github.com/BabylonJS/Babylon.js) | repository | frontend, game-port | - | 2026-11-28 |
+| [BabylonJS/Babylon.js](https://github.com/BabylonJS/Babylon.js) | repository | frontend, game-port | - | 2026-11-29 ([Apache-2.0 \(engine code\)](https://github.com/BabylonJS/Babylon.js/blob/master/license.md)) |
 | [CreateJS/TweenJS](https://github.com/CreateJS/TweenJS) | repository | frontend | - | 2026-11-28 |
 | [drawcall/Proton](https://github.com/drawcall/Proton) | repository | frontend | - | 2026-11-28 |
 | [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | repository | ai-automation, reverse-engineering, backend | experimental | 2026-11-17 |
 | [franciscop/ola](https://github.com/franciscop/ola) | repository | frontend | - | 2026-11-28 |
 | [gkurt/tegaki](https://github.com/gkurt/tegaki) | repository | frontend, content-creation | - | 2026-11-28 |
-| [godotengine/godot](https://github.com/godotengine/godot) | repository | game-port, desktop | - | 2026-11-28 |
+| [godotengine/godot](https://github.com/godotengine/godot) | repository | game-port, desktop | - | 2026-11-29 ([MIT \(engine\). Bundled third-party components have separate license notices.](https://godotengine.org/license/)) |
 | [jeremyckahn/shifty](https://github.com/jeremyckahn/shifty) | repository | frontend | - | 2026-11-28 |
 | [juliangarnier/anime](https://github.com/juliangarnier/anime) | repository | frontend, ux-design | - | 2026-11-28 |
 | [lume/lume](https://github.com/lume/lume) | repository | frontend | - | 2026-11-28 |
@@ -800,6 +800,8 @@ These requirements come from upstream documentation. Local runtime verification 
 
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
 - anthropics/claude-code-action — Upstream documentation checked 2026-11-28 — Documented setup requires repository admin access. The standard workflow uses an Anthropic API key or a supported Claude subscription token. ([source](https://code.claude.com/docs/en/github-actions#setup))
+- BabylonJS/Babylon.js — Upstream documentation checked 2026-11-29 — Babylon.js has supported WebGPU since 5.0 and maintains WebGL alongside it. WebGPU engine initialization is asynchronous. ([source](https://doc.babylonjs.com/setup/support/webGPU/))
+- blender/blender — Upstream documentation checked 2026-11-29 — Blender 4.5.17 LTS provides Windows x64 and ARM64 installers and portable ZIP packages. ([source](https://mirror.blender.org/release/Blender4.5/))
 - ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
 - colbymchenry/codegraph — Upstream documentation checked 2026-11-28 — Release bundles include a Node.js runtime and support x64 and ARM64 on Windows, macOS and Linux. ([source](https://github.com/colbymchenry/codegraph/blob/main/README.md#supported-platforms))
 - docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
@@ -810,10 +812,12 @@ These requirements come from upstream documentation. Local runtime verification 
 - firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
 - github/github-mcp-server — Upstream documentation checked 2026-11-28 — The documented local setup uses a running Docker engine and GitHub authentication. ([source](https://github.com/github/github-mcp-server#local-github-mcp-server))
+- godotengine/godot — Upstream documentation checked 2026-11-29 — For its desktop editor, Godot 4.7 lists Vulkan 1.0 graphics for Forward+ and Mobile and OpenGL 3.3 graphics for Compatibility. ([source](https://docs.godotengine.org/en/4.7/about/system_requirements.html#godot-editor))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
 - kokoro — Upstream documentation checked 2026-11-29 — The published kokoro 0.9.4 package declares Python 3.10 through 3.12. ([source](https://pypi.org/project/kokoro/0.9.4/))
 - kyutai-labs/pocket-tts — Upstream documentation checked 2026-11-29 — The Pocket TTS 4.0.1 Python package supports Python 3.10 through 3.14 and requires PyTorch 2.5 or newer. CPU inference is supported. ([source](https://pypi.org/project/pocket-tts/4.0.1/))
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
+- ManimCommunity/manim — Upstream documentation checked 2026-11-29 — The published Manim Community 0.22.1 package declares Python 3.11 or newer. ([source](https://pypi.org/project/manim/0.22.1/))
 - microsoft/markitdown — Upstream documentation checked 2026-11-28 — Package metadata allows Python 3.10 through 3.14. Optional extras cover specific conversion formats. ([source](https://github.com/microsoft/markitdown/blob/main/packages/markitdown/pyproject.toml))
 - microsoft/playwright-mcp — Upstream documentation checked 2026-11-28 — Requires Node.js 20 or newer and an MCP client. ([source](https://github.com/microsoft/playwright-mcp#requirements))
 - ocrmypdf/OCRmyPDF — Upstream documentation checked 2026-11-28 — OCRmyPDF 17.14.2 requires Python 3.11 or newer, Tesseract 4.1.1 or newer for the default OCR engine, and either pypdfium2 or Ghostscript 9.54 or newer for rasterization. ([source](https://github.com/ocrmypdf/OCRmyPDF/blob/v17.14.2/docs/installation.md#requirements-for-uv-and-source-installs))
