@@ -9552,8 +9552,15 @@
         "api-integration"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Official Model Context Protocol (MCP) reference server implementations."
+      "reviewed": "2026-11-29",
+      "description": "Official Model Context Protocol (MCP) reference server implementations.",
+      "compatibility": {
+        "claim": "The MCP reference servers document separate TypeScript and Python SDK implementations, with runtime and launch requirements depending on the server.",
+        "source": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "New code and specification contributions are Apache-2.0. Unrelicensed legacy MIT contributions remain MIT, and nonspecification documentation contributions are CC-BY-4.0.",
+      "license_source": "https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/LICENSE"
     },
     "multica-ai-andrej-karpathy-skills": {
       "title": "multica-ai/andrej-karpathy-skills",
