@@ -3798,7 +3798,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "group": "QA tools"
+      "group": "QA tools",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "TestMu AI, formerly LambdaTest, documents desktop browser and OS combinations for Selenium and mobile browser and OS combinations for Appium.",
+        "source": "https://www.testmuai.com/support/docs/supported-browsers-and-operating-systems-for-the-web-interface/",
+        "checked": "2026-11-29"
+      },
+      "license": "Proprietary hosted service. The service terms grant a limited access license for the subscription term.",
+      "license_source": "https://www.testmuai.com/legal/terms-of-service/"
     },
     "chaos-monkey": {
       "title": "Chaos Monkey",

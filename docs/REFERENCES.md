@@ -360,7 +360,7 @@ Areas: `qa-testing`
 | QA tools: [BrowserStack](https://www.browserstack.com/) | site | qa-testing | - | 2026-11-29 ([Hosted service access is governed by the service agreement and applicable subscription or evaluation terms.](https://www.browserstack.com/terms)) |
 | QA tools: [Chaos Monkey](https://netflix.github.io/chaosmonkey/) | site | qa-testing | - | 2026-11-29 ([Apache-2.0.](https://github.com/Netflix/chaosmonkey/blob/master/LICENSE)) |
 | QA tools: [Hotjar](https://www.hotjar.com/) | site | qa-testing | - | - |
-| QA tools: [LambdaTest](https://www.lambdatest.com/) | site | qa-testing | - | - |
+| QA tools: [LambdaTest](https://www.lambdatest.com/) | site | qa-testing | - | 2026-11-29 ([Proprietary hosted service. The service terms grant a limited access license for the subscription term.](https://www.testmuai.com/legal/terms-of-service/)) |
 | QA tools: [OWASP ZAP](https://www.zaproxy.org/) | site | qa-testing | authorized-only | 2026-11-29 ([Apache-2.0 for the ZAP application.](https://github.com/zaproxy/zaproxy/blob/v2.17.0/LICENSE)) |
 | QA tools: [PageSpeed Insights](https://pagespeed.web.dev/) | site | qa-testing | - | 2026-11-29 ([Google licenses this API documentation under CC-BY-4.0 and its code samples under Apache-2.0, except where otherwise noted.](https://developers.google.com/speed/docs/insights/v5/get-started)) |
 | QA tools: [Pairwise testing tools](https://www.pairwise.org/tools.html) | site | qa-testing | - | - |
@@ -953,6 +953,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - kripken/ammo.js — Upstream documentation checked 2026-11-29 — Building ammo.js from source requires CMake and Emscripten. ([source](https://github.com/kripken/ammo.js/blob/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/README.md))
 - Kronos — Upstream documentation checked 2026-11-29 — The Kronos project documents Python 3.10 or newer for local setup. ([source](https://github.com/shiyu-coder/Kronos/blob/master/README.md))
 - kyutai-labs/pocket-tts — Upstream documentation checked 2026-11-29 — The Pocket TTS 4.0.1 Python package supports Python 3.10 through 3.14 and requires PyTorch 2.5 or newer. CPU inference is supported. ([source](https://pypi.org/project/pocket-tts/4.0.1/))
+- LambdaTest — Upstream documentation checked 2026-11-29 — TestMu AI, formerly LambdaTest, documents desktop browser and OS combinations for Selenium and mobile browser and OS combinations for Appium. ([source](https://www.testmuai.com/support/docs/supported-browsers-and-operating-systems-for-the-web-interface/))
 - langchain-ai/langchain — Upstream documentation checked 2026-11-28 — The published langchain 1.5.2 package requires Python 3.11 or newer, below 4.0. ([source](https://pypi.org/project/langchain/1.5.2/))
 - langchain-ai/social-media-agent — Upstream documentation checked 2026-11-29 — The Social Media Agent Python package declares Python 3.11 or newer. ([source](https://github.com/langchain-ai/social-media-agent/blob/3fa82d88507a375b768dbdf1fcb895b40b0bf1f1/pyproject.toml))
 - last30days-skill — Upstream documentation checked 2026-11-29 — The Last 30 Days package declares Python 3.12 or newer. ([source](https://github.com/mvanhorn/last30days-skill/blob/2107c767942af0e3b15c387f6ef3509179c5e91d/pyproject.toml))
