@@ -8215,8 +8215,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "AI 短剧与漫剧制作 Agent 技能包：小说改剧本、视觉设定、分镜、生图/生视频提示词与剪辑成片，适配 Claude Code / Codex 等 ｜ Agent skills for AI short dramas & motion comics"
+      "reviewed": "2026-11-29",
+      "description": "AI 短剧与漫剧制作 Agent 技能包：小说改剧本、视觉设定、分镜、生图/生视频提示词与剪辑成片，适配 Claude Code / Codex 等 ｜ Agent skills for AI short dramas & motion comics",
+      "compatibility": {
+        "claim": "Drama Skills documents Claude Code, Codex, Antigravity and other Agent Skills hosts. Its setup uses npx.",
+        "source": "https://github.com/zenstory-ai/drama-skills/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/zenstory-ai/drama-skills/blob/main/LICENSE"
     },
     "tubelabhq-youtube-research-skills": {
       "title": "TubeLabHQ/youtube-research-skills",
