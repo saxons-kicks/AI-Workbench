@@ -6318,7 +6318,15 @@
       ],
       "risk": [],
       "group": "Web 3D and graphics libraries",
-      "description": "Mesh optimization library that makes meshes smaller and faster to render"
+      "description": "Mesh optimization library that makes meshes smaller and faster to render",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The meshoptimizer 1.3 build declares CMake 3.5 as its minimum version.",
+        "source": "https://github.com/zeux/meshoptimizer/blob/v1.3/CMakeLists.txt",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/zeux/meshoptimizer/blob/v1.3/LICENSE.md"
     },
     "jannisx11-blockbench": {
       "title": "JannisX11/blockbench",
@@ -9185,8 +9193,15 @@
         "frontend"
       ],
       "risk": [],
-      "reviewed": "2026-11-28",
-      "description": "Lightweight JavaScript particle animation engine."
+      "reviewed": "2026-11-29",
+      "description": "Lightweight JavaScript particle animation engine.",
+      "compatibility": {
+        "claim": "Proton 5.4.3 documents Canvas and WebGL renderers for browser effects.",
+        "source": "https://github.com/drawcall/Proton/blob/v5.4.3/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/drawcall/Proton/blob/v5.4.3/LICENSE"
     },
     "elementalsouls-claude-bughunter": {
       "title": "elementalsouls/Claude-BugHunter",

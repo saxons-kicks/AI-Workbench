@@ -318,7 +318,7 @@ Areas: `content-creation`, `marketing`
 | Web 3D and graphics libraries: [mkkellogg/GaussianSplats3D](https://github.com/mkkellogg/GaussianSplats3D) | repository | frontend, content-creation | - | 2026-11-29 ([MIT.](https://github.com/mkkellogg/GaussianSplats3D/blob/v0.4.7/LICENSE)) |
 | Web 3D and graphics libraries: [N8python/n8ao](https://github.com/N8python/n8ao) | repository | frontend, content-creation | - | 2026-11-29 ([The repository LICENSE says CC0-1.0, while the package manifest declares ISC. License scope needs upstream clarification.](https://github.com/N8python/n8ao/blob/v2.1.0/LICENSE)) |
 | Web 3D and graphics libraries: [veltman/flubber](https://github.com/veltman/flubber) | repository | frontend, content-creation | - | 2026-11-29 ([MIT \(Flubber 0.4.2 library code\).](https://github.com/veltman/flubber/blob/ebe946765c13e6c92b2bc79567854cf5d5ffcf78/README.md#license)) |
-| Web 3D and graphics libraries: [zeux/meshoptimizer](https://github.com/zeux/meshoptimizer) | repository | frontend, content-creation | - | - |
+| Web 3D and graphics libraries: [zeux/meshoptimizer](https://github.com/zeux/meshoptimizer) | repository | frontend, content-creation | - | 2026-11-29 ([MIT.](https://github.com/zeux/meshoptimizer/blob/v1.3/LICENSE.md)) |
 
 ## Quantitative finance
 
@@ -711,7 +711,7 @@ Areas: `content-creation`, `frontend`, `ux-design`
 | [apex-compute/unified-engine](https://github.com/apex-compute/unified-engine) | repository | ai-automation | experimental | - |
 | [BabylonJS/Babylon.js](https://github.com/BabylonJS/Babylon.js) | repository | frontend, game-port | - | 2026-11-29 ([Apache-2.0 \(engine code\)](https://github.com/BabylonJS/Babylon.js/blob/master/license.md)) |
 | [CreateJS/TweenJS](https://github.com/CreateJS/TweenJS) | repository | frontend | - | 2026-11-29 ([MIT \(TweenJS 1.0.0 library code\).](https://github.com/CreateJS/TweenJS/blob/1.0.0/LICENSE.txt)) |
-| [drawcall/Proton](https://github.com/drawcall/Proton) | repository | frontend | - | 2026-11-28 |
+| [drawcall/Proton](https://github.com/drawcall/Proton) | repository | frontend | - | 2026-11-29 ([MIT.](https://github.com/drawcall/Proton/blob/v5.4.3/LICENSE)) |
 | [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | repository | ai-automation, reverse-engineering, backend | experimental | 2026-11-17 |
 | [franciscop/ola](https://github.com/franciscop/ola) | repository | frontend | - | 2026-11-28 |
 | [gkurt/tegaki](https://github.com/gkurt/tegaki) | repository | frontend, content-creation | - | 2026-11-28 |
@@ -819,6 +819,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - danielgatis/rembg — Upstream documentation checked 2026-11-29 — The rembg 2.0.88 README documents Python 3.11 through 3.13 and backend-specific ONNX Runtime requirements. ([source](https://github.com/danielgatis/rembg/blob/v2.0.88/README.md))
 - DLR-RM/BlenderProc — Upstream documentation checked 2026-11-29 — The BlenderProc 2.8.0 automatic installer targets Blender 4.2.1 and selects its x64 build on Windows. ([source](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/blenderproc/python/utility/InstallUtility.py))
 - docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
+- drawcall/Proton — Upstream documentation checked 2026-11-29 — Proton 5.4.3 documents Canvas and WebGL renderers for browser effects. ([source](https://github.com/drawcall/Proton/blob/v5.4.3/README.md))
 - elalish/manifold — Upstream documentation checked 2026-11-29 — The Manifold 3.5.5 Python bindings require Python 3.9 or newer and publish wheels for Windows, macOS, and Linux. ([source](https://pypi.org/project/manifold3d/3.5.5/))
 - exa-labs/exa-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 20 or newer. ([source](https://github.com/exa-labs/exa-mcp-server/blob/main/package.json))
 - executeautomation/mcp-playwright — Upstream documentation checked 2026-11-28 — The upstream stdio setup uses npx with an MCP client. Missing Chromium, Firefox, or WebKit binaries are installed on first use. ([source](https://github.com/executeautomation/mcp-playwright#browser-installation))
@@ -904,3 +905,4 @@ These requirements come from upstream documentation. Local runtime verification 
 - web-infra-dev/midscene — Upstream documentation checked 2026-11-29 — The published @midscene/web 1.18.3 package declares Node.js 20.19 or later within 20.x, 22.12 or later within 22.x, or 24.0.0 or newer. ([source](https://registry.npmjs.org/@midscene%2Fweb/1.18.3))
 - whisper.cpp — Upstream documentation checked 2026-11-28 — whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional. ([source](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md))
 - zarazhangrui/frontend-slides — Upstream documentation checked 2026-11-29 — Frontend Slides 2.1.0 generates standalone HTML. PowerPoint conversion uses Python with python-pptx, and PDF export uses Node.js and Playwright. ([source](https://github.com/zarazhangrui/frontend-slides/blob/v2.1.0/README.md#requirements))
+- zeux/meshoptimizer — Upstream documentation checked 2026-11-29 — The meshoptimizer 1.3 build declares CMake 3.5 as its minimum version. ([source](https://github.com/zeux/meshoptimizer/blob/v1.3/CMakeLists.txt))
