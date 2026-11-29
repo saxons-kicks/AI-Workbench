@@ -516,9 +516,15 @@
       ],
       "risk": [],
       "group": "Continuity and cost",
-      "reviewed": "2026-11-10",
-      "license": "MIT",
-      "description": "Self-evolving second brain with 35 AI skills, 10 agents, and people CRM. Closed-loop harness: a V-model verification lifecycle where the worker never grades its own homework. Plus paired anti-slop design skills for marketing and product UI. Works with Claude Code, Cursor, Kiro, Gemini CLI, Codex."
+      "reviewed": "2026-11-29",
+      "license": "MIT.",
+      "description": "Self-evolving second brain with 35 AI skills, 10 agents, and people CRM. Closed-loop harness: a V-model verification lifecycle where the worker never grades its own homework. Plus paired anti-slop design skills for marketing and product UI. Works with Claude Code, Cursor, Kiro, Gemini CLI, Codex.",
+      "compatibility": {
+        "claim": "COG uses an Obsidian Markdown vault and Git. It documents native Claude Code support and an AGENTS.md fallback for Markdown-reading agents.",
+        "source": "https://github.com/huytieu/COG-second-brain/blob/144c7a3a959cc99538b7dfee9c22c4b065a0e156/README.md",
+        "checked": "2026-11-29"
+      },
+      "license_source": "https://github.com/huytieu/COG-second-brain/blob/144c7a3a959cc99538b7dfee9c22c4b065a0e156/LICENSE"
     },
     "smokeeaasd-flawless-ui-ux": {
       "title": "flawless-ui-ux",
