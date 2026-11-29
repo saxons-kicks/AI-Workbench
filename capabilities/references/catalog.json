@@ -7814,8 +7814,15 @@
       "risk": [
         "experimental"
       ],
-      "reviewed": "2026-11-17",
-      "description": "Give Claude the ability to watch any video. /watch downloads, extracts frames, transcribes, hands it all to Claude."
+      "reviewed": "2026-11-29",
+      "description": "Give Claude the ability to watch any video. /watch downloads, extracts frames, transcribes, hands it all to Claude.",
+      "compatibility": {
+        "claim": "Watch documents local Claude Code sessions and the Codex desktop app, CLI and IDE extension as supported hosts.",
+        "source": "https://github.com/bradautomates/claude-video/blob/main/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for project code.",
+      "license_source": "https://github.com/bradautomates/claude-video/blob/main/LICENSE"
     },
     "zarazhangrui-frontend-slides": {
       "title": "zarazhangrui/frontend-slides",
