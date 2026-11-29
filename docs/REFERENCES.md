@@ -582,7 +582,7 @@ Areas: `reverse-engineering`, `decompilation`
 | Identify: [LIEF](https://github.com/lief-project/LIEF) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([Apache-2.0 for the open-source LIEF project.](https://github.com/lief-project/LIEF/blob/main/LICENSE)) |
 | REA ecosystem: [1llu50ry/Decompile](https://github.com/1llu50ry/Decompile) | repository | reverse-engineering, decompilation, ai-automation | authorized-only, experimental | - |
 | Read the logic: [angr](https://github.com/angr/angr) | tool | reverse-engineering, decompilation | - | - |
-| Read the logic: [Cutter](https://github.com/rizinorg/cutter) | tool | reverse-engineering, decompilation | - | - |
+| Read the logic: [Cutter](https://github.com/rizinorg/cutter) | tool | reverse-engineering, decompilation | - | 2026-11-29 ([GNU GPL version 3.](https://github.com/rizinorg/cutter/blob/dev/COPYING)) |
 | Read the logic: [ida-pro-mcp](https://github.com/mrexodia/ida-pro-mcp) | tool | reverse-engineering, decompilation | - | - |
 | Read the logic: [radare2](https://github.com/radareorg/radare2) | tool | reverse-engineering, decompilation | - | - |
 
@@ -825,6 +825,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Comfy-Org/ComfyUI — Upstream documentation checked 2026-11-29 — ComfyUI Portable for Windows bundles Python. Upstream documents a CPU-only launcher and separate GPU builds. ([source](https://docs.comfy.org/installation/comfyui_portable_windows))
 - CreateJS/TweenJS — Upstream documentation checked 2026-11-29 — TweenJS 1.0.0 documents browser JavaScript animation of numeric object properties and CSS styles. ([source](https://createjs.com/docs/tweenjs/modules/TweenJS.html))
 - csteinmetz1/pyloudnorm — Upstream documentation checked 2026-11-29 — The published pyloudnorm 0.2.0 package declares Python 3.9 or newer. ([source](https://pypi.org/project/pyloudnorm/0.2.0/))
+- Cutter — Upstream documentation checked 2026-11-29 — Cutter documents precompiled releases for Windows, macOS and Linux. ([source](https://cutter.re/getting-started/))
 - danielgatis/rembg — Upstream documentation checked 2026-11-29 — The rembg 2.0.88 README documents Python 3.11 through 3.13 and backend-specific ONNX Runtime requirements. ([source](https://github.com/danielgatis/rembg/blob/v2.0.88/README.md))
 - Detect-It-Easy — Upstream documentation checked 2026-11-29 — Detect It Easy 4.0.0 provides Win32, Windows x64 and Windows ARM64 builds, plus macOS x86-64 and ARM64 packages. ([source](https://github.com/horsicq/DIE-engine/releases/tag/4.0.0))
 - DLR-RM/BlenderProc — Upstream documentation checked 2026-11-29 — The BlenderProc 2.8.0 automatic installer targets Blender 4.2.1 and selects its x64 build on Windows. ([source](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/blenderproc/python/utility/InstallUtility.py))

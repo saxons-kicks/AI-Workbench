@@ -2055,7 +2055,15 @@
       ],
       "risk": [],
       "group": "Read the logic",
-      "description": "Free and Open Source Reverse Engineering Platform powered by rizin"
+      "description": "Free and Open Source Reverse Engineering Platform powered by rizin",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Cutter documents precompiled releases for Windows, macOS and Linux.",
+        "source": "https://cutter.re/getting-started/",
+        "checked": "2026-11-29"
+      },
+      "license": "GNU GPL version 3.",
+      "license_source": "https://github.com/rizinorg/cutter/blob/dev/COPYING"
     },
     "mrexodia-ida-pro-mcp": {
       "title": "ida-pro-mcp",
