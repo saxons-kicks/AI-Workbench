@@ -2396,7 +2396,15 @@
       ],
       "risk": [],
       "group": "Rebuild",
-      "description": "Port of OpenAI's Whisper model in C/C++"
+      "description": "Port of OpenAI's Whisper model in C/C++",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional.",
+        "source": "https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT (repository code)",
+      "license_source": "https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/LICENSE"
     },
     "huggingface-transformers-js": {
       "title": "transformers.js",
@@ -5500,7 +5508,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "Robust Speech Recognition via Large-Scale Weak Supervision"
+      "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "The openai-whisper 20250625 distribution declares Python 3.8 or newer. Its setup guide requires the FFmpeg command-line executable.",
+        "source": "https://pypi.org/project/openai-whisper/20250625/",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT (code and released model weights)",
+      "license_source": "https://github.com/openai/whisper/blob/v20250625/README.md#license"
     },
     "systran-faster-whisper": {
       "title": "SYSTRAN/faster-whisper",
@@ -5512,7 +5528,15 @@
       ],
       "risk": [],
       "group": "Audio and speech",
-      "description": "Faster Whisper transcription with CTranslate2"
+      "description": "Faster Whisper transcription with CTranslate2",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12.",
+        "source": "https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements",
+        "checked": "2026-11-28"
+      },
+      "license": "MIT (repository code)",
+      "license_source": "https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/LICENSE"
     },
     "pyannote-pyannote-audio": {
       "title": "pyannote/pyannote-audio",
@@ -5612,7 +5636,15 @@
       ],
       "risk": [],
       "group": "Media and scientific libraries",
-      "description": "Mirror of https://git.ffmpeg.org/ffmpeg.git"
+      "description": "Mirror of https://git.ffmpeg.org/ffmpeg.git",
+      "reviewed": "2026-11-28",
+      "compatibility": {
+        "claim": "Upstream documents native Windows builds with MinGW-w64 or MSVC 2019 (16.8) and later. The MSVC build uses MSYS2 and NASM.",
+        "source": "https://ffmpeg.org/platform.html#Windows",
+        "checked": "2026-11-28"
+      },
+      "license": "LGPL-2.1-or-later by default. GPL applies when GPL components are enabled. Builds configured with --enable-nonfree are unredistributable.",
+      "license_source": "https://github.com/FFmpeg/FFmpeg/blob/master/LICENSE.md"
     },
     "opencv-opencv": {
       "title": "opencv/opencv",

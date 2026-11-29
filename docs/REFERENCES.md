@@ -221,14 +221,14 @@ Areas: `content-creation`, `marketing`
 | Audio and speech: [librosa/librosa](https://github.com/librosa/librosa) | repository | content-creation | - | - |
 | Audio and speech: [m-bain/whisperX](https://github.com/m-bain/whisperX) | repository | content-creation | - | - |
 | Audio and speech: [myshell-ai/OpenVoice](https://github.com/myshell-ai/OpenVoice) | repository | content-creation | tos-check | - |
-| Audio and speech: [openai/whisper](https://github.com/openai/whisper) | repository | content-creation | - | - |
+| Audio and speech: [openai/whisper](https://github.com/openai/whisper) | repository | content-creation | - | 2026-11-28 ([MIT \(code and released model weights\)](https://github.com/openai/whisper/blob/v20250625/README.md#license)) |
 | Audio and speech: [pyannote/pyannote-audio](https://github.com/pyannote/pyannote-audio) | repository | content-creation | - | - |
 | Audio and speech: [RVC — retrieval-based voice conversion WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI) | repository | content-creation | tos-check | - |
 | Audio and speech: [souzatharsis/podcastfy](https://github.com/souzatharsis/podcastfy) | repository | content-creation, ai-automation | - | - |
 | Audio and speech: [spotify/basic-pitch](https://github.com/spotify/basic-pitch) | repository | content-creation | - | - |
 | Audio and speech: [spotify/pedalboard](https://github.com/spotify/pedalboard) | repository | content-creation | - | - |
 | Audio and speech: [suno-ai/bark](https://github.com/suno-ai/bark) | repository | content-creation | - | - |
-| Audio and speech: [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | repository | content-creation | - | - |
+| Audio and speech: [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | repository | content-creation | - | 2026-11-28 ([MIT \(repository code\)](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/LICENSE)) |
 | Audio and speech: [Tonejs/Tone.js](https://github.com/Tonejs/Tone.js) | repository | content-creation | - | - |
 | Downloads/media: [OpenSelena/libreget](https://github.com/OpenSelena/libreget) | repository | content-creation | tos-check, licensing-check | - |
 | Media and file utilities: [AnyConv](https://anyconv.com/) | site | content-creation | - | - |
@@ -255,7 +255,7 @@ Areas: `content-creation`, `marketing`
 | Media and scientific libraries: [datalab-to/surya](https://github.com/datalab-to/surya) | repository | data-engineering, ai-automation | licensing-check | - |
 | Media and scientific libraries: [docling-project/docling](https://github.com/docling-project/docling) | repository | data-engineering, ai-automation | - | 2026-11-28 ([MIT \(codebase\). Individual models have their own licenses.](https://github.com/docling-project/docling/blob/main/LICENSE)) |
 | Media and scientific libraries: [facebookresearch/nougat](https://github.com/facebookresearch/nougat) | repository | data-engineering, content-creation | licensing-check | - |
-| Media and scientific libraries: [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | repository | content-creation | - | - |
+| Media and scientific libraries: [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | repository | content-creation | - | 2026-11-28 ([LGPL-2.1-or-later by default. GPL applies when GPL components are enabled. Builds configured with --enable-nonfree are unredistributable.](https://github.com/FFmpeg/FFmpeg/blob/master/LICENSE.md)) |
 | Media and scientific libraries: [numba/numba](https://github.com/numba/numba) | repository | content-creation | - | - |
 | Media and scientific libraries: [numpy/numpy](https://github.com/numpy/numpy) | repository | content-creation | - | - |
 | Media and scientific libraries: [opencv/opencv](https://github.com/opencv/opencv) | repository | content-creation | - | - |
@@ -730,7 +730,7 @@ Areas: `content-creation`, `frontend`, `ux-design`
 | Rebuild: [postprocessing](https://github.com/pmndrs/postprocessing) | tool | frontend | - | - |
 | Rebuild: [three.js](https://github.com/mrdoob/three.js) | tool | frontend, game-modding | - | - |
 | Rebuild: [transformers.js](https://github.com/huggingface/transformers.js) | tool | frontend, ai-automation | - | - |
-| Rebuild: [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | tool | content-creation, ai-automation | - | - |
+| Rebuild: [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | tool | content-creation, ai-automation | - | 2026-11-28 ([MIT \(repository code\)](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/LICENSE)) |
 
 ## Piracy indexes and communities (high risk)
 
@@ -805,6 +805,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - docling-project/docling — Upstream documentation checked 2026-11-28 — The Docling package declares Python 3.10 or newer, below 4.0. ([source](https://github.com/docling-project/docling/blob/main/packages/docling/pyproject.toml))
 - exa-labs/exa-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 20 or newer. ([source](https://github.com/exa-labs/exa-mcp-server/blob/main/package.json))
 - executeautomation/mcp-playwright — Upstream documentation checked 2026-11-28 — The upstream stdio setup uses npx with an MCP client. Missing Chromium, Firefox, or WebKit binaries are installed on first use. ([source](https://github.com/executeautomation/mcp-playwright#browser-installation))
+- FFmpeg/FFmpeg — Upstream documentation checked 2026-11-28 — Upstream documents native Windows builds with MinGW-w64 or MSVC 2019 \(16.8\) and later. The MSVC build uses MSYS2 and NASM. ([source](https://ffmpeg.org/platform.html#Windows))
 - firecrawl/firecrawl-mcp-server — Upstream documentation checked 2026-11-28 — The local npm package declares Node.js 22 or newer. ([source](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/package.json))
 - getsentry/sentry-mcp — Upstream documentation checked 2026-11-28 — The local stdio package declares Node.js 22.15 or newer. Its manifest now lives in the Sentry Toolkit repository. ([source](https://github.com/getsentry/toolkit/blob/main/packages/mcp-server/package.json))
 - github/github-mcp-server — Upstream documentation checked 2026-11-28 — The documented local setup uses a running Docker engine and GitHub authentication. ([source](https://github.com/github/github-mcp-server#local-github-mcp-server))
@@ -814,11 +815,14 @@ These requirements come from upstream documentation. Local runtime verification 
 - microsoft/playwright-mcp — Upstream documentation checked 2026-11-28 — Requires Node.js 20 or newer and an MCP client. ([source](https://github.com/microsoft/playwright-mcp#requirements))
 - ocrmypdf/OCRmyPDF — Upstream documentation checked 2026-11-28 — OCRmyPDF 17.14.2 requires Python 3.11 or newer, Tesseract 4.1.1 or newer for the default OCR engine, and either pypdfium2 or Ghostscript 9.54 or newer for rasterization. ([source](https://github.com/ocrmypdf/OCRmyPDF/blob/v17.14.2/docs/installation.md#requirements-for-uv-and-source-installs))
 - open-webui/open-webui — Upstream documentation checked 2026-11-28 — Upstream documents Python 3.11 and 3.12 for local installs and recommends Linux for production. ([source](https://docs.openwebui.com/getting-started/quick-start/))
+- openai/whisper — Upstream documentation checked 2026-11-28 — The openai-whisper 20250625 distribution declares Python 3.8 or newer. Its setup guide requires the FFmpeg command-line executable. ([source](https://pypi.org/project/openai-whisper/20250625/))
 - opencode — Upstream documentation checked 2026-11-28 — OpenCode 1 documents native Windows installs via Chocolatey, Scoop and npm. Upstream recommends WSL for full feature compatibility. ([source](https://opencode.ai/v1/docs/))
 - oraios/serena — Upstream documentation checked 2026-11-28 — The current Serena package metadata declares Python 3.11 through 3.14. ([source](https://github.com/oraios/serena/blob/main/pyproject.toml))
 - PaddlePaddle/PaddleOCR — Upstream documentation checked 2026-11-28 — PaddleOCR 3.5 uses a separately installed inference backend such as PaddlePaddle or Transformers. The base package covers general OCR. PP-StructureV3 uses the doc-parser extra. ([source](https://www.paddleocr.ai/v3.5.0/en/version3.x/installation.html))
 - promptfoo/promptfoo — Upstream documentation checked 2026-11-28 — The npm CLI requires Node.js 22.22.0 or newer. Upstream recommends Node.js 24 LTS. ([source](https://www.promptfoo.dev/docs/installation/))
 - rtk-ai/rtk — Upstream documentation checked 2026-11-28 — Upstream publishes binaries for Windows, Linux, and macOS. Native Windows hooks require RTK 0.37.2 or newer. Some Windows filters need ripgrep on PATH. ([source](https://www.rtk-ai.app/docs/getting-started/installation/))
+- SYSTRAN/faster-whisper — Upstream documentation checked 2026-11-28 — Faster Whisper 1.2.1 requires Python 3.9 or newer and uses PyAV to supply FFmpeg libraries. Its documented NVIDIA GPU path uses cuBLAS and cuDNN 9 for CUDA 12. ([source](https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/README.md#requirements))
 - toon-format/toon — Upstream documentation checked 2026-11-28 — The upstream npm CLI declares Node.js 24 or newer. ([source](https://github.com/toon-format/toon/blob/main/packages/cli/package.json))
 - Unstructured-IO/unstructured — Upstream documentation checked 2026-11-28 — For local PDF processing, upstream lists the pdf extra and recommends Poppler and Tesseract for PDF and image compatibility. ([source](https://docs.unstructured.io/open-source/installation/full-installation))
 - upstash/context7 — Upstream documentation checked 2026-11-28 — The local Context7 MCP npm package declares Node.js 20.18.1 or newer. ([source](https://github.com/upstash/context7/blob/master/packages/mcp/package.json))
+- whisper.cpp — Upstream documentation checked 2026-11-28 — whisper.cpp 1.9.6 supports CPU-only inference and Windows builds with MSVC or MinGW. GPU acceleration is optional. ([source](https://github.com/ggml-org/whisper.cpp/blob/v1.9.6/README.md))
