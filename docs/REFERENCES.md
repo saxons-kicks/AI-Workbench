@@ -41,7 +41,7 @@ Areas: `ai-automation`
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | repository | ai-automation, data-engineering | - | 2026-11-29 ([Apache-2.0.](https://github.com/Graphify-Labs/graphify/blob/v0.9.123/LICENSE)) |
 | [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) | repository | ai-automation | - | 2026-11-24 |
 | [jackwener/OpenCLI](https://github.com/jackwener/OpenCLI) | repository | ai-automation, browser-extension | tos-check, authorized-only, experimental | 2026-11-28 |
-| [JetBrains/mcpProxy](https://github.com/JetBrains/mcpProxy) | repository | ai-automation | - | 2026-11-23 |
+| [JetBrains/mcpProxy](https://github.com/JetBrains/mcpProxy) | repository | ai-automation | - | 2026-11-29 ([Apache-2.0 for the proxy repository.](https://github.com/JetBrains/mcp-jetbrains/blob/c8c2b85bc6f029130542fdddc3daf066e404df41/LICENSE)) |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | repository | ai-automation | experimental | 2026-11-24 |
 | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | repository | ai-automation, frontend, game-port | experimental | 2026-11-28 |
 | [mem0ai/mem0](https://github.com/mem0ai/mem0) | repository | ai-automation, backend | - | 2026-11-29 ([Apache-2.0 \(Mem0 2.2.1 repository code\)](https://github.com/mem0ai/mem0/blob/v2.2.1/LICENSE)) |
@@ -903,6 +903,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - jcode — Upstream documentation checked 2026-11-29 — JCode documents installation for macOS and Linux, with its live-update prerelease channel limited to Linux x86-64. ([source](https://github.com/1jehuang/jcode/blob/093a9e70acf31465bad69a486a6350a5014c7cf1/README.md))
 - jellyfin/jellyfin — Upstream documentation checked 2026-11-29 — Building Jellyfin Server from source requires the .NET 10 SDK. Running the development server also requires FFmpeg. ([source](https://github.com/jellyfin/jellyfin/blob/master/README.md))
 - jeremyckahn/shifty — Upstream documentation checked 2026-11-29 — Shifty 3.0.9 ships a browser build and separate Node.js entry points for ES modules and CommonJS. ([source](https://github.com/jeremyckahn/shifty/blob/v3.0.9/README.md#loading-shifty))
+- JetBrains/mcpProxy — Upstream documentation checked 2026-11-29 — JetBrains marks this Node.js proxy unmaintained and documents integrated MCP server functionality in IntelliJ-based IDEs starting with 2025.2. ([source](https://github.com/JetBrains/mcp-jetbrains/blob/c8c2b85bc6f029130542fdddc3daf066e404df41/README.md))
 - jiaaro/pydub — Upstream documentation checked 2026-11-29 — Pydub 0.25.1 handles WAV in pure Python and uses FFmpeg or libav for formats such as MP3. ([source](https://github.com/jiaaro/pydub/blob/v0.25.1/README.markdown))
 - jsvine/pdfplumber — Upstream documentation checked 2026-11-28 — The upstream README lists Python 3.10 through 3.14 as tested versions. ([source](https://github.com/jsvine/pdfplumber/blob/stable/README.md))
 - juliangarnier/anime — Upstream documentation checked 2026-11-29 — Anime.js provides ES module and CommonJS entry points and a UMD bundle for loading in a browser. ([source](https://animejs.com/documentation/getting-started/installation))

@@ -8767,8 +8767,15 @@
         "ai-automation"
       ],
       "risk": [],
-      "reviewed": "2026-11-23",
-      "description": "Official JetBrains MCP proxy for working with IntelliJ, PyCharm, WebStorm and Android Studio."
+      "reviewed": "2026-11-29",
+      "description": "Official JetBrains MCP proxy for working with IntelliJ, PyCharm, WebStorm and Android Studio.",
+      "compatibility": {
+        "claim": "JetBrains marks this Node.js proxy unmaintained and documents integrated MCP server functionality in IntelliJ-based IDEs starting with 2025.2.",
+        "source": "https://github.com/JetBrains/mcp-jetbrains/blob/c8c2b85bc6f029130542fdddc3daf066e404df41/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0 for the proxy repository.",
+      "license_source": "https://github.com/JetBrains/mcp-jetbrains/blob/c8c2b85bc6f029130542fdddc3daf066e404df41/LICENSE"
     },
     "firecrawl-firecrawl-mcp-server": {
       "title": "firecrawl/firecrawl-mcp-server",
