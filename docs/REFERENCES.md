@@ -358,7 +358,7 @@ Areas: `qa-testing`
 | QA tools: [Automation Panda](https://automationpanda.com/testing/) | site | qa-testing | - | - |
 | QA tools: [Broken Link Checker](https://www.brokenlinkcheck.com/) | site | qa-testing | - | - |
 | QA tools: [BrowserStack](https://www.browserstack.com/) | site | qa-testing | - | - |
-| QA tools: [Chaos Monkey](https://netflix.github.io/chaosmonkey/) | site | qa-testing | - | - |
+| QA tools: [Chaos Monkey](https://netflix.github.io/chaosmonkey/) | site | qa-testing | - | 2026-11-29 ([Apache-2.0.](https://github.com/Netflix/chaosmonkey/blob/master/LICENSE)) |
 | QA tools: [Hotjar](https://www.hotjar.com/) | site | qa-testing | - | - |
 | QA tools: [LambdaTest](https://www.lambdatest.com/) | site | qa-testing | - | - |
 | QA tools: [OWASP ZAP](https://www.zaproxy.org/) | site | qa-testing | authorized-only | - |
@@ -828,6 +828,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - Cap — Upstream documentation checked 2026-11-29 — Cap 0.6.3 documents native desktop support on macOS, Windows, and Linux, and Docker Compose for self-hosting Cap Web. ([source](https://github.com/CapSoftware/Cap/blob/cap-v0.6.3/README.md))
 - capa — Upstream documentation checked 2026-11-29 — The capa 10.0.0 Python package requires Python 3.10 or later. ([source](https://github.com/mandiant/capa/blob/v10.0.0/pyproject.toml))
 - ccusage/ccusage — Upstream documentation checked 2026-11-28 — The package launcher supports Node.js or Bun. Upstream supplies native binaries for Windows, macOS, and Linux on x64 and arm64. ([source](https://ccusage.com/guide/installation#runtime-requirements))
+- Chaos Monkey — Upstream documentation checked 2026-11-29 — Netflix Chaos Monkey integrates with Spinnaker and its deployment guide requires an existing Spinnaker deployment. ([source](https://github.com/Netflix/chaosmonkey/blob/master/docs/How-to-deploy.md))
 - chidiwilliams/buzz — Upstream documentation checked 2026-11-29 — Buzz 1.4.5 provides desktop installers for macOS and Windows, and documents Flatpak and Snap on Linux. ([source](https://github.com/chidiwilliams/buzz/blob/v1.4.5/README.md))
 - claude-code-best-practice — Upstream documentation checked 2026-11-29 — The guide maps Claude Code examples to native files, including .claude/settings.json and .mcp.json for MCP configuration. ([source](https://github.com/shanraisshan/claude-code-best-practice/blob/8baffc51d0f1d4721f81a8016e7bff68ea4661b5/README.md))
 - COG-second-brain — Upstream documentation checked 2026-11-29 — COG uses an Obsidian Markdown vault and Git. It documents native Claude Code support and an AGENTS.md fallback for Markdown-reading agents. ([source](https://github.com/huytieu/COG-second-brain/blob/144c7a3a959cc99538b7dfee9c22c4b065a0e156/README.md))

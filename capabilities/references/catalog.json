@@ -3609,7 +3609,15 @@
         "qa-testing"
       ],
       "risk": [],
-      "group": "QA tools"
+      "group": "QA tools",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Netflix Chaos Monkey integrates with Spinnaker and its deployment guide requires an existing Spinnaker deployment.",
+        "source": "https://github.com/Netflix/chaosmonkey/blob/master/docs/How-to-deploy.md",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/Netflix/chaosmonkey/blob/master/LICENSE"
     },
     "owasp-zap": {
       "title": "OWASP ZAP",
