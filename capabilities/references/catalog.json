@@ -702,7 +702,15 @@
       ],
       "risk": [],
       "group": "AI PR review",
-      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible."
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "Open Code Review documents Windows, macOS and Linux support and requires Git 2.41 or newer.",
+        "source": "https://github.com/alibaba/open-code-review/blob/main/README.md#prerequisites",
+        "checked": "2026-11-29"
+      },
+      "license": "Apache-2.0.",
+      "license_source": "https://github.com/alibaba/open-code-review/blob/main/LICENSE"
     },
     "cloudflare-security-audit-skill": {
       "title": "cloudflare/security-audit-skill",

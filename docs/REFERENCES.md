@@ -128,7 +128,7 @@ Areas: `security`, `qa-testing`
 | [snyk/studio-mcp](https://github.com/snyk/studio-mcp) | repository | security | - | 2026-11-23 |
 | [StacklokLabs/osv-mcp](https://github.com/StacklokLabs/osv-mcp) | repository | security | - | 2026-11-29 ([Apache-2.0.](https://github.com/StacklokLabs/osv-mcp/blob/main/LICENSE)) |
 | [zaproxy/zaproxy](https://github.com/zaproxy/zaproxy) | tool | security, qa-testing, api-integration | authorized-only | 2026-11-17 |
-| AI PR review: [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | repository | security, qa-testing | - | - |
+| AI PR review: [alibaba/open-code-review](https://github.com/alibaba/open-code-review) | repository | security, qa-testing | - | 2026-11-29 ([Apache-2.0.](https://github.com/alibaba/open-code-review/blob/main/LICENSE)) |
 | AI PR review: [opencodereview](https://github.com/BridgLabs/opencodereview) | repository | security, qa-testing | - | 2026-11-29 ([PolyForm Small Business License 1.0.0.](https://github.com/BridgLabs/opencodereview/blob/main/LICENSE)) |
 | Anti-AI reverse-engineering hardening: [BLA (Blind LLM Agents)](https://github.com/qybaihe/bla) | repository | security, reverse-engineering, desktop | experimental | - |
 | Audits and pentest automation: [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | repository | security, qa-testing | - | - |
@@ -805,6 +805,7 @@ These requirements come from upstream documentation. Local runtime verification 
 - ai-agents-for-beginners — Upstream documentation checked 2026-11-29 — The course setup specifies Python 3.12 or newer and a Microsoft Foundry project with a deployed model for its Python notebooks. ([source](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#requirements))
 - ai-memory — Upstream documentation checked 2026-11-29 — The ai-memory source build declares Rust 1.95 as its minimum compiler version. ([source](https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/Cargo.toml))
 - alchaincyf/huashu-design — Upstream documentation checked 2026-11-29 — Huashu Design 3.5.0 documents support for Claude Code, Codex, Cursor, OpenClaw and Hermes. ([source](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/README.en.md))
+- alibaba/open-code-review — Upstream documentation checked 2026-11-29 — Open Code Review documents Windows, macOS and Linux support and requires Git 2.41 or newer. ([source](https://github.com/alibaba/open-code-review/blob/main/README.md#prerequisites))
 - alirezamika/autoscraper — Upstream documentation checked 2026-11-29 — AutoScraper 1.1.14 declares Python 3.6 or newer. ([source](https://pypi.org/project/autoscraper/1.1.14/))
 - alirezarezvani/claude-skills — Upstream documentation checked 2026-11-29 — The collection documents support for Claude Code, Codex, Gemini CLI and other coding agents. ([source](https://github.com/alirezarezvani/claude-skills/blob/d3cc4c620288c571a95efc898edc91f522acaa7f/README.md))
 - allenai/olmocr — Upstream documentation checked 2026-11-28 — The upstream install guide uses Python 3.11. Local inference calls for a recent NVIDIA GPU with at least 12 GB VRAM. The base package can use a remote vLLM server. ([source](https://github.com/allenai/olmocr#installation))
