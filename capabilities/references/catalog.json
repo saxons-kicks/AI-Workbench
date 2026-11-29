@@ -7472,7 +7472,15 @@
         "licensing-check"
       ],
       "group": "Audio and speech",
-      "description": "The most powerful local music generation model that outperforms almost all commercial alternatives, supporting Mac, AMD, Intel, and CUDA devices."
+      "description": "The most powerful local music generation model that outperforms almost all commercial alternatives, supporting Mac, AMD, Intel, and CUDA devices.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "The ACE-Step 1.5 package declares Python 3.11 or 3.12.",
+        "source": "https://github.com/ace-step/ACE-Step-1.5/blob/main/pyproject.toml",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT for the project source.",
+      "license_source": "https://github.com/ace-step/ACE-Step-1.5/blob/main/LICENSE"
     },
     "souzatharsis-podcastfy": {
       "title": "souzatharsis/podcastfy",

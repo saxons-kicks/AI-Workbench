@@ -210,7 +210,7 @@ Areas: `content-creation`, `marketing`
 | [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) | repository | content-creation, ai-automation | - | 2026-11-23 |
 | [Zyphra/ZONOS3-Mini](https://github.com/Zyphra/ZONOS3-Mini) | repository | content-creation, ai-automation | licensing-check | 2026-11-17 |
 | Android/TV: [TeamNewPipe/NewPipe](https://github.com/TeamNewPipe/NewPipe) | repository | mobile-app | tos-check | - |
-| Audio and speech: [ace-step/ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5) | repository | content-creation | licensing-check | - |
+| Audio and speech: [ace-step/ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5) | repository | content-creation | licensing-check | 2026-11-29 ([MIT for the project source.](https://github.com/ace-step/ACE-Step-1.5/blob/main/LICENSE)) |
 | Audio and speech: [audacity/audacity](https://github.com/audacity/audacity) | repository | content-creation | - | 2026-11-29 ([GPL-3.0 by default for project source, with file-specific exceptions and separate documentation terms.](https://github.com/audacity/audacity/blob/Audacity-4.0.2/LICENSE.txt)) |
 | Audio and speech: [csteinmetz1/pyloudnorm](https://github.com/csteinmetz1/pyloudnorm) | repository | content-creation | - | 2026-11-29 ([MIT \(pyloudnorm 0.2.0 code\).](https://github.com/csteinmetz1/pyloudnorm/blob/v0.2.0/LICENSE)) |
 | Audio and speech: [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft) | repository | content-creation | - | 2026-11-29 ([MIT \(repository code\). CC-BY-NC-4.0 \(released model weights\).](https://github.com/facebookresearch/audiocraft#license)) |
@@ -799,6 +799,7 @@ Areas: `game-modding`, `mobile-app`, `content-creation`
 These requirements come from upstream documentation. Local runtime verification is tracked separately.
 
 - 0xCodez/DuoDesk — Upstream documentation checked 2026-11-29 — DuoDesk documents desktop support on macOS, Windows and Linux and an Android app. ([source](https://github.com/0xCodez/DuoDesk/blob/main/README.md))
+- ace-step/ACE-Step-1.5 — Upstream documentation checked 2026-11-29 — The ACE-Step 1.5 package declares Python 3.11 or 3.12. ([source](https://github.com/ace-step/ACE-Step-1.5/blob/main/pyproject.toml))
 - ai-agents-for-beginners — Upstream documentation checked 2026-11-29 — The course setup specifies Python 3.12 or newer and a Microsoft Foundry project with a deployed model for its Python notebooks. ([source](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/00-course-setup/README.md#requirements))
 - ai-memory — Upstream documentation checked 2026-11-29 — The ai-memory source build declares Rust 1.95 as its minimum compiler version. ([source](https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/Cargo.toml))
 - alchaincyf/huashu-design — Upstream documentation checked 2026-11-29 — Huashu Design 3.5.0 documents support for Claude Code, Codex, Cursor, OpenClaw and Hermes. ([source](https://github.com/alchaincyf/huashu-design/blob/v3.5.0/README.en.md))
