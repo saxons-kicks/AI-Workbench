@@ -6890,7 +6890,15 @@
       ],
       "risk": [],
       "group": "3D and game-engine agents",
-      "description": "Unity MCP acts as a bridge between AI assistants and your Unity Editor. Give your LLM tools to manage assets, control scenes, edit scripts, and automate tasks within Unity."
+      "description": "Unity MCP acts as a bridge between AI assistants and your Unity Editor. Give your LLM tools to manage assets, control scenes, edit scripts, and automate tasks within Unity.",
+      "reviewed": "2026-11-29",
+      "compatibility": {
+        "claim": "MCP for Unity documents Unity 2021.3 LTS through Unity 6.x and Python 3.10 or newer with uv.",
+        "source": "https://github.com/CoplayDev/unity-mcp/blob/19b66ecef4ac3a9be22a7a62ea21accb975c39e7/README.md",
+        "checked": "2026-11-29"
+      },
+      "license": "MIT.",
+      "license_source": "https://github.com/CoplayDev/unity-mcp/blob/19b66ecef4ac3a9be22a7a62ea21accb975c39e7/LICENSE"
     },
     "gamedev-skills-awesome-gamedev-agent-skills": {
       "title": "gamedev-skills/awesome-gamedev-agent-skills",
