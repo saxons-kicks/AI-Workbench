@@ -71,6 +71,7 @@ Areas: `ai-automation`
 | Continuity and cost: [ai-memory](https://github.com/akitaonrails/ai-memory) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/akitaonrails/ai-memory/blob/10acfdf10f48b0e787ebb74f9fab0d04dc53624e/LICENSE)) |
 | Continuity and cost: [billion-context](https://github.com/ranxianglei/billion-context) | repository | ai-automation | experimental | 2026-11-29 ([MIT as declared by the npm package manifest.](https://github.com/ranxianglei/billion-context/blob/ba038cd463b3a093e8dacb7a5ecc851c4a16a4ef/package.json)) |
 | Continuity and cost: [COG-second-brain](https://github.com/huytieu/COG-second-brain) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/huytieu/COG-second-brain/blob/144c7a3a959cc99538b7dfee9c22c4b065a0e156/LICENSE)) |
+| Continuity and cost: [Dgkncn/antigravity-auto-resume](https://github.com/Dgkncn/antigravity-auto-resume) | repository | ai-automation | experimental, tos-check | 2026-12-02 |
 | Continuity and cost: [gbrain](https://github.com/garrytan/gbrain) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/garrytan/gbrain/blob/aac04a4f9ecec0f54d14e77da35005c0ee4572f8/LICENSE)) |
 | Continuity and cost: [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | guide | ai-automation | - | 2026-11-10 |
 | Continuity and cost: [TokenEconomizer](https://github.com/microsoft/TokenEconomizer) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/microsoft/TokenEconomizer/blob/747b8016538c13da7ba9d455b89e5e6595bf5294/LICENSE)) |
@@ -87,6 +88,8 @@ Areas: `ai-automation`
 | Design skills: [dominikmartn/nothing-design-skill](https://github.com/dominikmartn/nothing-design-skill) | repository | ux-design, frontend | - | 2026-11-29 ([MIT.](https://github.com/dominikmartn/nothing-design-skill/blob/6bec3c79022db860c739531e1c3bcecef3922d89/LICENSE)) |
 | Design skills: [emilkowalski/skills](https://github.com/emilkowalski/skills) | repository | ux-design, frontend | - | 2026-11-29 ([MIT.](https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/LICENSE)) |
 | Design skills: [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | repository | ux-design, frontend | - | 2026-11-29 ([MIT.](https://github.com/kaankiziltug/logo-design-skill/blob/e9eaddc07895575253d6663320354a708f53e955/LICENSE)) |
+| Design skills: [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | repository | frontend, ux-design, ai-automation | - | 2026-12-02 |
+| Design skills: [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | repository | frontend, ux-design, ai-automation | - | 2026-12-02 |
 | Design skills: [nexu-io/open-design](https://github.com/nexu-io/open-design) | repository | ux-design, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/nexu-io/open-design/blob/open-design-v0.27.2/LICENSE)) |
 | Design skills: [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | repository | ux-design, frontend | - | 2026-11-29 ([MIT for project source.](https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/LICENSE)) |
 | Design skills: [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) | repository | ux-design, frontend | - | 2026-11-29 ([AGPL-3.0.](https://github.com/op7418/guizang-ppt-skill/blob/93d21bf4a73a851907a6eb00acbf30618236667a/LICENSE)) |
@@ -97,8 +100,19 @@ Areas: `ai-automation`
 | Harnesses: [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | repository | ai-automation, backend | - | 2026-11-28 ([MIT](https://github.com/langchain-ai/langchain/blob/master/LICENSE)) |
 | Harnesses: [langchain-ai/social-media-agent](https://github.com/langchain-ai/social-media-agent) | repository | ai-automation, marketing, content-creation | tos-check | 2026-11-29 ([MIT.](https://github.com/langchain-ai/social-media-agent/blob/3fa82d88507a375b768dbdf1fcb895b40b0bf1f1/LICENSE)) |
 | Harnesses: [opencode](https://github.com/anomalyco/opencode) | repository | ai-automation | - | 2026-11-28 ([MIT \(OpenCode 1.19.6\)](https://github.com/anomalyco/opencode/blob/v1.19.6/LICENSE)) |
+| Harnesses: [totec448-spec/chat-on-steroids](https://github.com/totec448-spec/chat-on-steroids) | repository | ai-automation, desktop, browser-extension | experimental, tos-check | 2026-12-02 |
 | Motion and video generation: [cth9191/animate](https://github.com/cth9191/animate) | repository | ux-design, content-creation | - | 2026-11-29 ([MIT.](https://github.com/cth9191/animate/blob/7e5eb56feb2dd573f890e1b7b34748af43d58263/LICENSE)) |
+| Motion and video generation: [feitangyuan/onetake](https://github.com/feitangyuan/onetake) | repository | content-creation, ai-automation | experimental | 2026-12-02 |
+| Motion and video generation: [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | repository | content-creation, ai-automation, frontend | - | 2026-12-02 |
+| Motion and video generation: [joeseesun/opus-video-prompts](https://github.com/joeseesun/opus-video-prompts) | list | content-creation, ai-automation | - | 2026-12-02 |
+| Motion and video generation: [kaomei/stickman-video-director](https://github.com/kaomei/stickman-video-director) | repository | content-creation, ai-automation | - | 2026-12-02 |
+| Motion and video generation: [konlu/story-studio](https://github.com/konlu/story-studio) | repository | content-creation, ai-automation | - | 2026-12-02 |
+| Motion and video generation: [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | repository | content-creation, ai-automation | - | 2026-12-02 |
+| Motion and video generation: [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | repository | content-creation, ai-automation | - | 2026-12-02 |
+| Motion and video generation: [showheyohtaki/motion-prompt](https://github.com/showheyohtaki/motion-prompt) | repository | content-creation, ai-automation | experimental | 2026-12-02 |
 | Motion and video generation: [studioigor/3d-animator-skill](https://github.com/studioigor/3d-animator-skill) | repository | ux-design, content-creation | - | 2026-11-29 ([MIT for the skill source. Bundled graphics use separately licensed fonts.](https://github.com/studioigor/3d-animator-skill/blob/16919e10713107df981f8a45c5ac850de41ebab4/README.md)) |
+| Motion and video generation: [Vincentwei1021/mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) | repository | content-creation, ai-automation | - | 2026-12-02 |
+| Motion and video generation: [Vincentwei1021/video-talkcraft](https://github.com/Vincentwei1021/video-talkcraft) | repository | content-creation, ai-automation | - | 2026-12-02 |
 | Research skills: [dansugc/reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | repository | marketing, ai-automation | tos-check | - |
 | Research skills: [LearningCircuit/local-deep-research](https://github.com/LearningCircuit/local-deep-research) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/LearningCircuit/local-deep-research/blob/6e4488233529c404e663121b764132d4b7399455/LICENSE)) |
 | Skill collections: [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | repository | ai-automation | - | 2026-11-29 ([MIT for the collection.](https://github.com/alirezarezvani/claude-skills/blob/d3cc4c620288c571a95efc898edc91f522acaa7f/LICENSE)) |
@@ -114,6 +128,7 @@ Areas: `ai-automation`
 | Skill collections: [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) | repository | ai-automation | - | 2026-11-29 ([MIT for the repository.](https://github.com/msitarzewski/agency-agents/blob/8ae6164602c95ca78828b148b9052460ee426885/LICENSE)) |
 | Skill collections: [senlindesign/taste-skill](https://github.com/senlindesign/taste-skill) | repository | ai-automation, ux-design, frontend | - | 2026-11-29 ([MIT as declared in the repository README.](https://github.com/senlindesign/taste-skill/blob/6dce223f2f5665d3636ca9a44ec3a7aa1322a9b8/README.md)) |
 | Skill collections: [TechNomadCode/AI-Product-Development-Toolkit](https://github.com/TechNomadCode/AI-Product-Development-Toolkit) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/TechNomadCode/AI-Product-Development-Toolkit/blob/cb7956e66a7ad2c4cd3c8ca07e399c2d1c269607/LICENSE)) |
+| Skill collections: [vercel-labs/skills](https://github.com/vercel-labs/skills) | repository | ai-automation, frontend | - | 2026-12-02 |
 
 ## Code review and security
 
@@ -210,6 +225,7 @@ Areas: `content-creation`, `marketing`
 | [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) | repository | content-creation, ai-automation | - | 2026-11-29 ([MIT.](https://github.com/zenstory-ai/drama-skills/blob/main/LICENSE)) |
 | [Zyphra/ZONOS3-Mini](https://github.com/Zyphra/ZONOS3-Mini) | repository | content-creation, ai-automation | licensing-check | 2026-11-29 ([MIT for the repository source.](https://github.com/Zyphra/ZONOS3-Mini/blob/main/LICENSE)) |
 | Android/TV: [TeamNewPipe/NewPipe](https://github.com/TeamNewPipe/NewPipe) | repository | mobile-app | tos-check | - |
+| Audio and speech: [ACE-Music/ACE-Step-1.5](https://github.com/ACE-Music/ACE-Step-1.5) | repository | content-creation, ai-automation | - | 2026-12-02 |
 | Audio and speech: [ace-step/ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5) | repository | content-creation | licensing-check | 2026-11-29 ([MIT for the project source.](https://github.com/ace-step/ACE-Step-1.5/blob/main/LICENSE)) |
 | Audio and speech: [audacity/audacity](https://github.com/audacity/audacity) | repository | content-creation | - | 2026-11-29 ([GPL-3.0 by default for project source, with file-specific exceptions and separate documentation terms.](https://github.com/audacity/audacity/blob/Audacity-4.0.2/LICENSE.txt)) |
 | Audio and speech: [csteinmetz1/pyloudnorm](https://github.com/csteinmetz1/pyloudnorm) | repository | content-creation | - | 2026-11-29 ([MIT \(pyloudnorm 0.2.0 code\).](https://github.com/csteinmetz1/pyloudnorm/blob/v0.2.0/LICENSE)) |
@@ -220,7 +236,9 @@ Areas: `content-creation`, `marketing`
 | Audio and speech: [jiaaro/pydub](https://github.com/jiaaro/pydub) | repository | content-creation | - | 2026-11-29 ([MIT.](https://github.com/jiaaro/pydub/blob/v0.25.1/LICENSE)) |
 | Audio and speech: [librosa/librosa](https://github.com/librosa/librosa) | repository | content-creation | - | 2026-11-29 ([ISC \(librosa 1.0.1 code\).](https://github.com/librosa/librosa/blob/1.0.1/LICENSE.md)) |
 | Audio and speech: [m-bain/whisperX](https://github.com/m-bain/whisperX) | repository | content-creation | - | 2026-11-29 ([BSD-2-Clause.](https://github.com/m-bain/whisperX/blob/v3.8.6/LICENSE)) |
+| Audio and speech: [multimodal-art-projection/YuE](https://github.com/multimodal-art-projection/YuE) | repository | content-creation, ai-automation | - | 2026-12-02 |
 | Audio and speech: [myshell-ai/OpenVoice](https://github.com/myshell-ai/OpenVoice) | repository | content-creation | tos-check | - |
+| Audio and speech: [open-mmlab/Amphion](https://github.com/open-mmlab/Amphion) | repository | content-creation, ai-automation | - | 2026-12-02 |
 | Audio and speech: [openai/whisper](https://github.com/openai/whisper) | repository | content-creation | - | 2026-11-28 ([MIT \(code and released model weights\)](https://github.com/openai/whisper/blob/v20250625/README.md#license)) |
 | Audio and speech: [pyannote/pyannote-audio](https://github.com/pyannote/pyannote-audio) | repository | content-creation | - | 2026-11-29 ([MIT for the library source.](https://github.com/pyannote/pyannote-audio/blob/4.1.1/LICENSE)) |
 | Audio and speech: [RVC — retrieval-based voice conversion WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI) | repository | content-creation | tos-check | - |
@@ -263,31 +281,42 @@ Areas: `content-creation`, `marketing`
 | Media and scientific libraries: [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | repository | data-engineering, ai-automation | - | 2026-11-28 ([Apache-2.0 \(repository code\)](https://github.com/PaddlePaddle/PaddleOCR/blob/v3.5.0/LICENSE)) |
 | Media and scientific libraries: [python-pillow/Pillow](https://github.com/python-pillow/Pillow) | repository | content-creation | - | 2026-11-29 ([MIT-CMU \(Pillow 13.0.0 library code\)](https://github.com/python-pillow/Pillow/blob/13.0.0/LICENSE)) |
 | Media and scientific libraries: [scipy/scipy](https://github.com/scipy/scipy) | repository | content-creation | - | 2026-11-29 ([BSD-3-Clause \(SciPy 1.18.1 code\).](https://github.com/scipy/scipy/blob/v1.18.1/LICENSE.txt)) |
+| Motion and video generation: [Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) | repository | content-creation, ai-automation | - | 2026-12-02 |
 | Motion and video generation: [Build your own AI production studio (X thread)](https://x.com/francescoinweb3/status/2108882188624121896) | guide | content-creation, ai-automation | - | - |
 | Motion and video generation: [Building a 2.5D motion studio with Opus 5 (X thread)](https://x.com/Y0urDumble/status/2115164938884862375) | guide | content-creation, ai-automation | - | - |
+| Motion and video generation: [cryptowluha — Motion Design With Fable 5.2: 12 Rules](https://x.com/cryptowluha/status/2125490835286278324) | guide | content-creation, ux-design | - | 2026-12-02 |
+| Motion and video generation: [digitalsamba/agent-video-toolkit](https://github.com/digitalsamba/agent-video-toolkit) | repository | content-creation, ai-automation | - | 2026-12-02 |
 | Motion and video generation: [FlashML-org/FreeVideo](https://github.com/FlashML-org/FreeVideo) | repository | content-creation | licensing-check | 2026-11-29 ([Apache-2.0 for project code.](https://github.com/FlashML-org/FreeVideo/blob/main/LICENSE)) |
 | Motion and video generation: [greensock/GSAP](https://github.com/greensock/GSAP) | repository | content-creation, frontend | - | 2026-11-29 ([Standard no-charge GSAP license, with restrictions on competing no-code visual animation builders.](https://gsap.com/community/standard-license/)) |
 | Motion and video generation: [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | repository | content-creation, frontend | - | 2026-11-29 ([MIT for the skills repository. GSAP itself has separate terms.](https://github.com/greensock/gsap-skills/blob/main/LICENSE)) |
 | Motion and video generation: [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | repository | content-creation, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/heygen-com/hyperframes/blob/v0.9.104/LICENSE)) |
+| Motion and video generation: [Lightricks/LTX-Video](https://github.com/Lightricks/LTX-Video) | repository | content-creation, ai-automation | - | 2026-12-02 |
 | Motion and video generation: [Motion engineering: what Opus 5.5 gets wrong (X thread)](https://x.com/m4lkxx/status/2116504147465757161) | guide | content-creation, ai-automation | - | - |
 | Motion and video generation: [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) | repository | content-creation, frontend | - | 2026-11-29 ([MIT.](https://github.com/mromidev/claude-animated-shorts/blob/main/LICENSE)) |
 | Motion and video generation: [oil-oil/oil-motion](https://github.com/oil-oil/oil-motion) | repository | content-creation, frontend | - | 2026-11-29 ([MIT for the project source.](https://github.com/oil-oil/oil-motion/blob/main/LICENSE)) |
 | Motion and video generation: [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | repository | content-creation, frontend | - | 2026-11-29 ([AGPL-3.0.](https://github.com/OpenMontageInc/OpenMontage/blob/main/LICENSE)) |
 | Motion and video generation: [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) | repository | content-creation, frontend | - | 2026-11-29 ([MIT.](https://github.com/patch-gg/pixelfx/blob/main/LICENSE)) |
+| Motion and video generation: [Remocn/remocn](https://github.com/Remocn/remocn) | repository | content-creation, frontend | - | 2026-12-02 |
 | Motion and video generation: [remotion-dev/remotion](https://github.com/remotion-dev/remotion) | repository | content-creation, frontend | - | 2026-11-29 ([Remotion License \(v4.0.547\). Free for eligible users, including individuals and for-profit organizations with up to three employees. Other users need a Company License.](https://github.com/remotion-dev/remotion/blob/v4.0.547/LICENSE.md)) |
 | Motion and video generation: [remotion-dev/skills](https://github.com/remotion-dev/skills) | repository | content-creation, frontend | - | - |
+| Motion and video generation: [Tencent-Hunyuan/HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) | repository | content-creation, ai-automation | - | 2026-12-02 |
+| Motion and video generation: [timoncool/videosos](https://github.com/timoncool/videosos) | repository | content-creation, frontend, ai-automation | - | 2026-12-02 |
 | Motion and video generation: [Vincentwei1021/anything2explainer](https://github.com/Vincentwei1021/anything2explainer) | repository | content-creation, frontend | - | 2026-11-29 ([PolyForm Noncommercial 1.0.0 with a required notice. The author requires prior authorization for commercial toolkit use, and bundled fonts use OFL-1.1.](https://github.com/Vincentwei1021/anything2explainer/blob/ddf03a5f2b920526a7460a6d1a35fb94dfcbc15d/LICENSE)) |
 | Motion and video generation: [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | repository | content-creation, frontend | - | 2026-11-29 ([Apache-2.0.](https://github.com/Vincentwei1021/video-shotcraft/blob/main/LICENSE)) |
+| Motion and video generation: [Wan-Video/Wan2.1](https://github.com/Wan-Video/Wan2.1) | repository | content-creation, ai-automation | - | 2026-12-02 |
 | Motion and video generation: [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) | list | content-creation, ai-automation | - | - |
 | Research skills: [appllama-skills](https://github.com/Appllama/appllama-skills) | repository | content-creation, marketing | - | 2026-11-29 ([MIT for the skills. Appllama branding has separate trademark terms.](https://github.com/Appllama/appllama-skills/blob/7682d2c38224e35366029dfac57e22d64d17f9f8/README.md)) |
 | Research skills: [last30days-skill](https://github.com/mvanhorn/last30days-skill) | repository | content-creation, marketing | - | 2026-11-29 ([MIT.](https://github.com/mvanhorn/last30days-skill/blob/2107c767942af0e3b15c387f6ef3509179c5e91d/LICENSE)) |
 | Research skills: [social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | repository | content-creation, marketing | - | - |
 | Short-form clipping: [Anil-matcha/AI-Youtube-Shorts-Generator](https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator) | repository | content-creation, ai-automation | licensing-check | 2026-11-29 ([MIT.](https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator/blob/main/LICENSE)) |
 | Short-form clipping: [artbyjazi/autoclip](https://github.com/artbyjazi/autoclip) | repository | content-creation, ai-automation | licensing-check | 2026-11-29 ([MIT for project code.](https://github.com/artbyjazi/autoclip/blob/main/LICENSE)) |
+| Short-form clipping: [atharv01h/Stickman-Studio](https://github.com/atharv01h/Stickman-Studio) | repository | content-creation, ai-automation | - | 2026-12-02 |
+| Short-form clipping: [AveryRunsAI — Stickman Video Workflow for YouTube](https://x.com/AveryRunsAI/status/2124444676937621723) | guide | content-creation | - | 2026-12-02 |
 | Short-form clipping: [CelticMatheus: AI-only YouTube channel walkthrough (X thread)](https://x.com/CelticMatheus/status/2121649610951110914) | guide | content-creation, marketing | experimental | - |
 | Short-form clipping: [davixavier-coder/skill-clips](https://github.com/davixavier-coder/skill-clips) | repository | content-creation, marketing | licensing-check, experimental | - |
 | Short-form clipping: [divyaprakash0426/autoshorts](https://github.com/divyaprakash0426/autoshorts) | repository | content-creation, marketing | tos-check | 2026-11-29 ([Apache-2.0.](https://github.com/divyaprakash0426/autoshorts/blob/main/LICENSE)) |
 | Short-form clipping: [FujiwaraChoki/supoclip](https://github.com/FujiwaraChoki/supoclip) | repository | content-creation | licensing-check | 2026-11-29 ([SupoClip Noncommercial Source License 1.1. Commercial use and several team or business uses require written permission.](https://github.com/FujiwaraChoki/supoclip/blob/90c6d1d8ed4767190a9bbf5cec470d6ae1f656f2/LICENSE)) |
+| Short-form clipping: [gyoridavid/short-video-maker](https://github.com/gyoridavid/short-video-maker) | repository | content-creation, ai-automation, api-integration | - | 2026-12-02 |
 | Short-form clipping: [Hacck3y/gtavi-claudecode](https://github.com/Hacck3y/gtavi-claudecode) | repository | content-creation, ai-automation | licensing-check, tos-check, experimental | 2026-11-23 |
 | Short-form clipping: [JayWebtech/autoshorts](https://github.com/JayWebtech/autoshorts) | repository | content-creation, marketing | tos-check | - |
 | Short-form clipping: [kamilstanuch/Autocrop-vertical](https://github.com/kamilstanuch/Autocrop-vertical) | repository | content-creation, marketing | tos-check | - |
@@ -295,12 +324,16 @@ Areas: `content-creation`, `marketing`
 | Short-form clipping: [MinightDev/Autoshorts](https://github.com/MinightDev/Autoshorts) | repository | content-creation, marketing | tos-check | - |
 | Short-form clipping: [mutonby/openshorts](https://github.com/mutonby/openshorts) | repository | content-creation, marketing | tos-check | 2026-11-29 ([MIT for the project source.](https://github.com/mutonby/openshorts/blob/main/LICENSE)) |
 | Short-form clipping: [NaufalRizqullah/opensource-clipping](https://github.com/NaufalRizqullah/opensource-clipping) | repository | content-creation | licensing-check | 2026-11-29 ([MIT for project code.](https://github.com/NaufalRizqullah/opensource-clipping/blob/main/LICENSE)) |
+| Short-form clipping: [RayVentura/ShortGPT](https://github.com/RayVentura/ShortGPT) | repository | content-creation, ai-automation | experimental | 2026-12-02 |
+| Short-form clipping: [saiedpod-bot/Stickman-Studio](https://github.com/saiedpod-bot/Stickman-Studio) | repository | content-creation, ai-automation | experimental | 2026-12-02 |
 | Short-form clipping: [YILS-LIN/short-video-factory](https://github.com/YILS-LIN/short-video-factory) | repository | content-creation, marketing | tos-check | 2026-11-29 ([AGPL-3.0.](https://github.com/YILS-LIN/short-video-factory/blob/main/LICENSE)) |
 | Short-form clipping: [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | repository | content-creation, marketing | tos-check | 2026-11-29 ([MIT for the project source.](https://github.com/zhouxiaoka/autoclip/blob/main/LICENSE)) |
+| Video/media: [0xsline/OpenChatCut](https://github.com/0xsline/OpenChatCut) | repository | content-creation, ai-automation, desktop | - | 2026-12-02 |
 | Video/media: [anatomy](https://github.com/wheresryan22/anatomy) | repository | content-creation, marketing | - | 2026-11-29 ([MIT.](https://github.com/wheresryan22/anatomy/blob/main/LICENSE)) |
 | Video/media: [black-forest-labs/flux2](https://github.com/black-forest-labs/flux2) | repository | content-creation, marketing | licensing-check | 2026-11-29 ([Apache-2.0 for the inference code. Model weights have model-specific terms.](https://github.com/black-forest-labs/flux2/blob/main/LICENSE.md)) |
 | Video/media: [Editar vídeo com o Claude — Matheus Gobbi](https://matheusgobbi.com/edit) | site | content-creation, ai-automation | - | - |
 | Video/media: [HeliosGen](https://github.com/SegFault42/HeliosGen) | repository | content-creation, marketing | - | - |
+| Video/media: [iptv-org/iptv](https://github.com/iptv-org/iptv) | list | content-creation | licensing-check | 2026-12-02 |
 | Video/media: [iv-org/invidious](https://github.com/iv-org/invidious) | repository | content-creation | tos-check | - |
 | Video/media: [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | repository | operations | licensing-check | 2026-11-29 ([GPL-2.0 for the server source.](https://github.com/jellyfin/jellyfin/blob/master/LICENSE)) |
 | Video/media: [krillinai/OpenCreator](https://github.com/krillinai/OpenCreator) | repository | content-creation, marketing | tos-check | - |
@@ -310,13 +343,18 @@ Areas: `content-creation`, `marketing`
 | Video/media: [OpenCut](https://github.com/OpenCut-app/OpenCut) | repository | content-creation, marketing | - | 2026-11-29 ([MIT.](https://github.com/OpenCut-app/OpenCut/blob/v0.3.0/LICENSE)) |
 | Video/media: [RafaelGodoyEbert/ViralCutter](https://github.com/RafaelGodoyEbert/ViralCutter) | repository | content-creation, marketing | tos-check | 2026-11-29 ([GPL-3.0.](https://github.com/RafaelGodoyEbert/ViralCutter/blob/main/LICENSE)) |
 | Video/media: [rea-video](https://github.com/JuneYaooo/rea-video) | repository | content-creation, marketing | - | - |
+| Video/media: [storytold/effectcraft](https://github.com/storytold/effectcraft) | repository | content-creation, desktop | experimental | 2026-12-02 |
+| Video/media: [trykimu/videoeditor](https://github.com/trykimu/videoeditor) | repository | content-creation, frontend, ai-automation | - | 2026-12-02 |
 | Web 3D and graphics libraries: [ashima/webgl-noise](https://github.com/ashima/webgl-noise) | repository | frontend, content-creation | - | 2026-11-29 ([MIT.](https://github.com/ashima/webgl-noise/blob/6abed1e77ed1e18b181627c35f688eb30c9fe75e/LICENSE)) |
 | Web 3D and graphics libraries: [elalish/manifold](https://github.com/elalish/manifold) | repository | frontend, content-creation | - | 2026-11-29 ([Apache-2.0.](https://github.com/elalish/manifold/blob/v3.5.5/LICENSE)) |
+| Web 3D and graphics libraries: [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) | repository | frontend, ux-design, content-creation | - | 2026-12-02 |
 | Web 3D and graphics libraries: [finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx) | repository | frontend, ux-design | - | 2026-11-29 ([MIT for project code.](https://github.com/finktheartist/sakuga-vfx/blob/main/LICENSE)) |
 | Web 3D and graphics libraries: [kripken/ammo.js](https://github.com/kripken/ammo.js) | repository | frontend, content-creation | - | 2026-11-29 ([Zlib.](https://github.com/kripken/ammo.js/blob/c8779e60159d428f11ff1eb553dc9b6b6e2d317a/LICENSE)) |
+| Web 3D and graphics libraries: [magicuidesign/magicui](https://github.com/magicuidesign/magicui) | repository | frontend, ux-design | - | 2026-12-02 |
 | Web 3D and graphics libraries: [metafizzy/zdog](https://github.com/metafizzy/zdog) | repository | frontend, content-creation | - | 2026-11-29 ([MIT \(Zdog 1.1.3 package\).](https://github.com/metafizzy/zdog/blob/v1.1.3/package.json)) |
 | Web 3D and graphics libraries: [mkkellogg/GaussianSplats3D](https://github.com/mkkellogg/GaussianSplats3D) | repository | frontend, content-creation | - | 2026-11-29 ([MIT.](https://github.com/mkkellogg/GaussianSplats3D/blob/v0.4.7/LICENSE)) |
 | Web 3D and graphics libraries: [N8python/n8ao](https://github.com/N8python/n8ao) | repository | frontend, content-creation | - | 2026-11-29 ([The repository LICENSE says CC0-1.0, while the package manifest declares ISC. License scope needs upstream clarification.](https://github.com/N8python/n8ao/blob/v2.1.0/LICENSE)) |
+| Web 3D and graphics libraries: [rough-stuff/rough](https://github.com/rough-stuff/rough) | repository | frontend, ux-design, content-creation | - | 2026-12-02 |
 | Web 3D and graphics libraries: [veltman/flubber](https://github.com/veltman/flubber) | repository | frontend, content-creation | - | 2026-11-29 ([MIT \(Flubber 0.4.2 library code\).](https://github.com/veltman/flubber/blob/ebe946765c13e6c92b2bc79567854cf5d5ffcf78/README.md#license)) |
 | Web 3D and graphics libraries: [zeux/meshoptimizer](https://github.com/zeux/meshoptimizer) | repository | frontend, content-creation | - | 2026-11-29 ([MIT.](https://github.com/zeux/meshoptimizer/blob/v1.3/LICENSE.md)) |
 
@@ -472,6 +510,7 @@ Areas: `desktop`, `mobile-app`
 | General utilities: [pi-hole/pi-hole](https://github.com/pi-hole/pi-hole) | repository | operations, security | - | 2026-11-29 ([EUPL-1.2 for Pi-hole Core, with historical pre-3.0 commits excluded.](https://github.com/pi-hole/pi-hole/blob/master/LICENSE)) |
 | Media and file utilities: [immich-app/immich](https://github.com/immich-app/immich) | repository | operations | - | 2026-11-29 ([AGPL-3.0 for Immich 3.4.2.](https://github.com/immich-app/immich/blob/v3.4.2/LICENSE)) |
 | Media and file utilities: [Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF) | repository | operations | - | 2026-11-29 ([MIT for repository content outside the designated directories. The engine and specified proprietary, SaaS, desktop, cloud and processor directories carry separate terms.](https://github.com/Stirling-Tools/Stirling-PDF/blob/v3.5.0/LICENSE)) |
+| Messaging: [lucasapolinarioo/zapfast-plus](https://github.com/lucasapolinarioo/zapfast-plus) | repository | desktop, operations | tos-check, experimental | 2026-12-02 |
 | Messaging: [WA-AKG](https://github.com/mrifqidaffaaditya/WA-AKG) | repository | desktop, mobile-app, api-integration | - | - |
 | Messaging: [zapfast](https://github.com/crmne/zapfast) | repository | desktop, mobile-app, api-integration | - | 2026-11-29 ([MIT.](https://github.com/crmne/zapfast/blob/main/LICENSE)) |
 | Windows setup: [HeiDoc Windows/Office ISO downloader](https://www.heidoc.net/joomla/technology-science/microsoft/67-microsoft-windows-and-office-iso-download-tool) | site | desktop | tos-check | - |
@@ -532,6 +571,7 @@ Areas: `game-modding`, `game-port`
 | 3D and game-engine agents: [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) | repository | game-modding, ai-automation | - | 2026-11-29 ([MIT.](https://github.com/CoplayDev/unity-mcp/blob/19b66ecef4ac3a9be22a7a62ea21accb975c39e7/LICENSE)) |
 | 3D and game-engine agents: [DLR-RM/BlenderProc](https://github.com/DLR-RM/BlenderProc) | repository | game-modding, ai-automation | - | 2026-11-29 ([GNU GPL v3 \(BlenderProc 2.8.0 repository code\)](https://github.com/DLR-RM/BlenderProc/blob/v.2.8.0/LICENSE)) |
 | 3D and game-engine agents: [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | repository | game-modding, ai-automation | - | - |
+| 3D and game-engine agents: [Hyant4/Roblox-Blender-Animation-Skill](https://github.com/Hyant4/Roblox-Blender-Animation-Skill) | repository | game-modding, content-creation, ai-automation | - | 2026-12-02 |
 | 3D and game-engine agents: [JannisX11/blockbench](https://github.com/JannisX11/blockbench) | repository | game-modding, ux-design | - | 2026-11-29 ([GPL-3.0.](https://github.com/JannisX11/blockbench/blob/v5.2.3/LICENSE.MD)) |
 | Additional ports/runtimes: [cuesta4/shadPS4](https://github.com/cuesta4/shadPS4) | repository | game-modding, game-port | experimental | - |
 | Additional ports/runtimes: [Supermedo/bloodborne_pc](https://github.com/Supermedo/bloodborne_pc) | repository | game-modding, game-port | experimental | - |
@@ -650,6 +690,7 @@ Areas: `reverse-engineering`, `api-integration`, `security`
 | Dev utilities: [Base64 decode](https://www.base64decode.org/) | site | api-integration, frontend | - | - |
 | Dev utilities: [CodeSandbox](https://codesandbox.io/) | site | api-integration, frontend | - | - |
 | Dev utilities: [ConvertCSV](https://www.convertcsv.com/) | site | api-integration, frontend | - | - |
+| Dev utilities: [corvo-technology/corvo-nfse](https://github.com/corvo-technology/corvo-nfse) | repository | api-integration, backend, ai-automation | licensing-check | 2026-12-02 |
 | Dev utilities: [CSS Diner](https://flukeout.github.io/) | site | api-integration, frontend | - | 2026-11-29 ([MPL-2.0 for the project source.](https://github.com/flukeout/css-diner/blob/develop/LICENSE)) |
 | Dev utilities: [Diffchecker](https://www.diffchecker.com/) | site | api-integration, frontend | - | - |
 | Dev utilities: [gabrielbuzziv/emissor-nfse-nacional](https://github.com/gabrielbuzziv/emissor-nfse-nacional) | repository | api-integration | - | 2026-11-29 ([MIT.](https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/c3f54e87ba9f52e4b28e62a8955149ecb63ee851/LICENSE)) |
@@ -675,6 +716,7 @@ Areas: `game-port`
 | Additional ports/runtimes: [adriadam10/mkw-recomp](https://github.com/adriadam10/mkw-recomp) | repository | game-port, decompilation | licensing-check, experimental | - |
 | Additional ports/runtimes: [Frizti/Fritchii](https://github.com/Frizti/Fritchii) | repository | game-port | licensing-check, experimental | - |
 | Additional ports/runtimes: [imnotsharingmyname/pcportastrobot](https://github.com/imnotsharingmyname/pcportastrobot) | repository | game-port | licensing-check, experimental | - |
+| Additional ports/runtimes: [Senaxx/KytyPS5](https://github.com/Senaxx/KytyPS5) | repository | game-port, reverse-engineering | experimental, licensing-check | 2026-12-02 |
 | Console homebrew: [Can I Root My TV?](https://cani.rootmy.tv/) | site | game-modding, game-port | authorized-only | - |
 | Console homebrew: [evoX Pegasus Store](https://nexgen999.github.io/evoX-CoreOS-WebUI/pegasus-store_en.html) | site | game-modding, game-port | experimental | - |
 | Console homebrew: [Prospero Patches](https://prosperopatches.com/) | site | game-modding, game-port | licensing-check | - |
@@ -812,6 +854,7 @@ Areas: `game-modding`, `mobile-app`, `content-creation`
 | Piracy · Torrent trackers and indexes: [SpeedApp — private tracker](https://speedapp.io/) | site | content-creation | piracy, licensing-check, tos-check | - |
 | Piracy · Torrent trackers and indexes: [The Pirate Bay — general torrent index](https://thepiratebay.org/) | site | content-creation | piracy, licensing-check, tos-check | - |
 | Piracy · Torrent trackers and indexes: [TorrentLeech — private tracker](https://www.torrentleech.org/) | site | content-creation | piracy, licensing-check, tos-check | - |
+| Piracy · Unofficial streaming and IPTV: [HypeTv · HypeMeet](https://hypetvbr.com/) | site | content-creation | piracy, licensing-check | 2026-12-02 |
 | Piracy · Unofficial streaming and IPTV: [Multicanais — unofficial live TV](https://multicanaisk.com/) | site | content-creation | piracy, licensing-check, tos-check | - |
 | Piracy · Unofficial streaming and IPTV: [Portal RMC — unofficial live football](https://portaldarmc.com.br/futebol-ao-vivo-online/) | site | content-creation | piracy, licensing-check, tos-check | - |
 | Piracy · Unofficial streaming and IPTV: [TopFlix — unofficial movie/series streaming](https://topflix.fm/) | site | content-creation | piracy, licensing-check, tos-check | - |

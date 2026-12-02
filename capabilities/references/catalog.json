@@ -11295,6 +11295,645 @@
       "reviewed": "2026-11-29",
       "license": "BSD-3-Clause.",
       "license_source": "https://github.com/smarttv-dev/smart-tv/blob/HEAD/LICENSE"
+    },
+    "0xsline-openchatcut": {
+      "title": "0xsline/OpenChatCut",
+      "url": "https://github.com/0xsline/OpenChatCut",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation",
+        "desktop"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Video/media",
+      "description": "Open-source, local-first conversational AI video editor with multi-track timeline, Agent Skills, MCP integration, and Remotion rendering."
+    },
+    "ace-music-ace-step-1-5": {
+      "title": "ACE-Music/ACE-Step-1.5",
+      "url": "https://github.com/ACE-Music/ACE-Step-1.5",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Audio and speech",
+      "description": "Local music generation model supporting Mac, AMD, Intel, and CUDA devices."
+    },
+    "agents365-ai-video-podcast-maker": {
+      "title": "Agents365-ai/video-podcast-maker",
+      "url": "https://github.com/Agents365-ai/video-podcast-maker",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Topic to 4K narrated video workflow for coding agents with local TTS, manifest-based Asset Engine, and Remotion composition."
+    },
+    "atharv01h-stickman-studio": {
+      "title": "atharv01h/Stickman-Studio",
+      "url": "https://github.com/atharv01h/Stickman-Studio",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Short-form clipping",
+      "description": "Offline AI studio for generating stickman explainer reels and Shorts from text without API keys."
+    },
+    "x-com-averyrunsai-status-2124444676937621723": {
+      "title": "AveryRunsAI — Stickman Video Workflow for YouTube",
+      "url": "https://x.com/AveryRunsAI/status/2124444676937621723",
+      "category": "content-media",
+      "kind": "guide",
+      "areas": [
+        "content-creation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Short-form clipping",
+      "description": "Step-by-step workflow post on creating stickman explainer videos for YouTube without paid tools."
+    },
+    "corvo-technology-corvo-nfse": {
+      "title": "corvo-technology/corvo-nfse",
+      "url": "https://github.com/corvo-technology/corvo-nfse",
+      "category": "web-api",
+      "kind": "repository",
+      "areas": [
+        "api-integration",
+        "backend",
+        "ai-automation"
+      ],
+      "risk": [
+        "licensing-check"
+      ],
+      "reviewed": "2026-12-02",
+      "group": "Dev utilities",
+      "description": "Open-source API to issue Brazilian invoices (NFS-e, NF-e, NFC-e) with REST, webhooks, and an MCP server for AI agents."
+    },
+    "dgkncn-antigravity-auto-resume": {
+      "title": "Dgkncn/antigravity-auto-resume",
+      "url": "https://github.com/Dgkncn/antigravity-auto-resume",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental",
+        "tos-check"
+      ],
+      "reviewed": "2026-12-02",
+      "group": "Continuity and cost",
+      "description": "Auto-resume and multi-model rotation utility for Google Antigravity (AGY 2.0) workflows."
+    },
+    "digitalsamba-agent-video-toolkit": {
+      "title": "digitalsamba/agent-video-toolkit",
+      "url": "https://github.com/digitalsamba/agent-video-toolkit",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Coding-agent toolkit for scripted videos combining AI voiceover, music, video clips, and rendering on open-source models."
+    },
+    "excalidraw-excalidraw": {
+      "title": "excalidraw/excalidraw",
+      "url": "https://github.com/excalidraw/excalidraw",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "ux-design",
+        "content-creation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Web 3D and graphics libraries",
+      "description": "Virtual whiteboard for sketching hand-drawn style diagrams."
+    },
+    "feitangyuan-onetake": {
+      "title": "feitangyuan/onetake",
+      "url": "https://github.com/feitangyuan/onetake",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Continuous-camera motion film workflow for product launches and feature demos created with coding agents."
+    },
+    "gyoridavid-short-video-maker": {
+      "title": "gyoridavid/short-video-maker",
+      "url": "https://github.com/gyoridavid/short-video-maker",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation",
+        "api-integration"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Short-form clipping",
+      "description": "Short-form video generator for TikTok, Instagram Reels, and YouTube Shorts with MCP and REST API interfaces."
+    },
+    "hyant4-roblox-blender-animation-skill": {
+      "title": "Hyant4/Roblox-Blender-Animation-Skill",
+      "url": "https://github.com/Hyant4/Roblox-Blender-Animation-Skill",
+      "category": "gaming",
+      "kind": "repository",
+      "areas": [
+        "game-modding",
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "3D and game-engine agents",
+      "description": "Agent skill for Roblox animation in Blender covering premise, stills, and camera direction."
+    },
+    "hypetvbr-com": {
+      "title": "HypeTv · HypeMeet",
+      "url": "https://hypetvbr.com/",
+      "category": "piracy-indexes",
+      "kind": "site",
+      "areas": [
+        "content-creation"
+      ],
+      "risk": [
+        "piracy",
+        "licensing-check"
+      ],
+      "reviewed": "2026-12-02",
+      "group": "Piracy · Unofficial streaming and IPTV",
+      "description": "Unofficial Brazilian TV streaming and live media portal."
+    },
+    "iart-ai-motion-skills": {
+      "title": "iart-ai/motion-skills",
+      "url": "https://github.com/iart-ai/motion-skills",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation",
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Collection of 56 open-source agent skills for motion graphics, kinetic typography, data-viz, WebGL, and Manim video."
+    },
+    "iptv-org-iptv": {
+      "title": "iptv-org/iptv",
+      "url": "https://github.com/iptv-org/iptv",
+      "category": "content-media",
+      "kind": "list",
+      "areas": [
+        "content-creation"
+      ],
+      "risk": [
+        "licensing-check"
+      ],
+      "reviewed": "2026-12-02",
+      "group": "Video/media",
+      "description": "Collection of publicly available IPTV channels from around the world."
+    },
+    "joeseesun-opus-video-prompts": {
+      "title": "joeseesun/opus-video-prompts",
+      "url": "https://github.com/joeseesun/opus-video-prompts",
+      "category": "agent-tooling",
+      "kind": "list",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Curated prompts and 54 examples of code-rendered videos generated with Claude Opus."
+    },
+    "kaomei-stickman-video-director": {
+      "title": "kaomei/stickman-video-director",
+      "url": "https://github.com/kaomei/stickman-video-director",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "MIT-licensed AI agent skill for Claude Code and Codex to turn scripts into animated stickman videos with voiceover, captions, and SFX."
+    },
+    "konlu-story-studio": {
+      "title": "konlu/story-studio",
+      "url": "https://github.com/konlu/story-studio",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "End-to-end short-form video creation agent skill from topic selection to CapCut/Jianying draft export."
+    },
+    "lemomo-ai-lemo-opuscar": {
+      "title": "lemomo-ai/lemo-opuscar",
+      "url": "https://github.com/lemomo-ai/lemo-opuscar",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Toolbox of 99 code-rendered film style prompts and demos built for Claude Code without external video models."
+    },
+    "leonxlnx-cinetic": {
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Cinematic launch films and motion design generated from code, directed by a coding agent."
+    },
+    "leonxlnx-taste-skill": {
+      "title": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "ux-design",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Design skills",
+      "description": "Agent skills providing art direction, reference images, and browser checks to avoid generic AI UI layouts."
+    },
+    "lightricks-ltx-video": {
+      "title": "Lightricks/LTX-Video",
+      "url": "https://github.com/Lightricks/LTX-Video",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Official repository for Lightricks LTX-Video open video generation model."
+    },
+    "lucasapolinarioo-zapfast-plus": {
+      "title": "lucasapolinarioo/zapfast-plus",
+      "url": "https://github.com/lucasapolinarioo/zapfast-plus",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "desktop",
+        "operations"
+      ],
+      "risk": [
+        "tos-check",
+        "experimental"
+      ],
+      "reviewed": "2026-12-02",
+      "group": "Messaging",
+      "description": "Fork of ZapFast adding privacy, productivity, media, status, and interface enhancements."
+    },
+    "magicuidesign-magicui": {
+      "title": "magicuidesign/magicui",
+      "url": "https://github.com/magicuidesign/magicui",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "ux-design"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Web 3D and graphics libraries",
+      "description": "Open-source UI library of animated React/Next.js components and effects for design engineers."
+    },
+    "multimodal-art-projection-yue": {
+      "title": "multimodal-art-projection/YuE",
+      "url": "https://github.com/multimodal-art-projection/YuE",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Audio and speech",
+      "description": "YuE open music generation model with symbolic planning, zero-shot covers, and agentic music editing."
+    },
+    "nextlevelbuilder-ui-ux-pro-max-skill": {
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "ux-design",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Design skills",
+      "description": "AI agent skill providing UI/UX design intelligence across web and multi-platform interfaces."
+    },
+    "open-mmlab-amphion": {
+      "title": "open-mmlab/Amphion",
+      "url": "https://github.com/open-mmlab/Amphion",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Audio and speech",
+      "description": "OpenMMLab toolkit for reproducible audio, music, and speech generation research and engineering."
+    },
+    "rayventura-shortgpt": {
+      "title": "RayVentura/ShortGPT",
+      "url": "https://github.com/RayVentura/ShortGPT",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-12-02",
+      "group": "Short-form clipping",
+      "description": "Experimental AI framework for YouTube Shorts and TikTok automated video creation."
+    },
+    "remocn-remocn": {
+      "title": "Remocn/remocn",
+      "url": "https://github.com/Remocn/remocn",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Production-ready animations, transitions, backgrounds, and scenes for Remotion."
+    },
+    "rough-stuff-rough": {
+      "title": "rough-stuff/rough",
+      "url": "https://github.com/rough-stuff/rough",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "ux-design",
+        "content-creation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Web 3D and graphics libraries",
+      "description": "Lightweight JavaScript library for rendering graphics with a hand-drawn, sketchy appearance."
+    },
+    "saiedpod-bot-stickman-studio": {
+      "title": "saiedpod-bot/Stickman-Studio",
+      "url": "https://github.com/saiedpod-bot/Stickman-Studio",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-12-02",
+      "group": "Short-form clipping",
+      "description": "AI-powered stickman animation video pipeline from script to YouTube using Gemini, Imagen, edge-tts, and ffmpeg."
+    },
+    "senaxx-kytyps5": {
+      "title": "Senaxx/KytyPS5",
+      "url": "https://github.com/Senaxx/KytyPS5",
+      "category": "pc-gaming",
+      "kind": "repository",
+      "areas": [
+        "game-port",
+        "reverse-engineering"
+      ],
+      "risk": [
+        "experimental",
+        "licensing-check"
+      ],
+      "reviewed": "2026-12-02",
+      "group": "Additional ports/runtimes",
+      "description": "PlayStation 5 emulator for Windows, Linux, and macOS."
+    },
+    "showheyohtaki-motion-prompt": {
+      "title": "showheyohtaki/motion-prompt",
+      "url": "https://github.com/showheyohtaki/motion-prompt",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Motion-prompt repository for prompt-driven motion graphics workflows."
+    },
+    "storytold-effectcraft": {
+      "title": "storytold/effectcraft",
+      "url": "https://github.com/storytold/effectcraft",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "desktop"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-12-02",
+      "group": "Video/media",
+      "description": "Open-source motion graphics and compositing tool written in pure Rust."
+    },
+    "tencent-hunyuan-hunyuanvideo": {
+      "title": "Tencent-Hunyuan/HunyuanVideo",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Systematic open-source framework for large-scale video generation models by Tencent Hunyuan."
+    },
+    "timoncool-videosos": {
+      "title": "timoncool/videosos",
+      "url": "https://github.com/timoncool/videosos",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "frontend",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Open-source browser-based AI video production studio supporting text-to-video, image-to-video, and lip sync across 100+ models."
+    },
+    "totec448-spec-chat-on-steroids": {
+      "title": "totec448-spec/chat-on-steroids",
+      "url": "https://github.com/totec448-spec/chat-on-steroids",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "desktop",
+        "browser-extension"
+      ],
+      "risk": [
+        "experimental",
+        "tos-check"
+      ],
+      "reviewed": "2026-12-02",
+      "group": "Harnesses",
+      "description": "Cross-platform local MCP capabilities for ChatGPT with Chrome integration, goal tracking, compaction, and multi-agent workflows."
+    },
+    "trykimu-videoeditor": {
+      "title": "trykimu/videoeditor",
+      "url": "https://github.com/trykimu/videoeditor",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "frontend",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Video/media",
+      "description": "AI creative copilot and React-based interface for video editing."
+    },
+    "vercel-labs-skills": {
+      "title": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Skill collections",
+      "description": "Open agent skills CLI and registry tool (npx skills) by Vercel Labs."
+    },
+    "vincentwei1021-mg-styles-15": {
+      "title": "Vincentwei1021/mg-styles-15",
+      "url": "https://github.com/Vincentwei1021/mg-styles-15",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "15 motion design styles rendered in code from single prompts, with full source and prompts."
+    },
+    "vincentwei1021-video-talkcraft": {
+      "title": "Vincentwei1021/video-talkcraft",
+      "url": "https://github.com/Vincentwei1021/video-talkcraft",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Agent skill turning Claude Code or Codex into a motion-design studio for voiceover-driven explainer videos with word-level sync and recipe cards."
+    },
+    "wan-video-wan2-1": {
+      "title": "Wan-Video/Wan2.1",
+      "url": "https://github.com/Wan-Video/Wan2.1",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Open and large-scale video generative models by Wan-Video."
+    },
+    "x-com-cryptowluha-status-2125490835286278324": {
+      "title": "cryptowluha — Motion Design With Fable 5.2: 12 Rules",
+      "url": "https://x.com/cryptowluha/status/2125490835286278324",
+      "category": "content-media",
+      "kind": "guide",
+      "areas": [
+        "content-creation",
+        "ux-design"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-02",
+      "group": "Motion and video generation",
+      "description": "Guide post covering 12 motion design rules for making animations look intentional and well-designed."
     }
   }
 }
