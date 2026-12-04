@@ -10,10 +10,10 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
-from aiwh.workbench import (ManagedFilePlan, ManagedFileTransaction, bootstrap, choose_profiles, inspect_project,
+from forge_workbench.workbench import (ManagedFilePlan, ManagedFileTransaction, bootstrap, choose_profiles, inspect_project,
                             global_integration, managed_text, registry, remove_managed,
                             resume, skill_paths)
-from aiwh.cli import main
+from forge_workbench.cli import main
 
 
 class PackageVerificationTests(unittest.TestCase):
@@ -24,7 +24,8 @@ class PackageVerificationTests(unittest.TestCase):
     def test_rejects_installed_version_that_differs_from_source(self):
         smoke_install = self.verifier['smoke_install']
         with (patch('venv.EnvBuilder'),
-              patch.dict(smoke_install.__globals__, {'run': lambda *_: '{"workbench": "0.4.0rc1"}'}),
+              patch.dict(smoke_install.__globals__, {'run': lambda command, _: 'Name: forge-workbench'
+                                                       if 'show' in command else '{"workbench": "0.4.0rc1"}'}),
               self.assertRaisesRegex(ValueError, r'Installed version 0\.4\.0rc1 differs from pyproject\.toml')):
             smoke_install(Path('candidate.whl'), '0.4.0')
 
@@ -67,7 +68,7 @@ class RegistryTests(unittest.TestCase):
         self.profile.write_text(json.dumps({'description': 'Core', 'skills': ['wb-example']}),
                                 encoding='utf-8')
         (self.root / 'mcp' / 'catalog.json').write_text('{}', encoding='utf-8')
-        patcher = patch('aiwh.workbench.CAPABILITIES', self.root)
+        patcher = patch('forge_workbench.workbench.CAPABILITIES', self.root)
         patcher.start()
         self.addCleanup(patcher.stop)
 
@@ -468,14 +469,14 @@ class BootstrapTests(unittest.TestCase):
         source = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as temporary:
             installed = Path(temporary) / 'site-packages'
-            package = installed / 'aiwh'
-            shutil.copytree(source / 'src' / 'aiwh', package, ignore=shutil.ignore_patterns('__pycache__'))
+            package = installed / 'forge_workbench'
+            shutil.copytree(source / 'src' / 'forge_workbench', package, ignore=shutil.ignore_patterns('__pycache__'))
             shutil.copytree(source / 'capabilities', package / 'capabilities')
             script = ('import sys; from pathlib import Path; '
                       'sys.path.insert(0, sys.argv[1]); '
-                      'from aiwh.workbench import CAPABILITIES, registry; '
-                      'from aiwh.areas import validate_catalog; '
-                      'assert CAPABILITIES == (Path(sys.argv[1]) / "aiwh" / "capabilities").resolve(); '
+                      'from forge_workbench.workbench import CAPABILITIES, registry; '
+                      'from forge_workbench.areas import validate_catalog; '
+                      'assert CAPABILITIES == (Path(sys.argv[1]) / "forge_workbench" / "capabilities").resolve(); '
                       'assert len(registry()["skills"]) == 55; '
                       'assert validate_catalog()["areas"] == 27')
             result = subprocess.run([sys.executable, '-I', '-c', script, str(installed)],
@@ -532,8 +533,8 @@ class BootstrapTests(unittest.TestCase):
             self.assertTrue(claude_content.startswith(claude_original))
             self.assertEqual(claude_content.count(b'@AGENTS.md\r\n'), 1)
             guide = (project / 'AI-WORKBENCH.md').read_text(encoding='utf-8')
-            self.assertIn('`aiwh resume .`', guide)
-            self.assertNotIn('aiwh resume --project', guide)
+            self.assertIn('`forge-workbench resume .`', guide)
+            self.assertNotIn('forge-workbench resume --project', guide)
             content = (project / 'AGENTS.md').read_text(encoding='utf-8')
             self.assertIn('Keep tests green.', content)
             self.assertEqual(content.count('<!-- AIWH:BEGIN -->'), 1)

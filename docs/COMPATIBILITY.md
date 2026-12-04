@@ -3,11 +3,12 @@
 ## CLI & Python Floor
 - **Python:** `>=3.10` (tested on Windows Python 3.10+ and 3.14; CI configured for Windows and Ubuntu across 3.10, 3.12, 3.14).
 - **Mandatory runtime dependency:** `PyYAML>=6.0.3,<7`.
-- **Optional extras:** `ai-workbench[semantic]` (`sqlite-vec`, `fastembed`) is strictly opt-in; core commands fall back to stdlib `sqlite3` FTS5 or deterministic heuristics when absent.
+- **Optional extras:** `forge-workbench[semantic]` (`sqlite-vec`, `fastembed`) is strictly opt-in; core commands fall back to stdlib `sqlite3` FTS5 or deterministic heuristics when absent.
+- **Private home:** `~/.forge-workbench` by default; existing data under `~/.ai-workbench-hub` is copied on first use when the new home is absent. `FORGE_WORKBENCH_HOME` and explicit `--home` select a location without automatic copying. See [data migration](DATA-MIGRATION.md).
 
 ### Windows candidate matrix
 
-`0.4.0rc1` was verified on Windows 11 x64 (build 26300) with PyYAML 6.0.4 on 2026-11-28.
+The pre-rebrand `ai-workbench` 0.4.0rc1 candidate was verified on Windows 11 x64 (build 26300) with PyYAML 6.0.4 on 2026-11-28. These results do not certify the `forge-workbench` distribution.
 
 | Python | Unit suite | Offline wheel and source verification | Installed managed lifecycle |
 | --- | ---: | --- | --- |

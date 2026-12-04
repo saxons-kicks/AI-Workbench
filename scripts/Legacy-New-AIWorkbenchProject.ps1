@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Creates or attaches a project, selecting private AI Workbench references.
+Creates or attaches a project, selecting private Forge Workbench references.
 .DESCRIPTION
 Opt-in wrapper: no global hooks, no clones, and no MCP activation.
 A path is created only when -Create is specified. Existing paths are kept intact.
@@ -26,11 +26,11 @@ if ($DryRun -and -not (Test-Path -LiteralPath $target)) {
     Write-Host 'DryRun: nada gravado. Crie o diretorio antes de testar a analise real.'
     exit 0
 }
-if (-not (Get-Command aiwh -ErrorAction SilentlyContinue)) {
-    throw 'Instale o Hub primeiro: py -m pip install -e . (no diretorio ai-workbench-hub).'
+if (-not (Get-Command forge-workbench -ErrorAction SilentlyContinue)) {
+    throw 'Instale Forge Workbench primeiro: py -m pip install -e . (na raiz do repositorio).'
 }
 $argsCli = @('attach', '--project', $target)
 if ($DryRun) { $argsCli += '--dry-run' }
-& aiwh @argsCli
-if ($LASTEXITCODE -ne 0) { throw "aiwh attach falhou: $LASTEXITCODE" }
+& forge-workbench @argsCli
+if ($LASTEXITCODE -ne 0) { throw "forge-workbench attach falhou: $LASTEXITCODE" }
 Write-Host 'Concluido. O indice .ai-workbench permanece ignorado pelo Git.'

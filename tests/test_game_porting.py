@@ -5,9 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from aiwh.cli import main
-from aiwh.areas import recommend
-from aiwh.game_porting import assess_game_port, inspect_binary, save_game_plan, validate_game_catalog
+from forge_workbench.cli import main
+from forge_workbench.areas import recommend
+from forge_workbench.game_porting import assess_game_port, inspect_binary, save_game_plan, validate_game_catalog
 
 
 class GamePortingTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 # MCPs: a catalog, not an installer
 
-MCP wiring varies by client and credential. This kit **does not enable MCPs** and never writes secrets. `aiwh mcp plan` previews a configuration snippet; only `--apply` (Claude Code project `.mcp.json`) writes a manifest-tracked file that `aiwh managed remove` can reverse.
+MCP wiring varies by client and credential. This kit **does not enable MCPs** and never writes secrets. `forge-workbench mcp plan` previews a configuration snippet; only `--apply` (Claude Code project `.mcp.json`) writes a manifest-tracked file that `forge-workbench managed remove` can reverse.
 
 | MCP | Enable when | Lightweight alternative |
 |---|---|---|

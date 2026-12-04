@@ -23,7 +23,7 @@ jobs:
       - name: Run tests
         run: python -W default::DeprecationWarning -m unittest discover -s tests -v
       - name: Validate CLI
-        run: python -m aiwh doctor
+        run: python -m forge_workbench doctor
       - name: Build wheel and sdist
         run: python -m build --outdir dist
       - name: Prepare dependency wheelhouse

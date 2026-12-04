@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Renamed the distribution, import package, and primary CLI to `forge-workbench`, `forge_workbench`, and `forge-workbench` at version `0.4.0rc1`. The `aiwh` import and command remain compatibility aliases; the new distribution does not require the similarly named PyPI package.
+- Added private project/resource/capability favorites with category filters, idempotent updates, direct open shortcuts, and synchronized default offline catalog indicators. GitHub Star counts remain separate and now distinguish missing values from zero, with popularity sorting and filtering in the HTML report.
+- Added first-use copying from the legacy private home to `~/.forge-workbench`, retaining the original data. Project `.ai-workbench/` state and managed markers remain stable for compatibility; migration and rollback are documented.
+
 ## 0.4.0rc1 — 2026-11-28
 
 Candidate for offline review.

@@ -9,8 +9,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 
-from aiwh import skill_evals  # noqa: E402
-from aiwh.skill_evals import (DEFAULT_PROVIDER, build_promptfoo_config, eval_coverage,  # noqa: E402
+from forge_workbench import skill_evals  # noqa: E402
+from forge_workbench.skill_evals import (DEFAULT_PROVIDER, build_promptfoo_config, eval_coverage,  # noqa: E402
                               load_evals, resolve_provider, validate_evals,
                               write_promptfoo_config)
 

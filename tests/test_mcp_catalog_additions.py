@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from aiwh.mcp_plan import mcp_plan
+from forge_workbench.mcp_plan import mcp_plan
 
 
 class McpCatalogAdditionsTests(unittest.TestCase):

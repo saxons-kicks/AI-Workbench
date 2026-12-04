@@ -4,7 +4,7 @@
 that must not cross from the analysis room into the clean room.
 ``cleanroom_init`` writes the two-room layout, native Claude Code subagents,
 templates and the clean-room devcontainer through the managed-file manifest,
-so ``aiwh managed remove`` reverses it.
+so ``forge-workbench managed remove`` reverses it.
 """
 from __future__ import annotations
 
@@ -103,7 +103,7 @@ def cleanroom_init(target, *, dry_run=False, rea_tools=None, mode='clean-room'):
     missing = [line for line in wanted if line not in current.splitlines()]
     if missing:
         plan.write(gitignore, current.rstrip() + ('\n\n' if current.strip() else '')
-                   + '# AI Workbench clean room\n' + '\n'.join(missing) + '\n', allow_unowned_merge=True)
+                   + '# Forge Workbench clean room\n' + '\n'.join(missing) + '\n', allow_unowned_merge=True)
     managed = plan.finish()
     return {'target': str(root), 'dry_run': dry_run, 'managed_files': managed,
             'operations': [vars(op) for op in plan.operations],
@@ -127,11 +127,11 @@ def _layout(source, oracle, tools, *, mode='clean-room'):
         'clean/src/.gitkeep': '',
         'run-team.ps1': read(source / 'templates/run-team.ps1'),
         'run-team.sh': read(source / 'templates/run-team.sh'),
-        'CLEANROOM.md': ('# Clean room\n\nCreated by `aiwh cleanroom init`. Procedure: the `wb-clean-room-rebuild` skill.\n\n'
+        'CLEANROOM.md': ('# Clean room\n\nCreated by `forge-workbench cleanroom init`. Procedure: the `wb-clean-room-rebuild` skill.\n\n'
                          '- `lab/` analysis room: analyst, spec-writer, verifier (REA tools).\n'
                          '- `clean/` clean room: rebuilder only, opened in `clean/.devcontainer`.\n'
-                         '- Only `handoff/SPEC.md` crosses to the clean room, after `aiwh spec check`.\n'
-                         '- Remove everything Workbench wrote with `aiwh managed remove .`.\n'),
+                         '- Only `handoff/SPEC.md` crosses to the clean room, after `forge-workbench spec check`.\n'
+                         '- Remove everything Workbench wrote with `forge-workbench managed remove .`.\n'),
     }
     for name in ('TEARDOWN.md', 'SPEC.md', 'evidence.md'):
         files[f'lab/templates/{name}'] = read(source / 'templates' / name)

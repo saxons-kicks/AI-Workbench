@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from aiwh.usage import encode_project, format_usage, skill_token_comparison, usage_report
+from forge_workbench.usage import encode_project, format_usage, skill_token_comparison, usage_report
 
 
 def line(ts, model, i, o, cw, cr, mid=None):

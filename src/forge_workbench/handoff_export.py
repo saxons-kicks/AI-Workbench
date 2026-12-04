@@ -2,7 +2,7 @@
 
 Formats:
 - ``json``: ``aiwh-handoff/1`` document (observation, tasks, decisions, resources, delta).
-- ``markdown``: the same text written by ``aiwh resume``.
+- ``markdown``: the same text written by ``forge-workbench resume``.
 - ``claude-memory``: one Claude Code memory file (frontmatter, ``type: project``)
   plus a ``MEMORY.md`` index line, written to an explicit output directory.
 - ``wiki``: plain Markdown pages (overview, pending, decisions, commits, gaps) with
@@ -159,14 +159,14 @@ def export_handoff(project, fmt, output=None):
         body = '\n'.join(pages['overview.md'][2:] + [''] + pages['open-work.md'][2:])
         memory = ('---\n'
                   f'name: {slug}\n'
-                  f'description: Continuity snapshot for {name} exported by AI Workbench on {data["generated_at"][:10]}\n'
+                  f'description: Continuity snapshot for {name} exported by Forge Workbench on {data["generated_at"][:10]}\n'
                   'metadata:\n  type: project\n'
                   '---\n\n'
                   f'{body}\n\n'
                   '**Why:** carries project state across agent sessions.\n'
                   '**How to apply:** verify against the repository before acting; it may be stale.\n')
         files = {f'{slug}.md': memory,
-                 'MEMORY.md': f'- [{name} continuity]({slug}.md) — exported AI Workbench handoff\n'}
+                 'MEMORY.md': f'- [{name} continuity]({slug}.md) — exported Forge Workbench handoff\n'}
     elif fmt == 'slides':
         files = {'slides.html': _slides_html(name, data, state)}
     else:

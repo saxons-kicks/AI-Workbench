@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from aiwh.core import (canonical_url, chromelike_bookmarks, merged_index,
+from forge_workbench.core import (canonical_url, chromelike_bookmarks, merged_index,
                        github_stars, browser_html_export, attach, project_profile,
                        sensitive_url_reason, redact_url, sanitize_resources, read_catalog, MAX_URL_LENGTH)
 
@@ -32,6 +32,16 @@ class CatalogTests(unittest.TestCase):
         got = github_stars([[{'html_url':'https://github.com/a/b','full_name':'a/b', 'topics':['mcp']}],
                            [{'html_url':'https://github.com/a/c','full_name':'a/c'}]])
         self.assertEqual(len(got), 2)
+
+    def test_github_stars_preserve_known_count_when_source_omits_it(self):
+        url = 'https://github.com/a/b'
+        old = merged_index([], github_stars([{'html_url': url, 'stargazers_count': 42}]))
+        refreshed = merged_index(old, github_stars([{'html_url': url}]))
+        self.assertEqual(refreshed[0]['stars'], 42)
+        zero = merged_index(refreshed, github_stars([{'html_url': url, 'stargazers_count': 0}]))
+        self.assertEqual(zero[0]['stars'], 0)
+        invalid = merged_index(zero, github_stars([{'html_url': url, 'stargazers_count': 'many'}]))
+        self.assertEqual(invalid[0]['stars'], 0)
 
     def test_html_export(self):
         with tempfile.TemporaryDirectory() as d:

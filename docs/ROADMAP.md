@@ -2,7 +2,7 @@
 
 ## Product direction
 
-Make AI Workbench the portable, local-first preparation and continuity layer for coding agents: a project should receive the right capabilities, retain its decisions and progress, and be understandable by the next agent without losing user control.
+Make Forge Workbench the portable, local-first preparation and continuity layer for coding agents: a project should receive the right capabilities, retain its decisions and progress, and be understandable by the next agent without losing user control.
 
 Prioritize trustworthy bootstrap and handoffs over catalog size, autonomous orchestration, or a graphical interface. Success means less repeated setup, fewer lost decisions, and explainable recommendations, not more installed tools.
 
@@ -39,7 +39,7 @@ Finish one task and validate it before opening another. Each ID remains stable w
 Scope: documentation, registry validation, packaging and test automation. No new external integrations.
 
 - [x] RM-001 Reconcile README.md, CODEX_START_HERE.md and docs/AGENTS.md with CLI behavior; distinguish implemented, synthetically tested and runtime-verified support.
-- [x] RM-002 Validate skill metadata and registry references in src/aiwh/workbench.py and tests/test_workbench.py; report duplicate IDs, missing files and malformed metadata clearly.
+- [x] RM-002 Validate skill metadata and registry references in src/forge_workbench/workbench.py and tests/test_workbench.py; report duplicate IDs, missing files and malformed metadata clearly.
 - [x] RM-003 Verify pyproject.toml distribution assets in an isolated install outside this checkout; add Windows/Python 3.10+ CI and installation smoke checks without publishing.
 - [x] RM-003a Bundle canonical assets, configure distribution checks in existing CI/release workflows, and verify local offline builds and wheel installation outside the checkout.
 - [x] RM-003b Run clean-wheelhouse installation and the mandatory tests on Windows/Python 3.10; obtain prepared local dependencies/runtime or explicit download approval; record hosted CI results separately if observed.
@@ -48,21 +48,21 @@ Acceptance: advertised commands work outside the source checkout; required capab
 
 ## 0.4.0: Manage installed capabilities safely
 
-Scope: bootstrap ownership in src/aiwh/workbench.py, explicit CLI operations in src/aiwh/cli.py and focused fixtures in tests/test_workbench.py. Manifest-backed `init` is the explicit update action; `managed remove` is a separate previewable command.
+Scope: bootstrap ownership in src/forge_workbench/workbench.py, explicit CLI operations in src/forge_workbench/cli.py and focused fixtures in tests/test_workbench.py. Manifest-backed `init` is the explicit update action; `managed remove` is a separate previewable command.
 
 - [x] RM-004 Record a versioned, project-local managed-file manifest with content hashes; preview added, unchanged, changed and conflicting files before applying bootstrap changes.
-- [x] RM-005 Make `aiwh init` the explicit hash-verified update operation and add `aiwh managed remove`; preserve user edits and refuse to delete files whose ownership or content cannot be verified.
+- [x] RM-005 Make `forge-workbench init` the explicit hash-verified update operation and add `forge-workbench managed remove`; preserve user edits and refuse to delete files whose ownership or content cannot be verified.
 - [x] RM-006 Make managed writes recoverable after interruption; test repeated application, rollback, Unicode/spaced Windows paths and partial failures.
 
 RM-004 acceptance: repeated initialization produces zero effective file changes; preview and apply produce the same path classifications; each owned file has a project-relative SHA-256 hash; modified managed files and differing unmanifested generated-file collisions are preserved and reported. First-time instruction-block and `.gitignore` merges retain their existing content. Legacy files are not adopted based on names or apparent content, and no files are removed by RM-004. Atomic recovery/rollback was delivered in RM-006 below.
 
-RM-005 acceptance: rerunning `aiwh init` updates a file only when its current SHA-256 matches the manifest. `aiwh managed remove PROJECT --dry-run` previews exclusive managed-file deletion and shared-file cleanup. Applying it removes hash-verified files, strips recognized AIWH instruction blocks, prunes directories left empty by managed removals, and preserves conflicts in the manifest. Files outside the manifest (including handoffs, state, game-port plans and user data) remain untouched. The `.gitignore` rule protecting private state remains in place. No automatic discovery/adoption of legacy files.
+RM-005 acceptance: rerunning `forge-workbench init` updates a file only when its current SHA-256 matches the manifest. `forge-workbench managed remove PROJECT --dry-run` previews exclusive managed-file deletion and shared-file cleanup. Applying it removes hash-verified files, strips recognized AIWH instruction blocks, prunes directories left empty by managed removals, and preserves conflicts in the manifest. Files outside the manifest (including handoffs, state, game-port plans and user data) remain untouched. The `.gitignore` rule protecting private state remains in place. No automatic discovery/adoption of legacy files.
 
 RM-006 acceptance: every managed write/removal and manifest change is journaled with a restorable preimage before mutation; recovery is idempotent and only restores/removes a target when its current state matches the transaction's expected output. Interruption during recovery can be retried. Committed transactions are never rolled back during cleanup. Invalid journals, symlinks and intervening user changes fail closed. Dry-run does not recover or mutate a pending transaction. Repeated init remains idempotent; test paths include Unicode and spaces. Empty directories may remain; hardware/filesystem failure is outside the guarantee.
 
 ## 0.5.0: Preserve durable project continuity
 
-Scope: inspect_project, resume and continuation_markdown in src/aiwh/workbench.py; reuse ContinuityTests in tests/test_workbench.py. Extract a separate module only when the implementation needs it. Keep the durable state project-local and private.
+Scope: inspect_project, resume and continuation_markdown in src/forge_workbench/workbench.py; reuse ContinuityTests in tests/test_workbench.py. Extract a separate module only when the implementation needs it. Keep the durable state project-local and private.
 
 - [x] RM-007 Define a versioned private state schema for approved decisions, stable task IDs, status, blockers, risks and milestone outcomes; record selected/rejected resource IDs, decision rationale and user-confirmed usefulness when provided; migrate existing state.json non-destructively.
 - [x] RM-008 Retain bounded snapshot history and compare sessions; distinguish observed project changes, user-approved decisions/resource feedback and unknown outcomes without inferring that a recommendation helped or executing project code.
@@ -76,19 +76,19 @@ Acceptance: two sessions retain task identity, approved decisions and explicitly
 
 ## 0.6.0: Capture validation evidence explicitly
 
-Scope: a separate opt-in validation action exposed through src/aiwh/cli.py; bootstrap, audit and resume remain non-executing.
+Scope: a separate opt-in validation action exposed through src/forge_workbench/cli.py; bootstrap, audit and resume remain non-executing.
 
-- [x] RM-010 Add user-approved validation commands with a visible execution plan, working directory, timeout and cancellation; never execute commands discovered in project text automatically. (`aiwh validate` previews by default and requires `--approve`).
-- [x] RM-011 Store private command evidence with exit status, timestamp and source revision; distinguish passed, failed, timed out, not run and stale results with redacted, bounded output. (`src/aiwh/validate.py` + `continuity.py`).
+- [x] RM-010 Add user-approved validation commands with a visible execution plan, working directory, timeout and cancellation; never execute commands discovered in project text automatically. (`forge-workbench validate` previews by default and requires `--approve`).
+- [x] RM-011 Store private command evidence with exit status, timestamp and source revision; distinguish passed, failed, timed out, not run and stale results with redacted, bounded output. (`src/forge_workbench/validate.py` + `continuity.py`).
 - [x] RM-012 Cover command failure, cancellation, secret redaction and stale evidence; keep non-executing flows unchanged in tests/test_workbench.py. (`tests/test_validate.py`).
 
 Acceptance: no validation runs without explicit approval; nonzero exit and timeouts never appear as success; changed code invalidates the applicability of earlier evidence; credentials are not persisted. Approval to validate is not approval to install dependencies or execute downloaded code.
 
 ## 0.7.0: Improve recommendation quality
 
-Scope: src/aiwh/areas.py, src/aiwh/core.py, canonical capabilities and tests/test_areas.py/test_core.py. Build on existing read-only bookmark/HTML/GitHub-star imports, project profiles and deterministic category heuristics; do not add another importer as a substitute for recommendation quality. Curate existing entries before expanding them.
+Scope: src/forge_workbench/areas.py, src/forge_workbench/core.py, canonical capabilities and tests/test_areas.py/test_core.py. Build on existing read-only bookmark/HTML/GitHub-star imports, project profiles and deterministic category heuristics; do not add another importer as a substitute for recommendation quality. Curate existing entries before expanding them.
 
-- [ ] RM-013 Expand dated compatibility and license evidence for public references as they are reviewed. Use `aiwh references --missing-evidence` for items that still need a requirement or a license source. Keep private catalog data outside the repository.
+- [ ] RM-013 Expand dated compatibility and license evidence for public references as they are reviewed. Use `forge-workbench references --missing-evidence` for items that still need a requirement or a license source. Keep private catalog data outside the repository.
 - [x] RM-013a Add sourced compatibility records to the curated catalog and surface them in the reference document and recommendations. Review Playwright MCP as a pilot against its upstream documentation.
 - [x] RM-013b Review ten public references prioritized by representative recommendation shortlists and the document tools already integrated with Workbench. Record official requirements and separate license sources. The selection uses recommendation visibility and integration relevance as proxies for usage.
 - [x] RM-013c Add official compatibility and license sources for Promptfoo, Docling, Context7, Serena, TOON CLI and ccusage. Record the scope of separate editions and components where upstream distinguishes them.
@@ -110,7 +110,7 @@ Scope: src/aiwh/areas.py, src/aiwh/core.py, canonical capabilities and tests/tes
 - [x] RM-013s Verify compatibility and license sources for 20 API, file-format, inference, code navigation, design and Windows references. Record release-specific requirements and restrictions on reuse.
 - [x] RM-013t Verify compatibility and license sources for 100 existing references across agent tooling, learning, media, desktop tools, APIs, diagnostics and data analysis. Record release, component and license scope where upstream distinguishes them.
 - [x] RM-014 Add synthetic labeled project scenarios and measure relevant-area hits, false positives and scan limits; improve ranking with explainable positive and negative signals. (`negative_keywords` in `areas.py` + `AreaBenchmarkTests` in `tests/test_areas.py`).
-- [x] RM-015 Deliver deterministic Contextual Resource Intelligence: rank a small shortlist (target 3-5) of relevant references/tools using project evidence, detected profiles and the user's stated task; explain why each item was selected, known compatibility, limits and a sensible first consultation/action. Add a Skill & MCP Advisor that compares relevant alternatives and flags likely redundancy or scope/approval requirements; suggestions never install or activate anything. (`shortlist`, `mcp_advisor`, `skill_advisor` in `src/aiwh/areas.py`).
+- [x] RM-015 Deliver deterministic Contextual Resource Intelligence: rank a small shortlist (target 3-5) of relevant references/tools using project evidence, detected profiles and the user's stated task; explain why each item was selected, known compatibility, limits and a sensible first consultation/action. Add a Skill & MCP Advisor that compares relevant alternatives and flags likely redundancy or scope/approval requirements; suggestions never install or activate anything. (`shortlist`, `mcp_advisor`, `skill_advisor` in `src/forge_workbench/areas.py`).
 
 ### Recommendation and catalog backlog
 
@@ -144,7 +144,7 @@ Scope: existing agent paths, scripts/Install-Windows.ps1, scripts/New-Project.ps
 - [x] RM-017a Rehearse the file lifecycle for all five adapters on disposable frontend and Python backend projects. Fix the observed Windows line-ending normalization and confirm the original instruction and ignore files, plus private handoff files, survive removal.
 - [x] RM-017b Verify Codex instruction adherence and skill invocation in a hosted Windows turn, and Claude Code native skill discovery and prompt assembly on Windows. Fix Claude's managed `AGENTS.md` import and recheck the request sent by Claude Code.
 - [ ] RM-017c Verify Claude Code instruction adherence and skill use with its hosted model. The Windows probe on 2026-11-28 reached the account's usage limit. Repeat with isolated project fixtures when the account can run a model turn.
-- [x] RM-018 Refine explicit Windows onboarding and reversible global instructions; offer minimal/composed presets without granting native tool access or silently installing hooks. (`aiwh init --preset minimal|standard|cleanroom`).
+- [x] RM-018 Refine explicit Windows onboarding and reversible global instructions; offer minimal/composed presets without granting native tool access or silently installing hooks. (`forge-workbench init --preset minimal|standard|cleanroom`).
 
 Acceptance: every advertised support level has dated evidence or is marked unverified; custom instructions survive the lifecycle; users can reproduce setup and removal. Missing runtimes are recorded as validation blockers, not simulated successes.
 
@@ -185,78 +185,78 @@ Acceptance: reliable core workflows, reproducible installation, documented migra
 
 ## Backlog B1-B20 (delivered 2026-11-09)
 
-- [x] B1 `aiwh curate`: read-only comparison of stars/bookmark exports with every URL the repository references, with suggested areas.
+- [x] B1 `forge-workbench curate`: read-only comparison of stars/bookmark exports with every URL the repository references, with suggested areas.
 - [x] B2 Structured reference catalog `capabilities/references/catalog.json`; `docs/REFERENCES.md` is generated and tested for drift.
 - [x] B3 Risk labels (`authorized-only`, `tos-check`, `licensing-check`, `experimental`, `financial-risk`) shown by `recommend`, `attach`, `references` and the HTML report.
-- [x] B4 `aiwh catalog check`: opt-in `gh` metadata check for archived, stale, missing, renamed and forked repositories.
+- [x] B4 `forge-workbench catalog check`: opt-in `gh` metadata check for archived, stale, missing, renamed and forked repositories.
 - [x] B5 `.gitattributes` normalizes text files to LF.
 - [x] B6 Switch NSP/XCI/NRO/NSO signatures; a verified Switch container accepts a `switch2` declaration.
 - [x] B7 Android DEX/APK/AAB signatures, `android` platform, reverse-engineering area signals and the `wb-android-reverse-engineering` skill.
-- [x] B8 `aiwh skills lint`: vague descriptions, oversized bodies, shared boilerplate and near-duplicate clusters.
-- [x] B9 `aiwh init` reports an approximate context cost for the selected skills.
-- [x] B10 `aiwh mcp plan`: per-agent previews; `--apply` writes only a manifest-owned Claude `.mcp.json`.
-- [x] B11 `first_seen`/`last_sync` in the private catalog; `aiwh sync --show-new` and `aiwh report --since`.
+- [x] B8 `forge-workbench skills lint`: vague descriptions, oversized bodies, shared boilerplate and near-duplicate clusters.
+- [x] B9 `forge-workbench init` reports an approximate context cost for the selected skills.
+- [x] B10 `forge-workbench mcp plan`: per-agent previews; `--apply` writes only a manifest-owned Claude `.mcp.json`.
+- [x] B11 `first_seen`/`last_sync` in the private catalog; `forge-workbench sync --show-new` and `forge-workbench report --since`.
 - [x] B12 `wb-ai-pr-review` skill with an opt-in GitHub Actions template.
 - [x] B13 `wb-llm-redteam` skill for authorized robustness testing of owned LLM applications.
 - [x] B14 `wb-video-pipeline` skill (content-creation).
 - [x] B15 `wb-web-api-recon` skill (traffic capture to OpenAPI, bundle/asar inspection).
 - [x] B16 Quant-finance backtest report and data-provenance templates.
-- [x] B17 `aiwh skills import`: validated, provenance-tracked local skill import; scripts excluded by default; reversible through `aiwh managed remove`.
-- [x] B18 `aiwh handoff export`: json, markdown, claude-memory and wiki formats to an explicit output directory.
-- [x] B19 `aiwh report --html`: offline catalog view with filters and risk labels.
+- [x] B17 `forge-workbench skills import`: validated, provenance-tracked local skill import; scripts excluded by default; reversible through `forge-workbench managed remove`.
+- [x] B18 `forge-workbench handoff export`: json, markdown, claude-memory and wiki formats to an explicit output directory.
+- [x] B19 `forge-workbench report --html`: offline catalog view with filters and risk labels.
 - [x] B20 Capability catalogs, skills, roles and routing policy standardized in English.
 
-Follow-up found by B8: 22 generic skills share most of their body text and need domain-specific procedures (`aiwh skills lint`).
+Follow-up found by B8: 22 generic skills share most of their body text and need domain-specific procedures (`forge-workbench skills lint`).
 
 ## Backlog C1-C14: clean-room and oracle method (delivered 2026-11-09)
 
 - [x] C1 `wb-clean-room-rebuild` skill: analysis room, behavior-only spec, clean room, verifier loop with a 3-round limit.
 - [x] C2 `wb-oracle-testing` skill: byte, behavior, runtime and statistical oracles with three planted failures.
-- [x] C3 `aiwh spec check`: blocks addresses, decompiler names/types and assembly before the handoff.
-- [x] C4 Native Claude Code subagents (analyst, spec-writer, rebuilder without REA tools, verifier that only reports) via `aiwh cleanroom init`.
+- [x] C3 `forge-workbench spec check`: blocks addresses, decompiler names/types and assembly before the handoff.
+- [x] C4 Native Claude Code subagents (analyst, spec-writer, rebuilder without REA tools, verifier that only reports) via `forge-workbench cleanroom init`.
 - [x] C5 TEARDOWN.md, SPEC.md, evidence.md (confidence 1-10), NOTES.md and planted-failures templates; run-team.ps1/.sh.
-- [x] C6 `aiwh inspect`: target identification and method/tool/REA routing for files and app folders.
-- [x] C7 Evidence status (observed/inferred/unknown, open questions, verifier RESULT) in `aiwh resume`.
+- [x] C6 `forge-workbench inspect`: target identification and method/tool/REA routing for files and app folders.
+- [x] C7 Evidence status (observed/inferred/unknown, open questions, verifier RESULT) in `forge-workbench resume`.
 - [x] C8 Suggested `/goal` line for the next documented task, using the project's documented test command.
 - [x] C9 Effort per phase and clean-room roles in `routing/model-policy.json`.
 - [x] C10 Clean-room devcontainer with default-deny outbound firewall and wall checks.
-- [x] C11 Agent-directed text: flagged by `aiwh inspect`, recorded by the analyst, covered in RE skills and `wb-llm-redteam`.
+- [x] C11 Agent-directed text: flagged by `forge-workbench inspect`, recorded by the analyst, covered in RE skills and `wb-llm-redteam`.
 - [x] C12 `wb-behavior-teardown` skill (screens, probes, frame measurement, sanitized HAR, numbered acceptance checks).
 - [x] C13 54 new references (identification/analysis tools, rebuild stack, courses, books, papers) with `book`/`paper`/`course` kinds.
-- [x] C14 `docs/RE_LEARNING_PATH.md`, REA setup notes, `ida-pro-mcp`, and REA/Ghidra/Java detection in `aiwh doctor`.
+- [x] C14 `docs/RE_LEARNING_PATH.md`, REA setup notes, `ida-pro-mcp`, and REA/Ghidra/Java detection in `forge-workbench doctor`.
 
 ## Backlog D1-D12: ideas applied from curated references (delivered 2026-11-10)
 
 Each item names the reference whose README suggested the idea; no external code was copied, cloned or executed.
 
-- [x] D1 `aiwh handoff plan`: self-contained execution plan with exact source location, verification command, stop conditions and a planner/executor model-routing recommendation (shadcn/improve).
-- [x] D2 Source revision recorded in every handoff, `head_change` in session deltas and `aiwh handoff check [--plan FILE]` with exit codes for current/drifted/unknown (shadcn/improve).
+- [x] D1 `forge-workbench handoff plan`: self-contained execution plan with exact source location, verification command, stop conditions and a planner/executor model-routing recommendation (shadcn/improve).
+- [x] D2 Source revision recorded in every handoff, `head_change` in session deltas and `forge-workbench handoff check [--plan FILE]` with exit codes for current/drifted/unknown (shadcn/improve).
 - [x] D3 `rejections` list in the private state, shown in handoffs and plans so discarded findings are not raised again (shadcn/improve).
 - [x] D4 Decision `source`, retraction with a required reason instead of deletion (gbrain).
 - [x] D5 "Known gaps" section in handoffs, plans and exports: what the scan does not know (gbrain).
 - [x] D6 Decision `last_verified` and `confidence`, with unverified/stale decisions reported (COG).
-- [x] D7 `aiwh handoff claim`: one owner per task, refused for a second owner until released (ai-memory).
-- [x] D8 Reference `reviewed` dates and `license` notes; `aiwh references --unreviewed` (COG; RM-013 partial).
+- [x] D7 `forge-workbench handoff claim`: one owner per task, refused for a second owner until released (ai-memory).
+- [x] D8 Reference `reviewed` dates and `license` notes; `forge-workbench references --unreviewed` (COG; RM-013 partial).
 - [x] D9 Wiki export `index.md`, `gaps.md` and append-only `log.md` (Karpathy LLM Wiki).
-- [x] D10 `aiwh handoff lint`: orphaned tasks, blocked tasks without a blocker, duplicate titles, closed tasks still claimed, unverified/stale decisions (Karpathy LLM Wiki).
+- [x] D10 `forge-workbench handoff lint`: orphaned tasks, blocked tasks without a blocker, duplicate titles, closed tasks still claimed, unverified/stale decisions (Karpathy LLM Wiki).
 - [x] D11 Skills: isolated verifier and rejection log in `wb-change-review` and `wb-oracle-testing`; plan/claim/drift procedure in `wb-context-handoff` (COG, shadcn/improve).
 - [x] D12 Skills: declared task modes and baseline comparison in `wb-ux-research` and `wb-ui-accessibility` (flawless-ui-ux).
 
-Fix found by D1: two documented items mentioning the same task ID made the second `aiwh resume` fail with a duplicate-ID error; the first mention now defines the task.
+Fix found by D1: two documented items mentioning the same task ID made the second `forge-workbench resume` fail with a duplicate-ID error; the first mention now defines the task.
 
 ## Self-evolution backlog (AE-01 to AE-12: catalog dogfooding)
 
-- [x] AE-01 `aiwh map`: deterministic AST and manifest project mapper (`src/aiwh/project_map.py`, `--save` writes `.ai-workbench/PROJECT_MAP.json` and `PROJECT_MAP.md`) (Graphify-Labs/graphify, Understand-Anything).
-- [x] AE-02 Add `aiwh handoff hypothesis` (open/confirmed/refuted + file/line evidence) to `state.json` v2 (storytold/craft-anything).
-- [x] AE-03 `--max-tokens` deterministic context budget compaction for `aiwh handoff plan` and `aiwh resume` (microsoft/TokenEconomizer).
-- [x] AE-04 Anti-boilerplate "Humanizer Check" lint rules for vague/inflated prose in `aiwh skills lint` (blader/humanizer).
-- [x] AE-05 Self-contained SVG architecture & task-dependency graph tab in `aiwh report --html` (cathrynlavery/diagram-design).
+- [x] AE-01 `forge-workbench map`: deterministic AST and manifest project mapper (`src/forge_workbench/project_map.py`, `--save` writes `.ai-workbench/PROJECT_MAP.json` and `PROJECT_MAP.md`) (Graphify-Labs/graphify, Understand-Anything).
+- [x] AE-02 Add `forge-workbench handoff hypothesis` (open/confirmed/refuted + file/line evidence) to `state.json` v2 (storytold/craft-anything).
+- [x] AE-03 `--max-tokens` deterministic context budget compaction for `forge-workbench handoff plan` and `forge-workbench resume` (microsoft/TokenEconomizer).
+- [x] AE-04 Anti-boilerplate "Humanizer Check" lint rules for vague/inflated prose in `forge-workbench skills lint` (blader/humanizer).
+- [x] AE-05 Self-contained SVG architecture & task-dependency graph tab in `forge-workbench report --html` (cathrynlavery/diagram-design).
 - [x] AE-06 Consistent design tokens, keyboard `/` search shortcut and accessibility polish in `html_report.py` (senlindesign/taste-skill, flawless-ui-ux).
-- [x] AE-07 Index `skills` (`54` `SKILL.md`) and `handoffs`/`wiki` into `aiwh search` FTS5 + optional `sqlite-vec`/`fastembed` (ai-memory, gbrain).
-- [x] AE-08 Opt-in `aiwh curate --enrich` using `gh` metadata + local Ollama Structured Outputs (`localhost:11434`) to suggest areas, summaries and risks (OmniRoute, LLM Wiki).
+- [x] AE-07 Index `skills` (`54` `SKILL.md`) and `handoffs`/`wiki` into `forge-workbench search` FTS5 + optional `sqlite-vec`/`fastembed` (ai-memory, gbrain).
+- [x] AE-08 Opt-in `forge-workbench curate --enrich` using `gh` metadata + local Ollama Structured Outputs (`localhost:11434`) to suggest areas, summaries and risks (OmniRoute, LLM Wiki).
 - [x] AE-09 Incremental piece-by-piece rewrite mode (`--mode incremental-rewrite`) in `cleanroom init` / `wb-oracle-testing` (erkamyaman/rust-anything).
-- [x] AE-10 Security gate (`aiwh audit --security`) scanning `.ai-workbench/`, `.mcp.json` and symlinks for accidental secrets or risky hooks (strix, zaproxy, Pentest-Swarm-AI).
-- [x] AE-11 Self-contained HTML slide deck export (`aiwh handoff export --format slides`) from `state.json` and `PROJECT_MAP` (frontend-slides, ppt-master).
+- [x] AE-10 Security gate (`forge-workbench audit --security`) scanning `.ai-workbench/`, `.mcp.json` and symlinks for accidental secrets or risky hooks (strix, zaproxy, Pentest-Swarm-AI).
+- [x] AE-11 Self-contained HTML slide deck export (`forge-workbench handoff export --format slides`) from `state.json` and `PROJECT_MAP` (frontend-slides, ppt-master).
 - [x] AE-12 Update `wb-video-pipeline` and `content-creation` with local CPU/8GB-VRAM multimodal workflow (video-use, claude-video, pocket-tts, ZONOS3-Mini).
 
 ## Definition of done
@@ -265,7 +265,7 @@ For each task:
 
 1. State the intended behavior, scope and a focused check before editing.
 2. Implement the smallest coherent change and run that focused check.
-3. Run `python -m unittest discover -s tests -v` and `aiwh doctor`; record actual outcomes, not inferred success.
+3. Run `python -m unittest discover -s tests -v` and `forge-workbench doctor`; record actual outcomes, not inferred success.
 4. Update relevant public documentation and the Unreleased changelog for implemented changes.
 5. Mark the task complete only after its acceptance criteria pass; record blockers instead of silently skipping requirements.
 6. Record the task ID, evidence, unresolved risks and next task in a sanitized completion note below. Keep full handoffs and command logs private.
@@ -286,14 +286,16 @@ Documentation-only planning does not increment the product version. Release gate
 ## Next-session procedure
 
 1. Read AGENTS.md, README.md, docs/ARCHITECTURE.md and this roadmap.
-2. Run `aiwh resume . --dry-run`, inspect Git status and review the latest completion note.
-3. Run `aiwh handoff plan .` to identify the next eligible task, then check its dependencies and acceptance criteria here.
+2. Run `forge-workbench resume . --dry-run`, inspect Git status and review the latest completion note.
+3. Run `forge-workbench handoff plan .` to identify the next eligible task, then check its dependencies and acceptance criteria here.
 4. Confirm the task's local behavior and baseline checks; implement and validate only that scope.
 5. Update this queue and the completion note before ending. Suggest the next eligible task and leave version control actions pending unless authorized.
 
 The resume scan reports at most 60 pending checklist items (`PENDING_SCAN_LIMIT`) and flags truncation in the handoff. Read the complete roadmap for dependencies and acceptance criteria.
 
 ## Completion notes
+
+These dated notes retain the package and command names used when each check ran. Current commands and source paths are documented above and in README.md.
 
 Planning baseline: roadmap expanded from the original M0-M4 themes into versioned tasks. The delivered historical baseline was v0.3.0; current package metadata declares unreleased v0.4.0.dev0. No future capability is marked delivered by planning alone.
 
@@ -359,6 +361,8 @@ RM-013r completed. The public catalog now has compatibility and license sources 
 RM-013s completed. The public catalog now has compatibility and license sources for 132 of 638 references, including 20 from this batch. The GSAP and RAG Techniques entries identify their upstream license restrictions. The generated guide matched the catalog, `aiwh doctor` passed and all 240 unit tests passed on Windows. Release status remains Unreleased. Continue RM-013 from the remaining evidence queue.
 
 RM-013t completed. The existing public catalog now has compatibility and license sources for 232 of 638 references, including 100 from this batch. The review used official release assets, package manifests and documentation. It captures different terms for code, weights and bundled components when documented. The generated guide matched the catalog, `aiwh doctor` passed and all 240 unit tests passed on Windows. Release status remains Unreleased. Continue RM-013 from the remaining evidence queue.
+
+Forge Workbench migration was validated in the local working tree on 2026-12-04. Personal favorites and public GitHub Stars remain separate; the distribution, import package, CLI, packaging verifier and current guidance use the Forge identity. The legacy private home is copied on first use, while project `.ai-workbench/` state remains stable. Python 3.12.10 and 3.14.6 each ran 257 tests (256 passed, one symlink test skipped); the clean wheelhouse verifier passed wheel/sdist checks and an isolated installation. See [FORGE-MIGRATION-REPORT.md](FORGE-MIGRATION-REPORT.md). No tag or release was created.
 
 When completing implementation work, append a short sanitized entry using: task ID; implemented behavior; checks and observed outcome; release status; blockers/risks; next task. Do not store raw private handoffs here.
 

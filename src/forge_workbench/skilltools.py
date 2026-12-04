@@ -2,7 +2,7 @@
 
 Imported skills are untrusted text: they are validated, copied only into a
 project's agent skill directory through the managed-file manifest (so
-``aiwh managed remove`` reverses them), and never executed.
+``forge-workbench managed remove`` reverses them), and never executed.
 """
 from __future__ import annotations
 
@@ -241,4 +241,4 @@ def import_skills(source, project, *, agent='claude', allow_scripts=False, dry_r
             'imported': imported, 'rejected': rejected, 'managed_files': managed,
             'operations': [vars(op) for op in plan.operations],
             'note': 'Imported skills are untrusted text. Review risk_markers before use; '
-                    'remove with `aiwh managed remove`.'}
+                    'remove with `forge-workbench managed remove`.'}

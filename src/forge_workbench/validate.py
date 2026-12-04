@@ -1,6 +1,6 @@
 """Explicit, user-approved validation execution with redacted, revision-bound evidence.
 
-Bootstrap, audit and resume remain strictly non-executing. ``aiwh validate``
+Bootstrap, audit and resume remain strictly non-executing. ``forge-workbench validate``
 previews the execution plan by default and only runs a command when ``--approve``
 is explicitly passed.
 """

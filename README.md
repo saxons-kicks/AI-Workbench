@@ -1,21 +1,22 @@
-# AI Workbench
+# Forge Workbench
 
 **Local-first project bootstrap, cross-session continuity, and capability intelligence for coding agents.**
 
-AI Workbench (`aiwh`) is an independent, offline-capable CLI and curated capability library. It equips projects with portable skills, role templates, explainable recommendations, revision-bound handoffs, and a private local resource hub—without mandatory paid providers, background daemons, or automatic execution of third-party code.
+Forge Workbench is an independent, offline-capable CLI and curated capability library. Install the `forge-workbench` distribution, import `forge_workbench`, and run the `forge-workbench` command. It equips projects with portable skills, role templates, explainable recommendations, revision-bound handoffs, and a private local resource hub—without mandatory paid providers, background daemons, or automatic execution of third-party code.
 
 ---
 
 ## Key Capabilities
 
-- **Transactional Project Bootstrap (`aiwh init`, `aiwh managed remove`):** Detects project technology or composes explicit `--area` / `--profile` selections, installs validated skills into agent-specific directories, preserves existing instructions (`AGENTS.md` / `CLAUDE.md`), and tracks every owned file in `.ai-workbench/managed-files.json` with SHA-256 hashes and rollback journaling.
-- **Durable Cross-Session Continuity (`aiwh resume`, `aiwh handoff ...`):** Scans local Git state, recent commits, test indicators, and up to 60 documented pending items without executing project code. Maintains `.ai-workbench/state.json` (schema v2, up to 10 snapshots with session deltas), `depends_on` task dependencies, single-owner claims (`handoff claim`), drift checks (`handoff check`), state linting (`handoff lint`), self-contained execution plans (`handoff plan`), and exports (`json`, compact `toon`, `markdown`, `claude-memory`, `wiki`, `slides`).
-- **Explicit CLI State Management (`aiwh handoff decide | reject | feedback | task`):** Record approved or retracted decisions, rejected findings, resource usefulness feedback, and task status/blockers/dependencies directly from the CLI without hand-editing JSON.
-- **Supervised Validation Evidence (`aiwh validate`):** Previews the validation command, working directory, timeout, and revision by default; executes only with `--approve`, redacts common credential patterns, bounds output, and marks evidence `stale` when `HEAD` moves or the working tree changes.
-- **Contextual Resource Intelligence (`aiwh recommend`, `aiwh game-port`):** Routes across **27** capability areas, ranks saved resources for the current task, and explains how project feedback affected the ranking. Includes a curated shortlist, an MCP Advisor, and triage across **16** game-porting platforms.
-- **Curated Reference & Private Resource Hub (`aiwh sync`, `aiwh curate`, `aiwh search`, `aiwh report`):** Indexes GitHub stars (`gh` CLI), Chromium bookmarks, and Netscape HTML into a private home catalog (`~/.ai-workbench-hub`). Includes **703** curated public references with risk labels, **SQLite FTS5** local search (upgradable to hybrid vector + BM25 RRF via `.[semantic]`), and a paginated offline HTML explorer (`report --html`).
-- **Clean-Room & Artifact Triage (`aiwh inspect`, `aiwh spec check`, `aiwh cleanroom init`):** Identifies native/managed/Electron/Web/APK/game binaries, checks behavior-only specs for decompiler/address leaks, and scaffolds a two-room (`lab/` + `clean/`) workspace with firewalled devcontainer templates.
-- **Skill Quality & Imports (`aiwh skills lint`, `aiwh skills import`):** Validates **55** canonical skills (passing `--strict` with 0 findings), estimates context-token cost on `init`, and imports local third-party skills with provenance tracking and script exclusion by default.
+- **Transactional Project Bootstrap (`forge-workbench init`, `forge-workbench managed remove`):** Detects project technology or composes explicit `--area` / `--profile` selections, installs validated skills into agent-specific directories, preserves existing instructions (`AGENTS.md` / `CLAUDE.md`), and tracks every owned file in `.ai-workbench/managed-files.json` with SHA-256 hashes and rollback journaling.
+- **Durable Cross-Session Continuity (`forge-workbench resume`, `forge-workbench handoff ...`):** Scans local Git state, recent commits, test indicators, and up to 60 documented pending items without executing project code. Maintains `.ai-workbench/state.json` (schema v2, up to 10 snapshots with session deltas), `depends_on` task dependencies, single-owner claims (`handoff claim`), drift checks (`handoff check`), state linting (`handoff lint`), self-contained execution plans (`handoff plan`), and exports (`json`, compact `toon`, `markdown`, `claude-memory`, `wiki`, `slides`).
+- **Explicit CLI State Management (`forge-workbench handoff decide | reject | feedback | task`):** Record approved or retracted decisions, rejected findings, resource usefulness feedback, and task status/blockers/dependencies directly from the CLI without hand-editing JSON.
+- **Supervised Validation Evidence (`forge-workbench validate`):** Previews the validation command, working directory, timeout, and revision by default; executes only with `--approve`, redacts common credential patterns, bounds output, and marks evidence `stale` when `HEAD` moves or the working tree changes.
+- **Contextual Resource Intelligence (`forge-workbench recommend`, `forge-workbench game-port`):** Routes across **27** capability areas, ranks saved resources for the current task, and explains how project feedback affected the ranking. Includes a curated shortlist, an MCP Advisor, and triage across **16** game-porting platforms.
+- **Curated Reference & Private Resource Hub (`forge-workbench sync`, `forge-workbench curate`, `forge-workbench search`, `forge-workbench report`):** Indexes GitHub stars (`gh` CLI), Chromium bookmarks, and Netscape HTML into a private home catalog (`~/.forge-workbench`). Includes **703** curated public references with risk labels, **SQLite FTS5** local search (upgradable to hybrid vector + BM25 RRF via `.[semantic]`), and a paginated offline HTML explorer (`report --html`).
+- **Personal Favorites (`forge-workbench favorite`):** Save project paths, catalog resources/tools, and capability registry entries in a private, persistent list with categories, filters, and direct open shortcuts. Favorites are independent of GitHub's public repository Star counts.
+- **Clean-Room & Artifact Triage (`forge-workbench inspect`, `forge-workbench spec check`, `forge-workbench cleanroom init`):** Identifies native/managed/Electron/Web/APK/game binaries, checks behavior-only specs for decompiler/address leaks, and scaffolds a two-room (`lab/` + `clean/`) workspace with firewalled devcontainer templates.
+- **Skill Quality & Imports (`forge-workbench skills lint`, `forge-workbench skills import`):** Validates **55** canonical skills (passing `--strict` with 0 findings), estimates context-token cost on `init`, and imports local third-party skills with provenance tracking and script exclusion by default.
 
 ---
 
@@ -30,35 +31,50 @@ py -m pip install -e .
 # Optional: enable local hybrid semantic search (sqlite-vec + FastEmbed ONNX)
 py -m pip install -e ".[semantic]"
 
-# Optional: Markdown conversion of PDF/Office/HTML for aiwh docs + search (markitdown)
+# Optional: Markdown conversion of PDF/Office/HTML for forge-workbench docs + search (markitdown)
 py -m pip install -e ".[ingest]"
 
 # Verify installation, catalogs, local tools, and hardware/Ollama tiers
-aiwh doctor --hardware
+forge-workbench doctor --hardware
+
+# Confirm the installed distribution and import
+py -m pip show forge-workbench
+py -c "import forge_workbench; print(forge_workbench.__version__)"
 ```
+
+Existing private catalogs are copied from `~/.ai-workbench-hub` to `~/.forge-workbench` on first use when the new home is absent; the old files remain available. Existing project `.ai-workbench/` state and managed-file ownership stay in place for compatibility. `FORGE_WORKBENCH_HOME`, legacy `AIWH_HOME`, and `--home` select an explicit home. See [private data migration](docs/DATA-MIGRATION.md) for conflicts and rollback.
 
 ### Common Workflows
 
 ```powershell
 # 1. Inspect a project without modifying anything
-aiwh audit .
-aiwh recommend . --goal "Build a React dashboard with Playwright tests"
+forge-workbench audit .
+forge-workbench recommend . --goal "Build a React dashboard with Playwright tests"
 
 # 2. Preview and apply portable skills & instructions
-aiwh init . --agent all --area frontend --area qa-testing --dry-run
-aiwh init . --agent all --area frontend --area qa-testing
+forge-workbench init . --agent all --area frontend --area qa-testing --dry-run
+forge-workbench init . --agent all --area frontend --area qa-testing
 
 # 3. Generate continuity handoff & pick the next unblocked task
-aiwh resume .
-aiwh handoff plan . --output .ai-workbench/NEXT_PLAN.md
-aiwh handoff claim RM-010 --by codex
+forge-workbench resume .
+forge-workbench handoff plan . --output .ai-workbench/NEXT_PLAN.md
+forge-workbench handoff claim RM-010 --by codex
 
 # 4. Run explicitly approved validation and store revision-bound evidence
-aiwh validate .
-aiwh validate . --approve
+forge-workbench validate .
+forge-workbench validate . --approve
 
 # 5. Search private catalog & curated public references offline
-aiwh search "clean room" --source references
+forge-workbench search "clean room" --source references
+
+# 6. Save shortcuts and browse public GitHub popularity separately
+forge-workbench favorite add project C:\projetos\my-project --category Active
+forge-workbench favorite add resource https://github.com/owner/repo --category Tools
+forge-workbench favorite add skill wb-repo-intake
+forge-workbench favorite add area frontend --category Work
+forge-workbench favorite list --category Tools
+forge-workbench favorite open resource https://github.com/owner/repo
+forge-workbench report --html
 ```
 
 ### Improve task recommendations with feedback
@@ -69,15 +85,15 @@ For screenshot tasks, either `capturas de tela` or `screenshots` can find the sa
 
 ```powershell
 # Create private project state if this is the first handoff
-aiwh resume .
+forge-workbench resume .
 
 # Find the resource ID, then record the outcome after trying it
-aiwh recommend . --goal "Compare Playwright screenshots" --json
-aiwh handoff feedback . --id RESOURCE_ID --selection selected --usefulness useful --rationale "Helped isolate screenshot differences" --goal "Compare Playwright screenshots"
+forge-workbench recommend . --goal "Compare Playwright screenshots" --json
+forge-workbench handoff feedback . --id RESOURCE_ID --selection selected --usefulness useful --rationale "Helped isolate screenshot differences" --goal "Compare Playwright screenshots"
 
 # Compare the feedback-aware and relevance-only rankings
-aiwh recommend . --goal "Investigate Playwright screenshot differences"
-aiwh recommend . --goal "Investigate Playwright screenshot differences" --no-feedback
+forge-workbench recommend . --goal "Investigate Playwright screenshot differences"
+forge-workbench recommend . --goal "Investigate Playwright screenshot differences" --no-feedback
 ```
 
 Useful feedback from this project adds a 20% score bonus to relevant resources for similar tasks. Older records without a saved goal still work when the resource matches the current task. The explanation shows the bonus and positions before and after feedback. The `feedback` object in `--json` provides the same comparison. Re-record the same resource ID as `not_useful` to remove its bonus. Keep `.ai-workbench/` and redirected recommendation output out of Git.
@@ -85,10 +101,10 @@ Useful feedback from this project adds a 20% score bonus to relevant resources f
 ### Refresh the private resource catalog
 
 ```powershell
-aiwh sync --github --browser-auto --dry-run
-aiwh sync --github --browser-auto
-aiwh sync --status
-aiwh curate --last-new
+forge-workbench sync --github --browser-auto --dry-run
+forge-workbench sync --github --browser-auto
+forge-workbench sync --status
+forge-workbench curate --last-new
 ```
 
 `--browser-auto` checks standard Chrome, Edge, and Brave profiles on Windows.
@@ -97,13 +113,13 @@ For another browser or a custom profile, pass `--html PATH` with an exported boo
 
 `sync --status` shows the last successful import and unique counts by source. A dry run leaves that history intact. If some sources fail, the command saves successful imports and exits with code `1`. If no requested source succeeds, it exits with code `2`. Previously imported resources are retained, including when a source returns an empty list. Older catalogs start collecting source history on their next saved import.
 
-For public references, `aiwh references --json` includes compatibility evidence and license sources where available. Use `aiwh references --missing-evidence` for the review queue. Maintainers can record a requirement with `aiwh curate --review ID --compatibility CLAIM --compatibility-source URL` and attach the official license using `--license NAME --license-source URL`. The [reference catalog](docs/REFERENCES.md#upstream-compatibility-evidence) distinguishes documented requirements from local runtime verification.
+For public references, `forge-workbench references --json` includes compatibility evidence and license sources where available. Use `forge-workbench references --missing-evidence` for the review queue. Maintainers can record a requirement with `forge-workbench curate --review ID --compatibility CLAIM --compatibility-source URL` and attach the official license using `--license NAME --license-source URL`. The [reference catalog](docs/REFERENCES.md#upstream-compatibility-evidence) distinguishes documented requirements from local runtime verification.
 
 ---
 
 ## CLI Reference
 
-Global option: `--home PATH` (overrides `~/.ai-workbench-hub`) precedes the subcommand.
+Global option: `--home PATH` (overrides `~/.forge-workbench`) precedes the subcommand.
 
 | Command | Purpose |
 | --- | --- |
@@ -118,6 +134,7 @@ Global option: `--home PATH` (overrides `~/.ai-workbench-hub`) precedes the subc
 | `recommend` | Project plan, curated shortlist and MCP Advisor. `--goal` adds private catalog matches with project feedback. Use `--no-feedback` to compare and `--json` for scores and IDs. |
 | `search` | Local SQLite FTS5 (or hybrid `sqlite-vec` + `fastembed` RRF) search across private catalog and public references |
 | `sync` / `curate` / `attach` / `report` | Read-only ingestion (`gh` stars, Chromium/HTML bookmarks; account-specific and credential-bearing URLs are dropped or redacted), candidate triage with `curate --accept`/`--reject`/`--decisions` (rejections stay private), project attachment, and offline HTML view (`--html`) |
+| `favorite add \| remove \| list \| open` | Save, browse, and open private project/resource/capability shortcuts; list by kind/category and sort by title or date. `report --html` marks favorited catalog resources and supports favorite categories and GitHub Star filters. |
 | `references` / `catalog check` | Filter 703 curated public references (`--area`, `--risk`, `--unreviewed`), regenerate `docs/REFERENCES.md` (`--write`/`--check`), or check GitHub freshness |
 | `skills lint \| import` | Lint skills (`--strict` exits 1 on findings) or import local skills with provenance (`--dry-run`) |
 | `mcp plan` | Preview MCP config for `claude`, `codex`, `hermes`, or `generic` (`--apply` writes manifest-owned Claude `.mcp.json`) |
@@ -144,10 +161,10 @@ Global option: `--home PATH` (overrides `~/.ai-workbench-hub`) precedes the subc
 
 ## Safety, Privacy & Architecture
 
-- **Private by default:** `.ai-workbench/` is gitignored by `init`/`attach`; personal catalogs (`~/.ai-workbench-hub/catalog.json` and `catalog.db`) never enter repositories.
+- **Private by default:** `.ai-workbench/` is gitignored by `init`/`attach`; personal catalogs (`~/.forge-workbench/catalog.json` and `catalog.db`) never enter repositories.
 - **Untrusted external data:** Bookmarks, starred repositories, and imported skills are treated as untrusted data—never automatically cloned, installed, or executed.
 - **Transactional ownership:** `init` and `managed remove` use a preimage backup journal (`.ai-workbench/managed-files.transaction`) and atomic file replacement. Modified files are flagged as conflicts and preserved.
-- **Core modules:** [workbench.py](src/aiwh/workbench.py) (bootstrap & registry), [manifest.py](src/aiwh/manifest.py) (SHA-256 transactions), [continuity.py](src/aiwh/continuity.py) (state v2 & snapshots), [handoff_plan.py](src/aiwh/handoff_plan.py) / [handoff_checks.py](src/aiwh/handoff_checks.py) / [handoff_export.py](src/aiwh/handoff_export.py), [validate.py](src/aiwh/validate.py), [areas.py](src/aiwh/areas.py), [core.py](src/aiwh/core.py), [references.py](src/aiwh/references.py), [semantic.py](src/aiwh/semantic.py), [runtime_probe.py](src/aiwh/runtime_probe.py), [skilltools.py](src/aiwh/skilltools.py), [mcp_plan.py](src/aiwh/mcp_plan.py), [cleanroom.py](src/aiwh/cleanroom.py), [artifact.py](src/aiwh/artifact.py), [game_porting.py](src/aiwh/game_porting.py), and [html_report.py](src/aiwh/html_report.py).
+- **Core modules:** [workbench.py](src/forge_workbench/workbench.py) (bootstrap & registry), [manifest.py](src/forge_workbench/manifest.py) (SHA-256 transactions), [continuity.py](src/forge_workbench/continuity.py) (state v2 & snapshots), [handoff_plan.py](src/forge_workbench/handoff_plan.py) / [handoff_checks.py](src/forge_workbench/handoff_checks.py) / [handoff_export.py](src/forge_workbench/handoff_export.py), [validate.py](src/forge_workbench/validate.py), [areas.py](src/forge_workbench/areas.py), [core.py](src/forge_workbench/core.py), [references.py](src/forge_workbench/references.py), [semantic.py](src/forge_workbench/semantic.py), [runtime_probe.py](src/forge_workbench/runtime_probe.py), [skilltools.py](src/forge_workbench/skilltools.py), [mcp_plan.py](src/forge_workbench/mcp_plan.py), [cleanroom.py](src/forge_workbench/cleanroom.py), [artifact.py](src/forge_workbench/artifact.py), [game_porting.py](src/forge_workbench/game_porting.py), and [html_report.py](src/forge_workbench/html_report.py).
 
 ---
 
@@ -158,9 +175,9 @@ Global option: `--home PATH` (overrides `~/.ai-workbench-hub`) precedes the subc
 python -m unittest discover -s tests -v
 
 # Strict quality & consistency checks
-aiwh skills lint --strict
-aiwh references --check
-aiwh handoff lint .
+forge-workbench skills lint --strict
+forge-workbench references --check
+forge-workbench handoff lint .
 ```
 
 Build and verify offline wheel/sdist packages:

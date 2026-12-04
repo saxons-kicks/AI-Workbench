@@ -2,7 +2,7 @@
 
 Default behavior is a preview. ``apply`` only writes a project-level Claude Code
 ``.mcp.json`` that does not exist yet (or that Workbench already owns), through
-the managed-file manifest so ``aiwh managed remove`` can reverse it. Global
+the managed-file manifest so ``forge-workbench managed remove`` can reverse it. Global
 agent configuration is never modified; credentials are never written.
 """
 from __future__ import annotations

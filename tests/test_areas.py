@@ -3,9 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from aiwh.areas import catalog, validate_catalog, recommend, resolve_areas
-from aiwh.workbench import bootstrap, choose_profiles
-from aiwh.cli import main
+from forge_workbench.areas import catalog, validate_catalog, recommend, resolve_areas
+from forge_workbench.workbench import bootstrap, choose_profiles
+from forge_workbench.cli import main
 
 
 class AreaTests(unittest.TestCase):

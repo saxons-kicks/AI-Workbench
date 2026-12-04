@@ -12,8 +12,10 @@ from pathlib import Path, PurePosixPath
 
 
 def expected_payload(source):
-    files = {f'aiwh/{path.name}': path for path in (source / 'src/aiwh').glob('*.py')}
-    files['aiwh/taxonomy.json'] = source / 'src/aiwh/taxonomy.json'
+    files = {f'forge_workbench/{path.name}': path for path in (source / 'src/forge_workbench').glob('*.py')}
+    files['forge_workbench/taxonomy.json'] = source / 'src/forge_workbench/taxonomy.json'
+    for name in ('__init__.py', '__main__.py'):
+        files[f'aiwh/{name}'] = source / 'src/aiwh' / name
     capabilities = source / 'capabilities'
     patterns = ('__init__.py', 'agents/*.md', 'areas/catalog.json', 'game-porting/*.json', 'mcp/catalog.json',
                 'plugins/catalog.json', 'references/catalog.json', 'profiles/*.json', 'routing/*.json',
@@ -21,7 +23,7 @@ def expected_payload(source):
     for pattern in patterns:
         for path in capabilities.glob(pattern):
             if path.is_file():
-                files[f'aiwh/capabilities/{path.relative_to(capabilities).as_posix()}'] = path
+                files[f'forge_workbench/capabilities/{path.relative_to(capabilities).as_posix()}'] = path
     return files
 
 
@@ -29,7 +31,8 @@ def check_member(name):
     path = PurePosixPath(name)
     if path.is_absolute() or '..' in path.parts or '\\' in name or ':' in name:
         raise ValueError(f'Unsafe archive member: {name}')
-    if any(part in {'.ai-workbench', '.ai-workbench-hub', '.git', '__pycache__'}
+    if any(part in {'.ai-workbench', '.ai-workbench-hub', '.forge-workbench',
+                    '.forge-workbench-hub', '.git', '__pycache__'}
            for part in path.parts):
         raise ValueError(f'Private/generated archive member: {name}')
 
@@ -45,14 +48,14 @@ def inspect_distributions(wheel, sdist, source):
         for name in names:
             check_member(name)
             parts = PurePosixPath(name).parts
-            metadata = (parts[0].startswith('ai_workbench-') and parts[0].endswith('.dist-info')
+            metadata = (parts[0].startswith('forge_workbench-') and parts[0].endswith('.dist-info')
                         and '/'.join(parts[1:]) in metadata_files)
             if name not in expected and not metadata:
                 raise ValueError(f'Unexpected wheel payload: {name}')
         for name, path in expected.items():
             if name not in names or archive.read(name) != path.read_bytes():
                 raise ValueError(f'Missing or stale wheel payload: {name}')
-        taxonomy = json.loads(archive.read('aiwh/taxonomy.json'))
+        taxonomy = json.loads(archive.read('forge_workbench/taxonomy.json'))
         if taxonomy != json.loads((source / 'config/taxonomy.json').read_text(encoding='utf-8')):
             raise ValueError('Packaged taxonomy differs from canonical configuration')
     if sdist:
@@ -71,7 +74,7 @@ def inspect_distributions(wheel, sdist, source):
             allowed.update({'README.md', 'LICENSE', 'PKG-INFO', 'setup.cfg', 'MANIFEST.in'})
             allowed.update(path.relative_to(source).as_posix() for path in support_files)
             allowed.update(path.relative_to(source).as_posix() for path in (source / 'tests').glob('test_*.py'))
-            allowed.update(f'src/ai_workbench.egg-info/{name}' for name in
+            allowed.update(f'src/forge_workbench.egg-info/{name}' for name in
                            ('PKG-INFO', 'SOURCES.txt', 'dependency_links.txt', 'entry_points.txt',
                             'requires.txt', 'top_level.txt'))
             for member in members:
@@ -94,7 +97,8 @@ def inspect_distributions(wheel, sdist, source):
 
 def run(command, directory):
     environment = os.environ.copy()
-    for name in ('PYTHONPATH', 'PYTHONHOME', 'AIWH_HOME', 'AIWH_TAXONOMY'):
+    for name in ('PYTHONPATH', 'PYTHONHOME', 'FORGE_WORKBENCH_HOME', 'FORGE_WORKBENCH_TAXONOMY',
+                 'AIWH_HOME', 'AIWH_TAXONOMY'):
         environment.pop(name, None)
     result = subprocess.run([str(part) for part in command], cwd=directory, env=environment,
                             capture_output=True, text=True, encoding='utf-8', errors='replace',
@@ -106,7 +110,7 @@ def run(command, directory):
 
 
 def smoke_install(wheel, expected_version, wheelhouse=None, reuse_dependencies=False):
-    with tempfile.TemporaryDirectory(prefix='aiwh-package-') as temporary:
+    with tempfile.TemporaryDirectory(prefix='forge-workbench-package-') as temporary:
         directory = Path(temporary)
         runtime = directory / 'runtime'
         venv.EnvBuilder(with_pip=True, system_site_packages=reuse_dependencies).create(runtime)
@@ -118,21 +122,28 @@ def smoke_install(wheel, expected_version, wheelhouse=None, reuse_dependencies=F
         if wheelhouse:
             install.extend(['--find-links', wheelhouse])
         run([*install, wheel], directory)
-        probe = ('import json, sys, aiwh, yaml; from pathlib import Path; '
-                 'from importlib.metadata import version; '
-                 'from aiwh.core import load_taxonomy; '
-                 'assert Path(aiwh.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()); '
+        if 'Name: forge-workbench' not in run([executable, '-I', '-m', 'pip', 'show',
+                                              'forge-workbench'], directory):
+            raise ValueError('The installed Forge Workbench distribution was not found by pip')
+        run([executable, '-I', '-m', 'pip', 'check'], directory)
+        probe = ('import json, sys, forge_workbench, aiwh, yaml; from pathlib import Path; '
+                 'from importlib.metadata import version, requires, distributions; '
+                 'from forge_workbench.core import load_taxonomy; '
+                 'assert Path(forge_workbench.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()); '
                  'assert load_taxonomy(); '
-                 'assert aiwh.__version__ == version("ai-workbench"); '
+                 'assert forge_workbench.__version__ == version("forge-workbench"); '
+                 'assert aiwh.__version__ == forge_workbench.__version__; '
+                 'assert not any(r.lower().startswith("ai-workbench") for r in (requires("forge-workbench") or [])); '
+                 'assert "ai-workbench" not in {d.metadata["Name"].lower() for d in distributions()}; '
                  'print(json.dumps({"python":sys.version.split()[0], "pyyaml":yaml.__version__, '
-                 '"workbench":version("ai-workbench")}))')
+                 '"workbench":version("forge-workbench")}))')
         evidence = json.loads(run([executable, '-I', '-c', probe], directory))
         if evidence['workbench'] != expected_version:
             raise ValueError(f'Installed version {evidence["workbench"]} differs from pyproject.toml ({expected_version})')
         private = directory / 'private'
-        cli = [executable, '-I', '-m', 'aiwh', '--home', private]
+        cli = [executable, '-I', '-m', 'forge_workbench', '--home', private]
         for command in ('init', 'managed', 'resume', 'audit', 'profiles', 'areas', 'recommend',
-                        'capabilities', 'sync', 'attach', 'report', 'doctor', 'global-integration'):
+                        'capabilities', 'sync', 'attach', 'report', 'favorite', 'doctor', 'global-integration'):
             run([*cli, command, '--help'], directory)
         run([*cli, 'managed', 'remove', '--help'], directory)
         for command in ('profiles', 'areas', 'capabilities', 'report'):
@@ -153,7 +164,10 @@ def smoke_install(wheel, expected_version, wheelhouse=None, reuse_dependencies=F
         if any(operation['action'] in ('create', 'update', 'copy') for operation in again['operations']):
             raise ValueError('Repeated bootstrap changed managed files')
         run([*cli, 'doctor', '--project', project], directory)
-        launcher = runtime / ('Scripts/aiwh.exe' if os.name == 'nt' else 'bin/aiwh')
+        launcher = runtime / ('Scripts/forge-workbench.exe' if os.name == 'nt' else 'bin/forge-workbench')
+        run([launcher, '--help'], directory)
+        legacy_launcher = runtime / ('Scripts/aiwh.exe' if os.name == 'nt' else 'bin/aiwh')
+        run([legacy_launcher, '--help'], directory)
         run([launcher, '--home', private, 'doctor', '--project', project], directory)
         json.loads(run([*cli, 'audit', project], directory))
         json.loads(run([*cli, 'recommend', project, '--area', 'frontend', '--json'], directory))
@@ -169,6 +183,14 @@ def smoke_install(wheel, expected_version, wheelhouse=None, reuse_dependencies=F
             {'html_url': 'https://github.com/example/zeta', 'full_name': 'Zeta Playwright'},
         ]), encoding='utf-8')
         run([launcher, '--home', private, 'sync', '--stars-json', stars], directory)
+        run([launcher, '--home', private, 'favorite', 'add', 'resource',
+             'https://github.com/example/alpha'], directory)
+        favorites = json.loads(run([launcher, '--home', private, 'favorite', 'list', '--json'], directory))
+        if len(favorites) != 1 or favorites[0]['key'] != 'https://github.com/example/alpha':
+            raise ValueError('Installed favorite command did not persist its resource')
+        run([launcher, '--home', private, 'report', '--html'], directory)
+        if '"favorite": true' not in (private / 'catalog.html').read_text(encoding='utf-8'):
+            raise ValueError('Installed HTML report omitted the favorite indicator')
         task_command = [launcher, '--home', private, 'recommend', project, '--goal',
                         'Investigate Playwright screenshot differences', '--json']
         baseline = json.loads(run([*task_command, '--no-feedback'], directory))['task_resources']

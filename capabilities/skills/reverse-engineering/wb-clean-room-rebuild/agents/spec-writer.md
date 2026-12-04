@@ -15,4 +15,4 @@ Every unknown in the evidence becomes an item under "Open questions". Never turn
 
 When asked to process report.md, add every `wrong` or `crash` divergence as a new row under "Test cases" (input and expected output only). Do not describe how the original implements it.
 
-The spec must pass `aiwh spec check handoff/SPEC.md` before it leaves the lab.
+The spec must pass `forge-workbench spec check handoff/SPEC.md` before it leaves the lab.

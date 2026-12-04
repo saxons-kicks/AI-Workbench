@@ -8,7 +8,7 @@ claude -p "Use the analyst agent on $TARGET. Feature: $FEATURE"
 claude -p "Use the spec-writer agent to write handoff/SPEC.md from analysis/evidence.md"
 
 for round in $(seq 1 "$MAX_ROUNDS"); do
-  aiwh spec check handoff/SPEC.md || { echo "spec leaks analysis details, stopping"; exit 1; }
+  forge-workbench spec check handoff/SPEC.md || { echo "spec leaks analysis details, stopping"; exit 1; }
   docker cp handoff/SPEC.md "$CONTAINER":/work/SPEC.md
   docker exec "$CONTAINER" claude -p "Use the rebuilder agent on /work/SPEC.md"
   rm -rf rebuild && docker cp "$CONTAINER":/work/src ./rebuild

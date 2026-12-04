@@ -12,13 +12,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 
-from aiwh.cli import main  # noqa: E402
-from aiwh.handoff_checks import handoff_gaps, lint_state  # noqa: E402
-from aiwh.handoff_export import export_handoff  # noqa: E402
-from aiwh.handoff_plan import (build_plan, check_drift, claim_task, lint_handoff,  # noqa: E402
+from forge_workbench.cli import main  # noqa: E402
+from forge_workbench.handoff_checks import handoff_gaps, lint_state  # noqa: E402
+from forge_workbench.handoff_export import export_handoff  # noqa: E402
+from forge_workbench.handoff_plan import (build_plan, check_drift, claim_task, lint_handoff,  # noqa: E402
                                plan_markdown)
-from aiwh.references import reference_catalog, references_for, validate_references  # noqa: E402
-from aiwh.workbench import resume  # noqa: E402
+from forge_workbench.references import reference_catalog, references_for, validate_references  # noqa: E402
+from forge_workbench.workbench import resume  # noqa: E402
 
 
 def git(project, *args):
@@ -128,7 +128,7 @@ class ExecutionPlanTests(unittest.TestCase):
             self.assertIn('`docs/ROADMAP.md:1`', text)
             self.assertIn('Run `python -m unittest discover -s tests`. Expected: exit status 0', text)
             self.assertIn('## Stop and report instead of continuing when', text)
-            self.assertIn('aiwh handoff claim RM-301', text)
+            self.assertIn('forge-workbench handoff claim RM-301', text)
             self.assertIn('## Model routing (recommendation)', text)
             self.assertEqual(before, sorted(str(path) for path in project.rglob('*') if '.git' not in path.parts))
 
@@ -192,7 +192,7 @@ class ClaimTests(unittest.TestCase):
     def test_task_has_one_owner_until_released(self):
         with tempfile.TemporaryDirectory() as temporary:
             project = repository(temporary)
-            with self.assertRaisesRegex(ValueError, 'run `aiwh resume` first'):
+            with self.assertRaisesRegex(ValueError, 'run `forge-workbench resume` first'):
                 claim_task(project, 'RM-301', 'claude')
             resume(project)
             preview = claim_task(project, 'RM-301', 'claude', dry_run=True)
@@ -450,7 +450,7 @@ class TaskDependencyAndStateCliTests(unittest.TestCase):
             self.assertIn('## Hypotheses', resume(project, dry_run=True)['markdown'])
 
     def test_upgrade_rehearsal_and_onboarding_presets(self):
-        from aiwh.workbench import bootstrap, remove_managed
+        from forge_workbench.workbench import bootstrap, remove_managed
         with tempfile.TemporaryDirectory() as temporary:
             project = repository(temporary)
             wb = project / '.ai-workbench'

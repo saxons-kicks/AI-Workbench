@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
-from aiwh.core import task_recommendations  # noqa: E402
+from forge_workbench.core import task_recommendations  # noqa: E402
 
 
 CATALOG = [
@@ -48,7 +48,7 @@ def measure_rankings(use_feedback):
 
 class TaskRankingBenchmarkTests(unittest.TestCase):
     def test_labeled_ranking_baseline(self):
-        with patch('aiwh.core._TASK_TOKENS', re.compile(r'[^\W_]+(?:\+\+|#)?')):
+        with patch('forge_workbench.core._TASK_TOKENS', re.compile(r'[^\W_]+(?:\+\+|#)?')):
             exact, exact_feedback = measure_rankings(False), measure_rankings(True)
         baseline, personalized = measure_rankings(False), measure_rankings(True)
         print(f'\nTask ranking (precision@5, mean reciprocal rank, unrelated boosts, correct empty controls)'

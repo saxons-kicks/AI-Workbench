@@ -89,7 +89,7 @@ def handoff_gaps(data, state, documented_ids, scanned_documents, today=None):
     orphans = orphaned_tasks(data, state, documented_ids, scanned_documents)
     if orphans:
         gaps.append(f'{len(orphans)} open tasks are no longer listed in their source document '
-                    '(run `aiwh handoff lint`).')
+                    '(run `forge-workbench handoff lint`).')
     unverified = [d['id'] for d in active_decisions(state) if decision_age(d, today) is None]
     stale = [d['id'] for d in active_decisions(state)
              if (decision_age(d, today) or 0) > STALE_DECISION_DAYS]

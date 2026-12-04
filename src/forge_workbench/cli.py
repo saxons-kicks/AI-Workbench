@@ -1,13 +1,16 @@
 """CLI for importing knowledge, preparing new repos, and continuing existing work."""
 import argparse
 import json
+import os
 import shutil
 import sys
+import tempfile
 from collections import Counter
 from contextlib import nullcontext
 from pathlib import Path
 
-from .core import (DEFAULT_HOME, attach, browser_html_export, canonical_url, catalog_metadata, catalog_write_lock,
+from .core import (DEFAULT_HOME, LEGACY_DEFAULT_HOME, NEW_DEFAULT_HOME, attach, browser_html_export,
+                   canonical_url, catalog_metadata, catalog_write_lock,
                    chromelike_bookmarks, detect_browser_files, github_from_gh, github_stars,
                    json_read, last_new_batch, merged_index, new_since, record_sync, now, project_profile, read_catalog,
                    sanitize_resources, save_catalog)
@@ -15,12 +18,13 @@ from .workbench import (AGENTS, bootstrap, inspect_project, registry, resume,
                         global_integration, remove_managed)
 from .areas import catalog as area_catalog, recommend, markdown_plan, validate_catalog
 from .game_porting import assess_game_port, game_port_markdown, save_game_plan, validate_game_catalog, game_catalog
+from .favorites import KINDS
 
 
 def get_parser():
-    p = argparse.ArgumentParser(prog='aiwh', description='AI Workbench: project bootstrap and continuity')
-    p.add_argument('--home', type=Path, default=DEFAULT_HOME,
-                   help='private local catalog directory; default ~/.ai-workbench-hub')
+    p = argparse.ArgumentParser(prog='forge-workbench', description='Forge Workbench: project bootstrap and continuity')
+    p.add_argument('--home', type=Path, default=None,
+                   help='private local catalog directory; default ~/.forge-workbench')
     sub = p.add_subparsers(dest='command', required=True)
     s = sub.add_parser('sync', help='optional read-only bookmark/GitHub stars catalog import')
     s.add_argument('--browser-auto', action='store_true')
@@ -204,7 +208,7 @@ def get_parser():
     b.add_argument('--preset', choices=['minimal', 'standard', 'cleanroom'], default='standard',
                    help='onboarding preset (minimal=core only, cleanroom=includes reverse-engineering)')
     b.add_argument('--dry-run', action='store_true')
-    managed = sub.add_parser('managed', help='manage files recorded by aiwh init')
+    managed = sub.add_parser('managed', help='manage files recorded by forge-workbench init')
     managed_sub = managed.add_subparsers(dest='managed_action', required=True)
     managed_remove = managed_sub.add_parser('remove', help='remove only manifest-verified managed files')
     managed_remove.add_argument('path', nargs='?', type=Path, default=Path.cwd())
@@ -233,7 +237,7 @@ def get_parser():
     gi = sub.add_parser('global-integration', help='optional global agent instruction hook (opt-in)')
     gi.add_argument('--agent', choices=['codex','claude','antigravity'], required=True)
     gi.add_argument('--apply', action='store_true', help='write to your user profile (default previews)')
-    gi.add_argument('--disable', action='store_true', help='remove only AI Workbench managed block')
+    gi.add_argument('--disable', action='store_true', help='remove only Forge Workbench managed block')
     sub.add_parser('profiles', help='list supported profiles')
     sub.add_parser('areas', help='list cross-domain, composable capability areas')
     rec = sub.add_parser('recommend', help='explainable project plan and private catalog matches for a task')
@@ -255,10 +259,27 @@ def get_parser():
     rp.add_argument('--since', help='list resources first seen at/after YYYY-MM-DD, or "last" for the last sync')
     rp.add_argument('--html', nargs='?', type=Path, const=True, default=None,
                     help='write an offline HTML view (default: <home>/catalog.html)')
+    fav = sub.add_parser('favorite', help='manage private personal favorites')
+    fav_sub = fav.add_subparsers(dest='favorite_action', required=True)
+    fav_add = fav_sub.add_parser('add', help='favorite a project, resource, or capability')
+    fav_add.add_argument('kind', choices=sorted(KINDS))
+    fav_add.add_argument('key', help='project path, resource URL/catalog ID, or capability ID')
+    fav_add.add_argument('--category', help='personal category (default: kind)')
+    fav_remove = fav_sub.add_parser('remove', help='remove a personal favorite')
+    fav_remove.add_argument('kind', choices=sorted(KINDS))
+    fav_remove.add_argument('key')
+    fav_open = fav_sub.add_parser('open', help='open a saved project, resource, or capability')
+    fav_open.add_argument('kind', choices=sorted(KINDS))
+    fav_open.add_argument('key')
+    fav_list = fav_sub.add_parser('list', help='list all personal favorites')
+    fav_list.add_argument('--kind', choices=sorted(KINDS))
+    fav_list.add_argument('--category')
+    fav_list.add_argument('--sort', choices=['title', 'added'], default='title')
+    fav_list.add_argument('--json', action='store_true')
     se = sub.add_parser('search', help='local hybrid/FTS5 search across catalog, references, skills and handoffs')
     se.add_argument('query', help='search query')
     se.add_argument('--source', choices=['all', 'catalog', 'references', 'skills', 'handoffs', 'docs'], default='all')
-    dc = sub.add_parser('docs', help='register local documents for aiwh search (explicit paths only)')
+    dc = sub.add_parser('docs', help='register local documents for forge-workbench search (explicit paths only)')
     dc_sub = dc.add_subparsers(dest='docs_action', required=True)
     dca = dc_sub.add_parser('add', help='register files/directories; indexed on the next search --reindex')
     dca.add_argument('paths', nargs='+', type=Path)
@@ -303,14 +324,14 @@ def _utf8_stdout():
 def main(argv=None):
     _utf8_stdout()
     args = get_parser().parse_args(argv)
-    if args.command in {'sync', 'curate', 'recommend'}:
+    if args.command in {'sync', 'curate', 'recommend', 'favorite', 'report'}:
         try:
             return _main(args)
         except FileNotFoundError as error:
-            print(f'aiwh {args.command}: file not found: {error.filename or error}', file=sys.stderr)
+            print(f'forge-workbench {args.command}: file not found: {error.filename or error}', file=sys.stderr)
             return 2
         except (OSError, ValueError, RuntimeError) as error:
-            print(f'aiwh {args.command}: {error}', file=sys.stderr)
+            print(f'forge-workbench {args.command}: {error}', file=sys.stderr)
             return 2
     return _main(args)
 
@@ -336,7 +357,7 @@ def _sync(args, home):
                 print(f'+ {item.get("title") or item["url"]} <{item["url"]}>')
             print(f'{len(batch)} resources added in the most recent sync that added items ({since})')
             return 0
-        print('Specify a source: aiwh sync --browser-auto --github (or --show-new to list the last batch)')
+        print('Specify a source: forge-workbench sync --browser-auto --github (or --show-new to list the last batch)')
         return 2
 
     loaded = {}
@@ -375,6 +396,7 @@ def _sync(args, home):
     for path in args.stars_json:
         load('stars-json', lambda path: github_stars(json_read(path)), path)
     if args.github:
+        print('github: loading starred repositories...', flush=True)
         load('github', github_from_gh)
     if not loaded:
         return 2
@@ -399,18 +421,58 @@ def _sync(args, home):
             for item in fresh:
                 print(f'+ {item.get("title") or item["url"]} <{item["url"]}>')
             if not fresh:
-                print('No new resources in this sync; run aiwh sync --show-new without sources to list the previous batch.')
+                print('No new resources in this sync; run forge-workbench sync --show-new without sources to list the previous batch.')
         if args.dry_run:
             print('Preview only.')
         else:
             history = record_sync(meta, stamp, len(fresh))
             path = save_catalog(merged, home, last_sync=stamp, sync_history=history, sync_sources=source_stats)
             print(f'Private catalog saved: {path}')
+    if not args.dry_run:
+        _refresh_existing_report(home)
     return 1 if incomplete else 0
 
 
+def _write_html_report(home, target):
+    from .favorites import read_favorites
+    from .html_report import catalog_html
+    from .references import risk_index
+
+    target = Path(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    content = catalog_html(read_catalog(home), generated=now(), risks=risk_index(),
+                           favorites=read_favorites(home))
+    descriptor, temporary = tempfile.mkstemp(prefix='.catalog-html-', suffix='.tmp', dir=target.parent)
+    try:
+        with os.fdopen(descriptor, 'w', encoding='utf-8', newline='\n') as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, target)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+
+
+def _refresh_existing_report(home):
+    target = Path(home) / 'catalog.html'
+    if target.is_file():
+        try:
+            _write_html_report(home, target)
+        except (OSError, ValueError) as error:
+            print(f'Catalog HTML refresh failed: {error}', file=sys.stderr)
+
+
 def _main(args):
-    home = args.home.expanduser()
+    from .core import prepare_private_home
+
+    if args.home is not None:
+        home = args.home.expanduser()
+    elif getattr(args, 'dry_run', False) and not NEW_DEFAULT_HOME.exists() and LEGACY_DEFAULT_HOME.exists():
+        home = LEGACY_DEFAULT_HOME
+    elif args.command in {'init', 'recommend', 'sync', 'curate', 'favorite', 'report', 'attach', 'search', 'docs'}:
+        home = prepare_private_home()
+    else:
+        home = DEFAULT_HOME
     if args.command == 'init':
         report = bootstrap(args.path, agent=args.agent, profiles=args.profile or None,
                            areas=args.area or None, goal=args.goal, auto_areas=args.auto_areas,
@@ -499,7 +561,7 @@ def _main(args):
             try:
                 feedback = read_resource_feedback(args.path)
             except ValueError as error:
-                print(f'aiwh recommend: skipping project feedback: {error}', file=sys.stderr)
+                print(f'forge-workbench recommend: skipping project feedback: {error}', file=sys.stderr)
         result = recommend(args.path, goal=args.goal, selected=args.area, catalog_items=items,
                            resource_feedback=feedback)
         print(json.dumps(result,indent=2,ensure_ascii=False) if args.json else markdown_plan(result))
@@ -597,7 +659,7 @@ def _main(args):
             _, batch = last_new_batch(read_catalog(home), catalog_metadata(home))
             incoming += batch
         if not (args.github or args.html or args.browser_json or args.stars_json or args.last_new):
-            print('Specify a source: aiwh curate --last-new (or supply --github or --html bookmarks.html)')
+            print('Specify a source: forge-workbench curate --last-new (or supply --github or --html bookmarks.html)')
             return 2
         if not incoming:
             print('The specified sources yielded 0 items.')
@@ -631,12 +693,12 @@ def _main(args):
         if args.check is not None:
             target = DEFAULT_DOCUMENT if args.check is True else args.check
             if args.check is True and not readme_is_current():
-                print('Out of date: README.md counts (run aiwh references --write)')
+                print('Out of date: README.md counts (run forge-workbench references --write)')
                 return 1
             if document_is_current(target):
                 print(f'Current: {target}')
                 return 0
-            print(f'Out of date: {target} (run aiwh references --write)')
+            print(f'Out of date: {target} (run forge-workbench references --write)')
             return 1
         if args.markdown:
             print(references_markdown(), end='')
@@ -698,7 +760,7 @@ def _main(args):
             skipped = []
             docs = extract_documents(list(result.get('added', [])) + list(result.get('existing', [])), skipped=skipped)
             result = {**result, 'extractable': len(docs), 'skipped': skipped,
-                      'next': 'aiwh search --reindex <query>'}
+                      'next': 'forge-workbench search --reindex <query>'}
         print(json.dumps(result, indent=2, ensure_ascii=False, default=str))
         return 0
     if args.command == 'skills' and args.skills_action == 'import':
@@ -803,14 +865,34 @@ def _main(args):
                                    evidence=args.evidence, dry_run=args.dry_run)
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
+    if args.command == 'favorite':
+        from .favorites import list_favorites, open_favorite, set_favorite
+
+        if args.favorite_action == 'list':
+            items = list_favorites(home, kind=args.kind, category=args.category, sort=args.sort)
+            if args.json:
+                print(json.dumps(items, ensure_ascii=False, indent=2))
+            else:
+                for item in items:
+                    print(f'{item["kind"]}: {item["title"]} <{item["key"]}> [{item["category"]}]')
+                print(f'{len(items)} favorites')
+            return 0
+        if args.favorite_action == 'open':
+            print(f'Opened: {open_favorite(home, args.kind, args.key)}')
+            return 0
+        changed, item = set_favorite(home, args.kind, args.key,
+                                     category=getattr(args, 'category', None),
+                                     remove=args.favorite_action == 'remove')
+        print(('Removed' if args.favorite_action == 'remove' else 'Saved') if changed else 'No change',
+              f'{args.kind} favorite: {item["title"] if item else args.key}')
+        if changed:
+            _refresh_existing_report(home)
+        return 0
     if args.command == 'report':
         items = read_catalog(home)
         if args.html is not None:
-            from .html_report import catalog_html
-            from .references import risk_index
             target = home / 'catalog.html' if args.html is True else Path(args.html)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(catalog_html(items, generated=now(), risks=risk_index()), encoding='utf-8')
+            _write_html_report(home, target)
             print(f'HTML report written: {target}')
             return 0
         if args.since:
@@ -820,13 +902,13 @@ def _main(args):
                 since = args.since
                 fresh = new_since(items, since) if since else []
             if not since:
-                print('No recorded sync yet; run aiwh sync first.')
+                print('No recorded sync yet; run forge-workbench sync first.')
                 return 2
             for item in fresh:
                 print(f'+ {item.get("title") or item["url"]} <{item["url"]}> ({", ".join(item.get("categories", []))})')
             print(f'{len(fresh)} resources first seen since {since}')
             if not fresh:
-                print('Hint: 0 new resources; use aiwh sync --show-new to list the last batch that added items.')
+                print('Hint: 0 new resources; use forge-workbench sync --show-new to list the last batch that added items.')
             return 0
         source_counts = Counter(k for x in items for k in x.get('sources', []))
         categories = Counter(k for x in items for k in x.get('categories', []))
@@ -876,7 +958,7 @@ def _main(args):
         from .skilltools import lint_skills
         print('Reference catalog:', validate_references())
         print('Game-porting catalog:', validate_game_catalog())
-        print('Skill lint findings:', len(lint_skills()['findings']), '(run aiwh skills lint)')
+        print('Skill lint findings:', len(lint_skills()['findings']), '(run forge-workbench skills lint)')
         print('Capabilities root:', reg['skills'][next(iter(reg['skills']))].parents[2])
         print('Skills:', len(reg['skills']), 'profiles:', len(reg['profiles']), 'agent roles:', len(reg['agents']))
         print('Catalog path:', home)

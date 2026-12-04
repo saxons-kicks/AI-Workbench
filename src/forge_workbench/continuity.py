@@ -237,7 +237,7 @@ def compact_markdown(text, max_tokens):
 
 
 def continuation_markdown(data, agent='codex', delta=None, state=None, *, max_tokens=None):
-    lines = ['# AI Workbench — Project Continuity', '',
+    lines = ['# Forge Workbench — Project Continuity', '',
              f'Generated: {data["generated_at"]}',
              f'Agent: {agent}',
              f'Profiles: {", ".join(data["profiles"])}',

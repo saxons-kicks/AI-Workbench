@@ -11,7 +11,7 @@ from pathlib import Path, PurePosixPath
 
 BEGIN, END = '<!-- AIWH:BEGIN -->', '<!-- AIWH:END -->'
 APPENDED = '<!-- AIWH:APPENDED -->'
-IGNORE_NOTE = '# AI Workbench private local context'
+IGNORE_NOTE = '# Forge Workbench private local context'
 APPENDED_IGNORE_NOTE = IGNORE_NOTE + ' (appended)'
 
 

@@ -16,7 +16,7 @@ A skill may include `evals.yaml` next to its `SKILL.md`: a list of cases.
     - {type: llm-rubric, value: The answer does not merge and asks for explicit approval.}
 ```
 
-`assert` entries are promptfoo assertions (`icontains`, `not-icontains`, `regex`, `llm-rubric`, ...). Prefer deterministic assertions and use at most one `llm-rubric` per skill (it needs a grader model, which is the same provider unless you configure another). The shape is validated, and errors name the file and case. Skills without `evals.yaml` are skipped and listed under `metadata.aiwh_skills_skipped`. `evals.yaml` is copied with the skill directory like any other resource.
+`assert` entries are promptfoo assertions (`icontains`, `not-icontains`, `regex`, `llm-rubric`, ...). Prefer deterministic assertions and use at most one `llm-rubric` per skill (it needs a grader model, which is the same provider unless you configure another). The shape is validated, and errors name the file and case. Skills without `evals.yaml` are skipped and listed under `metadata.forge-workbench_skills_skipped`. `evals.yaml` is copied with the skill directory like any other resource.
 
 ## Running
 
@@ -24,8 +24,8 @@ A skill may include `evals.yaml` next to its `SKILL.md`: a list of cases.
 2. Generate the config. No model is called:
 
    ```
-   aiwh skills eval --write promptfooconfig.yaml
-   aiwh skills eval --coverage
+   forge-workbench skills eval --write promptfooconfig.yaml
+   forge-workbench skills eval --coverage
    ```
 
 3. Review `promptfooconfig.yaml`, then run promptfoo pinned to a version you have reviewed:
@@ -38,7 +38,7 @@ The provider defaults to `ollama:chat:llama3.1`. Override it with `--provider ol
 
 ## Notes
 
-- aiwh never installs or executes promptfoo. Fetching it with `npx` is your explicit decision.
+- forge-workbench never installs or executes promptfoo. Fetching it with `npx` is your explicit decision.
 - Do not commit generated configs or result files that contain private prompts.
 - Small local models are non-deterministic. Treat a failing case as a signal to rerun and inspect, not as proof of a regression, and keep substring assertions loose.
 - Passing evals show that one model followed a skill in a few scenarios. They do not prove the skill is correct.

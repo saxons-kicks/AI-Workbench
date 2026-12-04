@@ -7,5 +7,5 @@ param(
 $ErrorActionPreference='Stop'
 $arguments = @('resume', $ProjectPath, '--agent', $Agent)
 if ($DryRun) { $arguments += '--dry-run' }
-& aiwh @arguments
+& forge-workbench @arguments
 if ($LASTEXITCODE -ne 0) { throw 'Project continuity scan failed' }

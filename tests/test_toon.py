@@ -8,8 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 
-from aiwh.toon import dumps  # noqa: E402
-from aiwh.handoff_export import export_handoff  # noqa: E402
+from forge_workbench.toon import dumps  # noqa: E402
+from forge_workbench.handoff_export import export_handoff  # noqa: E402
 
 
 class ToonEncoderTests(unittest.TestCase):

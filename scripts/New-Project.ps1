@@ -9,5 +9,5 @@ $ErrorActionPreference='Stop'
 $arguments = @('init', $ProjectPath, '--create', '--agent', $Agent)
 if ($Profile) { $arguments += @('--profile', $Profile) }
 if ($DryRun) { $arguments += '--dry-run' }
-& aiwh @arguments
+& forge-workbench @arguments
 if ($LASTEXITCODE -ne 0) { throw 'Project bootstrap failed' }

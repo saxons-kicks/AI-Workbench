@@ -9,21 +9,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 
-from aiwh.areas import recommend  # noqa: E402
-from aiwh.cleanroom import cleanroom_init  # noqa: E402
-from aiwh.cli import main  # noqa: E402
-from aiwh.continuity import compact_markdown, resume  # noqa: E402
-from aiwh.core import merged_index, save_catalog  # noqa: E402
-from aiwh.enrich import enrich_candidates  # noqa: E402
-from aiwh.handoff_export import export_handoff  # noqa: E402
-from aiwh.handoff_plan import build_plan, plan_markdown, record_decision  # noqa: E402
-from aiwh.html_report import catalog_html  # noqa: E402
-from aiwh.project_map import (graphify_summary, map_project, project_map_markdown,  # noqa: E402
+from forge_workbench.areas import recommend  # noqa: E402
+from forge_workbench.cleanroom import cleanroom_init  # noqa: E402
+from forge_workbench.cli import main  # noqa: E402
+from forge_workbench.continuity import compact_markdown, resume  # noqa: E402
+from forge_workbench.core import merged_index, save_catalog  # noqa: E402
+from forge_workbench.enrich import enrich_candidates  # noqa: E402
+from forge_workbench.handoff_export import export_handoff  # noqa: E402
+from forge_workbench.handoff_plan import build_plan, plan_markdown, record_decision  # noqa: E402
+from forge_workbench.html_report import catalog_html  # noqa: E402
+from forge_workbench.project_map import (graphify_summary, map_project, project_map_markdown,  # noqa: E402
                               project_map_to_graph, save_graph)  # noqa: E402
-from aiwh.runtime_probe import probe_hardware  # noqa: E402
-from aiwh.security_audit import security_audit  # noqa: E402
-from aiwh.semantic import build_index, search_index, semantic_capabilities  # noqa: E402
-from aiwh.skilltools import lint_skills  # noqa: E402
+from forge_workbench.runtime_probe import probe_hardware  # noqa: E402
+from forge_workbench.security_audit import security_audit  # noqa: E402
+from forge_workbench.semantic import build_index, search_index, semantic_capabilities  # noqa: E402
+from forge_workbench.skilltools import lint_skills  # noqa: E402
 
 
 class IntelligenceTests(unittest.TestCase):

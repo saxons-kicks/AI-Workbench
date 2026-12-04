@@ -1,4 +1,4 @@
-# Run from the root of the reviewed AI Workbench checkout.
+# Run from the root of the reviewed Forge Workbench checkout.
 param(
   [Parameter(Mandatory)]
   [ValidatePattern('^[0-9a-fA-F]{40}$')]
@@ -48,7 +48,7 @@ $changes = git status --porcelain
 if ($LASTEXITCODE -ne 0 -or $changes) { throw 'Publication requires a clean checkout' }
 if ($remoteTag) { Write-Host "$tag already points to $head on origin"; return }
 if (-not $localTag) {
-  git tag -a $tag $ReviewedCommit -m "AI Workbench $tag"
+  git tag -a $tag $ReviewedCommit -m "Forge Workbench $tag"
   if ($LASTEXITCODE -ne 0) { throw "Unable to create $tag" }
 }
 git -c push.followTags=false push origin "${tagRef}:${tagRef}"

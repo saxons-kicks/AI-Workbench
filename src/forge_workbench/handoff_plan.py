@@ -8,7 +8,7 @@ state; no model is called and no project command is executed.
 Safety properties:
 - ``build_plan``, ``check_drift`` and ``lint_handoff`` never write to the project.
 - ``claim_task`` changes only one task record in an existing private state file,
-  with the same atomic replace used by ``aiwh resume``.
+  with the same atomic replace used by ``forge-workbench resume``.
 """
 from __future__ import annotations
 
@@ -132,14 +132,14 @@ def plan_markdown(plan, *, max_tokens=None):
     if task is None:
         lines += ['', '## No eligible task', '',
                   'Every recorded open task is blocked, claimed or no longer documented.',
-                  'Resolve a blocker, release a claim or document the next task, then run `aiwh handoff plan` again.', '']
+                  'Resolve a blocker, release a claim or document the next task, then run `forge-workbench handoff plan` again.', '']
         return '\n'.join(lines)
     lines += ['', '## Before you start', '',
               f'1. Run `git rev-parse HEAD`. It must print `{revision}`.' if plan['source_revision'] else
               '1. No Git revision was readable when this plan was written; inspect the working tree yourself.',
-              '2. If the revision differs, run `aiwh handoff check --plan <this file>` and STOP: report what changed '
+              '2. If the revision differs, run `forge-workbench handoff check --plan <this file>` and STOP: report what changed '
               'instead of executing a plan written for other code.',
-              f'3. Claim the task so no other agent starts it: `aiwh handoff claim {task["id"]} --by <your name>`.',
+              f'3. Claim the task so no other agent starts it: `forge-workbench handoff claim {task["id"]} --by <your name>`.',
               '', '## Task', '',
               f'- ID: {task["id"]}',
               f'- Title: {task["title"]}',
@@ -189,7 +189,7 @@ def plan_markdown(plan, *, max_tokens=None):
     lines += [f'- {gap}' for gap in plan['gaps']] or ['- No gaps detected by the local scan.']
     effort = plan['effort']
     lines += ['', '## Model routing (recommendation)', '',
-              'AI Workbench calls no model; choose these in your agent.',
+              'Forge Workbench calls no model; choose these in your agent.',
               f'- Plan and review with the strongest model available (effort: {effort.get("review", "high")}).',
               f'- Execute with a cheaper model (effort: {effort.get("implement", "medium")}); this plan is written '
               'so that it needs no other context.',
@@ -262,7 +262,7 @@ def drift_markdown(result):
         lines += [f'- Changed: {path}' for path in result['changed_files']]
         if result['changed_files_truncated']:
             lines.append(f'- Changed-file list stopped at {DRIFT_FILE_LIMIT} entries.')
-        lines.append('Regenerate the handoff (`aiwh resume`) and the plan before executing.')
+        lines.append('Regenerate the handoff (`forge-workbench resume`) and the plan before executing.')
     return '\n'.join(lines) + '\n'
 
 
@@ -273,7 +273,7 @@ def claim_task(project, task_id, by, *, release=False, dry_run=False):
         raise ValueError('A claim needs a non-empty owner name')
     path, state = _read_state(project)
     if state is None or state.get('schema_version') != _STATE_SCHEMA_VERSION:
-        raise ValueError('No current private state; run `aiwh resume` first')
+        raise ValueError('No current private state; run `forge-workbench resume` first')
     _validate_records(state.get('tasks'), 'tasks')
     task = next((t for t in state['tasks'] if t['id'] == task_id), None)
     if task is None:
@@ -313,7 +313,7 @@ def lint_handoff(project):
 def _require_current_state(project):
     path, state = _read_state(project)
     if state is None or state.get('schema_version') != _STATE_SCHEMA_VERSION:
-        raise ValueError('No current private state; run `aiwh resume` first')
+        raise ValueError('No current private state; run `forge-workbench resume` first')
     return path, state
 
 

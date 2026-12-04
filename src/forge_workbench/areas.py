@@ -196,7 +196,7 @@ def recommend(project, *, goal='', selected=None, max_auto=4, catalog_items=None
         'selected_skills': len(result['skills']),
         'overlaps': overlap_pairs,
         'advice': (
-            f'{len(result["skills"])} area skills selected; use `aiwh init --exclude-skill NAME` if any domain skill is not needed.'
+            f'{len(result["skills"])} area skills selected; use `forge-workbench init --exclude-skill NAME` if any domain skill is not needed.'
             if len(result['skills']) > 10 else
             'Skill selection is compact; no redundancy warnings.'
         ),
@@ -208,7 +208,7 @@ def recommend(project, *, goal='', selected=None, max_auto=4, catalog_items=None
     result['execution']={
         'plugins':'suggest-only; connection requires explicit user action',
         'mcps':'recommend-only; no server enabled or credentials stored',
-        'skills':'copy only with explicit aiwh init; conflicts never overwritten',
+        'skills':'copy only with explicit forge-workbench init; conflicts never overwritten',
         'agents':'role templates, not automatically registered subagents',
         'unknown_goal':'choose explicit --area when no evidence is found',
         'references':'curated links with risk labels; read-only suggestions',
@@ -217,7 +217,7 @@ def recommend(project, *, goal='', selected=None, max_auto=4, catalog_items=None
 
 
 def markdown_plan(result):
-    lines=['# AI Workbench recommendation', '',
+    lines=['# Forge Workbench recommendation', '',
            'Selected areas: '+(', '.join(result['areas']) if result['areas'] else '(none; choose --area)'),
            '']
     # The persisted plan records active selections only: generated AGENTS.md
@@ -262,6 +262,6 @@ def markdown_plan(result):
     if 'game_porting' in result:
         gp=result['game_porting']
         lines.extend(['', 'Game-porting triage: '+gp['workflow']['name']+'; platform: '+str(gp['platform'] or 'unverified'),
-                      'Run aiwh game-port <project> --binary <file> --track <mode> for evidence-based tool selection.'])
-    lines.extend(['','Capabilities are proposed, not activated. Use aiwh init --area <name> for selected areas.'])
+                      'Run forge-workbench game-port <project> --binary <file> --track <mode> for evidence-based tool selection.'])
+    lines.extend(['','Capabilities are proposed, not activated. Use forge-workbench init --area <name> for selected areas.'])
     return '\n'.join(lines)+'\n'

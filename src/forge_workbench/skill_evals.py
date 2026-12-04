@@ -111,7 +111,7 @@ def build_promptfoo_config(skills=None, provider=None):
                           'vars': {'skill': body, 'task': case['prompt']},
                           'assert': case['assert']})
     return {
-        'description': 'AI Workbench skill behavioral evals (opt-in)',
+        'description': 'Forge Workbench skill behavioral evals (opt-in)',
         'prompts': [PROMPT_TEMPLATE],
         'providers': [resolve_provider(provider)],
         'tests': tests,

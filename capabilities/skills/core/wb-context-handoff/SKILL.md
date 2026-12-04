@@ -9,11 +9,11 @@ version: 1.1.0
 Changing agents or models, ending a session, or splitting work between a planning model and a cheaper executing model.
 
 ## Procedure
-1. **Record the revision.** Note branch and commit. A handoff without a revision cannot be checked for drift. `aiwh resume .` records both.
-2. **Write the plan as the product.** One task, exact paths, the verification command with its expected result, and stop conditions. It must work for a reader with no earlier conversation. `aiwh handoff plan .` assembles one from the documented queue.
+1. **Record the revision.** Note branch and commit. A handoff without a revision cannot be checked for drift. `forge-workbench resume .` records both.
+2. **Write the plan as the product.** One task, exact paths, the verification command with its expected result, and stop conditions. It must work for a reader with no earlier conversation. `forge-workbench handoff plan .` assembles one from the documented queue.
 3. **Split by cost.** Plan and review with the strongest model available; execute with a cheaper one. Only do this when the plan passes step 2.
-4. **Claim before starting.** One owner per task: `aiwh handoff claim TASK --by NAME`; release it when done or abandoned.
-5. **Check drift before executing.** `aiwh handoff check --plan FILE`. If the revision moved, stop and regenerate instead of adapting silently.
+4. **Claim before starting.** One owner per task: `forge-workbench handoff claim TASK --by NAME`; release it when done or abandoned.
+5. **Check drift before executing.** `forge-workbench handoff check --plan FILE`. If the revision moved, stop and regenerate instead of adapting silently.
 6. **State what is unknown.** List unverified decisions, missing test commands, truncated scans and open questions. A gap written down is cheaper than one rediscovered.
 7. **Record rejections.** A finding judged wrong or out of scope goes in the state `rejections` list with the reason, so the next session does not raise it again.
 

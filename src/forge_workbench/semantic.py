@@ -11,7 +11,7 @@ import sqlite3
 import struct
 from pathlib import Path
 
-from .core import DEFAULT_HOME, read_catalog
+from .core import prepare_private_home, read_catalog
 from .references import reference_catalog
 
 
@@ -32,7 +32,8 @@ def semantic_capabilities():
             'hybrid_ready': has_vec and has_embed}
 
 
-def _collect_documents(home=DEFAULT_HOME, source='all', project=None):
+def _collect_documents(home=None, source='all', project=None):
+    home = prepare_private_home() if home is None else home
     docs = []
     if source in ('all', 'catalog'):
         for item in read_catalog(home):
@@ -122,9 +123,9 @@ def _open_db(db_path, *, enable_vec=False):
     return conn
 
 
-def build_index(home=DEFAULT_HOME, *, source='all', project=None, use_vectors=None):
+def build_index(home=None, *, source='all', project=None, use_vectors=None):
     """Build or rebuild ``<home>/catalog.db`` from local catalog, references, skills and handoffs."""
-    home = Path(home)
+    home = prepare_private_home() if home is None else Path(home)
     home.mkdir(parents=True, exist_ok=True)
     db_path = home / 'catalog.db'
     caps = semantic_capabilities()
@@ -174,9 +175,9 @@ def build_index(home=DEFAULT_HOME, *, source='all', project=None, use_vectors=No
     return {'db': str(db_path), 'indexed': len(docs), 'mode': 'hybrid' if vectors else 'fts5'}
 
 
-def search_index(query, *, home=DEFAULT_HOME, source='all', project=None, limit=10, reindex=False):
+def search_index(query, *, home=None, source='all', project=None, limit=10, reindex=False):
     """Search local catalog, references, skills and handoffs using hybrid RRF or FTS5 BM25 fallback."""
-    home = Path(home)
+    home = prepare_private_home() if home is None else Path(home)
     db_path = home / 'catalog.db'
     if reindex or not db_path.is_file():
         build_info = build_index(home, source=source, project=project)

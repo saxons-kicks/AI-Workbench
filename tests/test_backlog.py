@@ -9,16 +9,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 
-from aiwh.areas import recommend  # noqa: E402
-from aiwh.core import attach, merged_index, new_since, repo_key  # noqa: E402
-from aiwh.game_porting import assess_game_port, inspect_binary  # noqa: E402
-from aiwh.handoff_export import export_handoff  # noqa: E402
-from aiwh.html_report import catalog_html  # noqa: E402
-from aiwh.mcp_plan import mcp_plan  # noqa: E402
-from aiwh.references import (check_references, curate, references_for,  # noqa: E402
+from forge_workbench.areas import recommend  # noqa: E402
+from forge_workbench.core import attach, merged_index, new_since, repo_key  # noqa: E402
+from forge_workbench.game_porting import assess_game_port, inspect_binary  # noqa: E402
+from forge_workbench.handoff_export import export_handoff  # noqa: E402
+from forge_workbench.html_report import catalog_html  # noqa: E402
+from forge_workbench.mcp_plan import mcp_plan  # noqa: E402
+from forge_workbench.references import (check_references, curate, references_for,  # noqa: E402
                              references_markdown, risk_index, validate_references)
-from aiwh.skilltools import context_estimate, import_skills, lint_skills  # noqa: E402
-from aiwh.workbench import PENDING_SCAN_LIMIT, bootstrap, inspect_project, remove_managed  # noqa: E402
+from forge_workbench.skilltools import context_estimate, import_skills, lint_skills  # noqa: E402
+from forge_workbench.workbench import PENDING_SCAN_LIMIT, bootstrap, inspect_project, remove_managed  # noqa: E402
 
 
 def skill(directory, name, description, body):
@@ -125,7 +125,7 @@ class IncrementalSyncTests(unittest.TestCase):
             home = Path(temporary) / 'home'
             stars = Path(temporary) / 'stars.json'
             stars.write_text(json.dumps([{'html_url': 'https://github.com/a/b', 'full_name': 'a/b'}]), encoding='utf-8')
-            cmd = [sys.executable, '-m', 'aiwh', '--home', str(home)]
+            cmd = [sys.executable, '-m', 'forge_workbench', '--home', str(home)]
             env_cwd = str(ROOT / 'src')
             out = subprocess.run(cmd + ['sync', '--stars-json', str(stars), '--show-new'], cwd=env_cwd,
                                  capture_output=True, text=True, encoding='utf-8', timeout=60)
@@ -142,7 +142,7 @@ class IncrementalSyncTests(unittest.TestCase):
 
 class SyncHistoryTests(unittest.TestCase):
     def run_cli(self, home, *args):
-        return subprocess.run([sys.executable, '-m', 'aiwh', '--home', str(home), *args], cwd=str(ROOT / 'src'),
+        return subprocess.run([sys.executable, '-m', 'forge_workbench', '--home', str(home), *args], cwd=str(ROOT / 'src'),
                               capture_output=True, text=True, encoding='utf-8', timeout=60)
 
     def test_noop_sync_does_not_hide_previous_batch(self):
@@ -163,7 +163,7 @@ class SyncHistoryTests(unittest.TestCase):
             self.assertEqual([h['new_count'] for h in history], [1, 0])
 
     def test_history_is_bounded_and_legacy_catalog_falls_back(self):
-        from aiwh.core import last_new_batch, record_sync
+        from forge_workbench.core import last_new_batch, record_sync
         meta = {}
         for n in range(30):
             meta['sync_history'] = record_sync(meta, f'2026-01-{n + 1:02d}', n % 2)
@@ -186,7 +186,7 @@ class RobustnessTests(unittest.TestCase):
                                     known=set())), 1)
 
     def test_markdown_titles_and_urls_are_sanitized(self):
-        from aiwh.references import curate_markdown
+        from forge_workbench.references import curate_markdown
         title, url = 'Evil\n## Injected [x](y)', 'https://example.com/a)b c'
         with tempfile.TemporaryDirectory() as temporary:
             result = attach(temporary, [{'id': '1', 'url': url, 'title': title, 'categories': ['devops'], 'sources': []}],
@@ -219,7 +219,7 @@ class RobustnessTests(unittest.TestCase):
             self.assertNotIn(b'\r', (Path(temporary) / 'AGENTS.md').read_bytes())
 
     def test_check_references_hardening(self):
-        from aiwh.references import _github_slug
+        from forge_workbench.references import _github_slug
         self.assertEqual(_github_slug('https://github.com/a/b.git'), 'a/b')
         naive = datetime(2026, 11, 1)
 
@@ -239,7 +239,7 @@ class RobustnessTests(unittest.TestCase):
             empty.write_text('[]', encoding='utf-8')
 
             def run(*a):
-                return subprocess.run([sys.executable, '-m', 'aiwh', '--home', temporary, 'curate', *a],
+                return subprocess.run([sys.executable, '-m', 'forge_workbench', '--home', temporary, 'curate', *a],
                                       cwd=str(ROOT / 'src'), capture_output=True, text=True, encoding='utf-8', timeout=60)
             self.assertEqual(run().returncode, 2)
             zero = run('--stars-json', str(empty))
@@ -248,6 +248,33 @@ class RobustnessTests(unittest.TestCase):
 
 
 class HtmlReportTests(unittest.TestCase):
+    def test_default_report_refreshes_after_sync(self):
+        from forge_workbench.cli import main
+
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory) / 'home'
+            stars = Path(directory) / 'stars.json'
+            stars.write_text(json.dumps([{'html_url': 'https://github.com/a/b',
+                                          'stargazers_count': 1}]), encoding='utf-8')
+            self.assertEqual(main(['--home', str(home), 'sync', '--stars-json', str(stars)]), 0)
+            self.assertEqual(main(['--home', str(home), 'report', '--html']), 0)
+            stars.write_text(json.dumps([{'html_url': 'https://github.com/a/b',
+                                          'stargazers_count': 2}]), encoding='utf-8')
+            self.assertEqual(main(['--home', str(home), 'sync', '--stars-json', str(stars)]), 0)
+            self.assertIn('"stars": 2', (home / 'catalog.html').read_text(encoding='utf-8'))
+
+    def test_favorites_and_public_stars_are_separate(self):
+        url = 'https://github.com/a/b'
+        items = [{'title': 'Repo', 'url': url, 'canonical_url': url, 'stars': 0,
+                  'categories': ['tools'], 'sources': ['github:starred']}]
+        page = catalog_html(items, generated='now', favorites=[{'kind': 'resource', 'key': url}])
+        self.assertIn('"favorite": true', page)
+        self.assertIn('"stars": 0', page)
+        self.assertIn('Favorites only', page)
+        self.assertIn('Catalog favorites', page)
+        self.assertIn('Favorite category', page)
+        self.assertIn('GitHub Stars', page)
+
     def test_html_escapes_data_and_unsafe_urls(self):
         items = [{'title': '</script><script>alert(1)</script>', 'url': 'javascript:alert(1)',
                   'categories': ['x<y'], 'sources': ['s'], 'canonical_url': 'javascript:alert(1)'}]

@@ -1,4 +1,4 @@
-"""Index user-chosen local documents for ``aiwh search --source docs``.
+"""Index user-chosen local documents for ``forge-workbench search --source docs``.
 
 Only explicitly registered paths are read (never an automatic home scan).
 Built-in stdlib extractors cover text-like formats and .docx; PDF and other
@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
 
-from .core import DEFAULT_HOME
+from .core import prepare_private_home
 
 MAX_BYTES = 5_000_000
 MAX_BODY_CHARS = 20_000
@@ -32,7 +32,8 @@ def _registry_file(home):
     return Path(home) / 'docs.json'
 
 
-def list_doc_roots(home=DEFAULT_HOME):
+def list_doc_roots(home=None):
+    home = prepare_private_home() if home is None else home
     try:
         data = json.loads(_registry_file(home).read_text(encoding='utf-8'))
     except (OSError, ValueError):
@@ -47,8 +48,9 @@ def _save(home, roots):
         json.dumps({'roots': roots}, indent=2) + '\n', encoding='utf-8')
 
 
-def add_doc_roots(paths, home=DEFAULT_HOME):
+def add_doc_roots(paths, home=None):
     """Register existing files/dirs. Idempotent."""
+    home = prepare_private_home() if home is None else home
     roots = list_doc_roots(home)
     added, existing, missing = [], [], []
     for p in paths:
@@ -67,7 +69,8 @@ def add_doc_roots(paths, home=DEFAULT_HOME):
     return {'added': added, 'existing': existing, 'missing': missing, 'roots': roots}
 
 
-def remove_doc_roots(paths, home=DEFAULT_HOME):
+def remove_doc_roots(paths, home=None):
+    home = prepare_private_home() if home is None else home
     roots = list_doc_roots(home)
     removed = []
     for p in paths:
@@ -161,7 +164,7 @@ def _extract_optional(path, max_bytes):
             errors.append(f'{name}: {exc}')
     if errors:
         raise ValueError('; '.join(errors))
-    raise LookupError('no backend installed (pip install ai-workbench[docs], [ingest] or [docs-lite])')
+    raise LookupError('no backend installed (pip install forge-workbench[docs], [ingest] or [docs-lite])')
 
 
 def _extract(path, ext, max_bytes):
@@ -255,6 +258,7 @@ def extract_documents(paths, *, max_bytes=MAX_BYTES, max_chars=MAX_BODY_CHARS, s
     return docs
 
 
-def collect_registered_documents(home=DEFAULT_HOME, **kwargs):
+def collect_registered_documents(home=None, **kwargs):
+    home = prepare_private_home() if home is None else home
     """Extract docs for every root registered in ``<home>/docs.json``."""
     return extract_documents(list_doc_roots(home), **kwargs)

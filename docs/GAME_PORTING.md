@@ -1,6 +1,6 @@
 # Game Reverse Engineering & Porting
 
-AI Workbench offers a read-only, evidence-based project intake. It distinguishes byte-matching decompilation, static recompilation and compatibility-runtime engineering, with platform-specific tool selection.
+Forge Workbench offers a read-only, evidence-based project intake. It distinguishes byte-matching decompilation, static recompilation and compatibility-runtime engineering, with platform-specific tool selection.
 
 ## Select the right technical track
 
@@ -16,15 +16,15 @@ AI Workbench offers a read-only, evidence-based project intake. It distinguishes
 ## CLI examples (PowerShell)
 
 ```powershell
-aiwh game-port "C:\projects\n64-port" --binary "C:\games\sample.z64" --track matching-decomp
-aiwh game-port "C:\projects\n64-port" --binary "C:\games\sample.z64" --track static-recomp --json
-aiwh game-port "C:\projects\ps4-port" --platform ps4 --goal "Fix Vulkan shader stutter"
-aiwh game-port "C:\projects\ps3-port" --platform ps3 --track static-recomp --save
-aiwh recommend "C:\projects\ps3-port" --area game-port --area recompilation --json
-aiwh init "C:\projects\ps3-port" --agent hermes --area game-port --area recompilation --dry-run
+forge-workbench game-port "C:\projects\n64-port" --binary "C:\games\sample.z64" --track matching-decomp
+forge-workbench game-port "C:\projects\n64-port" --binary "C:\games\sample.z64" --track static-recomp --json
+forge-workbench game-port "C:\projects\ps4-port" --platform ps4 --goal "Fix Vulkan shader stutter"
+forge-workbench game-port "C:\projects\ps3-port" --platform ps3 --track static-recomp --save
+forge-workbench recommend "C:\projects\ps3-port" --area game-port --area recompilation --json
+forge-workbench init "C:\projects\ps3-port" --agent hermes --area game-port --area recompilation --dry-run
 ```
 
-By default, `aiwh game-port` does not write files. With `--save`, it creates `.ai-workbench/GAME_PORT_PLAN.md` containing the assessment for Codex/Hermes. This directory is excluded from Git by Workbench bootstrap. No ROM/executable contents are copied.
+By default, `forge-workbench game-port` does not write files. With `--save`, it creates `.ai-workbench/GAME_PORT_PLAN.md` containing the assessment for Codex/Hermes. This directory is excluded from Git by Workbench bootstrap. No ROM/executable contents are copied.
 
 ## Evidence and uncertainty
 
@@ -50,7 +50,7 @@ Recognized evidence includes Nintendo 64 ROM byte-order variants; PS-X EXE; Xbox
 
 ### Title-specific case studies (reference only)
 
-These projects show what a finished, title-specific result looks like. They are not general tools and are not routed by `aiwh game-port`.
+These projects show what a finished, title-specific result looks like. They are not general tools and are not routed by `forge-workbench game-port`.
 
 | Project | Track | Notes |
 |---|---|---|

@@ -1,6 +1,6 @@
 """Opt-in local Ollama enrichment for curated reference candidates.
 
-Never runs unless ``aiwh curate --enrich`` is explicitly requested. Treats
+Never runs unless ``forge-workbench curate --enrich`` is explicitly requested. Treats
 candidate titles, URLs and descriptions as untrusted data and validates model
 outputs against the canonical area and risk-label vocabularies.
 """

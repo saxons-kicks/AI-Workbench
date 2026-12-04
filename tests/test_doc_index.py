@@ -8,8 +8,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
-from aiwh import doc_index  # noqa: E402
-from aiwh.semantic import build_index, search_index  # noqa: E402
+from forge_workbench import doc_index  # noqa: E402
+from forge_workbench.semantic import build_index, search_index  # noqa: E402
 
 
 def make_docx(path, text):

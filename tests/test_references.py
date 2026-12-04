@@ -10,11 +10,11 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 
-from aiwh.cli import _utf8_stdout, main  # noqa: E402
-from aiwh import references as refs  # noqa: E402
-from aiwh.areas import markdown_plan, recommend  # noqa: E402
-from aiwh.core import catalog_write_lock, merged_index, read_catalog, save_catalog  # noqa: E402
-from aiwh.references import (CATALOG_PATH, DESCRIPTION_LIMIT, document_is_current, reference_catalog,  # noqa: E402
+from forge_workbench.cli import _utf8_stdout, main  # noqa: E402
+from forge_workbench import references as refs  # noqa: E402
+from forge_workbench.areas import markdown_plan, recommend  # noqa: E402
+from forge_workbench.core import catalog_write_lock, merged_index, read_catalog, save_catalog  # noqa: E402
+from forge_workbench.references import (CATALOG_PATH, DESCRIPTION_LIMIT, document_is_current, reference_catalog,  # noqa: E402
                              references_markdown, validate_references, write_document)
 
 
@@ -35,7 +35,7 @@ def _run(argv):
 
 class CatalogWorkflowTests(unittest.TestCase):
     def test_sync_without_detected_profiles_does_not_write(self):
-        with tempfile.TemporaryDirectory() as home, mock.patch('aiwh.cli.detect_browser_files', return_value=[]):
+        with tempfile.TemporaryDirectory() as home, mock.patch('forge_workbench.cli.detect_browser_files', return_value=[]):
             error = io.StringIO()
             with contextlib.redirect_stderr(error):
                 code, _ = _run(['--home', home, 'sync', '--browser-auto'])
@@ -52,11 +52,11 @@ class CatalogWorkflowTests(unittest.TestCase):
             html.write_text('<DL><DT><A HREF="https://example.test/page">Page</A></DL>', encoding='utf-8')
             args = ['--home', str(home), 'sync']
             star = {'url': 'https://github.com/example/tool', 'source': 'github:starred'}
-            with mock.patch('aiwh.cli.github_from_gh', return_value=[star]):
+            with mock.patch('forge_workbench.cli.github_from_gh', return_value=[star]):
                 self.assertEqual(_run([*args, '--github'])[0], 0)
             old = json.loads(catalog.read_bytes())['sync_sources']['github']
             err = io.StringIO()
-            with (mock.patch('aiwh.cli.github_from_gh', side_effect=RuntimeError('unreachable')),
+            with (mock.patch('forge_workbench.cli.github_from_gh', side_effect=RuntimeError('unreachable')),
                   contextlib.redirect_stderr(err)):
                 code, output = _run([*args, '--github', '--html', str(html)])
             self.assertEqual(code, 1)
@@ -65,7 +65,7 @@ class CatalogWorkflowTests(unittest.TestCase):
             current = json.loads(catalog.read_bytes())
             self.assertEqual(current['sync_sources']['github'], old)
             self.assertEqual(len(current['items']), 2)
-            with mock.patch('aiwh.cli.github_from_gh', return_value=[]) as github:
+            with mock.patch('forge_workbench.cli.github_from_gh', return_value=[]) as github:
                 self.assertIn('github: 0 seen, 0 new', _run([*args, '--github'])[1])
                 code, status = _run([*args, '--status'])
                 self.assertEqual(code, 0)
@@ -93,12 +93,12 @@ class CatalogWorkflowTests(unittest.TestCase):
             before = path.read_bytes()
             args = ['--home', home, 'sync', '--github']
             star = {'url': 'https://github.com/example/tool', 'source': 'github:starred'}
-            with mock.patch('aiwh.cli.github_from_gh', return_value=[star]), contextlib.redirect_stderr(io.StringIO()):
+            with mock.patch('forge_workbench.cli.github_from_gh', return_value=[star]), contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(_run([*args, '--dry-run'])[0], 0)
                 self.assertEqual(list(Path(home).iterdir()), [path])
                 with catalog_write_lock(home):
                     self.assertEqual(_run(args)[0], 2)
-                with mock.patch('aiwh.core.os.replace', side_effect=OSError('interrupted')):
+                with mock.patch('forge_workbench.core.os.replace', side_effect=OSError('interrupted')):
                     self.assertEqual(_run(args)[0], 2)
                 self.assertEqual(path.read_bytes(), before)
                 self.assertFalse(list(Path(home).glob('.catalog-*.tmp')))
@@ -112,7 +112,7 @@ class CatalogWorkflowTests(unittest.TestCase):
         items = merged_index(old, [{'url': new_url, 'source': 'github:starred'}], seen_at=latest)
         history = [{'at': first, 'new_count': 1}, {'at': latest, 'new_count': 1},
                    {'at': empty, 'new_count': 0}]
-        with tempfile.TemporaryDirectory() as home, mock.patch('aiwh.cli.github_from_gh') as github:
+        with tempfile.TemporaryDirectory() as home, mock.patch('forge_workbench.cli.github_from_gh') as github:
             path = save_catalog(items, home, last_sync=empty, sync_history=history)
             before = path.read_bytes()
             code, output = _run(['--home', home, 'curate', '--last-new', '--json'])
@@ -481,7 +481,7 @@ class ReadmeCountsTests(unittest.TestCase):
             self.assertIn(b'\r\n', path.read_bytes())
 
     def test_real_readme_is_current(self):
-        self.assertTrue(refs.readme_is_current(), 'README counts are stale; run aiwh references --write')
+        self.assertTrue(refs.readme_is_current(), 'README counts are stale; run forge-workbench references --write')
 
 
 class CurateCliTests(unittest.TestCase):
@@ -502,7 +502,7 @@ class CurateCliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             code, _, err = self._err(['--home', d, 'curate', '--browser-json', str(Path(d) / 'missing.json')])
             self.assertEqual(code, 2)
-            self.assertIn('aiwh curate', err)
+            self.assertIn('forge-workbench curate', err)
             self.assertNotIn('Traceback', err)
 
     def test_accept_cli_writes_only_temp_files(self):

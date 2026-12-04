@@ -7,11 +7,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 
-from aiwh.areas import recommend  # noqa: E402
-from aiwh.artifact import inspect_artifact  # noqa: E402
-from aiwh.cleanroom import DEFAULT_REA_TOOLS, cleanroom_init, rea_tool_names, spec_check  # noqa: E402
-from aiwh.references import references_for, validate_references  # noqa: E402
-from aiwh.workbench import (continuation_markdown, inspect_project, registry,  # noqa: E402
+from forge_workbench.areas import recommend  # noqa: E402
+from forge_workbench.artifact import inspect_artifact  # noqa: E402
+from forge_workbench.cleanroom import DEFAULT_REA_TOOLS, cleanroom_init, rea_tool_names, spec_check  # noqa: E402
+from forge_workbench.references import references_for, validate_references  # noqa: E402
+from forge_workbench.workbench import (continuation_markdown, inspect_project, registry,  # noqa: E402
                             remove_managed, suggested_goal)
 
 CLEAN_SPEC = """# Search: build spec

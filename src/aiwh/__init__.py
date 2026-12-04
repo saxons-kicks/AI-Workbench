@@ -1,6 +1,5 @@
-from importlib.metadata import PackageNotFoundError, version as _distribution_version
+"""Compatibility import for projects that still use the old module name."""
+import forge_workbench as _forge_workbench
 
-try:
-    __version__ = _distribution_version('ai-workbench')
-except PackageNotFoundError:
-    __version__ = '0+unknown'
+__version__ = _forge_workbench.__version__
+__path__ = _forge_workbench.__path__

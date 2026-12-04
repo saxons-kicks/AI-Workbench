@@ -66,7 +66,7 @@ METHODS = {
         'tools': ['ghidra', 'lief'], 'rea': ['inspect_macho', 'get_objc_classes'],
         'skills': ['wb-reverse-engineering']},
     'game-image': {
-        'method': 'Use aiwh game-port for platform and track routing.', 'tools': [], 'rea': ['binary_overview'],
+        'method': 'Use forge-workbench game-port for platform and track routing.', 'tools': [], 'rea': ['binary_overview'],
         'skills': ['wb-decompilation-research', 'wb-binary-recompilation', 'wb-oracle-testing']},
     'archive': {
         'method': 'List entries; identify the payload type inside before analysis.', 'tools': ['binwalk'],

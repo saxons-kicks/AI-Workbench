@@ -13,7 +13,7 @@ from collections import Counter
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Workbench Catalog</title>
+<title>Forge Workbench Catalog</title>
 <style>
 :root{--bg:#fafaf9;--fg:#1c1917;--muted:#57534e;--line:#e7e5e4;--card:#fff;--accent:#2563eb;--warn:#b45309}
 @media (prefers-color-scheme: dark){:root{--bg:#1c1917;--fg:#f5f5f4;--muted:#a8a29e;--line:#44403c;--card:#292524;--accent:#60a5fa;--warn:#fbbf24}}
@@ -32,7 +32,7 @@ th{font-size:.85rem;color:var(--muted)}a{color:var(--accent)}
 .tag{display:inline-block;font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:1px}
 .risk{border-color:var(--warn);color:var(--warn)}
 </style></head><body><main>
-<h1>AI Workbench catalog</h1>
+<h1>Forge Workbench catalog</h1>
 <p class="muted">Private, local view generated __GENERATED__. Links are references, not instructions; nothing here is installed or executed.</p>
 <div class="stats">__STATS__</div>
 __CHART__
@@ -41,6 +41,10 @@ __CHART__
 <select id="cat" aria-label="Category"><option value="">All categories</option>__CATS__</select>
 <select id="src" aria-label="Source"><option value="">All sources</option>__SRCS__</select>
 <select id="rsk" aria-label="Risk"><option value="">All risks</option>__RISKS__</select>
+<select id="favorite-cat" aria-label="Favorite category"><option value="">All favorite categories</option>__FAVORITE_CATS__</select>
+<select id="sort" aria-label="Sort"><option value="title">Title</option><option value="stars">GitHub Stars</option><option value="newest">Newest</option></select>
+<input id="min-stars" type="number" min="0" placeholder="Minimum GitHub Stars" aria-label="Minimum GitHub Stars">
+<label><input id="favorites" type="checkbox"> Favorites only</label>
 </div>
 <p class="muted" id="count" aria-live="polite"></p>
 <div class="table-wrap"><table><thead><tr><th>Resource</th><th>Categories</th><th>Sources</th><th>First seen</th></tr></thead>
@@ -56,15 +60,27 @@ let limit = 200;
 function render(){
   const q = document.getElementById('q').value.toLowerCase();
   const cat = document.getElementById('cat').value, src = document.getElementById('src').value, rsk = document.getElementById('rsk').value;
+  const favoriteOnly = document.getElementById('favorites').checked;
+  const favoriteCategory = document.getElementById('favorite-cat').value;
+  const minimum = document.getElementById('min-stars').value;
   const rows = items.filter(x => (!cat || x.categories.includes(cat)) && (!src || x.sources.includes(src))
-    && (!rsk || x.risk.includes(rsk)) && (!q || x.search.includes(q)));
+    && (!rsk || x.risk.includes(rsk)) && (!q || x.search.includes(q))
+    && (!favoriteOnly || x.favorite) && (!favoriteCategory || x.favorite_category === favoriteCategory)
+    && (minimum === '' || (x.stars !== null && x.stars >= Number(minimum))));
+  const sort = document.getElementById('sort').value;
+  rows.sort((a,b) => sort === 'stars' ? (b.stars ?? -1) - (a.stars ?? -1) || a.title.localeCompare(b.title)
+    : sort === 'newest' ? b.first_seen.localeCompare(a.first_seen) || a.title.localeCompare(b.title)
+    : a.title.localeCompare(b.title));
   const shown = rows.slice(0, limit);
-  document.getElementById('count').textContent = 'Showing ' + shown.length + ' of ' + rows.length + ' matching (' + items.length + ' total)';
+  document.getElementById('count').textContent = rows.length
+    ? 'Showing ' + shown.length + ' of ' + rows.length + ' matching (' + items.length + ' total)'
+    : 'No resources match these filters.';
   document.getElementById('more').style.display = rows.length > shown.length ? 'inline-block' : 'none';
   document.getElementById('rows').innerHTML = shown.map(x =>
     '<tr><td><a href="' + esc(safeUrl(x.url)) + '" rel="noopener noreferrer" target="_blank">' + esc(x.title || x.url) + '</a>'
+    + (x.favorite ? ' <span class="tag" aria-label="Favorite">♥ Favorite</span>' : '')
     + (x.archived ? ' <span class="tag risk">archived</span>' : '')
-    + (x.stars ? ' <span class="tag">★ ' + esc(x.stars) + '</span>' : '')
+    + (x.stars !== null ? ' <span class="tag" aria-label="GitHub Stars">★ ' + esc(x.stars) + '</span>' : '')
     + (x.license ? ' <span class="tag">' + esc(x.license) + '</span>' : '')
     + x.risk.map(r => ' <span class="tag risk">' + esc(r) + '</span>').join('')
     + (x.description ? '<div class="muted">' + esc(x.description) + '</div>' : '') + '</td>'
@@ -72,7 +88,7 @@ function render(){
     + '<td>' + x.sources.map(s => '<span class="tag">' + esc(s) + '</span>').join('') + '</td>'
     + '<td>' + esc((x.first_seen || '').slice(0, 10)) + '</td></tr>').join('');
 }
-['q','cat','src','rsk'].forEach(id => document.getElementById(id).addEventListener('input', () => { limit = 200; render(); }));
+['q','cat','src','rsk','favorite-cat','sort','min-stars','favorites'].forEach(id => document.getElementById(id).addEventListener('input', () => { limit = 200; render(); }));
 document.getElementById('more').addEventListener('click', () => { limit += 200; render(); });
 document.addEventListener('keydown', e => {
   const q = document.getElementById('q');
@@ -87,22 +103,28 @@ render();
 """
 
 
-def catalog_html(items, *, generated, risks=None):
+def catalog_html(items, *, generated, risks=None, favorites=None):
     risks = risks or {}
+    favorite_urls = {entry['key']: entry for entry in (favorites or []) if entry.get('kind') == 'resource'}
     rows = []
     for item in items:
         rows.append({'title': item.get('title', ''), 'url': item.get('url', ''),
                      'description': (item.get('description') or '')[:300],
                      'categories': item.get('categories', []), 'sources': item.get('sources', []),
                      'first_seen': item.get('first_seen', ''), 'archived': bool(item.get('archived')),
-                     'stars': item.get('stars', 0), 'license': item.get('license', ''),
+                     'stars': item.get('stars') if type(item.get('stars')) is int and item['stars'] >= 0 else None,
+                     'favorite': item.get('canonical_url', item.get('url', '')) in favorite_urls,
+                     'favorite_category': favorite_urls.get(item.get('canonical_url', item.get('url', '')), {}).get('category', ''),
+                     'license': item.get('license', ''),
                      'risk': risks.get(item.get('canonical_url', ''), []),
                      'search': ' '.join([item.get('title', ''), item.get('url', ''),
                                          item.get('description') or '', ' '.join(item.get('topics', []) or [])]).lower()})
     categories = Counter(c for row in rows for c in row['categories'])
     sources = Counter(s for row in rows for s in row['sources'])
     risk_counts = Counter(r for row in rows for r in row['risk'])
-    stats = [('Resources', len(rows)), ('Needs review', sum(bool(i.get('review_needed')) for i in items)),
+    favorite_categories = Counter(row['favorite_category'] for row in rows if row['favorite'])
+    stats = [('Resources', len(rows)), ('Catalog favorites', sum(row['favorite'] for row in rows)),
+             ('Needs review', sum(bool(i.get('review_needed')) for i in items)),
              ('Archived', sum(row['archived'] for row in rows)), ('Risk-labeled', sum(bool(row['risk']) for row in rows))]
     options = lambda counter: ''.join(f'<option value="{html.escape(k)}">{html.escape(k)} ({v})</option>'
                                       for k, v in counter.most_common())
@@ -129,4 +151,5 @@ def catalog_html(items, *, generated, risks=None):
             .replace('__STATS__', ''.join(f'<div class="stat"><b>{v}</b>{html.escape(k)}</div>' for k, v in stats))
             .replace('__CHART__', chart_svg)
             .replace('__CATS__', options(categories)).replace('__SRCS__', options(sources))
-            .replace('__RISKS__', options(risk_counts)).replace('__DATA__', data))
+            .replace('__RISKS__', options(risk_counts)).replace('__FAVORITE_CATS__', options(favorite_categories))
+            .replace('__DATA__', data))

@@ -1,4 +1,4 @@
-"""Non-executing workspace security gate for AI Workbench artifacts and agent configs."""
+"""Non-executing workspace security gate for Forge Workbench artifacts and agent configs."""
 from __future__ import annotations
 
 import re

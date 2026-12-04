@@ -8,9 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 
-from aiwh.cli import main  # noqa: E402
-from aiwh.continuity import resume  # noqa: E402
-from aiwh.validate import evaluate_evidence, redact_secrets, run_validation  # noqa: E402
+from forge_workbench.cli import main  # noqa: E402
+from forge_workbench.continuity import resume  # noqa: E402
+from forge_workbench.validate import evaluate_evidence, redact_secrets, run_validation  # noqa: E402
 
 
 def _git(project, *args):
