@@ -32,20 +32,24 @@ Areas: `ai-automation`
 | [ccusage/ccusage](https://github.com/ccusage/ccusage) | repository | ai-automation | - | 2026-11-28 ([MIT](https://github.com/ccusage/ccusage/blob/main/LICENSE)) |
 | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | repository | ai-automation | - | 2026-11-28 ([MIT](https://github.com/colbymchenry/codegraph/blob/main/LICENSE)) |
 | [CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot) | repository | ai-automation, fullstack | experimental | 2026-11-29 ([MIT.](https://github.com/CopilotKit/OpenBot/blob/fb597a1e4504d8a8a9c4c3731fc205bde2a8f355/LICENSE)) |
+| [cursor/plugins](https://github.com/cursor/plugins) | repository | ai-automation | licensing-check | 2026-12-04 |
 | [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) | repository | ai-automation, backend | experimental | 2026-11-29 ([MIT.](https://github.com/EL4CTEO/fast-anything/blob/c3e3dc5b5530ae158509b1208bafce6bc8d97643/LICENSE)) |
 | [EL4CTEO/shrink-anything](https://github.com/EL4CTEO/shrink-anything) | repository | qa-testing, ai-automation | experimental | 2026-11-29 ([MIT.](https://github.com/EL4CTEO/shrink-anything/blob/ea0c07e9f33611adaf03a5c47142c31a200d3ac2/LICENSE)) |
 | [exa-labs/exa-mcp-server](https://github.com/exa-labs/exa-mcp-server) | repository | ai-automation | - | 2026-11-28 ([MIT](https://github.com/exa-labs/exa-mcp-server/blob/main/LICENSE)) |
 | [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) | repository | ai-automation, data-engineering | tos-check | 2026-11-28 ([MIT](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/LICENSE)) |
 | [getsentry/sentry-mcp](https://github.com/getsentry/sentry-mcp) | repository | qa-testing, devops | - | 2026-11-28 ([FSL-1.1-ALv2](https://github.com/getsentry/toolkit/blob/main/LICENSE.md)) |
 | [github/github-mcp-server](https://github.com/github/github-mcp-server) | repository | ai-automation, devops | - | 2026-11-28 ([MIT](https://github.com/github/github-mcp-server/blob/main/LICENSE)) |
+| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | repository | ai-automation, product-management | - | 2026-12-04 |
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | repository | ai-automation, data-engineering | - | 2026-11-29 ([Apache-2.0.](https://github.com/Graphify-Labs/graphify/blob/v0.9.123/LICENSE)) |
 | [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) | repository | ai-automation | - | 2026-11-29 ([Apache-2.0.](https://github.com/headroomlabs-ai/headroom/blob/403e2d4fdc3721b86ee2f8cb01797078f8da8c70/LICENSE)) |
 | [jackwener/OpenCLI](https://github.com/jackwener/OpenCLI) | repository | ai-automation, browser-extension | tos-check, authorized-only, experimental | 2026-11-28 |
 | [JetBrains/mcpProxy](https://github.com/JetBrains/mcpProxy) | repository | ai-automation | - | 2026-11-29 ([Apache-2.0 for the proxy repository.](https://github.com/JetBrains/mcp-jetbrains/blob/c8c2b85bc6f029130542fdddc3daf066e404df41/LICENSE)) |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | repository | ai-automation | experimental | 2026-11-29 ([Apache-2.0 for this revision. The project documents separate terms for older releases and third-party material.](https://github.com/JuliusBrussee/caveman/blob/e74a11ccdb38b98d15c9f9545787c907dd15f0ab/README.md)) |
+| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | repository | content-creation, ai-automation | - | 2026-12-04 |
 | [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | repository | ai-automation, frontend, game-port | experimental | 2026-11-29 ([MIT.](https://github.com/majidmanzarpour/threejs-game-skills/blob/8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2/LICENSE)) |
 | [mem0ai/mem0](https://github.com/mem0ai/mem0) | repository | ai-automation, backend | - | 2026-11-29 ([Apache-2.0 \(Mem0 2.2.1 repository code\)](https://github.com/mem0ai/mem0/blob/v2.2.1/LICENSE)) |
 | [microsoft/markitdown](https://github.com/microsoft/markitdown) | repository | ai-automation, content-creation | - | 2026-11-28 ([MIT](https://github.com/microsoft/markitdown/blob/main/LICENSE)) |
+| [milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot) | repository | ai-automation, desktop | experimental | 2026-12-04 |
 | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | repository | ai-automation, api-integration | - | 2026-11-29 ([New code and specification contributions are Apache-2.0. Unrelicensed legacy MIT contributions remain MIT, and nonspecification documentation contributions are CC-BY-4.0.](https://github.com/modelcontextprotocol/servers/blob/b502fd9fc711de7285977396db3b8a732d1c9f64/LICENSE)) |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | repository | ai-automation | - | 2026-11-29 ([MIT as declared in the repository README.](https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/README.md#license)) |
 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | repository | ai-automation, api-integration | - | 2026-11-29 ([Sustainable Use License for internal business, personal or noncommercial use. Production use of Enterprise-designated code requires an Enterprise License.](https://github.com/n8n-io/n8n/blob/n8n%402.49.8/LICENSE.md)) |
@@ -58,8 +62,10 @@ Areas: `ai-automation`
 | [shashankss1205/CodeGraphContext](https://github.com/shashankss1205/CodeGraphContext) | repository | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/CodeGraphContext/CodeGraphContext/blob/v0.5.7/LICENSE)) |
 | [stanfordnlp/dspy](https://github.com/stanfordnlp/dspy) | repository | ai-automation, backend | - | 2026-11-29 ([MIT \(DSPy 3.5.0 framework code\)](https://github.com/stanfordnlp/dspy/blob/3.5.0/LICENSE)) |
 | [supabase-community/supabase-mcp](https://github.com/supabase-community/supabase-mcp) | repository | backend, data-engineering | - | 2026-11-29 ([Apache-2.0 \(Supabase MCP server repository code\)](https://github.com/supabase/mcp/blob/mcp-server-supabase-v0.21.0/LICENSE)) |
+| [thesysdev/openui](https://github.com/thesysdev/openui) | repository | frontend, ai-automation | - | 2026-12-04 |
 | [toon-format/toon](https://github.com/toon-format/toon) | repository | ai-automation, data-engineering | - | 2026-11-28 ([MIT](https://github.com/toon-format/toon/blob/main/LICENSE)) |
 | [upstash/context7](https://github.com/upstash/context7) | repository | ai-automation | - | 2026-11-28 ([MIT \(MCP package\)](https://github.com/upstash/context7/blob/master/packages/mcp/LICENSE)) |
+| [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | repository | ai-automation, qa-testing | - | 2026-12-04 |
 | [web-infra-dev/midscene](https://github.com/web-infra-dev/midscene) | repository | qa-testing, ai-automation, frontend | - | 2026-11-29 ([MIT \(Midscene 1.18.3 repository code\)](https://github.com/web-infra-dev/midscene/blob/v1.18.3/LICENSE)) |
 | Code understanding: [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | list | ai-automation | - | - |
 | Code understanding: [craft-anything](https://github.com/storytold/craft-anything) | repository | ai-automation | - | 2026-11-29 ([MIT OR Apache-2.0, with both license texts shipped in the repository.](https://github.com/storytold/craft-anything/blob/14c502c55751b04a7ed15833cbd2cfe8296f60f0/Cargo.toml)) |
@@ -138,6 +144,7 @@ Areas: `security`, `qa-testing`
 |---|---|---|---|---|
 | [anthropics/claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | repository | security, qa-testing | - | 2026-11-29 ([MIT.](https://github.com/anthropics/claude-code-security-review/blob/0c6a49f1fa56a1d472575da86a94dbc1edb78eda/LICENSE)) |
 | [bitwarden/server](https://github.com/bitwarden/server) | repository | security, backend | - | 2026-11-29 ([AGPL-3.0 by default, with the Bitwarden License v1.0 applying to code in the bitwarden_license directory.](https://github.com/bitwarden/server/blob/main/LICENSE.txt)) |
+| [Infisical/infisical](https://github.com/Infisical/infisical) | repository | security, devops | licensing-check | 2026-12-04 |
 | [NVIDIA/skillspector](https://github.com/NVIDIA/skillspector) | repository | security, ai-automation | - | 2026-11-29 ([Apache-2.0.](https://github.com/NVIDIA/SkillSpector/blob/main/LICENSE)) |
 | [semgrep/semgrep](https://github.com/semgrep/semgrep) | repository | security, qa-testing | - | 2026-11-29 ([LGPL-2.1-or-later for this package.](https://pypi.org/project/semgrep/1.187.0/)) |
 | [snyk/studio-mcp](https://github.com/snyk/studio-mcp) | repository | security | - | 2026-11-29 ([Apache-2.0 for the project code.](https://github.com/snyk/studio-mcp/blob/b1b085a68f43e748d8eda4dbdede105c6a70bf60/LICENSE)) |
@@ -176,7 +183,9 @@ Areas: `ai-automation`
 |---|---|---|---|---|
 | [agents-towards-production](https://github.com/NirDiamant/agents-towards-production) | repository | ai-automation | - | 2026-11-29 ([Custom noncommercial license requiring attribution, with prior written permission for commercial use of repository material.](https://github.com/NirDiamant/agents-towards-production/blob/aaf3a2c23175339af1b6b612bbed35e7a5ead199/LICENSE)) |
 | [alesha-pro/tools](https://github.com/alesha-pro/tools) | repository | ai-automation, operations | experimental | 2026-11-28 |
+| [anthropics/formal-math](https://github.com/anthropics/formal-math) | repository | ai-automation | - | 2026-12-04 |
 | [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) | guide | ai-automation | - | 2026-11-29 ([MIT for the guide repository.](https://github.com/dair-ai/Prompt-Engineering-Guide/blob/57673726396dd94acb23bdb1e67f27c78ee85a8e/LICENSE.md)) |
+| [p-e-w/heretic](https://github.com/p-e-w/heretic) | repository | ai-automation | experimental | 2026-12-04 |
 | Courses: [ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) | list | ai-automation | - | 2026-11-29 ([MIT.](https://github.com/microsoft/ai-agents-for-beginners/blob/3bee2ddf8e7aab27b17ef9e1d4a3f2c541a1913e/LICENSE)) |
 | Courses: [llm-course](https://github.com/mlabonne/llm-course) | list | ai-automation | - | 2026-11-29 ([Apache-2.0 for the course repository.](https://github.com/mlabonne/llm-course/blob/7abd96e8284bfae232048fdb77b52397a2114847/LICENSE)) |
 | Courses: [RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) | list | ai-automation | - | 2026-11-29 ([Custom noncommercial license with attribution. Commercial use requires prior written permission.](https://github.com/NirDiamant/RAG_Techniques/blob/2fd7bd0ffe5b8520cfd1a6ee75fcb86fc41bf8c6/LICENSE)) |
@@ -192,6 +201,9 @@ Areas: `content-creation`, `marketing`
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
 | [AbubakrChan/product-launch-motion](https://github.com/AbubakrChan/product-launch-motion) | repository | content-creation, marketing, ai-automation | experimental | 2026-11-28 |
+| [adefossez/demucs](https://github.com/adefossez/demucs) | repository | content-creation, ai-automation | - | 2026-12-04 |
+| [alchaincyf/huashu-motion](https://github.com/alchaincyf/huashu-motion) | repository | content-creation, marketing, ai-automation | - | 2026-12-04 |
+| [alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) | repository | content-creation, frontend | - | 2026-12-04 |
 | [berlinify/motion-lab](https://github.com/berlinify/motion-lab) | repository | content-creation, frontend, ai-automation | experimental | 2026-11-28 |
 | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) | repository | content-creation, ai-automation | experimental | 2026-11-29 ([MIT for project code.](https://github.com/bradautomates/claude-video/blob/main/LICENSE)) |
 | [browser-use/video-use](https://github.com/browser-use/video-use) | repository | content-creation, ai-automation | experimental | 2026-11-29 ([MIT.](https://github.com/browser-use/video-use/blob/main/LICENSE)) |
@@ -202,7 +214,9 @@ Areas: `content-creation`, `marketing`
 | [GLips/Figma-Context-MCP](https://github.com/GLips/Figma-Context-MCP) | repository | ux-design, frontend | - | 2026-11-29 ([MIT \(Figma Context MCP 0.13.2 repository code\)](https://github.com/GLips/Figma-Context-MCP/blob/v0.13.2/LICENSE)) |
 | [gongnyang/reelforge](https://github.com/gongnyang/reelforge) | repository | content-creation, ai-automation | experimental | 2026-11-29 ([Apache-2.0.](https://github.com/gongnyang/reelforge/blob/main/LICENSE)) |
 | [gradium-ai/xn-ptts](https://github.com/gradium-ai/xn-ptts) | repository | content-creation, ai-automation | experimental | 2026-11-29 ([MIT OR Apache-2.0 for the code. The published voice models have separate terms.](https://github.com/gradium-ai/xn-ptts/blob/ece09255bee59e877e42ee50884a38ece8867738/README.md)) |
+| [graphdeco-inria/gaussian-splatting](https://github.com/graphdeco-inria/gaussian-splatting) | repository | content-creation, data-analytics | licensing-check | 2026-12-04 |
 | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) | repository | content-creation, operations | - | 2026-11-29 ([MIT \(PPT Master 6.10.0 repository code\)](https://github.com/hugohe3/ppt-master/blob/v6.10.0/LICENSE)) |
+| [JDhruv14/line-art-animation](https://github.com/JDhruv14/line-art-animation) | repository | frontend, content-creation | - | 2026-12-04 |
 | [kiselas/every-frame-is-code](https://github.com/kiselas/every-frame-is-code) | repository | content-creation, frontend, ai-automation | experimental | 2026-11-29 ([MIT.](https://github.com/kiselas/every-frame-is-code/blob/main/LICENSE)) |
 | [kyutai-labs/pocket-tts](https://github.com/kyutai-labs/pocket-tts) | repository | content-creation, ai-automation | - | 2026-11-29 ([MIT \(code\). CC-BY-4.0 \(official model weights listed in the linked model card\).](https://huggingface.co/kyutai/pocket-tts)) |
 | [Leonxlnx/escapement](https://github.com/Leonxlnx/escapement) | repository | content-creation, ai-automation | experimental | 2026-11-29 ([MIT for the repository.](https://github.com/Leonxlnx/escapement/blob/main/LICENSE)) |
@@ -221,6 +235,7 @@ Areas: `content-creation`, `marketing`
 | [TubeLabHQ/youtube-research-skills](https://github.com/TubeLabHQ/youtube-research-skills) | repository | content-creation, marketing | tos-check | 2026-11-23 |
 | [tugrawork-creator/saas-motion-kit](https://github.com/tugrawork-creator/saas-motion-kit) | repository | content-creation, marketing, ai-automation | experimental | 2026-11-29 ([MIT for code and documentation. The bundled fonts use OFL-1.1.](https://github.com/tugrawork-creator/saas-motion-kit/blob/bc7a414d6b66ceb09dfaa511e6237f382571bc84/LICENSE)) |
 | [vivekVells/mcp-pandoc](https://github.com/vivekVells/mcp-pandoc) | repository | content-creation | - | 2026-11-29 ([MIT \(mcp-pandoc 0.11.1 repository code\)](https://github.com/vivekVells/mcp-pandoc/blob/v0.11.1/LICENSE)) |
+| [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | repository | content-creation, ai-automation | - | 2026-12-04 |
 | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | repository | frontend, content-creation | - | 2026-11-29 ([MIT \(Frontend Slides 2.1.0 repository code\)](https://github.com/zarazhangrui/frontend-slides/blob/v2.1.0/LICENSE)) |
 | [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) | repository | content-creation, ai-automation | - | 2026-11-29 ([MIT.](https://github.com/zenstory-ai/drama-skills/blob/main/LICENSE)) |
 | [Zyphra/ZONOS3-Mini](https://github.com/Zyphra/ZONOS3-Mini) | repository | content-creation, ai-automation | licensing-check | 2026-11-29 ([MIT for the repository source.](https://github.com/Zyphra/ZONOS3-Mini/blob/main/LICENSE)) |
@@ -372,6 +387,7 @@ Areas: `quant-finance`
 | [OpenBB](https://github.com/openbq-org/OpenBB) | repository | quant-finance | financial-risk | 2026-11-29 ([Apache-2.0 for repository files.](https://github.com/openbq-org/OpenBB/blob/develop/LICENSE)) |
 | [tick-stock-panel](https://github.com/shy3130/tick-stock-panel) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT for the TSP Workbench. Separately licensed Tivelo artifacts have their own terms.](https://github.com/shy3130/tick-stock-panel/blob/main/README.md)) |
 | [trader-skill](https://github.com/Jakeschincariol/trader-skill) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT.](https://github.com/Jakeschincariol/trader-skill/blob/5189e79b9a480755a3733ac9713f5353981dbe18/LICENSE)) |
+| [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | repository | quant-finance, ai-automation | financial-risk | 2026-12-04 |
 | [TradingAgents](https://github.com/TauricResearch/TradingAgents) | repository | quant-finance | financial-risk | 2026-11-29 ([Apache-2.0.](https://github.com/TauricResearch/TradingAgents/blob/v0.7.0/LICENSE)) |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | repository | quant-finance | financial-risk | 2026-11-29 ([MIT.](https://github.com/HKUDS/Vibe-Trading/blob/main/LICENSE)) |
 
@@ -493,8 +509,11 @@ Areas: `desktop`, `mobile-app`
 
 | Reference | Kind | Areas | Risk | Reviewed |
 |---|---|---|---|---|
+| [anefzaoui/misterdownloadmanager](https://github.com/anefzaoui/misterdownloadmanager) | repository | desktop | - | 2026-12-04 |
 | [FortoGraphy/prism-download-manager](https://github.com/FortoGraphy/prism-download-manager) | repository | desktop | experimental | 2026-11-29 ([MIT for the project source.](https://github.com/FortoGraphy/prism-download-manager/blob/main/LICENSE)) |
 | [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | repository | mobile-app, desktop | - | 2026-11-29 ([Apache-2.0.](https://github.com/Genymobile/scrcpy/blob/v5.0.1/LICENSE)) |
+| [LadybirdBrowser/ladybird](https://github.com/LadybirdBrowser/ladybird) | repository | desktop, frontend | - | 2026-12-04 |
+| [Paving-Base/APK-Installer](https://github.com/Paving-Base/APK-Installer) | repository | mobile-app, desktop | - | 2026-12-04 |
 | [renanleonel/windows-taskbar-battery](https://github.com/renanleonel/windows-taskbar-battery) | tool | desktop | - | 2026-11-29 ([MIT.](https://github.com/renanleonel/windows-taskbar-battery/blob/main/LICENSE)) |
 | [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | repository | desktop, content-creation | - | 2026-11-29 ([MIT OR Apache-2.0 \(PdfCraft 0.22.0 code\). Bundled assets and project branding carry separate terms.](https://github.com/storytold/pdfcraft/blob/v0.22.0/README.md#license-and-credits)) |
 | [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) | tool | desktop | licensing-check | 2026-11-29 ([GPL-3.0.](https://github.com/XiaoYouChR/Ghost-Downloader-3/blob/main/LICENSE)) |
@@ -592,6 +611,7 @@ Areas: `reverse-engineering`
 | [GitHub topic: android-reverse-engineering](https://github.com/topics/android-reverse-engineering) | list | reverse-engineering | - | - |
 | [Movez: motion design studio with Opus 5.5 (thread)](https://x.com/0xMovez/status/2104216919033192746) | guide | content-creation | - | 2026-11-23 |
 | [Reverse Engineering com Opus](https://x.com/0xMovez/status/2109604520770548146) | guide | reverse-engineering | - | - |
+| [Universidade-Livre/ciencia-da-computacao](https://github.com/Universidade-Livre/ciencia-da-computacao) | repository | data-engineering, backend | - | 2026-12-04 |
 
 ## Other projects
 

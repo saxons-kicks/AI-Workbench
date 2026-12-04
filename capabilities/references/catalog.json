@@ -11934,6 +11934,275 @@
       "reviewed": "2026-12-02",
       "group": "Motion and video generation",
       "description": "Guide post covering 12 motion design rules for making animations look intentional and well-designed."
+    },
+    "adefossez-demucs": {
+      "title": "adefossez/demucs",
+      "url": "https://github.com/adefossez/demucs",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "Hybrid spectrogram and waveform source separation for audio."
+    },
+    "alchaincyf-huashu-motion": {
+      "title": "alchaincyf/huashu-motion",
+      "url": "https://github.com/alchaincyf/huashu-motion",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "marketing",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "Agent skill for composing and revising product launch films."
+    },
+    "alexgreensh-anidoodle": {
+      "title": "alexgreensh/anidoodle",
+      "url": "https://github.com/alexgreensh/anidoodle",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "Code-based illustration, animation, interactive art and video."
+    },
+    "anefzaoui-misterdownloadmanager": {
+      "title": "anefzaoui/misterdownloadmanager",
+      "url": "https://github.com/anefzaoui/misterdownloadmanager",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "desktop"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "Rust download manager for Windows, macOS and Linux."
+    },
+    "anthropics-formal-math": {
+      "title": "anthropics/formal-math",
+      "url": "https://github.com/anthropics/formal-math",
+      "category": "llm-learning",
+      "kind": "repository",
+      "areas": [
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "Lean 4 formalizations published by Anthropic, with pinned Lake projects."
+    },
+    "cursor-plugins": {
+      "title": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation"
+      ],
+      "risk": [
+        "licensing-check"
+      ],
+      "reviewed": "2026-12-04",
+      "description": "Official Cursor plugin specifications and plugin collection."
+    },
+    "google-elephant-goldfish-model": {
+      "title": "google/elephant-goldfish-model",
+      "url": "https://github.com/google/elephant-goldfish-model",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "product-management"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "Agent plugin for software design and review workflows."
+    },
+    "graphdeco-inria-gaussian-splatting": {
+      "title": "graphdeco-inria/gaussian-splatting",
+      "url": "https://github.com/graphdeco-inria/gaussian-splatting",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "data-analytics"
+      ],
+      "risk": [
+        "licensing-check"
+      ],
+      "reviewed": "2026-12-04",
+      "description": "Reference implementation of 3D Gaussian Splatting for radiance field rendering."
+    },
+    "infisical-infisical": {
+      "title": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "category": "review-security",
+      "kind": "repository",
+      "areas": [
+        "security",
+        "devops"
+      ],
+      "risk": [
+        "licensing-check"
+      ],
+      "reviewed": "2026-12-04",
+      "description": "Platform for secrets, certificates and agent credentials."
+    },
+    "jdhruv14-line-art-animation": {
+      "title": "JDhruv14/line-art-animation",
+      "url": "https://github.com/JDhruv14/line-art-animation",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "content-creation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "TypeScript library and agent skill for animated SVG line art."
+    },
+    "kajisho5-ffmpeg-skill": {
+      "title": "kajisho5/ffmpeg-skill",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "FFmpeg editing tools and agent skill for local video workflows."
+    },
+    "ladybirdbrowser-ladybird": {
+      "title": "LadybirdBrowser/ladybird",
+      "url": "https://github.com/LadybirdBrowser/ladybird",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "desktop",
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "Independent web browser and browser engine."
+    },
+    "milind-soni-openmausbot": {
+      "title": "milind-soni/OpenMausBot",
+      "url": "https://github.com/milind-soni/OpenMausBot",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "desktop"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-12-04",
+      "description": "Bot platform with a virtual machine for computer use."
+    },
+    "p-e-w-heretic": {
+      "title": "p-e-w/heretic",
+      "url": "https://github.com/p-e-w/heretic",
+      "category": "llm-learning",
+      "kind": "repository",
+      "areas": [
+        "ai-automation"
+      ],
+      "risk": [
+        "experimental"
+      ],
+      "reviewed": "2026-12-04",
+      "description": "Archived project for training-free language model modifications."
+    },
+    "paving-base-apk-installer": {
+      "title": "Paving-Base/APK-Installer",
+      "url": "https://github.com/Paving-Base/APK-Installer",
+      "category": "desktop-tools",
+      "kind": "repository",
+      "areas": [
+        "mobile-app",
+        "desktop"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "Windows installer for Android APK packages."
+    },
+    "thesysdev-openui": {
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "frontend",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "Open standard and components for generative user interfaces."
+    },
+    "tradermonty-claude-trading-skills": {
+      "title": "tradermonty/claude-trading-skills",
+      "url": "https://github.com/tradermonty/claude-trading-skills",
+      "category": "quant-finance",
+      "kind": "repository",
+      "areas": [
+        "quant-finance",
+        "ai-automation"
+      ],
+      "risk": [
+        "financial-risk"
+      ],
+      "reviewed": "2026-12-04",
+      "description": "Agent skills for market analysis and trading research."
+    },
+    "universidade-livre-ciencia-da-computacao": {
+      "title": "Universidade-Livre/ciencia-da-computacao",
+      "url": "https://github.com/Universidade-Livre/ciencia-da-computacao",
+      "category": "guides",
+      "kind": "repository",
+      "areas": [
+        "data-engineering",
+        "backend"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "Portuguese-language self-study curriculum for computer science."
+    },
+    "vercel-labs-agent-browser": {
+      "title": "vercel-labs/agent-browser",
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "qa-testing"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "Browser automation CLI designed for coding agents."
+    },
+    "xinntao-real-esrgan": {
+      "title": "xinntao/Real-ESRGAN",
+      "url": "https://github.com/xinntao/Real-ESRGAN",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-04",
+      "description": "Real-ESRGAN model and tooling for image and video restoration."
     }
   }
 }
