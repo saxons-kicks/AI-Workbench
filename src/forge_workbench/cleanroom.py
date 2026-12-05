@@ -13,15 +13,24 @@ from pathlib import Path
 
 from .workbench import ManagedFilePlan, registry
 
+_ASM_REG = (r'(?:r?[abcd]x|e[abcd]x|[re]?[sd]i|[re]?[sb]p|r(?:8|9|1[0-5])[dwb]?|xmm\d+|[abcd][lh]'
+            r'|[xw]\d{1,2}|sp|lr|wzr|xzr)\b')
+_ASM_MEM = r'(?:(?:byte|word|dword|qword|xmmword)\s+(?:ptr\s+)?)?\[[^\]\n]+\]'
+_ASM_IMM = r'#?-?(?:0x[0-9a-fA-F]+|\d+)\b'
+_ASM_OPERAND = rf'(?:{_ASM_REG}|{_ASM_MEM}|{_ASM_IMM}|[A-Za-z_.$@][\w.$@]*)'
+
 LEAK_RULES = {
     'address': re.compile(r'\b0x[0-9a-fA-F]{5,}\b'),
+    # Hex suffix of >= 4 digits containing at least one decimal digit, so var_add/field_bad stay prose.
     'decompiler-name': re.compile(
-        r'\b(?:sub|FUN|LAB|DAT|loc|unk|off|var|arg|byte|word|dword|qword|field|PTR|thunk)_[0-9a-fA-F]{2,}\b'),
+        r'\b(?:sub|FUN|LAB|DAT|loc|unk|off|var|arg|byte|word|dword|qword|field|PTR|thunk)_'
+        r'(?=[0-9a-fA-F]*[0-9])[0-9a-fA-F]{4,}\b'),
     'decompiler-type': re.compile(r'\b(?:undefined[1248]?|in_stack_[0-9a-fA-F]+|extraout_\w+|unaff_\w+)\b'),
+    # Mnemonic + register/memory first operand + comma-separated operands, and nothing else on the line.
     'assembly': re.compile(
         r'^\s*(?:0x[0-9a-fA-F]+:?\s*)?(?:mov|movzx|movsx|lea|push|pop|call|jmp|je|jne|jz|jnz|ja|jb|jg|jl|'
         r'cmp|test|xor|and|or|shl|shr|sar|imul|idiv|ret|add|sub|inc|dec|ldr|str|bl|blr|stp|ldp|adrp)\s+'
-        r'.*\b(?:r?[abcd]x|e[abcd]x|[re]?[sd]i|[re]?[sb]p|r(?:8|9|1[0-5])[dwb]?|xmm\d+|[abcd][lh]|[xw]\d{1,2}|sp|lr)\b',
+        rf'(?:{_ASM_REG}|{_ASM_MEM})\s*,\s*{_ASM_OPERAND}(?:\s*,\s*{_ASM_OPERAND})*!?\s*(?:(?:;|#|//).*)?$',
         re.IGNORECASE),
     'file-offset': re.compile(r'\b(?:file\s+offset|RVA|VA)\s*[:=]?\s*0x[0-9a-fA-F]+', re.IGNORECASE),
 }
