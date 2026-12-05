@@ -1,10 +1,12 @@
 """CLI for importing knowledge, preparing new repos, and continuing existing work."""
 import argparse
 import os
+import sqlite3
 import sys
 import tempfile
 from pathlib import Path
 
+from . import __version__
 from .cli_catalog import run_catalog, run_curate, run_mcp, run_references, run_skills
 from .cli_handoff import run_handoff
 from .cli_project import run_project_command
@@ -20,6 +22,7 @@ def get_parser():
     p = argparse.ArgumentParser(prog='forge-workbench', description='Forge Workbench: project bootstrap and continuity')
     p.add_argument('--home', type=Path, default=None,
                    help='private local catalog directory; default ~/.forge-workbench')
+    p.add_argument('--version', action='version', version=f'forge-workbench {__version__}')
     sub = p.add_subparsers(dest='command', required=True)
     s = sub.add_parser('sync', help='optional read-only bookmark/GitHub stars catalog import')
     s.add_argument('--browser-auto', action='store_true')
@@ -360,19 +363,43 @@ def _sync(args, home):
                     load_github=github_from_gh, refresh_report=_refresh_existing_report)
 
 
+def _error_text(error):
+    if isinstance(error, KeyError) and len(error.args) == 1:
+        return str(error.args[0])
+    return str(error) or type(error).__name__
+
+
 def main(argv=None):
+    """Run the CLI.
+
+    Exit codes: 0 success, 1 findings (audit --strict, validate, ...), 2 usage or user error,
+    3 unexpected internal error, 130 interrupted. Set FORGE_WORKBENCH_DEBUG=1 for tracebacks.
+    """
     _utf8_stdout()
     args = get_parser().parse_args(argv)
-    if args.command in {'sync', 'curate', 'recommend', 'favorite', 'report', 'references'}:
-        try:
-            return _main(args)
-        except FileNotFoundError as error:
-            print(f'forge-workbench {args.command}: file not found: {error.filename or error}', file=sys.stderr)
-            return 2
-        except (OSError, ValueError, RuntimeError) as error:
-            print(f'forge-workbench {args.command}: {error}', file=sys.stderr)
-            return 2
-    return _main(args)
+    debug = bool(os.environ.get('FORGE_WORKBENCH_DEBUG'))
+    prefix = f'forge-workbench {args.command}:'
+    try:
+        return _main(args)
+    except KeyboardInterrupt:
+        print(f'{prefix} interrupted', file=sys.stderr)
+        return 130
+    except FileNotFoundError as error:
+        if debug:
+            raise
+        print(f'{prefix} file not found: {error.filename or error}', file=sys.stderr)
+        return 2
+    except (OSError, ValueError, RuntimeError, KeyError, sqlite3.Error) as error:
+        if debug:
+            raise
+        print(f'{prefix} {_error_text(error)}', file=sys.stderr)
+        return 2
+    except Exception as error:  # noqa: BLE001 - last resort for genuine bugs: short message plus a hint
+        if debug:
+            raise
+        print(f'{prefix} unexpected {type(error).__name__}: {_error_text(error)}\n'
+              'Set FORGE_WORKBENCH_DEBUG=1 and rerun to see the full traceback.', file=sys.stderr)
+        return 3
 
 
 def _main(args):
@@ -390,6 +417,10 @@ def _main(args):
         home = DEFAULT_HOME
 
     cmd = args.command
+    if cmd == 'doctor' and not args.usage:
+        import forge_workbench
+        print('Forge Workbench version:', __version__)
+        print('Package location:', Path(forge_workbench.__file__).resolve().parent)
     if cmd == 'sync':
         return _sync(args, home)
     if cmd == 'favorite':
