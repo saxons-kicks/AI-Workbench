@@ -478,6 +478,29 @@ class TaskDependencyAndStateCliTests(unittest.TestCase):
             self.assertIn('AI-WORKBENCH.md', removed['conflicting'])
             self.assertTrue(guide.is_file())
 
+    def test_export_single_file_overwrites_existing_file_without_winerror_183(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            project = repository(temporary)
+            resume(project)
+            out_file = project / '.ai-workbench' / 'handoff.toon'
+            out_file.write_text('stale: true\n', encoding='utf-8')
+
+            # Overwriting an existing file path must succeed for single-file formats
+            res = export_handoff(project, 'toon', output=out_file)
+            self.assertEqual(res['written'], [str(out_file.resolve())])
+            self.assertTrue(out_file.is_file())
+            self.assertIn('schema: aiwh-handoff/1', out_file.read_text(encoding='utf-8'))
+
+            # Directory target still works for single-file formats
+            out_dir = project / 'exports'
+            res_dir = export_handoff(project, 'json', output=out_dir)
+            self.assertEqual(res_dir['written'], [str((out_dir / 'handoff.json').resolve())])
+            self.assertTrue((out_dir / 'handoff.json').is_file())
+
+            # Multi-file format rejects an existing file target with clear ValueError
+            with self.assertRaises(ValueError):
+                export_handoff(project, 'wiki', output=out_file)
+
 
 if __name__ == '__main__':
     unittest.main()

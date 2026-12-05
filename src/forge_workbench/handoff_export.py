@@ -177,16 +177,29 @@ def export_handoff(project, fmt, output=None):
     written = []
     if output is not None:
         target = Path(output).expanduser().resolve()
-        target.mkdir(parents=True, exist_ok=True)
-        for filename, content in files.items():
-            path = target / filename
-            if filename == 'MEMORY.md' and path.exists():
-                existing = path.read_text(encoding='utf-8')
-                if content.strip() in existing:
-                    continue
-                content = existing.rstrip('\n') + '\n' + content
-            elif fmt == 'wiki' and filename == 'log.md' and path.exists():
-                content = path.read_text(encoding='utf-8').rstrip('\n') + '\n' + log_entry
-            path.write_text(content, encoding='utf-8')
-            written.append(str(path))
+        single_file_target = (
+            len(files) == 1
+            and not target.is_dir()
+            and (target.is_file() or bool(target.suffix))
+        )
+        if single_file_target:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            content = next(iter(files.values()))
+            target.write_text(content, encoding='utf-8')
+            written.append(str(target))
+        else:
+            if target.is_file():
+                raise ValueError(f'Format {fmt!r} writes multiple files; pass a directory instead of file: {target}')
+            target.mkdir(parents=True, exist_ok=True)
+            for filename, content in files.items():
+                path = target / filename
+                if filename == 'MEMORY.md' and path.exists():
+                    existing = path.read_text(encoding='utf-8')
+                    if content.strip() in existing:
+                        continue
+                    content = existing.rstrip('\n') + '\n' + content
+                elif fmt == 'wiki' and filename == 'log.md' and path.exists():
+                    content = path.read_text(encoding='utf-8').rstrip('\n') + '\n' + log_entry
+                path.write_text(content, encoding='utf-8')
+                written.append(str(path))
     return {'format': fmt, 'files': files, 'written': written}
