@@ -10,10 +10,15 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
-from forge_workbench.workbench import (ManagedFilePlan, ManagedFileTransaction, bootstrap, choose_profiles, inspect_project,
-                            global_integration, managed_text, registry, remove_managed,
-                            resume, skill_paths)
-from forge_workbench.cli import main
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'src'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import _gitenv  # noqa: E402
+from forge_workbench.workbench import (ManagedFilePlan, ManagedFileTransaction, bootstrap,  # noqa: E402
+                                       choose_profiles, inspect_project, global_integration,
+                                       managed_text, registry, remove_managed, resume, skill_paths)
+from forge_workbench.cli import main  # noqa: E402
 
 
 class PackageVerificationTests(unittest.TestCase):
@@ -293,6 +298,7 @@ class ManagedManifestTests(unittest.TestCase):
             manifest = json.loads((project / '.ai-workbench/managed-files.json').read_text(encoding='utf-8'))
             self.assertNotIn('AI-WORKBENCH.md', manifest['files'])
 
+    @_gitenv.requires_git
     def test_remove_preview_and_apply_preserve_shared_user_files(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -325,9 +331,8 @@ class ManagedManifestTests(unittest.TestCase):
             self.assertIn('# User rules', agents.read_text(encoding='utf-8'))
             self.assertNotIn('AIWH:BEGIN', agents.read_text(encoding='utf-8'))
             self.assertEqual(ignore.read_bytes(), original_ignore)
-            subprocess.run(['git', 'init', '-q', str(project)], check=True)
-            subprocess.run(['git', '-C', str(project), 'check-ignore', '-q', '.ai-workbench/managed-files.json'],
-                           check=True)
+            _gitenv.init_repo(project, identity=False)
+            _gitenv.git(project, 'check-ignore', '-q', '.ai-workbench/managed-files.json')
             manifest = json.loads((project / '.ai-workbench/managed-files.json').read_text(encoding='utf-8'))
             self.assertEqual(manifest['files'], {})
 
@@ -659,17 +664,16 @@ class ContinuityTests(unittest.TestCase):
             self.assertEqual(len(migrated['history']), 1)
             self.assertTrue(migrated['latest_delta']['baseline'])
 
+    @_gitenv.requires_git
     def test_resume_compares_sessions_and_bounds_snapshot_history(self):
         with tempfile.TemporaryDirectory() as d:
             project = Path(d)
-            subprocess.run(['git', 'init', '-q', str(project)], check=True)
-            subprocess.run(['git', '-C', str(project), 'config', 'user.email', 'test@example.org'], check=True)
-            subprocess.run(['git', '-C', str(project), 'config', 'user.name', 'Test Runner'], check=True)
+            _gitenv.init_repo(project)
             (project / 'README.md').write_text('baseline\n', encoding='utf-8')
             (project / 'docs').mkdir()
             (project / 'docs/ROADMAP.md').write_text('- [ ] RM-101 Example task\n', encoding='utf-8')
-            subprocess.run(['git', '-C', str(project), 'add', '.'], check=True)
-            subprocess.run(['git', '-C', str(project), 'commit', '-qm', 'Baseline'], check=True)
+            _gitenv.git(project, 'add', '.')
+            _gitenv.git(project, 'commit', '-qm', 'Baseline')
 
             resume(project)
             state_path = project / '.ai-workbench/state.json'
@@ -708,8 +712,8 @@ class ContinuityTests(unittest.TestCase):
             second_state['tasks'][0]['status'] = 'in_progress'
             second_state['resources'][0]['usefulness'] = 'useful'
             state_path.write_text(json.dumps(second_state), encoding='utf-8')
-            subprocess.run(['git', '-C', str(project), 'add', 'README.md'], check=True)
-            subprocess.run(['git', '-C', str(project), 'commit', '-qm', 'Record observed change'], check=True)
+            _gitenv.git(project, 'add', 'README.md')
+            _gitenv.git(project, 'commit', '-qm', 'Record observed change')
             resume(project)
             third_state = json.loads(state_path.read_text(encoding='utf-8'))
             third_delta = third_state['latest_delta']
@@ -768,17 +772,16 @@ class ContinuityTests(unittest.TestCase):
                 self.assertEqual(state_path.read_text(encoding='utf-8'), invalid_state)
                 self.assertEqual(context_path.read_text(encoding='utf-8'), 'existing handoff')
 
+    @_gitenv.requires_git
     def test_real_git_state_and_documented_todos_only(self):
         with tempfile.TemporaryDirectory() as d:
             project = Path(d)
-            subprocess.run(['git','init','-q',str(project)], check=True)
-            subprocess.run(['git','-C',str(project),'config','user.email','test@example.org'],check=True)
-            subprocess.run(['git','-C',str(project),'config','user.name','Test Runner'],check=True)
+            _gitenv.init_repo(project)
             (project/'README.md').write_text('Synthetic test repository',encoding='utf-8')
             (project/'docs').mkdir()
             (project/'docs/ROADMAP.md').write_text('- [ ] Implement feature A\n- [x] completed B\n',encoding='utf-8')
-            subprocess.run(['git','-C',str(project),'add','.'],check=True)
-            subprocess.run(['git','-C',str(project),'commit','-qm','Initial test baseline'],check=True)
+            _gitenv.git(project, 'add', '.')
+            _gitenv.git(project, 'commit', '-qm', 'Initial test baseline')
             state=inspect_project(project)
             self.assertIn('Initial test baseline', ' '.join(state['recent_commits']))
             self.assertEqual(len(state['pending_documented']),1)

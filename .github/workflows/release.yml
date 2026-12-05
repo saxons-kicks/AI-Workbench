@@ -1,36 +1,46 @@
 name: Release
+# Two stages: `verify` builds and tests with a read-only token and no persisted credentials (it installs
+# third-party dependencies); `release` holds the write/attestation permissions, runs no project code besides
+# the stdlib tag gate, and publishes exactly the artifacts that `verify` produced.
 on:
   push:
     tags:
       - 'v*'
-permissions:
-  contents: write
+permissions: {}
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  verify-and-release:
-    runs-on: ubuntu-latest
+  verify:
+    name: Verify (${{ matrix.os }})
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Verify stable tag matches package version
         env:
           TAG: ${{ github.ref_name }}
-        run: |
-          python - <<'PY'
-          import os
-          import re
-          import tomllib
-          from pathlib import Path
-
-          tag = os.environ['TAG']
-          version = tomllib.loads(Path('pyproject.toml').read_text(encoding='utf-8'))['project']['version']
-          if not re.fullmatch(r'v\d+\.\d+\.\d+', tag) or tag != f'v{version}':
-              raise SystemExit(f'Refusing release for {tag}: expected a stable tag matching package version {version}')
-          PY
-      - run: python -m pip install -e . build
-      - run: python -m unittest discover -s tests -v
-      - run: python -m forge_workbench doctor
+        run: python scripts/check_release_tag.py "$TAG"
+      - name: Install package
+        run: python -m pip install -e . build
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate CLI
+        run: python -m forge_workbench doctor
       - name: Build wheel and sdist
         run: python -m build --outdir dist
       - name: Prepare dependency wheelhouse
@@ -43,12 +53,72 @@ jobs:
           $sdist = (Get-ChildItem dist/*.tar.gz).FullName
           python scripts/Verify-Package.py --wheel $wheel --sdist $sdist --wheelhouse .package-wheels
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Publish verified GitHub release
+      - name: Write SHA256SUMS
+        if: runner.os == 'Linux'
+        working-directory: dist
+        run: sha256sum -- *.whl *.tar.gz > SHA256SUMS
+      - name: Upload distributions
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-dist
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Attest and publish
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Create a `release` environment with required reviewers in the repository settings.
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Require the tagged commit to be on main
+        run: |
+          git rev-parse --verify --quiet refs/remotes/origin/main >/dev/null \
+            || { echo "origin/main was not fetched"; exit 1; }
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "Refusing release: $GITHUB_SHA is not reachable from main"
+            exit 1
+          fi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify stable tag matches package version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: python scripts/check_release_tag.py "$TAG"
+      - name: Download verified distributions
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-dist
+          path: dist
+      - name: Check artifact checksums
+        working-directory: dist
+        run: sha256sum --check SHA256SUMS
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.whl
+            dist/*.tar.gz
+      - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --verify-tag --generate-notes --title "Forge Workbench $TAG"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; refusing to modify it. Delete it or publish a new version."
+            exit 1
           fi
+          gh release create "$TAG" --verify-tag --generate-notes --title "Forge Workbench $TAG" dist/*

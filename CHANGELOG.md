@@ -1,8 +1,18 @@
 # Changelog
 
-## Unreleased
+## Unreleased (0.4.0rc2)
 
-- Renamed the distribution, import package, and primary CLI to `forge-workbench`, `forge_workbench`, and `forge-workbench` at version `0.4.0rc1`. The `aiwh` import and command remain compatibility aliases; the new distribution does not require the similarly named PyPI package.
+Version `0.4.0rc2` replaces the `0.4.0rc1` identifier, which was already used by the earlier `ai-workbench` candidate.
+
+- Audit hardening (packaging, CI and registry; other audit fixes are listed by their own areas):
+  - Security-related fixes in this release cycle cover URL redaction, junction/symlink escape checks, the secret scanner, MCP server robustness and file locking.
+  - Release workflow split into a read-only `verify` job (no persisted credentials; Windows and Linux build, tests and package verification) and a `release` job in the `release` environment that checks the tag commit is on `main`, verifies SHA-256 checksums, attests build provenance and uploads the verified wheel, sdist and `SHA256SUMS`. The tag gate moved to `scripts/check_release_tag.py` with unit tests. Third-party actions are pinned to commit SHAs and Dependabot updates them weekly. CI no longer runs twice per push and cancels superseded runs.
+  - MCP catalog: npx launch commands pinned to exact versions with `-y` (no `@latest`); every entry has a `risk` list that `mcp plan` prints; CodeGraph launches per project through `npx` instead of a global install; README lists CodeGraph and Serena.
+  - `aiwh` is now a true alias of `forge_workbench` (one module object per module, no double loading).
+  - Tests: hermetic Git configuration, standalone-runnable modules, mocked hardware/semantic probes, tolerant ranking thresholds, Windows-safe validation commands, and registry/changelog/taxonomy consistency checks.
+  - Packaging: source distribution now includes `docs/REFERENCES.md`, `CHANGELOG.md` and the release-tag script; package metadata gains readme, author, URLs and classifiers.
+  - Scripts: `New-Project.ps1` accepts several profiles (`-Profiles`, alias `-Profile`); `Install-Windows.ps1` reports the interpreter, warns about a legacy `ai-workbench` install or a foreign editable checkout and offers `-Venv`; the legacy wrapper is in English and points to `New-Project.ps1`; the clean-room `run-team.ps1` template checks exit codes and swaps the rebuild folder only after a successful copy.
+- Renamed the distribution, import package, and primary CLI to `forge-workbench`, `forge_workbench`, and `forge-workbench` (originally numbered `0.4.0rc1`). The `aiwh` import and command remain compatibility aliases; the new distribution does not require the similarly named PyPI package.
 - Added private project/resource/capability favorites with category filters, idempotent updates, direct open shortcuts, and synchronized default offline catalog indicators. GitHub Star counts remain separate and now distinguish missing values from zero, with popularity sorting and filtering in the HTML report.
 - Added first-use copying from the legacy private home to `~/.forge-workbench`, retaining the original data. Project `.ai-workbench/` state and managed markers remain stable for compatibility; migration and rollback are documented.
 

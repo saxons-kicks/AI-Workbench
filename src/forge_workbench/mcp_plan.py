@@ -58,6 +58,9 @@ def mcp_plan(project, *, agent='claude', mcps=None, areas=None, windows=None, ap
         else:
             manual.append({'mcp': name, 'url': entry.get('url'), 'reason': 'no verified launch command in catalog'})
     notes = [catalog[name]['setup_note'] for name in configured if catalog[name].get('setup_note')]
+    risks = {name: list(catalog[name].get('risk', [])) for name in selected if catalog[name].get('risk')}
+    notes += [f'Risk ({name}): {", ".join(labels)}; see docs/REFERENCES.md for the label meanings.'
+              for name, labels in risks.items()]
     if agent == 'claude':
         target = '.mcp.json (project scope)'
         snippet = json.dumps({'mcpServers': configured}, indent=2) + '\n'
@@ -81,7 +84,7 @@ def mcp_plan(project, *, agent='claude', mcps=None, areas=None, windows=None, ap
         target = 'agent-specific configuration'
         snippet = json.dumps(configured, indent=2) + '\n'
     result = {'project': str(project), 'agent': agent, 'target': target, 'mcps': selected,
-              'configured': sorted(configured), 'manual_setup': manual, 'notes': notes,
+              'configured': sorted(configured), 'manual_setup': manual, 'risks': risks, 'notes': notes,
               'snippet': snippet, 'applied': False}
     if apply:
         if agent != 'claude':

@@ -1,10 +1,12 @@
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
+import sqlite3
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
@@ -165,15 +167,43 @@ class IntelligenceTests(unittest.TestCase):
                                resource_feedback=[legacy, exact])['task_resources']
             self.assertTrue(all('feedback' not in row for row in result))
 
-    def test_hardware_probe_and_semantic_fts5_fallback(self):
-        hw = probe_hardware()
-        self.assertTrue(hw['os'])
-        self.assertGreaterEqual(hw['cpu_count'], 1)
-        self.assertTrue(hw['recommended_local_tier'])
+    def test_hardware_tier_logic_with_fixed_probes(self):
+        cases = [
+            (64.0, [{'name': 'big', 'vram_gb': 24.0}], ['llama3'], 'gpu-16gb+'),
+            (32.0, [{'name': 'mid', 'vram_gb': 8.0}], None, 'gpu-8gb'),
+            (16.0, [], None, 'cpu-16gb+'),
+            (8.0, [], None, 'lightweight-cpu'),
+            (None, [], None, 'lightweight-cpu'),
+        ]
+        for ram, gpus, models, tier in cases:
+            with (self.subTest(tier=tier, ram=ram),
+                  patch('forge_workbench.runtime_probe._total_ram_gb', return_value=ram),
+                  patch('forge_workbench.runtime_probe._nvidia_gpus', return_value=gpus),
+                  patch('forge_workbench.runtime_probe._ollama_models', return_value=models)):
+                hw = probe_hardware()
+                self.assertTrue(hw['recommended_local_tier'].startswith(tier))
+                self.assertEqual(hw['ollama_running'], models is not None)
+                self.assertEqual(hw['ollama_models'], models or [])
+                self.assertEqual(hw['gpus'], gpus)
+                self.assertTrue(hw['os'])
+                self.assertGreaterEqual(hw['cpu_count'], 1)
 
+    def test_semantic_capabilities_report_is_consistent(self):
         caps = semantic_capabilities()
-        self.assertTrue(caps['fts5'])
+        self.assertEqual(caps['hybrid_ready'], caps['sqlite_vec'] and caps['fastembed'])
+        if caps['fts5']:
+            with sqlite3.connect(':memory:') as connection:
+                connection.execute('CREATE VIRTUAL TABLE probe USING fts5(body)')
 
+    def test_semantic_fts5_fallback_without_optional_extras(self):
+        no_extras = {'fts5': True, 'sqlite_vec': False, 'fastembed': False, 'hybrid_ready': False}
+        probes = (patch('forge_workbench.semantic.semantic_capabilities', return_value=no_extras),
+                  patch('forge_workbench.runtime_probe._nvidia_gpus', return_value=[]),
+                  patch('forge_workbench.runtime_probe._ollama_models', return_value=None))
+        with probes[0], probes[1], probes[2]:
+            self._check_fts5_search()
+
+    def _check_fts5_search(self):
         with tempfile.TemporaryDirectory() as d:
             home = Path(d)
             items = merged_index([], [

@@ -1,2 +1,6 @@
 include config/taxonomy.json
 include scripts/Verify-Package.py
+include scripts/check_release_tag.py
+include docs/REFERENCES.md
+include CHANGELOG.md
+include tests/_gitenv.py
