@@ -48,7 +48,9 @@ def _split_windows(command):
                 i += 1
             else:
                 current.append(ch)
-        elif ch in '"\'':
+        elif ch == '"' or (ch == "'" and not current):
+            # Single quotes only quote at the start of an argument; inside a word
+            # (e.g. print('x')) they stay literal, as in CommandLineToArgvW.
             quote, has_token = ch, True
         elif ch.isspace():
             if has_token:
