@@ -218,6 +218,10 @@ def get_parser():
     managed_remove = managed_sub.add_parser('remove', help='remove only manifest-verified managed files')
     managed_remove.add_argument('path', nargs='?', type=Path, default=Path.cwd())
     managed_remove.add_argument('--dry-run', action='store_true')
+    managed_recover = managed_sub.add_parser('recover', help='recover or set aside an interrupted managed-file transaction')
+    managed_recover.add_argument('path', nargs='?', type=Path, default=Path.cwd())
+    managed_recover.add_argument('--abandon', action='store_true',
+                                 help='keep current files and move the journal and backups aside')
     re = sub.add_parser('resume', help='generate an evidence-based next-session report')
     re.add_argument('path', nargs='?', type=Path, default=Path.cwd())
     re.add_argument('--agent', choices=[*AGENTS, 'all'], default='codex')
