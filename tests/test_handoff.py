@@ -2,7 +2,6 @@ import contextlib
 import copy
 import io
 import json
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -11,7 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import _gitenv  # noqa: E402
 from forge_workbench.cli import main  # noqa: E402
 from forge_workbench.handoff_checks import handoff_gaps, lint_state  # noqa: E402
 from forge_workbench.handoff_export import export_handoff  # noqa: E402
@@ -22,7 +23,7 @@ from forge_workbench.workbench import resume  # noqa: E402
 
 
 def git(project, *args):
-    subprocess.run(['git', '-C', str(project), *args], check=True, capture_output=True)
+    _gitenv.git(project, *args)
 
 
 def repository(directory, roadmap='- [ ] RM-301 First task\n- [ ] RM-302 Second task\n'):
@@ -31,9 +32,7 @@ def repository(directory, roadmap='- [ ] RM-301 First task\n- [ ] RM-302 Second 
     (project / 'docs' / 'ROADMAP.md').write_text(roadmap, encoding='utf-8')
     (project / 'AGENTS.md').write_text('Run `python -m unittest discover -s tests` after changes.\n',
                                        encoding='utf-8')
-    subprocess.run(['git', 'init', '-q', str(project)], check=True)
-    git(project, 'config', 'user.email', 'test@example.org')
-    git(project, 'config', 'user.name', 'Test Runner')
+    _gitenv.init_repo(project)
     git(project, 'add', '.')
     git(project, 'commit', '-qm', 'Baseline')
     return project
@@ -54,6 +53,7 @@ def run_cli(*argv):
     return code, stream.getvalue()
 
 
+@_gitenv.requires_git
 class RevisionAndDriftTests(unittest.TestCase):
     def test_repeated_task_id_is_recorded_once_and_resume_repeats(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -114,6 +114,7 @@ class RevisionAndDriftTests(unittest.TestCase):
             self.assertIsNone(state_of(project)['latest_delta']['observed']['head_change'])
 
 
+@_gitenv.requires_git
 class ExecutionPlanTests(unittest.TestCase):
     def test_plan_is_self_contained_and_read_only(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -188,6 +189,7 @@ class ExecutionPlanTests(unittest.TestCase):
             self.assertEqual(json.loads(output)['schema'], 'aiwh-plan/1')
 
 
+@_gitenv.requires_git
 class ClaimTests(unittest.TestCase):
     def test_task_has_one_owner_until_released(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -224,6 +226,7 @@ class ClaimTests(unittest.TestCase):
                 claim_task(project, 'RM-301', 'claude')
 
 
+@_gitenv.requires_git
 class StateRecordTests(unittest.TestCase):
     def test_decision_and_rejection_fields_are_validated_and_preserved(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -275,6 +278,7 @@ class StateRecordTests(unittest.TestCase):
                           resume(project)['markdown'])
 
 
+@_gitenv.requires_git
 class GapsAndLintTests(unittest.TestCase):
     DATA = {'generated_at': '2026-11-10T00:00:00+00:00', 'head_commit': 'a' * 40, 'working_tree_changes': [],
             'test_command': 'make test', 'pending_truncated': False, 'pending_scan_limit': 60,
@@ -343,6 +347,7 @@ class GapsAndLintTests(unittest.TestCase):
             self.assertEqual(build_plan(project)['task']['id'], 'RM-302')
 
 
+@_gitenv.requires_git
 class WikiExportTests(unittest.TestCase):
     def test_wiki_has_index_gaps_and_append_only_log(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -385,6 +390,7 @@ class ReferenceReviewTests(unittest.TestCase):
         self.assertEqual(len(json.loads(output)), stats['references'] - stats['reviewed'])
 
 
+@_gitenv.requires_git
 class TaskDependencyAndStateCliTests(unittest.TestCase):
     def test_dependencies_block_plan_until_completed_and_lint_catches_cycles(self):
         with tempfile.TemporaryDirectory() as temporary:

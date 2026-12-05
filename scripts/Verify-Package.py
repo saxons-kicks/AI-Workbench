@@ -69,7 +69,8 @@ def inspect_distributions(wheel, sdist, source):
             root = next(iter(roots))
             allowed = {path.relative_to(source).as_posix() for path in expected.values()}
             support_files = [source / 'config/taxonomy.json', source / 'scripts/Verify-Package.py',
-                             source / 'pyproject.toml']
+                             source / 'scripts/check_release_tag.py', source / 'docs/REFERENCES.md',
+                             source / 'CHANGELOG.md', source / 'tests/_gitenv.py', source / 'pyproject.toml']
             allowed.update({'README.md', 'LICENSE', 'PKG-INFO', 'setup.cfg', 'MANIFEST.in'})
             allowed.update(path.relative_to(source).as_posix() for path in support_files)
             allowed.update(path.relative_to(source).as_posix() for path in (source / 'tests').glob('test_*.py'))

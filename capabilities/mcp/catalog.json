@@ -2,6 +2,7 @@
   "github": {
     "role": "Issues, pull requests, branches, commits and code review",
     "scope": "global; prefer the gh CLI when it already covers the operation",
+    "risk": [],
     "url": "https://github.com/github/github-mcp-server",
     "enabledByDefault": false,
     "activation": "when operating on remote GitHub data",
@@ -14,6 +15,7 @@
   "azure-devops": {
     "role": "Work items, sprints, builds, repos and test plans",
     "scope": "qa-dotnet or browser-extension projects with Azure DevOps access",
+    "risk": [],
     "url": "https://github.com/microsoft/azure-devops-mcp",
     "enabledByDefault": false,
     "activation": "when reading/updating Azure Boards; prefer the official remote server with OAuth"
@@ -21,19 +23,26 @@
   "playwright": {
     "role": "Browser navigation and DOM/UI validation",
     "scope": "qa-dotnet, browser-extension, mobile-web",
+    "risk": [
+      "tos-check"
+    ],
     "url": "https://github.com/microsoft/playwright-mcp",
     "enabledByDefault": false,
     "activation": "only for tasks that need a real browser",
     "server": {
       "command": "npx",
       "args": [
-        "@playwright/mcp@latest"
+        "-y",
+        "@playwright/mcp@0.0.86"
       ]
     }
   },
   "chrome-devtools": {
     "role": "Performance, console, network, traces and visual issues",
     "scope": "browser-extension",
+    "risk": [
+      "tos-check"
+    ],
     "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
     "enabledByDefault": false,
     "activation": "browser and performance investigation",
@@ -41,13 +50,14 @@
       "command": "npx",
       "args": [
         "-y",
-        "chrome-devtools-mcp@latest"
+        "chrome-devtools-mcp@1.15.0"
       ]
     }
   },
   "context7": {
     "role": "Current, versioned library documentation",
     "scope": "on demand",
+    "risk": [],
     "url": "https://github.com/upstash/context7",
     "enabledByDefault": false,
     "activation": "when an external dependency has an uncertain API",
@@ -55,13 +65,16 @@
       "command": "npx",
       "args": [
         "-y",
-        "@upstash/context7-mcp"
+        "@upstash/context7-mcp@4.9.4"
       ]
     }
   },
   "ghidra-mcp": {
     "role": "Decompilation, symbols, xrefs and renaming through Ghidra",
     "scope": "reverse-engineering/decompilation with Ghidra installed",
+    "risk": [
+      "authorized-only"
+    ],
     "url": "https://github.com/LaurieWired/GhidraMCP",
     "enabledByDefault": false,
     "activation": "native binaries that need decompilation and xrefs; broader alternative: https://github.com/bethington/ghidra-mcp"
@@ -69,6 +82,10 @@
   "x64dbg-mcp": {
     "role": "Dynamic debugging of Windows executables through an x64dbg plugin",
     "scope": "reverse-engineering on Windows",
+    "risk": [
+      "authorized-only",
+      "experimental"
+    ],
     "url": "https://github.com/duty1g/x64dbg-mcp-server",
     "enabledByDefault": false,
     "activation": "when static analysis is insufficient and runtime state is needed"
@@ -76,6 +93,9 @@
   "apktool-mcp": {
     "role": "Decode, inspect and rebuild APKs through Apktool",
     "scope": "reverse-engineering/mobile-app on Android",
+    "risk": [
+      "authorized-only"
+    ],
     "url": "https://github.com/zinja-coder/apktool-mcp-server",
     "enabledByDefault": false,
     "activation": "APK decoding, resource inspection and rebuilds"
@@ -83,6 +103,10 @@
   "rea": {
     "role": "Multi-target reverse engineering (native, managed, Electron/JS, firmware, web) with evidence",
     "scope": "reverse-engineering/decompilation",
+    "risk": [
+      "authorized-only",
+      "experimental"
+    ],
     "url": "https://github.com/morluto/rea",
     "enabledByDefault": false,
     "activation": "when the task needs evidence from a shipped artifact; prefer plain CLI tools when sufficient",
@@ -91,6 +115,11 @@
   "mcp-reverse": {
     "role": "Process/memory inspection for game modding and reverse engineering",
     "scope": "game-modding and runtime memory inspection",
+    "risk": [
+      "authorized-only",
+      "experimental",
+      "tos-check"
+    ],
     "url": "https://github.com/1llu50ry/mcp-reverse",
     "enabledByDefault": false,
     "activation": "when a modding task needs live process/memory state"
@@ -98,6 +127,10 @@
   "ida-pro-mcp": {
     "role": "Decompilation, xrefs and renaming through IDA Pro",
     "scope": "reverse-engineering/decompilation with an IDA Pro license",
+    "risk": [
+      "authorized-only",
+      "licensing-check"
+    ],
     "url": "https://github.com/mrexodia/ida-pro-mcp",
     "enabledByDefault": false,
     "activation": "when IDA Pro is the available engine"
@@ -105,21 +138,27 @@
   "codegraph": {
     "role": "Local SQLite code knowledge graph for symbol, call and impact exploration (MIT)",
     "scope": "medium/large codebases where grep-driven exploration is costly",
+    "risk": [],
     "url": "https://github.com/colbymchenry/codegraph",
     "enabledByDefault": false,
     "activation": "when exploring architecture/callers in an indexed repository; build the index per project with `codegraph init`",
     "server": {
-      "command": "codegraph",
+      "command": "npx",
       "args": [
+        "-y",
+        "@colbymchenry/codegraph@1.6.7",
         "serve",
         "--mcp"
       ]
     },
-    "setup_note": "Launch format from the README manual setup; requires the `codegraph` CLI on PATH (`npm install -g @colbymchenry/codegraph`) and a per-project `codegraph init`. WARNING: `codegraph install` (and `npx @colbymchenry/codegraph`) also edits agent configs and writes instruction sections into CLAUDE.md/AGENTS.md/GEMINI.md and permissions; review with `codegraph install --print-config <agent>` first and prefer the manual setup. Undo with `codegraph uninstall`."
+    "setup_note": "Launches per project through `npx` with a pinned version, so no global install is needed; run `npx -y @colbymchenry/codegraph@1.6.7 init` once in the project to build the index. WARNING: `codegraph install` (and running `npx @colbymchenry/codegraph` without `serve --mcp`) also edits agent configs and writes instruction sections into CLAUDE.md/AGENTS.md/GEMINI.md and permissions; review with `codegraph install --print-config <agent>` first and prefer the manual setup. Undo with `codegraph uninstall`. Re-check the pinned version before upgrading."
   },
   "serena": {
     "role": "Symbol-level code retrieval and editing through language servers (LSP)",
     "scope": "large codebases needing precise symbol navigation and refactoring",
+    "risk": [
+      "licensing-check"
+    ],
     "url": "https://github.com/oraios/serena",
     "enabledByDefault": false,
     "activation": "when symbol-level retrieval/editing beats file-level reads",

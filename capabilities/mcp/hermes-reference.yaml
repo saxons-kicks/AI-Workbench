@@ -3,12 +3,12 @@
 mcp_servers:
   playwright:
     command: npx
-    args: ["-y", "@playwright/mcp@latest"]
+    args: ["-y", "@playwright/mcp@0.0.86"]
     enabled: false
     lazy: true
   chrome-devtools:
     command: npx
-    args: ["-y", "chrome-devtools-mcp@latest"]
+    args: ["-y", "chrome-devtools-mcp@1.15.0"]
     enabled: false
     lazy: true
   # Azure DevOps: your organization's official authentication must be configured.

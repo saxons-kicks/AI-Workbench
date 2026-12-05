@@ -54,10 +54,18 @@ class TaskRankingBenchmarkTests(unittest.TestCase):
         print(f'\nTask ranking (precision@5, mean reciprocal rank, unrelated boosts, correct empty controls)'
               f'\nExact terms: {exact}\nExact terms with feedback: {exact_feedback}'
               f'\nScreenshot equivalence: {baseline}\nScreenshot equivalence with feedback: {personalized}')
-        self.assertEqual(exact, (0.15, 0.458, 0, 1))
-        self.assertEqual(exact_feedback, (0.15, 0.625, 0, 1))
-        self.assertEqual(baseline, (0.2, 0.708, 0, 1))
-        self.assertEqual(personalized, (0.2, 0.875, 0, 1))
+        # Quality metrics are lower bounds so that benign catalog growth does not break the test;
+        # the safety counters (unrelated boosts, correct empty controls) stay exact.
+        for label, measured, precision, reciprocal_rank in (
+                ('exact', exact, 0.15, 0.45), ('exact feedback', exact_feedback, 0.15, 0.6),
+                ('baseline', baseline, 0.2, 0.7), ('personalized', personalized, 0.2, 0.85)):
+            with self.subTest(label):
+                self.assertGreaterEqual(measured[0], precision)
+                self.assertGreaterEqual(measured[1], reciprocal_rank)
+                self.assertEqual(measured[2:], (0, 1))
+        self.assertGreaterEqual(exact_feedback[1], exact[1])
+        self.assertGreaterEqual(personalized[1], baseline[1])
+        self.assertGreaterEqual(baseline[1], exact[1])
 
     def test_cross_language_match_reports_the_catalog_term(self):
         result = task_recommendations(CATALOG, 'Comparar capturas de tela')

@@ -7,34 +7,39 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import _gitenv  # noqa: E402
 from forge_workbench.cli import main  # noqa: E402
 from forge_workbench.continuity import resume  # noqa: E402
 from forge_workbench.validate import evaluate_evidence, redact_secrets, run_validation  # noqa: E402
 
 
 def _git(project, *args):
-    subprocess.run(['git', '-C', str(project), *args], check=True, capture_output=True)
+    _gitenv.git(project, *args)
+
+
+def _python_command(code):
+    return subprocess.list2cmdline([sys.executable, '-c', code])
 
 
 def _repo(directory):
     project = Path(directory) / 'proj'
     project.mkdir()
     (project / 'AGENTS.md').write_text('Run `python -c "print(\'ok\')"` to test.\n', encoding='utf-8')
-    _git(project, 'init', '-q', str(project))
-    _git(project, 'config', 'user.email', 'test@example.org')
-    _git(project, 'config', 'user.name', 'Test Runner')
+    _gitenv.init_repo(project)
     _git(project, 'add', '.')
     _git(project, 'commit', '-qm', 'Baseline')
     return project
 
 
+@_gitenv.requires_git
 class ValidationTests(unittest.TestCase):
     def test_preview_does_not_execute_or_write_state(self):
         with tempfile.TemporaryDirectory() as d:
             project = _repo(d)
             marker = project / 'ran.txt'
-            cmd = f'{sys.executable} -c "open(\'ran.txt\', \'w\').write(\'1\')"'
+            cmd = _python_command("open('ran.txt', 'w').write('1')")
             res = run_validation(project, command=cmd, approve=False)
             self.assertFalse(res['executed'])
             self.assertEqual(res['status'], 'not_run')
@@ -50,7 +55,7 @@ class ValidationTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as d:
             project = _repo(d)
-            ok = run_validation(project, command=f'{sys.executable} -c "print(\'ghp_abcdef1234567890\')"', approve=True)
+            ok = run_validation(project, command=_python_command("print('ghp_abcdef1234567890')"), approve=True)
             self.assertTrue(ok['executed'])
             self.assertEqual(ok['status'], 'passed')
             self.assertNotIn('ghp_abcdef1234567890', ok['output'])
@@ -59,22 +64,22 @@ class ValidationTests(unittest.TestCase):
             state = json.loads((project / '.ai-workbench' / 'state.json').read_text(encoding='utf-8'))
             self.assertEqual(state['validation']['status'], 'passed')
 
-            fail = run_validation(project, command=f'{sys.executable} -c "import sys; sys.exit(2)"', approve=True)
+            fail = run_validation(project, command=_python_command('import sys; sys.exit(2)'), approve=True)
             self.assertEqual(fail['status'], 'failed')
             self.assertEqual(fail['exit_code'], 2)
 
-            timed = run_validation(project, command=f'{sys.executable} -c "import time; time.sleep(5)"',
+            timed = run_validation(project, command=_python_command('import time; time.sleep(5)'),
                                    timeout=1, approve=True)
             self.assertEqual(timed['status'], 'timed_out')
 
     def test_stale_evidence_after_commit_and_cli_exit_codes(self):
         with tempfile.TemporaryDirectory() as d:
             project = _repo(d)
-            code = main(['validate', str(project), '--command', f'{sys.executable} -c "print(123)"'])
+            code = main(['validate', str(project), '--command', _python_command('print(123)')])
             self.assertEqual(code, 0)
             self.assertFalse((project / '.ai-workbench' / 'state.json').exists())
 
-            code = main(['validate', str(project), '--command', f'{sys.executable} -c "print(123)"', '--approve'])
+            code = main(['validate', str(project), '--command', _python_command('print(123)'), '--approve'])
             self.assertEqual(code, 0)
             state = json.loads((project / '.ai-workbench' / 'state.json').read_text(encoding='utf-8'))
             self.assertEqual(evaluate_evidence(project, state['validation'])['effective_status'], 'passed')

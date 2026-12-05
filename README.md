@@ -180,13 +180,6 @@ forge-workbench references --check
 forge-workbench handoff lint .
 ```
 
-Build and verify offline wheel/sdist packages:
-
-```powershell
-python -m build --outdir dist
-$wheel = (Get-ChildItem dist/*.whl).FullName
-$sdist = (Get-ChildItem dist/*.tar.gz).FullName
-python scripts/Verify-Package.py --wheel $wheel --sdist $sdist --wheelhouse .package-wheels
-```
+To build and verify the wheel and source distribution offline (including the dependency wheelhouse download, a fresh output directory and checksums), follow the procedure in [docs/PUBLISHING.md](docs/PUBLISHING.md#prepare-a-local-review-bundle).
 
 See [Architecture](docs/ARCHITECTURE.md), [Roadmap](docs/ROADMAP.md), [Agent Compatibility](docs/AGENTS.md), [References](docs/REFERENCES.md), [Game Porting](docs/GAME_PORTING.md), [Security](SECURITY.md), and [Contributing](CONTRIBUTING.md).

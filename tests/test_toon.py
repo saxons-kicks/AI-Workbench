@@ -1,5 +1,4 @@
 import json
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -7,7 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import _gitenv  # noqa: E402
 from forge_workbench.toon import dumps  # noqa: E402
 from forge_workbench.handoff_export import export_handoff  # noqa: E402
 
@@ -30,10 +31,11 @@ class ToonEncoderTests(unittest.TestCase):
         text = dumps({'o': {'k': {'z': 1}}, 'm': [{'k': {'z': 1}}, 3]})
         self.assertEqual(text, 'o:\n  k:\n    z: 1\nm[2]:\n  - k:\n      z: 1\n  - 3\n')
 
+    @_gitenv.requires_git
     def test_handoff_toon_is_smaller_than_json(self):
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp)
-            subprocess.run(['git', 'init', '-q'], cwd=project, check=True)
+            _gitenv.init_repo(project)
             (project / 'README.md').write_text('# demo\n\n- [ ] T-1 first task\n', encoding='utf-8')
             toon = export_handoff(project, 'toon')['files']
             js = export_handoff(project, 'json')['files']['handoff.json']
