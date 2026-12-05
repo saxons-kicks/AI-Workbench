@@ -131,26 +131,43 @@ render();
 """
 
 
+def _text(value):
+    """Catalog scalar as a string; None and containers become ''."""
+    return '' if value is None or isinstance(value, (dict, list, tuple, set)) else str(value)
+
+
+def _texts(value):
+    """Catalog list field as strings; a bare string counts as one entry."""
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, (list, tuple)):
+        return []
+    return [str(entry) for entry in value if entry is not None and not isinstance(entry, (dict, list))]
+
+
 def catalog_html(items, *, generated, risks=None, favorites=None):
     risks = risks or {}
     favorite_urls = {entry['key']: entry for entry in (favorites or []) if entry.get('kind') == 'resource'}
     rows = []
     for item in items:
-        rows.append({'id': str(item.get('id') or ''), 'title': item.get('title', ''), 'url': item.get('url', ''),
-                     'description': (item.get('description') or '')[:300],
-                     'categories': item.get('categories', []), 'sources': item.get('sources', []),
+        title, url, description = _text(item.get('title')), _text(item.get('url')), _text(item.get('description'))
+        canonical = _text(item.get('canonical_url')) or url
+        sources = _texts(item.get('sources'))
+        first_seen = _text(item.get('first_seen'))
+        rows.append({'id': _text(item.get('id')), 'title': title, 'url': url,
+                     'description': description[:300],
+                     'categories': _texts(item.get('categories')), 'sources': sources,
                      'active': item.get('active', True),
-                     'active_sources': item.get('active_sources', item.get('sources', [])),
-                     'first_seen': item.get('first_seen', ''),
-                     'last_seen': item.get('last_seen', item.get('first_seen', '')),
+                     'active_sources': _texts(item.get('active_sources')) if 'active_sources' in item else sources,
+                     'first_seen': first_seen,
+                     'last_seen': _text(item.get('last_seen')) or first_seen,
                      'archived': bool(item.get('archived')),
                      'stars': item.get('stars') if type(item.get('stars')) is int and item['stars'] >= 0 else None,
-                     'favorite': item.get('canonical_url', item.get('url', '')) in favorite_urls,
-                     'favorite_category': favorite_urls.get(item.get('canonical_url', item.get('url', '')), {}).get('category', ''),
-                     'license': item.get('license', ''),
-                     'risk': risks.get(item.get('canonical_url', ''), []),
-                     'search': ' '.join([item.get('title', ''), item.get('url', ''),
-                                         item.get('description') or '', ' '.join(item.get('topics', []) or [])]).lower()})
+                     'favorite': canonical in favorite_urls,
+                     'favorite_category': favorite_urls.get(canonical, {}).get('category', ''),
+                     'license': _text(item.get('license')),
+                     'risk': _texts(risks.get(_text(item.get('canonical_url')), [])),
+                     'search': ' '.join([title, url, description, ' '.join(_texts(item.get('topics')))]).lower()})
     categories = Counter(c for row in rows for c in row['categories'])
     sources = Counter(s for row in rows for s in row['sources'])
     risk_counts = Counter(r for row in rows for r in row['risk'])

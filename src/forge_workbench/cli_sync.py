@@ -8,7 +8,7 @@ from contextlib import nullcontext
 from pathlib import Path
 
 from .core import (attach, browser_html_export, canonical_url, catalog_metadata, catalog_write_lock,
-                   chromelike_bookmarks, github_stars, json_read, last_new_batch, merged_index,
+                   chromelike_bookmarks, github_stars, html_export_source, json_read, last_new_batch, merged_index,
                    new_since, now, read_catalog, record_sync, sanitize_resources, save_catalog)
 
 
@@ -75,7 +75,8 @@ def run_sync(args, home, *, detect_browsers, load_github, refresh_report):
     for path in args.browser_json:
         load('browser-json', chromelike_bookmarks, path, 'manual', path.parent.name)
     for path in args.html:
-        load('html', browser_html_export, path)
+        # Each export file is its own source, so syncing b.html never marks a.html items historical.
+        load('html', browser_html_export, path, item_source=html_export_source(path))
     for path in args.stars_json:
         load('stars-json', lambda path: github_stars(json_read(path)), path)
     if args.github:

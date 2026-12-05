@@ -15,6 +15,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import time
 import unicodedata
 from collections import Counter
 from contextlib import contextmanager
@@ -32,6 +33,23 @@ REPO_METADATA_FILES = {'.sln', '.csproj', '.fsproj', '.feature', '.gradle', '.kt
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
+
+
+ATOMIC_REPLACE_ATTEMPTS = 10
+ATOMIC_REPLACE_DELAY = 0.1
+
+
+def atomic_replace(source, target, *, attempts=ATOMIC_REPLACE_ATTEMPTS, delay=ATOMIC_REPLACE_DELAY):
+    """``os.replace`` that retries briefly while another process holds ``target`` open (Windows)."""
+    attempts = max(1, attempts)
+    for attempt in range(attempts):
+        try:
+            os.replace(source, target)
+            return
+        except PermissionError:
+            if attempt + 1 >= attempts:
+                raise
+            time.sleep(delay)
 
 
 def json_read(path):
@@ -60,8 +78,9 @@ def canonical_url(value):
         path = p.path.rstrip('/') or '/'
         if host in {'github.com', 'www.github.com'}:
             host = 'github.com'
-            path = path.lower()
-        return urlunsplit((p.scheme.lower(), host, path, query, ''))
+            # Owner and repository names are case-insensitive; the rest of the path is not.
+            path = '/'.join(seg.lower() if index <= 2 else seg for index, seg in enumerate(path.split('/')))
+        return urlunsplit((p.scheme.lower(), host, path, query, _route_fragment(p.fragment)))
     except ValueError:
         return value
 
@@ -73,8 +92,41 @@ SENSITIVE_HOSTS = {'tokenized.play.google.com', 'payments.google.com', 'pay.goog
 SENSITIVE_PARAMS = {'token', 'access_token', 'id_token', 'refresh_token', 'auth', 'authuser', 'rpctoken',
                     'session', 'sessionid', 'sid', 'ear', 'apikey', 'api_key', 'secret', 'password',
                     'signature', 'jsh', '_gfid', 'x-amz-signature', 'x-amz-credential',
-                    'x-amz-security-token'}
+                    'x-amz-security-token', 'key', 'sig', 'se', 'sv', 'code', 'state', 'client_secret',
+                    'private_token', 'x-goog-signature', 'x-goog-credential', 'awsaccesskeyid', 'passwd'}
+_SENSITIVE_PARAM_PARTS = ('secret', 'signature', 'password', 'passwd', 'credential')
+_SENSITIVE_PARAM_SUFFIXES = ('token', '_key', '-key', 'apikey')
 MAX_URL_LENGTH = 2048
+
+
+def sensitive_param(name):
+    """True when a query/fragment parameter name looks like a credential or session value."""
+    name = str(name or '').strip().lower()
+    return (name in SENSITIVE_PARAMS or name.endswith(_SENSITIVE_PARAM_SUFFIXES)
+            or any(part in name for part in _SENSITIVE_PARAM_PARTS))
+
+
+def _route_fragment(fragment):
+    """SPA route fragment (``#/...`` or ``#!...``) without credential parameters; '' otherwise."""
+    if not fragment or fragment[0] not in '/!':
+        return ''
+    route, sep, query = fragment.partition('?')
+    if not sep:
+        return fragment
+    pairs = parse_qsl(query, keep_blank_values=True)
+    kept = [(k, v) for k, v in pairs if not sensitive_param(k)]
+    if len(kept) == len(pairs):
+        return fragment
+    return route + ('?' + urlencode(kept) if kept else '')
+
+
+def _clean_fragment(fragment):
+    """Fragment to keep: route fragments are redacted, ``k=v`` fragments dropped, plain anchors kept."""
+    if not fragment:
+        return ''
+    if fragment[0] in '/!':
+        return _route_fragment(fragment)
+    return '' if '=' in fragment else fragment
 
 
 def sensitive_url_reason(value):
@@ -83,28 +135,59 @@ def sensitive_url_reason(value):
     if len(value) > MAX_URL_LENGTH:
         return f'longer than {MAX_URL_LENGTH} characters'
     try:
-        host = (urlsplit(value).hostname or '').lower()
+        parts = urlsplit(value)
+        host = (parts.hostname or '').lower()
     except ValueError:
         return ''
     if host in SENSITIVE_HOSTS:
         return f'account-specific host {host}'
+    if parts.scheme.lower() in {'http', 'https', 'ftp'} and '@' in parts.netloc:
+        return 'embedded user credentials'
     return ''
 
 
 def redact_url(value):
-    """URL without credential/session query parameters; other parts are kept unchanged."""
+    """URL without userinfo, credential/session query parameters or credential fragments.
+
+    Route fragments (``#/path``, ``#!path``) and plain anchors are kept; fragments carrying
+    ``key=value`` pairs (OAuth implicit-flow tokens and similar) are dropped. Other parts
+    are kept unchanged.
+    """
     value = str(value or '').strip()
     try:
         p = urlsplit(value)
     except ValueError:
         return value
-    if not p.query:
+    netloc = p.netloc.rpartition('@')[2]
+    query = p.query
+    if query:
+        pairs = parse_qsl(query, keep_blank_values=True)
+        kept = [(k, v) for k, v in pairs if not sensitive_param(k)]
+        if len(kept) != len(pairs):
+            query = urlencode(kept)
+    fragment = _clean_fragment(p.fragment)
+    if netloc == p.netloc and query == p.query and fragment == p.fragment:
         return value
-    pairs = parse_qsl(p.query, keep_blank_values=True)
-    kept = [(k, v) for k, v in pairs if k.lower() not in SENSITIVE_PARAMS]
-    if len(kept) == len(pairs):
-        return value
-    return urlunsplit((p.scheme, p.netloc, p.path, urlencode(kept), p.fragment))
+    return urlunsplit((p.scheme, netloc, p.path, query, fragment))
+
+
+def url_privacy_issue(value):
+    """Why a URL must not be published (credentials, secrets, sensitive host), or '' when clean."""
+    value = str(value or '').strip()
+    reason = sensitive_url_reason(value)
+    if reason:
+        return reason
+    try:
+        p = urlsplit(value)
+    except ValueError:
+        return 'unparseable URL'
+    if '@' in p.netloc:
+        return 'URL contains user credentials'
+    if any(sensitive_param(k) for k, _ in parse_qsl(p.query, keep_blank_values=True)):
+        return 'URL contains a credential or session query parameter'
+    if _clean_fragment(p.fragment) != p.fragment:
+        return 'URL fragment contains parameters'
+    return ''
 
 
 def sanitize_resources(items):
@@ -270,12 +353,59 @@ def categories_for(item, taxonomy=None):
     return sorted(points, key=lambda x: (-points[x]['score'], x))[:3], points
 
 
+def parse_timestamp(value):
+    """Aware UTC datetime for an ISO date/timestamp (``Z`` accepted; naive means UTC), else None."""
+    text = str(value or '').strip()
+    if not text:
+        return None
+    if text[-1] in 'Zz':
+        text = text[:-1] + '+00:00'
+    try:
+        parsed = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def _pick_stamp(a, b, latest):
+    """Earliest (or latest) of two timestamps; falls back to whichever one is set."""
+    if not a or not b:
+        return a or b
+    pa, pb = parse_timestamp(a), parse_timestamp(b)
+    if pa is None or pb is None:
+        return max(str(a), str(b)) if latest else min(str(a), str(b))
+    return (a if pa >= pb else b) if latest else (a if pa <= pb else b)
+
+
+def _merge_entries(current, entry):
+    """Combine two catalog entries that now share one key without losing their history."""
+    merged = dict(current)
+    for k, v in entry.items():
+        if merged.get(k) in ('', None, [], {}) and v not in ('', None, [], {}):
+            merged[k] = v
+    merged['sources'] = sorted(set(current.get('sources') or []) | set(entry.get('sources') or []))
+    if 'active_sources' in current or 'active_sources' in entry:
+        active = set()
+        for e in (current, entry):
+            active |= set(e['active_sources'] if e.get('active_sources') is not None else e.get('sources') or [])
+        merged['active_sources'] = sorted(active)
+        merged['active'] = bool(active)
+    for field, latest in (('first_seen', False), ('last_seen', True)):
+        value = _pick_stamp(current.get(field), entry.get(field), latest)
+        if value:
+            merged[field] = value
+    return merged
+
+
 def merged_index(old, incoming, seen_at=None, synced_sources=None):
     """Merge resources; preserve history while tracking ``first_seen``, ``last_seen`` and ``active_sources``."""
     seen_at = seen_at or now()
     old, _ = sanitize_resources(old)
     incoming, _ = sanitize_resources(incoming)
     synced_set = set(synced_sources) if synced_sources is not None else None
+    taxonomy = load_taxonomy()
     db = {}
     for item in old:
         normalized = canonical_url(item.get('url'))
@@ -286,7 +416,8 @@ def merged_index(old, incoming, seen_at=None, synced_sources=None):
             prev_active -= synced_set
             entry['active_sources'] = sorted(prev_active)
             entry['active'] = bool(prev_active)
-        db[key] = entry
+        # Older keys (e.g. before fragment/case/credential normalization changed) can collapse into one.
+        db[key] = _merge_entries(db[key], entry) if key in db else entry
     for item in incoming:
         normalized = canonical_url(item.get('url'))
         if not normalized:
@@ -310,7 +441,7 @@ def merged_index(old, incoming, seen_at=None, synced_sources=None):
             target['first_seen'] = seen_at
         elif current.get('first_seen'):
             target['first_seen'] = current['first_seen']
-        cats, reason = categories_for(target)
+        cats, reason = categories_for(target, taxonomy)
         target.update({'categories': cats, 'classification_reasons': reason,
                        'review_needed': len(cats) != 1 or (cats and reason[cats[0]]['score'] <= 1)})
         db[key] = target
@@ -319,15 +450,32 @@ def merged_index(old, incoming, seen_at=None, synced_sources=None):
 
 def new_since(items, since):
     """Items first seen at/after an ISO date or timestamp; items without first_seen are excluded."""
-    since = str(since)
-    return [x for x in items if str(x.get('first_seen', '')) >= since]
+    threshold = parse_timestamp(since)
+    if threshold is None:
+        raise ValueError(f'Invalid since value {str(since)[:40]!r}: expected an ISO date or timestamp')
+    result = []
+    for item in items:
+        stamp = parse_timestamp(item.get('first_seen'))
+        if stamp is not None and stamp >= threshold:
+            result.append(item)
+    return result
+
+
+def _catalog_document(path):
+    data = json_read(path)
+    if not isinstance(data, dict):
+        raise ValueError(f'Invalid private catalog (expected a JSON object): {path}')
+    items = data.get('items', [])
+    if not isinstance(items, list) or not all(isinstance(item, dict) for item in items):
+        raise ValueError(f'Invalid private catalog items (expected a list of objects): {path}')
+    return data
 
 
 def catalog_metadata(home=None):
     path = (prepare_private_home() if home is None else Path(home)) / 'catalog.json'
     if not path.exists():
         return {}
-    data = json_read(path)
+    data = _catalog_document(path)
     return {k: v for k, v in data.items() if k != 'items'}
 
 
@@ -335,7 +483,7 @@ def read_catalog(home=None):
     path = (prepare_private_home() if home is None else Path(home)) / 'catalog.json'
     if not path.exists():
         return []
-    return sanitize_resources(json_read(path).get('items', []))[0]
+    return sanitize_resources(_catalog_document(path).get('items', []))[0]
 
 
 SYNC_HISTORY_LIMIT = 20
@@ -358,7 +506,7 @@ def last_new_batch(items, meta):
             break
     if not since:
         since = meta.get('last_sync', '')
-    batch = new_since(items, since) if since else []
+    batch = new_since(items, since) if parse_timestamp(since) else []
     if not batch:
         stamps = [str(x['first_seen']) for x in items if x.get('first_seen')]
         if stamps:
@@ -432,7 +580,7 @@ def save_catalog(items, home=None, last_sync=None, sync_history=None, sync_sourc
             json.dump(payload, stream, ensure_ascii=False, indent=2)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(temporary, path)
+        atomic_replace(temporary, path)
     except BaseException:
         try:
             Path(temporary).unlink(missing_ok=True)
@@ -690,8 +838,18 @@ def attach(repo, items, profiles=None, limit=25, dry_run=False):
     return {'plan': plan, 'markdown': '\n'.join(lines) + '\n', 'written': True}
 
 
-def browser_html_export(path, browser='html-export'):
+def html_export_source(path):
+    """Per-file source tag for HTML bookmark exports, so syncing one file never retires another's items.
+
+    Older catalogs used the shared ``browser:html-export`` tag; those entries stay readable.
+    """
+    resolved = os.path.normcase(str(Path(path).expanduser().resolve()))
+    return 'browser:html-export:' + hashlib.sha1(resolved.encode('utf-8')).hexdigest()[:8]
+
+
+def browser_html_export(path, browser=None):
     """Read Netscape-style exported bookmark HTML without opening any URLs."""
+    source = f'browser:{browser}' if browser else html_export_source(path)
     from html.parser import HTMLParser
     class BookmarksParser(HTMLParser):
         def __init__(self):
@@ -719,7 +877,7 @@ def browser_html_export(path, browser='html-export'):
                 else:
                     self.records.append({'url': self.capture['url'], 'title': name,
                                          'description': '', 'topics': [], 'folder': '/'.join(self.folders),
-                                         'source': f'browser:{browser}'})
+                                         'source': source})
                 self.capture = None
             elif tag == 'dl' and self.folders:
                 self.folders.pop()
