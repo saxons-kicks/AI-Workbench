@@ -7,21 +7,160 @@ import os
 import re
 import subprocess
 import tempfile
+import threading
+import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from .core import now
 from .handoff_checks import CONFIDENCE_LEVELS, handoff_gaps, open_tasks, parse_day
 
 PENDING_SCAN_LIMIT = 60
+GIT_TIMEOUT = 12
+# Git messages are localized; ask for untranslated messages so "not a git repository"
+# can be told apart from real failures (dubious ownership, timeouts, corruption).
+_GIT_ENV_OVERRIDES = {'LANGUAGE': 'en', 'GIT_TERMINAL_PROMPT': '0'}
+
+
+def _git_env():
+    return {**os.environ, **_GIT_ENV_OVERRIDES}
+
+
+def _git_command(project, args):
+    return ['git', '-C', str(project), *args]
+
+
+def _git_result(project: Path, *args):
+    """Run Git read-only. Returns ``(stdout or None, error message or None)``.
+
+    ``stdout`` is None whenever the command failed, timed out or Git is missing, so
+    callers can tell a failure apart from an empty (clean) answer. The child never
+    inherits stdin (``mcp serve`` uses it for JSON-RPC) and undecodable bytes are
+    replaced instead of raising.
+    """
+    try:
+        p = subprocess.run(_git_command(project, args), capture_output=True, stdin=subprocess.DEVNULL,
+                           text=True, encoding='utf-8', errors='replace', timeout=GIT_TIMEOUT,
+                           check=False, env=_git_env())
+    except FileNotFoundError:
+        return None, 'git executable not found'
+    except subprocess.TimeoutExpired:
+        return None, f'timed out after {GIT_TIMEOUT}s'
+    except OSError as error:
+        return None, f'could not run git: {error}'
+    if p.returncode != 0:
+        message = (p.stderr or '').strip().splitlines()
+        return None, (message[0] if message else f'exit status {p.returncode}')[:300]
+    return p.stdout.rstrip('\r\n'), None
+
+
+def _git_out(project: Path, *args):
+    """Git stdout, or None when the command failed."""
+    return _git_result(project, *args)[0]
 
 
 def _git(project: Path, *args):
+    """Backward-compatible helper: stdout, or '' on any failure (use ``_git_out`` to tell them apart)."""
+    return _git_out(project, *args) or ''
+
+
+def _not_a_repository(error):
+    return bool(error) and ('not a git repository' in error.lower() or error == 'git executable not found')
+
+
+def _git_count_lines(project: Path, *args):
+    """Count output lines without holding the whole listing in memory. ``(count or None, error)``."""
     try:
-        p = subprocess.run(['git', '-C', str(project), *args], capture_output=True,
-                           text=True, encoding='utf-8', timeout=12, check=False)
-        return p.stdout.rstrip('\r\n') if p.returncode == 0 else ''
-    except (OSError, subprocess.TimeoutExpired):
-        return ''
+        process = subprocess.Popen(_git_command(project, args), stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, env=_git_env())
+    except FileNotFoundError:
+        return None, 'git executable not found'
+    except OSError as error:
+        return None, f'could not run git: {error}'
+    timed_out = threading.Event()
+
+    def _kill():
+        timed_out.set()
+        process.kill()
+
+    timer = threading.Timer(GIT_TIMEOUT, _kill)
+    timer.start()
+    count, last = 0, b'\n'
+    try:
+        stderr_chunks = []
+        reader = threading.Thread(target=lambda: stderr_chunks.append(process.stderr.read()), daemon=True)
+        reader.start()
+        while True:
+            chunk = process.stdout.read(65536)
+            if not chunk:
+                break
+            count += chunk.count(b'\n')
+            last = chunk[-1:]
+        process.wait()
+        reader.join(GIT_TIMEOUT)
+    finally:
+        timer.cancel()
+        process.stdout.close()
+        process.stderr.close()
+    if timed_out.is_set():
+        return None, f'timed out after {GIT_TIMEOUT}s'
+    if process.returncode != 0:
+        message = b''.join(stderr_chunks).decode('utf-8', 'replace').strip().splitlines()
+        return None, (message[0] if message else f'exit status {process.returncode}')[:300]
+    if last != b'\n':
+        count += 1
+    return count, None
+
+
+def _v1_path(path):
+    # v1 also quotes paths that contain a space; v2 quotes only special characters.
+    return f'"{path}"' if ' ' in path and not path.startswith('"') else path
+
+
+def _v1_status_line(line):
+    """Convert one ``git status --porcelain=v2`` entry to the v1 ``XY path`` form."""
+    kind = line[:1]
+    fields = {'1': 8, '2': 9, 'u': 10}.get(kind)
+    if fields is not None:
+        parts = line.split(' ', fields)
+        if len(parts) != fields + 1:
+            return None
+        status = parts[1].replace('.', ' ')
+        if kind == '2':
+            path, _, original = parts[fields].partition('\t')
+            return f'{status} {_v1_path(original)} -> {_v1_path(path)}'
+        return f'{status} {_v1_path(parts[fields])}'
+    if kind in ('?', '!'):
+        return kind * 2 + ' ' + _v1_path(line[2:])
+    return None
+
+
+def git_snapshot(project: Path):
+    """Branch, HEAD and tracked working-tree changes from one ``git status`` call.
+
+    Returns a dict with ``repository`` (False when the folder is not a Git work tree
+    or Git is missing), ``branch``, ``head``, ``changes`` (v1 porcelain lines) and
+    ``error`` (None, or the failure message when Git could not answer).
+    """
+    out, error = _git_result(project, 'status', '--porcelain=v2', '--branch', '--no-ahead-behind', '-uno')
+    if out is None:
+        repository = not _not_a_repository(error)
+        return {'repository': repository, 'branch': None, 'head': None, 'changes': None,
+                'error': error if repository else None}
+    branch = head = None
+    changes = []
+    for line in out.splitlines():
+        if line.startswith('# branch.oid '):
+            value = line[len('# branch.oid '):].strip()
+            head = value if re.fullmatch(r'[0-9a-f]{7,64}', value) else None
+        elif line.startswith('# branch.head '):
+            value = line[len('# branch.head '):].strip()
+            branch = None if value == '(detached)' else value
+        elif not line.startswith('#'):
+            converted = _v1_status_line(line)
+            if converted is not None:
+                changes.append(converted)
+    return {'repository': True, 'branch': branch, 'head': head, 'changes': changes, 'error': None}
 
 
 EVIDENCE_FILES = ('NOTES.md', 'analysis/evidence.md', 'lab/NOTES.md', 'lab/analysis/evidence.md',
@@ -111,10 +250,24 @@ def inspect_project(project):
     project = Path(project).expanduser().resolve()
     if not project.is_dir():
         raise ValueError(f'Project not found: {project}')
-    branch = _git(project, 'branch', '--show-current') or '(unknown or detached)'
-    changes = _git(project, 'status', '--porcelain=v1', '-uno').splitlines()[:30]
-    commits = _git(project, 'log', '-5', '--pretty=format:%h %s').splitlines()
-    tracked = _git(project, 'ls-files').splitlines()
+    git_errors = []
+    snapshot = git_snapshot(project)
+    if snapshot['error']:
+        git_errors.append({'command': 'status', 'error': snapshot['error']})
+    branch = snapshot['branch'] or '(unknown or detached)'
+    changes = (snapshot['changes'] or [])[:30]
+    head = snapshot['head']
+    commits, tracked = [], 0
+    if snapshot['repository']:
+        if head is not None:  # an unborn branch has no history; that is not a failure
+            log, error = _git_result(project, 'log', '-5', '--pretty=format:%h %s')
+            if error:
+                git_errors.append({'command': 'log', 'error': error})
+            commits = (log or '').splitlines()
+        tracked, error = _git_count_lines(project, 'ls-files')
+        if error:
+            git_errors.append({'command': 'ls-files', 'error': error})
+            tracked = 0
     common_tests = ('pytest.ini', 'pyproject.toml', 'package.json', 'Cargo.toml',
                     'build.gradle', 'build.gradle.kts', 'gradlew', 'Makefile')
     test_evidence = sorted({name for name in common_tests if (project / name).exists()})
@@ -129,14 +282,17 @@ def inspect_project(project):
                 todo.append({'path': str(path.relative_to(project)), 'text': text[:220]})
                 if len(todo) >= PENDING_SCAN_LIMIT:
                     break
-    return {'project': str(project), 'generated_at': now(), 'profiles': choose_profiles(project),
-            'branch': branch, 'head_commit': _git(project, 'rev-parse', '--verify', 'HEAD') or None,
+    data = {'project': str(project), 'generated_at': now(), 'profiles': choose_profiles(project),
+            'branch': branch, 'head_commit': head,
             'working_tree_changes': changes, 'recent_commits': commits,
-            'tracked_files': len(tracked), 'test_indicators': test_evidence,
+            'tracked_files': tracked, 'test_indicators': test_evidence,
             'instructions': instructions, 'pending_documented': todo[:PENDING_SCAN_LIMIT],
             'pending_scan_limit': PENDING_SCAN_LIMIT,
             'pending_truncated': len(todo) >= PENDING_SCAN_LIMIT,
             'test_command': _test_command(project), 'evidence_status': _evidence_status(project)}
+    if git_errors:
+        data['git_errors'] = git_errors
+    return data
 
 
 def documented_task_ids(data):
@@ -415,17 +571,47 @@ def _documented_tasks(data):
     return [task for task, _ in _documented_pairs(data)]
 
 
+# A task ID counts only where it leads the item (after the list marker, an optional
+# checkbox and an optional TODO label), optionally wrapped in bold or backticks.
+# Version-like words elsewhere in the text (SHA-256, ISO-8601) are not task IDs.
+_TASK_ID_PATTERN = r'[A-Z][A-Z0-9]+-\d{3,}'
+_LEADING_TASK_ID = re.compile(
+    r'^\s*(?:(?:[-*+]|\d+[.)])\s+)?(?:\[\s\]\s*)?(?:TODO\b[:\s]\s*)?'
+    r'(?:\*\*|__|`)?(' + _TASK_ID_PATTERN + r')(?:\*\*|__|`)?(?![\w-])\s*[:.\-–—)]?\s*')
+_MENTIONED_TASK_ID = re.compile(r'\b' + _TASK_ID_PATTERN + r'\b')
+
+
+def _hash_task_id(path, title):
+    return 'task-' + hashlib.sha256(f'{path}\0{title}'.encode('utf-8')).hexdigest()[:16]
+
+
 def _documented_pairs(data):
-    """(task, pending item) per documented task; a repeated ID keeps its first mention."""
+    """(task, pending item) per documented task.
+
+    An item that starts with a task ID defines that task; a repeated leading ID keeps
+    its first mention. An item without a leading ID that refers to such a task ID
+    (for example "Current next task: RM-009") is the same task, not a new one. Any
+    other item gets a deterministic ID derived from its path and title, so it is
+    never dropped.
+    """
+    pending = data['pending_documented']
+    leading = {}
+    for item in pending:
+        match = _LEADING_TASK_ID.match(item['text'])
+        if match:
+            leading.setdefault(match.group(1), item)
     tasks, seen = [], set()
-    for item in data['pending_documented']:
+    for item in pending:
         path, text = item['path'], item['text']
         title = re.sub(r'^\s*[-*]\s*\[\s\]\s*', '', text).strip()
-        match = re.search(r'\b[A-Z][A-Z0-9]+-\d{3,}\b', title)
-        task_id = match.group(0) if match else 'task-' + hashlib.sha256(
-            f'{path}\0{title}'.encode('utf-8')).hexdigest()[:16]
+        match = _LEADING_TASK_ID.match(text)
         if match:
-            title = title[match.end():].strip(' :-') or title
+            task_id = match.group(1)
+            title = text[match.end():].strip(' :-*`') or title
+        elif any(m in leading for m in _MENTIONED_TASK_ID.findall(text)):
+            continue  # refers to a task defined by its own leading-ID item
+        else:
+            task_id = _hash_task_id(path, title)
         if task_id in seen:
             continue
         seen.add(task_id)
@@ -445,6 +631,12 @@ def _record_delta(previous, current):
         'changed': sorted(identifier for identifier in old.keys() & new.keys()
                           if old[identifier] != new[identifier]),
     }
+
+
+def _git_failed(observed, command):
+    """True when the observation records that ``git <command>`` failed (not merely an empty answer)."""
+    errors = observed.get('git_errors')
+    return isinstance(errors, list) and any(isinstance(e, dict) and e.get('command') == command for e in errors)
 
 
 def _working_tree_paths(observed):
@@ -496,13 +688,14 @@ def _compare_snapshots(previous, current):
     else:
         old_observed = previous['observed']
         new_observed = current['observed']
-        old_files = _working_tree_paths(old_observed)
-        new_files = _working_tree_paths(new_observed)
+        status_failed = _git_failed(old_observed, 'status') or _git_failed(new_observed, 'status')
+        old_files = {} if status_failed else _working_tree_paths(old_observed)
+        new_files = {} if status_failed else _working_tree_paths(new_observed)
         pending_added, pending_resolved = _pending_delta(
             old_observed.get('pending_documented', []),
             new_observed.get('pending_documented', []))
         branch_change = None
-        if old_observed.get('branch') != new_observed.get('branch'):
+        if not status_failed and old_observed.get('branch') != new_observed.get('branch'):
             branch_change = {'from': old_observed.get('branch'), 'to': new_observed.get('branch')}
         head_change = None
         old_head, new_head = old_observed.get('head_commit'), new_observed.get('head_commit')
@@ -548,7 +741,7 @@ def _continuity_state(data, state_path):
         raise ValueError(f'Refusing symlinked state file: {state_path}')
     if state_path.exists():
         try:
-            previous = json.loads(state_path.read_text(encoding='utf-8'))
+            previous = json.loads(state_path.read_text(encoding='utf-8-sig'))
         except (OSError, json.JSONDecodeError) as exc:
             raise ValueError(f'Cannot read private state file: {state_path}') from exc
         if not isinstance(previous, dict):
@@ -631,11 +824,180 @@ def _continuity_state(data, state_path):
     return state
 
 
-def _write_private_state(path, state):
-    descriptor, temporary = tempfile.mkstemp(prefix='.state-', dir=path.parent)
+STATE_LOCK_NAME = 'state.lock'
+STATE_LOCK_WAIT = 10.0       # seconds a writer waits for another writer
+STATE_LOCK_STALE_AFTER = 120.0  # a lock older than this is abandoned (writers hold it for milliseconds)
+
+
+def _pid_alive(pid):
+    if not isinstance(pid, int) or pid <= 0:
+        return False
+    if os.name == 'nt':
+        import ctypes
+        from ctypes import wintypes
+        kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
+        kernel32.OpenProcess.restype = wintypes.HANDLE
+        kernel32.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+        kernel32.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
+        kernel32.CloseHandle.argtypes = (wintypes.HANDLE,)
+        handle = kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:
+            return ctypes.get_last_error() == 5  # access denied: the process exists
+        try:
+            code = wintypes.DWORD()
+            if not kernel32.GetExitCodeProcess(handle, ctypes.byref(code)):
+                return True
+            return code.value == 259  # STILL_ACTIVE
+        finally:
+            kernel32.CloseHandle(handle)
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return True
+
+
+def _lock_owner(lock_path):
+    """(raw text, pid, created) of an existing lock; unreadable fields are None."""
+    try:
+        raw = lock_path.read_text(encoding='utf-8', errors='replace')
+    except OSError:
+        return None, None, None
+    try:
+        info = json.loads(raw)
+    except ValueError:
+        info = {}
+    if not isinstance(info, dict):
+        info = {}
+    pid, created = info.get('pid'), info.get('created')
+    return (raw, pid if isinstance(pid, int) else None,
+            created if isinstance(created, (int, float)) else None)
+
+
+def _lock_is_stale(lock_path, raw, pid, created, stale_after):
+    if created is None:
+        try:
+            created = lock_path.stat().st_mtime
+        except OSError:
+            return False
+    if time.time() - created > stale_after:
+        return True
+    return raw is not None and pid is not None and pid != os.getpid() and not _pid_alive(pid)
+
+
+def _break_stale_lock(lock_path, raw):
+    """Remove a stale lock only if it still holds the content judged stale."""
+    moved = lock_path.with_name(f'{lock_path.name}.stale-{os.getpid()}-{threading.get_ident()}')
+    try:
+        os.replace(lock_path, moved)
+    except OSError:
+        return
+    try:
+        current = moved.read_text(encoding='utf-8', errors='replace')
+    except OSError:
+        current = None
+    if current != raw:  # another writer took the lock in between: give it back
+        try:
+            descriptor = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            with os.fdopen(descriptor, 'w', encoding='utf-8') as stream:
+                stream.write(current or '')
+        except OSError:
+            pass
+    try:
+        os.unlink(moved)
+    except OSError:
+        pass
+
+
+@contextmanager
+def state_lock(folder, *, wait=None, stale_after=None):
+    """Hold ``<folder>/state.lock`` across a read-modify-write of private state.
+
+    The lock is a file created with ``O_CREAT | O_EXCL`` holding the owner's pid and
+    creation time. A lock whose process is gone, or that is older than
+    ``STATE_LOCK_STALE_AFTER`` seconds, is broken. Waiting is bounded by
+    ``STATE_LOCK_WAIT`` seconds; then ``ValueError`` names the owner. When the folder
+    does not exist there is no state to protect and nothing is locked.
+    """
+    wait = STATE_LOCK_WAIT if wait is None else wait
+    stale_after = STATE_LOCK_STALE_AFTER if stale_after is None else stale_after
+    folder = Path(folder)
+    if not folder.is_dir():
+        yield None
+        return
+    lock_path = folder / STATE_LOCK_NAME
+    token = json.dumps({'pid': os.getpid(), 'thread': threading.get_ident(), 'created': time.time()})
+    deadline = time.monotonic() + wait
+    delay = 0.01
+    while True:
+        try:
+            descriptor = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            raw, pid, created = _lock_owner(lock_path)
+            if _lock_is_stale(lock_path, raw, pid, created, stale_after):
+                _break_stale_lock(lock_path, raw)
+                continue
+            if time.monotonic() >= deadline:
+                raise ValueError(f'Private state is locked by another writer (pid {pid or "unknown"}): '
+                                 f'{lock_path}; retry, or delete the lock if no Forge Workbench process '
+                                 'is running') from None
+            time.sleep(delay)
+            delay = min(delay * 2, 0.2)
+            continue
+        except PermissionError:
+            # Windows reports a file pending deletion as access denied; retry like a held lock.
+            if time.monotonic() >= deadline:
+                raise ValueError(f'Cannot create private state lock: {lock_path}') from None
+            time.sleep(delay)
+            continue
+        with os.fdopen(descriptor, 'w', encoding='utf-8') as stream:
+            stream.write(token)
+        break
+    try:
+        yield lock_path
+    finally:
+        raw, _, _ = _lock_owner(lock_path)
+        if raw == token:
+            try:
+                os.unlink(lock_path)
+            except OSError:
+                pass
+
+
+def ensure_private_folder(folder):
+    """Create ``.ai-workbench`` if needed, with a self-ignoring ``.gitignore`` (``*``).
+
+    The user's root ``.gitignore`` is never touched, and an existing
+    ``.ai-workbench/.gitignore`` is kept as it is.
+    """
+    folder = Path(folder)
+    if folder.is_symlink():
+        raise ValueError(f'Refusing symlinked private state folder: {folder}')
+    folder.mkdir(parents=True, exist_ok=True)
+    ignore = folder / '.gitignore'
+    if ignore.exists() or ignore.is_symlink():
+        return
+    try:
+        descriptor = os.open(ignore, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        return
+    with os.fdopen(descriptor, 'w', encoding='utf-8', newline='\n') as stream:
+        stream.write('# Private Forge Workbench state; never commit.\n*\n')
+
+
+def _atomic_write_text(path, text, prefix):
+    """Same-directory atomic replace; refuses to write through a symlink."""
+    path = Path(path)
+    if path.is_symlink():
+        raise ValueError(f'Refusing symlinked private file: {path}')
+    descriptor, temporary = tempfile.mkstemp(prefix=prefix, dir=path.parent)
     try:
         with os.fdopen(descriptor, 'w', encoding='utf-8', newline='\n') as stream:
-            stream.write(json.dumps(state, indent=2, ensure_ascii=False) + '\n')
+            stream.write(text)
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temporary, path)
@@ -647,18 +1009,27 @@ def _write_private_state(path, state):
         raise
 
 
+def _write_private_state(path, state):
+    _atomic_write_text(path, json.dumps(state, indent=2, ensure_ascii=False) + '\n', '.state-')
+
+
 def resume(project, *, agent='codex', dry_run=False, max_tokens=None):
     from .workbench import AGENTS
     if agent not in (*AGENTS, 'all'):
         raise ValueError(f'Unknown agent: {agent}')
-    data = inspect_project(project)
+    data = inspect_project(project)  # Git and file scans run outside the lock
     folder = Path(project).expanduser().resolve() / '.ai-workbench'
     state_path = folder / 'state.json'
-    state = _continuity_state(data, state_path)
-    content = continuation_markdown(data, agent=agent, delta=state['latest_delta'], state=state,
-                                    max_tokens=max_tokens)
-    if not dry_run:
-        folder.mkdir(exist_ok=True)
-        (folder / 'CONTEXT.md').write_text(content, encoding='utf-8')
+    if dry_run:
+        state = _continuity_state(data, state_path)
+        content = continuation_markdown(data, agent=agent, delta=state['latest_delta'], state=state,
+                                        max_tokens=max_tokens)
+        return {'data': data, 'markdown': content, 'written': False}
+    ensure_private_folder(folder)
+    with state_lock(folder):
+        state = _continuity_state(data, state_path)  # re-read under the lock
+        content = continuation_markdown(data, agent=agent, delta=state['latest_delta'], state=state,
+                                        max_tokens=max_tokens)
+        _atomic_write_text(folder / 'CONTEXT.md', content, '.context-')
         _write_private_state(state_path, state)
-    return {'data': data, 'markdown': content, 'written': not dry_run}
+    return {'data': data, 'markdown': content, 'written': True}
