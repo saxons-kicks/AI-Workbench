@@ -59,7 +59,11 @@ __CHART__
 const items = JSON.parse(document.getElementById('data').textContent);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => /^https?:\\/\\//i.test(u) ? u : '#';
-const favCmd = x => (x.favorite ? 'forge-workbench favorite remove resource ' : 'forge-workbench favorite add resource ') + '"' + String(x.url || '').replace(/"/g, '\\"') + '"';
+// Prefer the hex catalog ID; otherwise single-quote the URL (literal in POSIX shells and PowerShell)
+// after percent-encoding every quote character so untrusted URLs cannot inject `$(...)` on paste.
+const shellArg = u => "'" + String(u || '').replace(/['‘’‚‛]/g, c => c === "'" ? '%27' : encodeURIComponent(c)) + "'";
+const favCmd = x => (x.favorite ? 'forge-workbench favorite remove resource ' : 'forge-workbench favorite add resource ')
+  + (/^[A-Za-z0-9_-]+$/.test(x.id || '') ? x.id : shellArg(x.url));
 function copyText(text, btn){
   const done = () => { const prev = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = prev; }, 1400); };
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -132,7 +136,7 @@ def catalog_html(items, *, generated, risks=None, favorites=None):
     favorite_urls = {entry['key']: entry for entry in (favorites or []) if entry.get('kind') == 'resource'}
     rows = []
     for item in items:
-        rows.append({'title': item.get('title', ''), 'url': item.get('url', ''),
+        rows.append({'id': str(item.get('id') or ''), 'title': item.get('title', ''), 'url': item.get('url', ''),
                      'description': (item.get('description') or '')[:300],
                      'categories': item.get('categories', []), 'sources': item.get('sources', []),
                      'active': item.get('active', True),
@@ -173,8 +177,9 @@ def catalog_html(items, *, generated, risks=None, favorites=None):
         chart_svg = (f'<section aria-label="Category distribution" style="margin:12px 0">'
                      f'<svg viewBox="0 0 540 {height}" width="100%" style="max-width:540px;height:auto;display:block">'
                      f'{"".join(bars)}</svg></section>')
-    # Prevent "</script>" inside data from closing the JSON block.
-    data = json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
+    # Escape every "<" so neither "</script>" nor "<!--<script" in untrusted data can
+    # close or re-enter the JSON block's script parsing state.
+    data = json.dumps(rows, ensure_ascii=False).replace('<', '\\u003c')
     return (PAGE.replace('__GENERATED__', html.escape(generated))
             .replace('__STATS__', ''.join(f'<div class="stat"><b>{v}</b>{html.escape(k)}</div>' for k, v in stats))
             .replace('__CHART__', chart_svg)

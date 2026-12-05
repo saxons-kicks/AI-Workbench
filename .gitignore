@@ -18,3 +18,7 @@ data/
 # Private per-user resource catalog (outside the repository by default)
 .ai-workbench/
 .ai-workbench-hub/
+
+# Stray build trees created with a mangled --build-base path (e.g. "UsersName...scratchpkg-...")
+/Users*/
+*scratchpkg*/

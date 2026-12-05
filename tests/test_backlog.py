@@ -283,6 +283,20 @@ class HtmlReportTests(unittest.TestCase):
         self.assertIn('safeUrl', page)
         self.assertIn('x&lt;y', page)
 
+    def test_html_data_block_has_no_raw_angle_brackets(self):
+        items = [{'id': 'abc123', 'title': '<!--<script>', 'url': 'https://example.com/a',
+                  'categories': [], 'sources': ['s']}]
+        page = catalog_html(items, generated='now')
+        data = page.split('<script id="data" type="application/json">', 1)[1].split('</script>', 1)[0]
+        self.assertNotIn('<', data)
+        self.assertEqual(json.loads(data)[0]['title'], '<!--<script>')
+        self.assertEqual(json.loads(data)[0]['id'], 'abc123')
+
+    def test_html_copy_command_avoids_double_quoted_shell_strings(self):
+        page = catalog_html([], generated='now')
+        self.assertIn("const shellArg", page)
+        self.assertNotIn('\'"\' + String(x.url', page)
+
 
 class GamePortSignatureTests(unittest.TestCase):
     def setUp(self):

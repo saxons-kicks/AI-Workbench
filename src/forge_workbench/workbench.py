@@ -12,6 +12,8 @@ from pathlib import Path
 
 import yaml
 
+# Names re-exported from .continuity and .manifest are kept for backward
+# compatibility: other modules, the CLI and tests import them from here.
 from .continuity import (  # noqa: F401
     PENDING_DOCUMENTS,
     PENDING_SCAN_LIMIT,
@@ -41,6 +43,37 @@ from .manifest import (  # noqa: F401
     managed_ignore_text,
     remove_managed,
 )
+
+__all__ = [
+    'AGENTS',
+    'CAPABILITIES',
+    'GLOBAL_ADAPTERS',
+    'ManagedFilePlan',
+    'ManagedFileTransaction',
+    'PENDING_DOCUMENTS',
+    'PENDING_SCAN_LIMIT',
+    'ROOT',
+    '_STATE_SCHEMA_VERSION',
+    '_continuity_state',
+    '_documented_pairs',
+    '_git',
+    '_validate_records',
+    '_validate_skill',
+    '_write_private_state',
+    'bootstrap',
+    'choose_profiles',
+    'continuation_markdown',
+    'documented_task_ids',
+    'global_integration',
+    'inspect_project',
+    'managed_text',
+    'registry',
+    'remove_managed',
+    'resume',
+    'skill_paths',
+    'state_gaps',
+    'suggested_goal',
+]
 
 ROOT = Path(__file__).resolve().parents[2]
 CAPABILITIES = Path(__file__).resolve().parent / 'capabilities'
