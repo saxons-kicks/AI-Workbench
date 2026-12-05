@@ -11,7 +11,8 @@ import shlex
 import time
 from pathlib import Path
 
-from .continuity import _continuity_state, _git, _write_private_state, inspect_project
+from .continuity import (_continuity_state, _git, _write_private_state, ensure_private_folder,
+                         inspect_project, state_lock)
 from .core import now
 from .proc import run_command
 from .secret_scan import redact_text
@@ -166,12 +167,14 @@ def run_validation(project, command=None, *, timeout=120, approve=False):
     }
 
     folder = root / '.ai-workbench'
-    folder.mkdir(exist_ok=True)
+    ensure_private_folder(folder)
     state_path = folder / 'state.json'
-    state = _continuity_state(inspect_project(root), state_path)
-    history = list(state.get('validation_history', []))
-    history.append(evidence)
-    state['validation'] = evidence
-    state['validation_history'] = history[-MAX_VALIDATION_HISTORY:]
-    _write_private_state(state_path, state)
+    observation = inspect_project(root)
+    with state_lock(folder):
+        state = _continuity_state(observation, state_path)
+        history = list(state.get('validation_history', []))
+        history.append(evidence)
+        state['validation'] = evidence
+        state['validation_history'] = history[-MAX_VALIDATION_HISTORY:]
+        _write_private_state(state_path, state)
     return {**evidence, 'approved': True, 'executed': True}

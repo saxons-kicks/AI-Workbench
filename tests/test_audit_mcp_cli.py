@@ -202,10 +202,13 @@ class CliErrorTests(unittest.TestCase):
             with self.subTest(case=case[:2]):
                 self.assert_user_error(*case)
 
-    def test_search_with_corrupt_database_exits_2(self):
+    def test_search_with_corrupt_database_self_heals_without_traceback(self):
         (self.home / 'catalog.db').write_bytes(b'this is definitely not a sqlite database' * 50)
-        self.assert_user_error('search', 'anything', '--reindex')
-        self.assert_user_error('search', 'anything')
+        for args in (('search', 'anything', '--reindex'), ('search', 'anything')):
+            result = run_cli(*args, home=self.home)
+            self.assertEqual(result.returncode, 0, (args, result.stdout[-300:], result.stderr))
+            self.assertNotIn('Traceback', result.stderr, args)
+        self.assertTrue(list(self.home.glob('catalog.db.corrupt-*')))
 
     def test_unexpected_errors_hint_at_debug_variable(self):
 

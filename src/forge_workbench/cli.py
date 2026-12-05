@@ -11,7 +11,7 @@ from .cli_catalog import run_catalog, run_curate, run_mcp, run_references, run_s
 from .cli_handoff import run_handoff
 from .cli_project import run_project_command
 from .cli_sync import run_attach, run_docs, run_favorite, run_report, run_search, run_sync
-from .core import (DEFAULT_HOME, LEGACY_DEFAULT_HOME, NEW_DEFAULT_HOME, detect_browser_files,
+from .core import (atomic_replace, DEFAULT_HOME, LEGACY_DEFAULT_HOME, NEW_DEFAULT_HOME, detect_browser_files,
                    github_from_gh, now, read_catalog)
 from .favorites import KINDS
 from .game_porting import game_catalog
@@ -344,7 +344,7 @@ def _write_html_report(home, target):
             stream.write(content)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(temporary, target)
+        atomic_replace(temporary, target)
     finally:
         Path(temporary).unlink(missing_ok=True)
 
