@@ -1,4 +1,6 @@
 import json
+import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -20,7 +22,9 @@ def _git(project, *args):
 
 
 def _python_command(code):
-    return subprocess.list2cmdline([sys.executable, '-c', code])
+    argv = [sys.executable, '-c', code]
+    # Quote for the platform's own splitter (Windows rules vs POSIX shlex).
+    return subprocess.list2cmdline(argv) if os.name == 'nt' else shlex.join(argv)
 
 
 def _repo(directory):

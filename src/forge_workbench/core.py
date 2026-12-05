@@ -557,7 +557,9 @@ def prepare_private_home(home=None, *, explicit=False):
                     raise ValueError(f'Legacy private home contains a link: {Path(root) / name}')
         with tempfile.TemporaryDirectory(prefix='.forge-workbench-migrate-', dir=selected.parent) as temporary:
             staged = Path(temporary) / 'home'
-            shutil.copytree(LEGACY_DEFAULT_HOME, staged)
+            # Lock files are runtime state; the catalog lock is held (byte-range locked) right
+            # now, and copying it fails on Windows with Python < 3.12.
+            shutil.copytree(LEGACY_DEFAULT_HOME, staged, ignore=shutil.ignore_patterns('*.lock'))
             if not selected.exists():
                 os.rename(staged, selected)
     return selected

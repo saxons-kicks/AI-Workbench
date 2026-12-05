@@ -483,3 +483,17 @@ class AttachInteropTests(AuditCase):
         removed = workbench.remove_managed(self.project)
         self.assertEqual(removed['conflicting'], [])
         self.assertFalse((self.project / '.ai-workbench' / 'RESOURCES.md').exists())
+
+
+@unittest.skipUnless(os.name == 'nt', 'Windows 8.3 short names')
+class ShortPathTests(AuditCase):
+    def test_short_8dot3_path_maps_inside_project(self):
+        import ctypes
+        project = self.root / 'project-with-a-long-directory-name'
+        project.mkdir()
+        buffer = ctypes.create_unicode_buffer(32768)
+        ctypes.windll.kernel32.GetShortPathNameW(str(project), buffer, len(buffer))
+        if '~' not in buffer.value:
+            self.skipTest('8.3 names are disabled on this volume')
+        plan = ManagedFilePlan(project, dry_run=True)
+        self.assertEqual(str(plan._relative(Path(buffer.value) / 'extra.txt')), 'extra.txt')

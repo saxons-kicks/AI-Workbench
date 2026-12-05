@@ -42,6 +42,27 @@ def managed_ignore_text(original):
     return original + eol.join(('', '', APPENDED_IGNORE_NOTE, '.ai-workbench/', ''))
 
 
+def _long_path(path):
+    """Expand Windows 8.3 short names (``RUNNER~1``) without following links.
+
+    ``GetLongPathNameW`` only rewrites name components, so junctions and symlinks keep
+    being detected by the reparse-point checks. Non-existing tails are kept verbatim.
+    """
+    path = Path(path)
+    if os.name != 'nt' or '~' not in str(path):
+        return path
+    import ctypes
+    existing, tail = path, []
+    while not existing.exists() and existing.parent != existing:
+        tail.insert(0, existing.name)
+        existing = existing.parent
+    buffer = ctypes.create_unicode_buffer(32768)
+    length = ctypes.windll.kernel32.GetLongPathNameW(str(existing), buffer, len(buffer))
+    if not 0 < length < len(buffer):
+        return path
+    return Path(buffer.value, *tail)
+
+
 def has_ignore_rule(text):
     """True when an ignore file already contains an equivalent ``.ai-workbench/`` rule."""
     for index, line in enumerate(text.splitlines()):
@@ -328,7 +349,7 @@ class ManagedFileTransaction:
         if not target.is_absolute():
             target = self.project / target
         try:
-            relative = target.absolute().relative_to(self.project).as_posix()
+            relative = _long_path(target.absolute()).relative_to(self.project).as_posix()
         except ValueError as error:
             raise ValueError(f'Transaction path is outside project: {path}') from error
         pure = PurePosixPath(relative)
@@ -690,7 +711,7 @@ class ManagedFilePlan:
         if not target.is_absolute():
             target = self.project / target
         try:
-            relative = target.absolute().relative_to(self.project).as_posix()
+            relative = _long_path(target.absolute()).relative_to(self.project).as_posix()
         except ValueError as error:
             raise ValueError(f'Managed path is outside project: {path}') from error
         pure = PurePosixPath(relative)
