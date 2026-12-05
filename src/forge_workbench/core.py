@@ -270,29 +270,42 @@ def categories_for(item, taxonomy=None):
     return sorted(points, key=lambda x: (-points[x]['score'], x))[:3], points
 
 
-def merged_index(old, incoming, seen_at=None):
-    """Merge resources; new IDs get ``first_seen`` so later reports can show deltas."""
+def merged_index(old, incoming, seen_at=None, synced_sources=None):
+    """Merge resources; preserve history while tracking ``first_seen``, ``last_seen`` and ``active_sources``."""
     seen_at = seen_at or now()
     old, _ = sanitize_resources(old)
     incoming, _ = sanitize_resources(incoming)
+    synced_set = set(synced_sources) if synced_sources is not None else None
     db = {}
     for item in old:
         normalized = canonical_url(item.get('url'))
         key = hashlib.sha256(normalized.encode('utf-8')).hexdigest()[:20] if normalized else str(item['id'])
-        db[key] = {**item, 'id': key, 'canonical_url': normalized} if key != str(item['id']) else item
+        entry = {**item, 'id': key, 'canonical_url': normalized} if key != str(item['id']) else dict(item)
+        if synced_set is not None:
+            prev_active = set(entry.get('active_sources') if entry.get('active_sources') is not None else entry.get('sources', []))
+            prev_active -= synced_set
+            entry['active_sources'] = sorted(prev_active)
+            entry['active'] = bool(prev_active)
+        db[key] = entry
     for item in incoming:
         normalized = canonical_url(item.get('url'))
         if not normalized:
             continue
         key = hashlib.sha256(normalized.encode('utf-8')).hexdigest()[:20]
         current = db.get(key, {})
+        src = item.get('source', 'unknown')
         sources = set(current.get('sources', []))
-        sources.add(item.get('source', 'unknown'))
+        sources.add(src)
         target = dict(current)
         for k, v in item.items():
             if v not in ('', None, [], {}):
                 target[k] = v
-        target.update({'id': key, 'canonical_url': normalized, 'sources': sorted(sources)})
+        target.update({'id': key, 'canonical_url': normalized, 'sources': sorted(sources), 'last_seen': seen_at})
+        if synced_set is not None or 'active_sources' in current:
+            active_srcs = set(current.get('active_sources') if current.get('active_sources') is not None else current.get('sources', []))
+            active_srcs.add(src)
+            target['active_sources'] = sorted(active_srcs)
+            target['active'] = bool(active_srcs)
         if not current:
             target['first_seen'] = seen_at
         elif current.get('first_seen'):

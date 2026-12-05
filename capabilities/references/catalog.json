@@ -5089,824 +5089,6 @@
       "license": "GPL-3.0.",
       "license_source": "https://github.com/RafaelGodoyEbert/ViralCutter/blob/main/LICENSE"
     },
-    "piracy-1337x-to": {
-      "title": "1337x — general torrent index",
-      "url": "https://1337x.to/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Torrent trackers and indexes"
-    },
-    "piracy-thepiratebay-org": {
-      "title": "The Pirate Bay — general torrent index",
-      "url": "https://thepiratebay.org/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Torrent trackers and indexes"
-    },
-    "piracy-rarbg-to": {
-      "title": "RARBG — defunct torrent index (legacy link)",
-      "url": "https://rarbg.to/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Torrent trackers and indexes"
-    },
-    "piracy-torrentleech-org": {
-      "title": "TorrentLeech — private tracker",
-      "url": "https://www.torrentleech.org/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Torrent trackers and indexes"
-    },
-    "piracy-speedapp-io": {
-      "title": "SpeedApp — private tracker",
-      "url": "https://speedapp.io/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Torrent trackers and indexes"
-    },
-    "piracy-brsociety-club": {
-      "title": "BrSociety — Brazilian private tracker",
-      "url": "https://brsociety.club/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Torrent trackers and indexes"
-    },
-    "piracy-fitgirl-repacks-site": {
-      "title": "FitGirl Repacks — compressed PC game repacks",
-      "url": "https://fitgirl-repacks.site/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-dodi-repacks-site": {
-      "title": "DODI Repacks — PC game repacks",
-      "url": "https://dodi-repacks.site/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-dodi-repacks-download": {
-      "title": "DODI Repacks — alternate domain",
-      "url": "https://dodi-repacks.download/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-elamigos-site": {
-      "title": "ElAmigos — PC game releases",
-      "url": "https://elamigos.site/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-elamigos-games-com": {
-      "title": "ElAmigos Games — mirror/index",
-      "url": "https://www.elamigos-games.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-gnarly-repacks-site": {
-      "title": "Gnarly Repacks — PC game repacks",
-      "url": "https://www.gnarly-repacks.site/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-game-repack-site": {
-      "title": "Game Repack — PC game repacks",
-      "url": "https://game-repack.site/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-repack-me": {
-      "title": "Repack.me — repack notices",
-      "url": "https://repack.me/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-kaoskrew-org": {
-      "title": "KaOsKrew — PC game repacks",
-      "url": "https://kaoskrew.org/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-online-fix-me": {
-      "title": "Online-Fix — multiplayer fixes for unlicensed copies",
-      "url": "https://online-fix.me/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-skidrowreloaded-com": {
-      "title": "Skidrow & Reloaded — scene release mirror",
-      "url": "https://www.skidrowreloaded.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-plazapcgames-com": {
-      "title": "Plaza PC Games — direct-download index",
-      "url": "https://plazapcgames.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-dlxbgame-com": {
-      "title": "DLXBGame — direct-download index",
-      "url": "https://dlxbgame.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-allvoices38-com-games": {
-      "title": "AllVoices Games — direct-download index",
-      "url": "https://allvoices38.com/games",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-emersonlinogames-blogspot-com": {
-      "title": "Emerson Lino Games — Brazilian download blog",
-      "url": "https://emersonlinogames.blogspot.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · PC game repacks"
-    },
-    "piracy-coolrom-com-au": {
-      "title": "CoolROM — retro ROM archive",
-      "url": "https://coolrom.com.au/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · ROMs and console dumps"
-    },
-    "piracy-retrostic-com-pt": {
-      "title": "Retrostic — retro ROM archive",
-      "url": "https://www.retrostic.com/pt",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · ROMs and console dumps"
-    },
-    "piracy-romspedia-com": {
-      "title": "Romspedia — retro ROM archive",
-      "url": "https://www.romspedia.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · ROMs and console dumps"
-    },
-    "piracy-romsfun-com": {
-      "title": "ROMsFun — console ROM archive",
-      "url": "https://romsfun.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · ROMs and console dumps"
-    },
-    "piracy-dlpsgame-com-category-ps5": {
-      "title": "DLPSGame — PS4/PS5 dump index",
-      "url": "https://dlpsgame.com/category/ps5/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · ROMs and console dumps"
-    },
-    "piracy-pspkg-com": {
-      "title": "PSPKG — PlayStation package index",
-      "url": "https://pspkg.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · ROMs and console dumps"
-    },
-    "piracy-superpsx-com": {
-      "title": "SuperPSX — PlayStation dump index",
-      "url": "https://www.superpsx.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · ROMs and console dumps"
-    },
-    "piracy-viking-fd06-onrender-com": {
-      "title": "Viking Games — console dump index",
-      "url": "https://viking-fd06.onrender.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · ROMs and console dumps"
-    },
-    "piracy-zerodaysofficial-github-io-zer0game": {
-      "title": "ZER0GAME — console dump index",
-      "url": "https://zerodaysofficial.github.io/zer0game/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · ROMs and console dumps"
-    },
-    "piracy-liteapks-com": {
-      "title": "LiteAPKs — modded APKs",
-      "url": "https://liteapks.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "mobile-app"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Modded APK sites"
-    },
-    "piracy-modder-me": {
-      "title": "Modder — modded APKs",
-      "url": "https://modder.me/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "mobile-app"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Modded APK sites"
-    },
-    "piracy-modyolo-com": {
-      "title": "Modyolo — modded APKs",
-      "url": "https://modyolo.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "mobile-app"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Modded APK sites"
-    },
-    "piracy-apkvision-org": {
-      "title": "ApkVision — modded APKs",
-      "url": "https://apkvision.org/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "mobile-app"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Modded APK sites"
-    },
-    "piracy-acervoapkbr-blogspot-com": {
-      "title": "Acervo Videojogos — Android APKs and emulators",
-      "url": "https://acervoapkbr.blogspot.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "mobile-app"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Modded APK sites"
-    },
-    "piracy-topflix-fm": {
-      "title": "TopFlix — unofficial movie/series streaming",
-      "url": "https://topflix.fm/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Unofficial streaming and IPTV"
-    },
-    "piracy-multicanaisk-com": {
-      "title": "Multicanais — unofficial live TV",
-      "url": "https://multicanaisk.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Unofficial streaming and IPTV"
-    },
-    "piracy-portaldarmc-com-br-futebol-ao-vivo-online": {
-      "title": "Portal RMC — unofficial live football",
-      "url": "https://portaldarmc.com.br/futebol-ao-vivo-online/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Unofficial streaming and IPTV"
-    },
-    "piracy-libgen-is": {
-      "title": "Library Genesis — shadow library",
-      "url": "https://libgen.is/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Shadow libraries (books)"
-    },
-    "piracy-z-library-sk": {
-      "title": "Z-Library — shadow library",
-      "url": "https://z-library.sk/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Shadow libraries (books)"
-    },
-    "piracy-pt-z-lib-fm": {
-      "title": "Z-Library — Portuguese mirror",
-      "url": "https://pt.z-lib.fm/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Shadow libraries (books)"
-    },
-    "piracy-welib-org": {
-      "title": "WeLib — shadow library search",
-      "url": "https://welib.org/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Shadow libraries (books)"
-    },
-    "piracy-readanybook-com": {
-      "title": "ReadAnyBook — online book reader",
-      "url": "https://www.readanybook.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Shadow libraries (books)"
-    },
-    "piracy-doceru-com": {
-      "title": "Doceru — document sharing",
-      "url": "https://doceru.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Shadow libraries (books)"
-    },
-    "piracy-downloadcursos-gratis": {
-      "title": "DownloadCursos.gratis — paid-course downloads",
-      "url": "https://downloadcursos.gratis/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Course downloads"
-    },
-    "piracy-downloadcursos-top": {
-      "title": "DownloadCursos.top — paid-course downloads",
-      "url": "https://downloadcursos.top/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Course downloads"
-    },
-    "piracy-fmhy-net": {
-      "title": "FMHY — Free Media Heck Yeah wiki",
-      "url": "https://fmhy.net/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding",
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Megathreads, wikis and communities"
-    },
-    "piracy-reddit-com-r-piracy-wiki-megathread": {
-      "title": "r/Piracy megathread",
-      "url": "https://www.reddit.com/r/Piracy/wiki/megathread/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding",
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Megathreads, wikis and communities"
-    },
-    "piracy-rentry-org-pgames": {
-      "title": "Pirated Games megathread (rentry)",
-      "url": "https://rentry.org/pgames",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding",
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Megathreads, wikis and communities"
-    },
-    "piracy-ripped-guide-pc-software-games": {
-      "title": "Ripped Guide — PC games section",
-      "url": "https://ripped.guide/PC-Software/Games/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding",
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Megathreads, wikis and communities"
-    },
-    "piracy-pirataria-link": {
-      "title": "Pirataria.link — Brazilian link index",
-      "url": "https://pirataria.link/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding",
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Megathreads, wikis and communities"
-    },
-    "piracy-hacksnation-com": {
-      "title": "HacksNation — cheats and cracks forum",
-      "url": "https://hacksnation.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding",
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Megathreads, wikis and communities"
-    },
-    "piracy-lemmy-dbzer0-com-c-pirataria": {
-      "title": "Lemmy c/pirataria — Brazilian community",
-      "url": "https://lemmy.dbzer0.com/c/pirataria",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding",
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Megathreads, wikis and communities"
-    },
-    "piracy-phtn-app-c-pirataria-lemmy-dbzer0-com": {
-      "title": "Photon — c/pirataria web client",
-      "url": "https://phtn.app/c/pirataria@lemmy.dbzer0.com",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "game-modding",
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check",
-        "tos-check"
-      ],
-      "group": "Piracy · Megathreads, wikis and communities"
-    },
     "alchaincyf-huashu-design": {
       "title": "alchaincyf/huashu-design",
       "url": "https://github.com/alchaincyf/huashu-design",
@@ -8860,20 +8042,6 @@
       "reviewed": "2026-11-23",
       "description": "Experimental Xbox One (Durango) & Series X|S (Scarlett) compatibility layer for Windows"
     },
-    "baairon-torlink": {
-      "title": "baairon/torlink",
-      "url": "https://github.com/baairon/torlink",
-      "category": "piracy-indexes",
-      "kind": "tool",
-      "areas": [
-        "desktop"
-      ],
-      "risk": [
-        "piracy"
-      ],
-      "reviewed": "2026-11-23",
-      "description": "👾 A sleek, zero-setup torrent finder and downloader that lives right in your terminal."
-    },
     "duwqijlk-google-trial-tool": {
       "title": "duwqijlk/google-trial-tool",
       "url": "https://github.com/duwqijlk/google-trial-tool",
@@ -11474,22 +10642,6 @@
       "group": "3D and game-engine agents",
       "description": "Agent skill for Roblox animation in Blender covering premise, stills, and camera direction."
     },
-    "hypetvbr-com": {
-      "title": "HypeTv · HypeMeet",
-      "url": "https://hypetvbr.com/",
-      "category": "piracy-indexes",
-      "kind": "site",
-      "areas": [
-        "content-creation"
-      ],
-      "risk": [
-        "piracy",
-        "licensing-check"
-      ],
-      "reviewed": "2026-12-02",
-      "group": "Piracy · Unofficial streaming and IPTV",
-      "description": "Unofficial Brazilian TV streaming and live media portal."
-    },
     "iart-ai-motion-skills": {
       "title": "iart-ai/motion-skills",
       "url": "https://github.com/iart-ai/motion-skills",
@@ -12203,6 +11355,273 @@
       "risk": [],
       "reviewed": "2026-12-04",
       "description": "Real-ESRGAN model and tooling for image and video restoration."
+    },
+    "affaan-m-ecc": {
+      "title": "affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "security"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Agent harness performance optimization system with skills, instincts, memory, security and research-first workflows for Claude Code, Codex, Opencode and Cursor."
+    },
+    "anil-matcha-open-generative-ai": {
+      "title": "Anil-matcha/Open-Generative-AI",
+      "url": "https://github.com/Anil-matcha/Open-Generative-AI",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [
+        "tos-check",
+        "licensing-check"
+      ],
+      "reviewed": "2026-12-05",
+      "description": "Self-hosted AI image and video generation studio integrating multiple third-party generative models via API."
+    },
+    "awesome-selfhosted-awesome-selfhosted": {
+      "title": "awesome-selfhosted/awesome-selfhosted",
+      "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+      "category": "other",
+      "kind": "list",
+      "areas": [
+        "cloud-infrastructure",
+        "devops",
+        "operations"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Curated list of free-software network services and web applications that can be hosted on your own servers."
+    },
+    "donnemartin-system-design-primer": {
+      "title": "donnemartin/system-design-primer",
+      "url": "https://github.com/donnemartin/system-design-primer",
+      "category": "guides",
+      "kind": "guide",
+      "areas": [
+        "backend",
+        "cloud-infrastructure"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Study guide and Anki flashcards for designing large-scale distributed systems and preparing for system design interviews."
+    },
+    "ebookfoundation-free-programming-books": {
+      "title": "EbookFoundation/free-programming-books",
+      "url": "https://github.com/EbookFoundation/free-programming-books",
+      "category": "guides",
+      "kind": "list",
+      "areas": [
+        "backend",
+        "frontend",
+        "data-engineering"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Community-curated index of freely available programming books, courses and learning resources."
+    },
+    "every-app-open-seo": {
+      "title": "every-app/open-seo",
+      "url": "https://github.com/every-app/open-seo",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "marketing",
+        "ai-automation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Open-source SEO analysis, site audit, keyword research and MCP-ready toolkit positioned as an alternative to Semrush and Ahrefs."
+    },
+    "freecodecamp-freecodecamp": {
+      "title": "freeCodeCamp/freeCodeCamp",
+      "url": "https://github.com/freeCodeCamp/freeCodeCamp",
+      "category": "guides",
+      "kind": "course",
+      "areas": [
+        "fullstack",
+        "frontend",
+        "backend"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Open-source learning platform and curriculum covering math, programming, web development and computer science."
+    },
+    "jwasham-coding-interview-university": {
+      "title": "jwasham/coding-interview-university",
+      "url": "https://github.com/jwasham/coding-interview-university",
+      "category": "guides",
+      "kind": "guide",
+      "areas": [
+        "backend",
+        "data-engineering"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Structured computer science and algorithms study plan for software engineering interview preparation."
+    },
+    "microsoft-playwright": {
+      "title": "microsoft/playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "category": "qa",
+      "kind": "repository",
+      "areas": [
+        "qa-testing",
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Cross-browser web testing and automation framework supporting Chromium, Firefox and WebKit with a unified API."
+    },
+    "nilbuild-developer-roadmap": {
+      "title": "nilbuild/developer-roadmap",
+      "url": "https://github.com/nilbuild/developer-roadmap",
+      "category": "guides",
+      "kind": "guide",
+      "areas": [
+        "frontend",
+        "backend",
+        "devops"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Interactive developer roadmaps, guides and educational content (roadmap.sh) across engineering roles and stacks."
+    },
+    "oneweb-llc-open-higgsfield-ai": {
+      "title": "OneWeb-LLC/Open-Higgsfield-AI",
+      "url": "https://github.com/OneWeb-LLC/Open-Higgsfield-AI",
+      "category": "content-media",
+      "kind": "repository",
+      "areas": [
+        "content-creation",
+        "ai-automation"
+      ],
+      "risk": [
+        "tos-check",
+        "licensing-check",
+        "experimental"
+      ],
+      "reviewed": "2026-12-05",
+      "description": "Self-hosted AI image generation and cinema studio fork integrating multiple third-party generative models via API."
+    },
+    "openclaw-openclaw": {
+      "title": "openclaw/openclaw",
+      "url": "https://github.com/openclaw/openclaw",
+      "category": "agent-tooling",
+      "kind": "repository",
+      "areas": [
+        "ai-automation",
+        "desktop"
+      ],
+      "risk": [
+        "authorized-only"
+      ],
+      "reviewed": "2026-12-05",
+      "description": "Cross-platform personal AI assistant designed to execute local and external actions across operating systems."
+    },
+    "openwhispr-openwhispr": {
+      "title": "OpenWhispr/openwhispr",
+      "url": "https://github.com/OpenWhispr/openwhispr",
+      "category": "desktop-tools",
+      "kind": "tool",
+      "areas": [
+        "desktop",
+        "ai-automation",
+        "content-creation"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Cross-platform voice-to-text dictation app supporting local Whisper/Parakeet models and bring-your-own-key cloud models."
+    },
+    "opf-openproject": {
+      "title": "opf/openproject",
+      "url": "https://github.com/opf/openproject",
+      "category": "other",
+      "kind": "repository",
+      "areas": [
+        "product-management",
+        "operations"
+      ],
+      "risk": [
+        "licensing-check"
+      ],
+      "reviewed": "2026-12-05",
+      "description": "Open-source project and portfolio management software with agile boards, issue tracking, roadmaps and Gantt charts (GPL-3.0)."
+    },
+    "practical-tutorials-project-based-learning": {
+      "title": "practical-tutorials/project-based-learning",
+      "url": "https://github.com/practical-tutorials/project-based-learning",
+      "category": "guides",
+      "kind": "list",
+      "areas": [
+        "fullstack",
+        "backend",
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Curated list of hands-on, project-based programming tutorials across multiple languages and stacks."
+    },
+    "public-apis-public-apis": {
+      "title": "public-apis/public-apis",
+      "url": "https://github.com/public-apis/public-apis",
+      "category": "other",
+      "kind": "list",
+      "areas": [
+        "api-integration",
+        "backend"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Collective directory of free public APIs organized by category for software and web development."
+    },
+    "sindresorhus-awesome": {
+      "title": "sindresorhus/awesome",
+      "url": "https://github.com/sindresorhus/awesome",
+      "category": "other",
+      "kind": "list",
+      "areas": [
+        "operations",
+        "backend",
+        "frontend"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Meta-directory of curated Awesome lists spanning programming languages, tools, platforms and engineering topics."
+    },
+    "trimstray-the-book-of-secret-knowledge": {
+      "title": "trimstray/the-book-of-secret-knowledge",
+      "url": "https://github.com/trimstray/the-book-of-secret-knowledge",
+      "category": "review-security",
+      "kind": "list",
+      "areas": [
+        "security",
+        "devops"
+      ],
+      "risk": [
+        "authorized-only"
+      ],
+      "reviewed": "2026-12-05",
+      "description": "Curated collection of CLI/web tools, manuals, cheatsheets and references for sysadmins, DevOps and security researchers."
+    },
+    "vinta-awesome-python": {
+      "title": "vinta/awesome-python",
+      "url": "https://github.com/vinta/awesome-python",
+      "category": "other",
+      "kind": "list",
+      "areas": [
+        "backend",
+        "data-engineering"
+      ],
+      "risk": [],
+      "reviewed": "2026-12-05",
+      "description": "Curated list of Python frameworks, libraries, software and resources."
     }
   }
 }

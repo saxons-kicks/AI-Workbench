@@ -6,13 +6,18 @@ semantic vector search is fused with FTS5 using Reciprocal Rank Fusion (RRF).
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import sqlite3
 import struct
 from pathlib import Path
 
-from .core import prepare_private_home, read_catalog
-from .references import reference_catalog
+from .core import canonical_url, prepare_private_home, read_catalog
+from .references import CATALOG_PATH, effective_references, local_references_path
+
+INDEX_SCHEMA_VERSION = '2'
+ALL_SOURCES = ('catalog', 'references', 'skills', 'docs', 'handoffs')
 
 
 def semantic_capabilities():
@@ -32,6 +37,47 @@ def semantic_capabilities():
             'hybrid_ready': has_vec and has_embed}
 
 
+def _stat_sig(path):
+    p = Path(path)
+    try:
+        st = p.stat()
+    except OSError:
+        return 'missing'
+    return f'{st.st_mtime_ns}:{st.st_size}'
+
+
+def _source_fingerprint(source, home, project=None):
+    home = Path(home)
+    if source == 'catalog':
+        return _stat_sig(home / 'catalog.json')
+    if source == 'references':
+        return f'{_stat_sig(CATALOG_PATH)}|{_stat_sig(local_references_path(home))}'
+    if source == 'skills':
+        from .workbench import registry
+        parts = []
+        for name, directory in sorted(registry()['skills'].items()):
+            parts.append(f'{name}:{_stat_sig(Path(directory) / "SKILL.md")}')
+        return hashlib.sha256('|'.join(parts).encode('utf-8')).hexdigest()[:24]
+    if source == 'docs':
+        from .doc_index import list_doc_roots
+        roots = list_doc_roots(home)
+        parts = [_stat_sig(home / 'docs.json')]
+        for root in roots:
+            p = Path(root)
+            parts.append(f'{p}:{_stat_sig(p)}')
+            if p.is_dir():
+                for child in sorted(p.rglob('*'))[:200]:
+                    if child.is_file():
+                        parts.append(f'{child.name}:{_stat_sig(child)}')
+        return hashlib.sha256('|'.join(parts).encode('utf-8')).hexdigest()[:24]
+    if source == 'handoffs':
+        if project is None:
+            return 'none'
+        state_file = Path(project).expanduser().resolve() / '.ai-workbench' / 'state.json'
+        return f'{state_file}:{_stat_sig(state_file)}'
+    return 'unknown'
+
+
 def _collect_documents(home=None, source='all', project=None):
     home = prepare_private_home() if home is None else home
     docs = []
@@ -46,7 +92,7 @@ def _collect_documents(home=None, source='all', project=None):
                 'body': item.get('description') or '',
             })
     if source in ('all', 'references'):
-        for key, ref in reference_catalog().get('references', {}).items():
+        for key, ref in effective_references(home=home).get('references', {}).items():
             docs.append({
                 'key': f'ref:{key}',
                 'source': 'references',
@@ -69,7 +115,6 @@ def _collect_documents(home=None, source='all', project=None):
                 'body': text,
             })
     if source in ('all', 'handoffs') and project is not None:
-        import json
         root = Path(project).expanduser().resolve() / '.ai-workbench'
         state_file = root / 'state.json'
         if state_file.is_file():
@@ -101,11 +146,16 @@ def _collect_documents(home=None, source='all', project=None):
     return docs
 
 
-def _fts_query(query):
-    tokens = re.findall(r'[A-Za-z0-9_]+', str(query or ''))
+def _fts_tokens(query):
+    raw = re.findall(r'\w+', str(query or ''), flags=re.UNICODE)
+    return [t for t in raw if t.strip('_')][:12]
+
+
+def _fts_query(query, *, operator='AND'):
+    tokens = _fts_tokens(query)
     if not tokens:
         return ''
-    return ' OR '.join(f'"{t}"*' for t in tokens[:12])
+    return f' {operator} '.join(f'"{t}"*' for t in tokens)
 
 
 def _serialize(vec):
@@ -123,8 +173,84 @@ def _open_db(db_path, *, enable_vec=False):
     return conn
 
 
+def _create_schema(conn):
+    conn.executescript("""
+        CREATE TABLE IF NOT EXISTS meta (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS docs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            doc_key TEXT UNIQUE NOT NULL,
+            source TEXT NOT NULL,
+            title TEXT NOT NULL,
+            url TEXT NOT NULL,
+            tags TEXT NOT NULL,
+            body TEXT NOT NULL
+        );
+        CREATE VIRTUAL TABLE IF NOT EXISTS docs_fts USING fts5(
+            title, tags, body, content='docs', content_rowid='id',
+            tokenize='unicode61 remove_diacritics 2'
+        );
+        CREATE TRIGGER IF NOT EXISTS docs_ai AFTER INSERT ON docs BEGIN
+            INSERT INTO docs_fts(rowid, title, tags, body)
+            VALUES (new.id, new.title, new.tags, new.body);
+        END;
+        CREATE TRIGGER IF NOT EXISTS docs_ad AFTER DELETE ON docs BEGIN
+            INSERT INTO docs_fts(docs_fts, rowid, title, tags, body)
+            VALUES('delete', old.id, old.title, old.tags, old.body);
+        END;
+        CREATE TRIGGER IF NOT EXISTS docs_au AFTER UPDATE ON docs BEGIN
+            INSERT INTO docs_fts(docs_fts, rowid, title, tags, body)
+            VALUES('delete', old.id, old.title, old.tags, old.body);
+            INSERT INTO docs_fts(rowid, title, tags, body)
+            VALUES (new.id, new.title, new.tags, new.body);
+        END;
+    """)
+
+
+def _schema_is_current(conn):
+    has_meta = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='meta'"
+    ).fetchone()
+    if not has_meta:
+        return False
+    row = conn.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
+    return bool(row and row[0] == INDEX_SCHEMA_VERSION)
+
+
+def _reset_tables(conn):
+    conn.executescript("""
+        DROP TRIGGER IF EXISTS docs_ai;
+        DROP TRIGGER IF EXISTS docs_ad;
+        DROP TRIGGER IF EXISTS docs_au;
+        DROP TABLE IF EXISTS docs_vec;
+        DROP TABLE IF EXISTS docs_fts;
+        DROP TABLE IF EXISTS docs;
+        DROP TABLE IF EXISTS meta;
+    """)
+    _create_schema(conn)
+    conn.execute("INSERT OR REPLACE INTO meta(key, value) VALUES ('schema_version', ?)",
+                 (INDEX_SCHEMA_VERSION,))
+
+
+def _rebuild_vectors(conn):
+    from fastembed import TextEmbedding
+    conn.execute('DROP TABLE IF EXISTS docs_vec')
+    rows = conn.execute('SELECT id, title, tags, body FROM docs ORDER BY id').fetchall()
+    if not rows:
+        return
+    model = TextEmbedding()
+    texts = [f'{r[1]} {r[2]} {r[3]}'.strip() for r in rows]
+    embeddings = list(model.embed(texts))
+    dim = len(embeddings[0])
+    conn.execute(f'CREATE VIRTUAL TABLE docs_vec USING vec0(rowid INTEGER PRIMARY KEY, embedding float[{dim}])')
+    for row, emb in zip(rows, embeddings):
+        conn.execute('INSERT INTO docs_vec(rowid, embedding) VALUES (?, ?)', (row[0], _serialize(emb)))
+
+
 def build_index(home=None, *, source='all', project=None, use_vectors=None):
-    """Build or rebuild ``<home>/catalog.db`` from local catalog, references, skills and handoffs."""
+    """Build or update ``<home>/catalog.db`` from local catalog, references, skills and handoffs."""
     home = prepare_private_home() if home is None else Path(home)
     home.mkdir(parents=True, exist_ok=True)
     db_path = home / 'catalog.db'
@@ -134,61 +260,128 @@ def build_index(home=None, *, source='all', project=None, use_vectors=None):
 
     conn = _open_db(db_path, enable_vec=vectors)
     try:
-        conn.executescript("""
-            DROP TABLE IF EXISTS docs;
-            DROP TABLE IF EXISTS docs_fts;
-            DROP TABLE IF EXISTS docs_vec;
-            CREATE TABLE docs (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                doc_key TEXT UNIQUE NOT NULL,
-                source TEXT NOT NULL,
-                title TEXT NOT NULL,
-                url TEXT NOT NULL,
-                tags TEXT NOT NULL,
-                body TEXT NOT NULL
-            );
-            CREATE VIRTUAL TABLE docs_fts USING fts5(
-                title, tags, body, content='docs', content_rowid='id'
-            );
-            CREATE TRIGGER docs_ai AFTER INSERT ON docs BEGIN
-                INSERT INTO docs_fts(rowid, title, tags, body)
-                VALUES (new.id, new.title, new.tags, new.body);
-            END;
-        """)
+        full_reset = source == 'all' or not _schema_is_current(conn)
+        if full_reset:
+            _reset_tables(conn)
+        else:
+            conn.execute('DELETE FROM docs WHERE source = ?', (source,))
         for doc in docs:
             conn.execute(
-                'INSERT INTO docs(doc_key, source, title, url, tags, body) VALUES (?, ?, ?, ?, ?, ?)',
+                'INSERT OR REPLACE INTO docs(doc_key, source, title, url, tags, body) VALUES (?, ?, ?, ?, ?, ?)',
                 (doc['key'], doc['source'], doc['title'], doc['url'], doc['tags'], doc['body']),
             )
-        if vectors and docs:
-            from fastembed import TextEmbedding
-            model = TextEmbedding()
-            texts = [f"{d['title']} {d['tags']} {d['body']}".strip() for d in docs]
-            embeddings = list(model.embed(texts))
-            dim = len(embeddings[0])
-            conn.execute(f'CREATE VIRTUAL TABLE docs_vec USING vec0(rowid INTEGER PRIMARY KEY, embedding float[{dim}])')
-            for idx, emb in enumerate(embeddings, 1):
-                conn.execute('INSERT INTO docs_vec(rowid, embedding) VALUES (?, ?)', (idx, _serialize(emb)))
+        updated_sources = ALL_SOURCES if source == 'all' else (source,)
+        for src in updated_sources:
+            conn.execute(
+                'INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)',
+                (f'fp:{src}', _source_fingerprint(src, home, project=project)),
+            )
+        if vectors:
+            _rebuild_vectors(conn)
         conn.commit()
     finally:
         conn.close()
     return {'db': str(db_path), 'indexed': len(docs), 'mode': 'hybrid' if vectors else 'fts5'}
 
 
+def _stale_sources(db_path, home, *, source='all', project=None):
+    if not db_path.is_file():
+        return ['all']
+    conn = _open_db(db_path, enable_vec=False)
+    try:
+        if not _schema_is_current(conn):
+            return ['all']
+        meta = dict(conn.execute('SELECT key, value FROM meta').fetchall())
+    except sqlite3.DatabaseError:
+        return ['all']
+    finally:
+        conn.close()
+    targets = ALL_SOURCES if source == 'all' else (source,)
+    stale = []
+    for src in targets:
+        if src == 'handoffs' and project is None:
+            continue
+        expected = _source_fingerprint(src, home, project=project)
+        if meta.get(f'fp:{src}') != expected:
+            stale.append(src)
+    return stale
+
+
+def refresh_existing_index(home=None, *, sources=None, project=None):
+    """Incrementally refresh an existing ``<home>/catalog.db`` if present; no-op otherwise."""
+    home = prepare_private_home() if home is None else Path(home)
+    db_path = home / 'catalog.db'
+    if not db_path.is_file():
+        return None
+    targets = tuple(sources) if sources else ('catalog', 'references')
+    total = 0
+    for src in targets:
+        info = build_index(home, source=src, project=project)
+        total += info['indexed']
+    return {'db': str(db_path), 'indexed': total, 'sources': list(targets)}
+
+
+def _deduplicate_rows(rows, *, limit):
+    merged = []
+    by_url = {}
+    for row in rows:
+        doc_key, src, title, url, tags_str, score = row
+        tags = tags_str.split()
+        norm = canonical_url(url) if str(url or '').startswith(('http://', 'https://')) else ''
+        if norm and norm in by_url:
+            existing = by_url[norm]
+            if src not in existing['sources']:
+                existing['sources'].append(src)
+            seen_tags = set(existing['tags'])
+            for tag in tags:
+                if tag not in seen_tags:
+                    seen_tags.add(tag)
+                    existing['tags'].append(tag)
+            continue
+        entry = {
+            'id': doc_key,
+            'source': src,
+            'sources': [src],
+            'title': title,
+            'url': url,
+            'tags': list(dict.fromkeys(tags)),
+            'score': round(float(score), 4),
+        }
+        if norm:
+            by_url[norm] = entry
+        merged.append(entry)
+        if len(merged) >= limit:
+            break
+    return merged
+
+
 def search_index(query, *, home=None, source='all', project=None, limit=10, reindex=False):
     """Search local catalog, references, skills and handoffs using hybrid RRF or FTS5 BM25 fallback."""
     home = prepare_private_home() if home is None else Path(home)
     db_path = home / 'catalog.db'
-    if reindex or not db_path.is_file():
-        build_info = build_index(home, source=source, project=project)
+    build_info = None
+    if reindex:
+        if not db_path.is_file():
+            build_info = build_index(home, source='all', project=project)
+        else:
+            build_info = build_index(home, source=source, project=project)
     else:
-        build_info = None
-    fts_q = _fts_query(query)
-    if not fts_q:
-        return {'query': query, 'mode': 'empty', 'results': []}
+        stale = _stale_sources(db_path, home, source=source, project=project)
+        if stale == ['all']:
+            build_info = build_index(home, source='all', project=project)
+        elif stale:
+            for src in stale:
+                build_info = build_index(home, source=src, project=project)
+
+    tokens = _fts_tokens(query)
+    fts_and = _fts_query(query, operator='AND')
+    fts_or = _fts_query(query, operator='OR')
+    if not fts_and:
+        return {'query': query, 'mode': 'empty', 'reindexed': build_info is not None, 'results': []}
 
     caps = semantic_capabilities()
     conn = _open_db(db_path, enable_vec=caps['hybrid_ready'])
+    fetch_limit = max(limit * 4, 20)
     try:
         has_vec_table = bool(conn.execute(
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='docs_vec'"
@@ -219,7 +412,7 @@ def search_index(query, *, home=None, source='all', project=None, limit=10, rein
                 WHERE 1=1 {source_filter}
                 ORDER BY fused.score DESC LIMIT ?
             """
-            rows = conn.execute(sql, (fts_q, limit * 3, _serialize(q_vec), limit * 3, *params_tail, limit)).fetchall()
+            rows = conn.execute(sql, (fts_or, fetch_limit, _serialize(q_vec), fetch_limit, *params_tail, fetch_limit)).fetchall()
             mode = 'hybrid'
         else:
             sql = f"""
@@ -228,17 +421,29 @@ def search_index(query, *, home=None, source='all', project=None, limit=10, rein
                 WHERE docs_fts MATCH ? {source_filter}
                 ORDER BY bm25(docs_fts) LIMIT ?
             """
-            rows = conn.execute(sql, (fts_q, *params_tail, limit)).fetchall()
+            rows = conn.execute(sql, (fts_and, *params_tail, fetch_limit)).fetchall()
+            if len(tokens) > 1 and len(rows) < fetch_limit:
+                seen_keys = {r[0] for r in rows}
+                fallback = conn.execute(sql, (fts_or, *params_tail, fetch_limit)).fetchall()
+                for row in fallback:
+                    if row[0] not in seen_keys:
+                        seen_keys.add(row[0])
+                        rows.append(row)
             mode = 'fts5'
     finally:
         conn.close()
+
+    if source == 'all':
+        results = _deduplicate_rows(rows, limit=limit)
+    else:
+        results = [
+            {'id': r[0], 'source': r[1], 'title': r[2], 'url': r[3], 'tags': r[4].split(), 'score': round(float(r[5]), 4)}
+            for r in rows[:limit]
+        ]
 
     return {
         'query': query,
         'mode': mode,
         'reindexed': build_info is not None,
-        'results': [
-            {'id': r[0], 'source': r[1], 'title': r[2], 'url': r[3], 'tags': r[4].split(), 'score': round(float(r[5]), 4)}
-            for r in rows
-        ],
+        'results': results,
     }

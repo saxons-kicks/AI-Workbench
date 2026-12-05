@@ -11,7 +11,7 @@ import urllib.error
 import urllib.request
 
 from .areas import catalog as area_catalog
-from .references import reference_catalog
+from .references import KINDS, reference_catalog
 from .runtime_probe import _ollama_models
 
 DEFAULT_MAX_ENRICH = 25
@@ -50,33 +50,49 @@ def enrich_candidates(candidates, *, model=None, ollama_url='http://127.0.0.1:11
         chosen_model = models[0]
 
     valid_areas = sorted(area_catalog().keys())
-    valid_risks = sorted(reference_catalog().get('risk_labels', {}).keys())
+    catalog_data = reference_catalog()
+    valid_risks = sorted(catalog_data.get('risk_labels', {}).keys())
+    valid_categories = sorted(catalog_data.get('categories', {}).keys())
+    valid_kinds = sorted(KINDS)
     schema = {
         'type': 'object',
         'properties': {
             'summary': {'type': 'string'},
+            'category': {'type': 'string'},
+            'kind': {'type': 'string'},
             'areas': {'type': 'array', 'items': {'type': 'string'}},
             'risk': {'type': 'array', 'items': {'type': 'string'}},
         },
-        'required': ['summary', 'areas', 'risk'],
+        'required': ['summary', 'category', 'kind', 'areas', 'risk'],
     }
     invoker = chat_fn or _chat_json
     enriched = []
     for item in candidates[:limit]:
+        topics = ', '.join((item.get('topics') or [])[:12])
         prompt = (
             f'Title: {item.get("title", "")[:200]}\n'
             f'URL: {item.get("url", "")[:200]}\n'
             f'Description: {item.get("description", "")[:400]}\n'
-            f'Allowed areas: {", ".join(valid_areas)}\n'
-            f'Allowed risk labels: {", ".join(valid_risks)}\n'
-            'Return a concise 1-sentence technical summary, up to 3 allowed areas, and any applicable risk labels.'
+            + (f'Topics: {topics[:240]}\n' if topics else '')
+            + f'Allowed categories: {", ".join(valid_categories)}\n'
+            + f'Allowed kinds: {", ".join(valid_kinds)}\n'
+            + f'Allowed areas: {", ".join(valid_areas)}\n'
+            + f'Allowed risk labels: {", ".join(valid_risks)}\n'
+            + 'Return a concise 1-sentence technical summary, one allowed category, one allowed kind, '
+            + 'up to 3 allowed areas, and any applicable risk labels.'
         )
         try:
             raw = invoker(ollama_url, chosen_model, prompt, schema)
             areas = [a for a in (raw.get('areas') or []) if a in valid_areas][:3]
             risk = [r for r in (raw.get('risk') or []) if r in valid_risks]
+            category = raw.get('category') if raw.get('category') in valid_categories else ''
+            kind = raw.get('kind') if raw.get('kind') in valid_kinds else ''
             summary = ' '.join(str(raw.get('summary') or '').split())[:240]
             enrichment = {'model': chosen_model, 'summary': summary, 'areas': areas, 'risk': risk}
+            if category:
+                enrichment['category'] = category
+            if kind:
+                enrichment['kind'] = kind
         except (OSError, ValueError, urllib.error.URLError) as exc:
             enrichment = {'model': chosen_model, 'error': str(exc)[:160]}
         enriched.append({**item, 'enrichment': enrichment})

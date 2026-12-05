@@ -129,7 +129,7 @@ def resolve_areas(project, *, goal='', selected=None, max_auto=4):
             'ranked':results,'limited_scan':len(paths)>=MAX_FILES,'files_examined':len(paths)}
 
 
-def recommend(project, *, goal='', selected=None, max_auto=4, catalog_items=None, resource_feedback=()):
+def recommend(project, *, goal='', selected=None, max_auto=4, catalog_items=None, resource_feedback=(), home=None):
     match=resolve_areas(project,goal=goal,selected=selected,max_auto=max_auto)
     areas=catalog()
     def union(field):
@@ -139,7 +139,7 @@ def recommend(project, *, goal='', selected=None, max_auto=4, catalog_items=None
             'agents':union('agents'), 'mcps':union('mcps'),
             'plugins':union('plugins'), 'utilities':union('utilities')}
     from .references import references_for
-    refs=references_for(match['areas'],limit=None) if match['areas'] else []
+    refs=references_for(match['areas'],limit=None,home=home) if match['areas'] else []
     result['references_total']=len(refs)
     result['references']=[{'title':r['title'],'url':r['url'],'kind':r['kind'],'risk':r.get('risk',[])}
                           for r in refs[:10]]
@@ -175,7 +175,7 @@ def recommend(project, *, goal='', selected=None, max_auto=4, catalog_items=None
     result['shortlist'] = shortlist
     if catalog_items is not None:
         from .references import risk_index
-        risks = risk_index()
+        risks = risk_index(home=home)
         result['task_resources'] = task_recommendations(catalog_items, goal, feedback=resource_feedback)
         for item in result['task_resources']:
             item['risk'] = risks.get(canonical_url(item['url']), [])

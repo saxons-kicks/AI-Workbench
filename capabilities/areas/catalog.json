@@ -72,7 +72,13 @@
           "postgresql",
           "prisma",
           "django",
-          "express"
+          "express",
+          "python",
+          "golang",
+          "nodejs",
+          "computer-science",
+          "algorithms",
+          "data-structures"
         ]
       },
       "profiles": [
@@ -156,7 +162,11 @@
           "integration",
           "rest api",
           "api contract",
-          "oauth"
+          "oauth",
+          "public-apis",
+          "public-api",
+          "free apis",
+          "api list"
         ]
       },
       "profiles": [
@@ -279,7 +289,18 @@
           "winui",
           "qt",
           "desktop application",
-          "win32"
+          "win32",
+          "cross-platform",
+          "dictation",
+          "tray app",
+          "windows app",
+          "macos"
+        ],
+        "negative_keywords": [
+          "e2e-testing",
+          "end-to-end-testing",
+          "web testing",
+          "browser automation"
         ]
       },
       "profiles": [
@@ -322,7 +343,12 @@
           "selenium",
           "playwright",
           "cypress",
-          "appium"
+          "appium",
+          "e2e-testing",
+          "end-to-end-testing",
+          "test-automation",
+          "browser automation",
+          "web testing"
         ]
       },
       "profiles": [
@@ -408,7 +434,12 @@
           "gcp",
           "infrastructure as code",
           "cloud infrastructure",
-          "observability"
+          "observability",
+          "self-hosted",
+          "selfhosted",
+          "hosting",
+          "system design",
+          "distributed systems"
         ]
       },
       "profiles": [
@@ -447,7 +478,12 @@
           "threat modeling",
           "pentest",
           "sast",
-          "dependency scanning"
+          "dependency scanning",
+          "pentesters",
+          "security-researchers",
+          "hacking",
+          "cybersecurity",
+          "cheatsheets"
         ]
       },
       "profiles": [
@@ -745,7 +781,18 @@
           "agent orchestration",
           "mcp server",
           "ai agent",
-          "model context protocol"
+          "model context protocol",
+          "ai-agents",
+          "ai-agent",
+          "claude-code",
+          "mcp",
+          "agent harness",
+          "personal assistant",
+          "speech-to-text",
+          "whisper",
+          "generative-ai",
+          "text-to-image",
+          "text-to-video"
         ]
       },
       "profiles": [
@@ -1028,7 +1075,14 @@
           "feature prioritization",
           "prd",
           "user stories",
-          "backlog"
+          "backlog",
+          "project-management",
+          "project management",
+          "jira-alternative",
+          "gantt",
+          "issue-tracker",
+          "kanban",
+          "scrum"
         ]
       },
       "profiles": [
@@ -1068,7 +1122,12 @@
           "content creation",
           "editorial calendar",
           "blog",
-          "social media"
+          "social media",
+          "ai-image-generation",
+          "ai-video-generation",
+          "voice-to-text",
+          "dictation",
+          "image-to-video"
         ]
       },
       "profiles": [
@@ -1151,6 +1210,16 @@
           "portfolio",
           "freqtrade",
           "openbb"
+        ],
+        "negative_keywords": [
+          "project management",
+          "project-management",
+          "jira",
+          "gantt",
+          "issue-tracker",
+          "kanban",
+          "portfolio website",
+          "design portfolio"
         ]
       },
       "profiles": [

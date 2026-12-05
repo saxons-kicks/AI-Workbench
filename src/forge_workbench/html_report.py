@@ -31,6 +31,8 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
 th{font-size:.85rem;color:var(--muted)}a{color:var(--accent)}
 .tag{display:inline-block;font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:1px}
 .risk{border-color:var(--warn);color:var(--warn)}
+.copy-fav{font-size:.75rem;padding:2px 8px;margin-left:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+.copy-fav:hover{border-color:var(--accent);color:var(--accent)}
 </style></head><body><main>
 <h1>Forge Workbench catalog</h1>
 <p class="muted">Private, local view generated __GENERATED__. Links are references, not instructions; nothing here is installed or executed.</p>
@@ -41,6 +43,7 @@ __CHART__
 <select id="cat" aria-label="Category"><option value="">All categories</option>__CATS__</select>
 <select id="src" aria-label="Source"><option value="">All sources</option>__SRCS__</select>
 <select id="rsk" aria-label="Risk"><option value="">All risks</option>__RISKS__</select>
+<select id="activity" aria-label="Source status"><option value="">All statuses</option><option value="active">Active in sources</option><option value="historical">Historical only</option></select>
 <select id="favorite-cat" aria-label="Favorite category"><option value="">All favorite categories</option>__FAVORITE_CATS__</select>
 <select id="sort" aria-label="Sort"><option value="title">Title</option><option value="stars">GitHub Stars</option><option value="newest">Newest</option></select>
 <input id="min-stars" type="number" min="0" placeholder="Minimum GitHub Stars" aria-label="Minimum GitHub Stars">
@@ -56,15 +59,30 @@ __CHART__
 const items = JSON.parse(document.getElementById('data').textContent);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => /^https?:\\/\\//i.test(u) ? u : '#';
+const favCmd = x => (x.favorite ? 'forge-workbench favorite remove resource ' : 'forge-workbench favorite add resource ') + '"' + String(x.url || '').replace(/"/g, '\\"') + '"';
+function copyText(text, btn){
+  const done = () => { const prev = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = prev; }, 1400); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } finally { document.body.removeChild(ta); }
+}
 let limit = 200;
 function render(){
   const q = document.getElementById('q').value.toLowerCase();
   const cat = document.getElementById('cat').value, src = document.getElementById('src').value, rsk = document.getElementById('rsk').value;
+  const activity = document.getElementById('activity').value;
   const favoriteOnly = document.getElementById('favorites').checked;
   const favoriteCategory = document.getElementById('favorite-cat').value;
   const minimum = document.getElementById('min-stars').value;
   const rows = items.filter(x => (!cat || x.categories.includes(cat)) && (!src || x.sources.includes(src))
     && (!rsk || x.risk.includes(rsk)) && (!q || x.search.includes(q))
+    && (!activity || (activity === 'active' ? x.active !== false : x.active === false))
     && (!favoriteOnly || x.favorite) && (!favoriteCategory || x.favorite_category === favoriteCategory)
     && (minimum === '' || (x.stars !== null && x.stars >= Number(minimum))));
   const sort = document.getElementById('sort').value;
@@ -79,16 +97,22 @@ function render(){
   document.getElementById('rows').innerHTML = shown.map(x =>
     '<tr><td><a href="' + esc(safeUrl(x.url)) + '" rel="noopener noreferrer" target="_blank">' + esc(x.title || x.url) + '</a>'
     + (x.favorite ? ' <span class="tag" aria-label="Favorite">♥ Favorite</span>' : '')
+    + (x.active === false ? ' <span class="tag">historical</span>' : '')
     + (x.archived ? ' <span class="tag risk">archived</span>' : '')
     + (x.stars !== null ? ' <span class="tag" aria-label="GitHub Stars">★ ' + esc(x.stars) + '</span>' : '')
     + (x.license ? ' <span class="tag">' + esc(x.license) + '</span>' : '')
     + x.risk.map(r => ' <span class="tag risk">' + esc(r) + '</span>').join('')
+    + ' <button type="button" class="copy-fav" data-cmd="' + esc(favCmd(x)) + '" aria-label="Copy favorite CLI command">' + (x.favorite ? 'Copy -fav' : 'Copy +fav') + '</button>'
     + (x.description ? '<div class="muted">' + esc(x.description) + '</div>' : '') + '</td>'
     + '<td>' + x.categories.map(c => '<span class="tag">' + esc(c) + '</span>').join('') + '</td>'
     + '<td>' + x.sources.map(s => '<span class="tag">' + esc(s) + '</span>').join('') + '</td>'
     + '<td>' + esc((x.first_seen || '').slice(0, 10)) + '</td></tr>').join('');
 }
-['q','cat','src','rsk','favorite-cat','sort','min-stars','favorites'].forEach(id => document.getElementById(id).addEventListener('input', () => { limit = 200; render(); }));
+document.getElementById('rows').addEventListener('click', e => {
+  const btn = e.target.closest('.copy-fav');
+  if (btn && btn.dataset.cmd) copyText(btn.dataset.cmd, btn);
+});
+['q','cat','src','rsk','activity','favorite-cat','sort','min-stars','favorites'].forEach(id => document.getElementById(id).addEventListener('input', () => { limit = 200; render(); }));
 document.getElementById('more').addEventListener('click', () => { limit += 200; render(); });
 document.addEventListener('keydown', e => {
   const q = document.getElementById('q');
@@ -111,7 +135,11 @@ def catalog_html(items, *, generated, risks=None, favorites=None):
         rows.append({'title': item.get('title', ''), 'url': item.get('url', ''),
                      'description': (item.get('description') or '')[:300],
                      'categories': item.get('categories', []), 'sources': item.get('sources', []),
-                     'first_seen': item.get('first_seen', ''), 'archived': bool(item.get('archived')),
+                     'active': item.get('active', True),
+                     'active_sources': item.get('active_sources', item.get('sources', [])),
+                     'first_seen': item.get('first_seen', ''),
+                     'last_seen': item.get('last_seen', item.get('first_seen', '')),
+                     'archived': bool(item.get('archived')),
                      'stars': item.get('stars') if type(item.get('stars')) is int and item['stars'] >= 0 else None,
                      'favorite': item.get('canonical_url', item.get('url', '')) in favorite_urls,
                      'favorite_category': favorite_urls.get(item.get('canonical_url', item.get('url', '')), {}).get('category', ''),
