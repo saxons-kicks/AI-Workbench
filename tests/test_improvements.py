@@ -30,7 +30,7 @@ from forge_workbench.references import (  # noqa: E402
     write_local_references,
     write_readme_counts,
 )
-from forge_workbench.semantic import build_index, search_index  # noqa: E402
+from forge_workbench.semantic import search_index  # noqa: E402
 
 
 def _run(argv):

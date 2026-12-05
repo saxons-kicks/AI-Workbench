@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from forge_workbench.core import (canonical_url, chromelike_bookmarks, merged_index,
+from forge_workbench.core import (chromelike_bookmarks, merged_index,
                        github_stars, browser_html_export, attach, project_profile,
                        sensitive_url_reason, redact_url, sanitize_resources, read_catalog, MAX_URL_LENGTH)
 

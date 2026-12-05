@@ -549,7 +549,7 @@ class BootstrapTests(unittest.TestCase):
     def test_never_overwrites_modified_skill(self):
         with tempfile.TemporaryDirectory() as d:
             project = Path(d)
-            first = bootstrap(project, agent='codex', profiles=['game-port'], home=Path(d)/'private')
+            bootstrap(project, agent='codex', profiles=['game-port'], home=Path(d)/'private')
             skill = project / '.agents/skills/wb-vulkan-frame-pacing/SKILL.md'
             skill.write_text('customized locally', encoding='utf-8')
             result = bootstrap(project, agent='codex', profiles=['game-port'], home=Path(d)/'private')

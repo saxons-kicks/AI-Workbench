@@ -1,4 +1,3 @@
-import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -61,7 +60,7 @@ class AreaTests(unittest.TestCase):
             before=bootstrap(project,create=True,agent='all',areas=['frontend','marketing'],dry_run=True)
             self.assertFalse(project.exists())
             self.assertIn('frontend',before['areas'])
-            first=bootstrap(project,create=True,agent='all',areas=['frontend','marketing'],home=Path(d)/'secret')
+            bootstrap(project,create=True,agent='all',areas=['frontend','marketing'],home=Path(d)/'secret')
             self.assertTrue((project/'.ai-workbench/CAPABILITY_PLAN.md').exists())
             self.assertTrue((project/'.agents/skills/wb-frontend-engineering/SKILL.md').is_file())
             self.assertTrue((project/'.claude/skills/wb-marketing-strategy/SKILL.md').is_file())

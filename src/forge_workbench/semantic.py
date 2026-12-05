@@ -245,7 +245,7 @@ def _rebuild_vectors(conn):
     embeddings = list(model.embed(texts))
     dim = len(embeddings[0])
     conn.execute(f'CREATE VIRTUAL TABLE docs_vec USING vec0(rowid INTEGER PRIMARY KEY, embedding float[{dim}])')
-    for row, emb in zip(rows, embeddings):
+    for row, emb in zip(rows, embeddings, strict=True):
         conn.execute('INSERT INTO docs_vec(rowid, embedding) VALUES (?, ?)', (row[0], _serialize(emb)))
 
 

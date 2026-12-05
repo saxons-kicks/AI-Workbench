@@ -16,7 +16,7 @@ from forge_workbench.handoff_export import export_handoff  # noqa: E402
 from forge_workbench.html_report import catalog_html  # noqa: E402
 from forge_workbench.mcp_plan import mcp_plan  # noqa: E402
 from forge_workbench.references import (check_references, curate, references_for,  # noqa: E402
-                             references_markdown, risk_index, validate_references)
+                             references_markdown, validate_references)
 from forge_workbench.skilltools import context_estimate, import_skills, lint_skills  # noqa: E402
 from forge_workbench.workbench import PENDING_SCAN_LIMIT, bootstrap, inspect_project, remove_managed  # noqa: E402
 

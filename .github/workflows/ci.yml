@@ -19,7 +19,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Install package
-        run: python -m pip install -e . build
+        run: python -m pip install -e ".[dev]" build
+      - name: Lint
+        run: python -m ruff check src tests scripts
       - name: Run tests
         run: python -W default::DeprecationWarning -m unittest discover -s tests -v
       - name: Validate CLI

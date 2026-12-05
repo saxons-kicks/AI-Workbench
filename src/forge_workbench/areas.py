@@ -164,7 +164,7 @@ def recommend(project, *, goal='', selected=None, max_auto=4, catalog_items=None
             limits.append('risk: ' + ', '.join(r['risk']))
         shortlist.append({
             'id': r['id'], 'title': r['title'], 'url': r['url'], 'kind': r['kind'],
-            'why': f'matches areas ({", ".join(matched_areas)})' + (f' and goal terms' if goal_words & set(re.findall(r"[a-z0-9]{3,}", r.get("title", "").lower())) else ''),
+            'why': f'matches areas ({", ".join(matched_areas)})' + (' and goal terms' if goal_words & set(re.findall(r"[a-z0-9]{3,}", r.get("title", "").lower())) else ''),
             'limits': '; '.join(limits) or f'reviewed {r["reviewed"]}',
             'license': r.get('license', 'unknown'),
         })
