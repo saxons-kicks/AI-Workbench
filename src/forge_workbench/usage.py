@@ -6,6 +6,8 @@ never retained or returned. No network access and no pricing.
 from __future__ import annotations
 
 import json
+import os
+import re
 from datetime import date, datetime
 from pathlib import Path
 
@@ -19,9 +21,35 @@ def default_root():
     return Path.home() / '.claude' / 'projects'
 
 
+def _sanitize(text):
+    return re.sub(r'[^A-Za-z0-9]', '-', text)
+
+
+def _is_bare_name(text):
+    """A single token without separators or a drive: ambiguous between a folder name and a relative path."""
+    return not re.search(r'[\\/:]', text) and text not in {'.', '..'} and not text.startswith('~')
+
+
 def encode_project(path):
-    """Claude Code project directory name: ':', '\\' and '/' become '-' (C:\\a\\b -> C--a-b)."""
-    return str(path).replace(':', '-').replace('\\', '-').replace('/', '-')
+    r"""Claude Code project directory name: every non-alphanumeric character becomes '-' (C:\a\b -> C--a-b).
+
+    Relative paths (``.``, ``..``, ``src``) and ``~`` are resolved first, like the cwd Claude Code records.
+    Absolute paths are encoded as given. A bare token may also be an already encoded directory name,
+    which :func:`usage_report` accepts as well.
+    """
+    text = str(path)
+    if re.match(r'^[A-Za-z]:[\\/]', text) or text.startswith(('/', '\\')):
+        return _sanitize(text)
+    return _sanitize(str(Path(text).expanduser().resolve()))
+
+
+def _wanted_names(project):
+    """Candidate directory names for ``project`` (a path, or an already encoded name)."""
+    text = str(project)
+    names = [encode_project(project)]
+    if _is_bare_name(text):
+        names.append(_sanitize(text))
+    return names
 
 
 def _zero():
@@ -50,7 +78,10 @@ def _parse_since(since):
         return since.date()
     if isinstance(since, date):
         return since
-    return date.fromisoformat(str(since)[:10])
+    try:
+        return date.fromisoformat(str(since)[:10])
+    except ValueError:
+        raise ValueError(f'Invalid date {str(since)!r}: expected YYYY-MM-DD') from None
 
 
 def _day(timestamp):
@@ -96,11 +127,16 @@ def usage_report(root=None, *, project=None, since=None):
     """
     root = Path(root) if root else default_root()
     cutoff = _parse_since(since)
-    wanted = encode_project(project) if project else None
+    candidates = _wanted_names(project) if project else None
+    fold = (lambda name: name.lower()) if os.name == 'nt' else (lambda name: name)
+    wanted_keys = {fold(name) for name in candidates} if candidates else None
+    wanted = candidates[0] if candidates else None
     totals, by_model, by_day, sessions = _zero(), {}, {}, []
     files = 0
     if root.is_dir():
-        dirs = sorted(d for d in root.iterdir() if d.is_dir() and (wanted is None or d.name == wanted))
+        dirs = sorted(d for d in root.iterdir() if d.is_dir() and (wanted_keys is None or fold(d.name) in wanted_keys))
+        if candidates and dirs:
+            wanted = next((n for n in candidates if any(fold(d.name) == fold(n) for d in dirs)), wanted)
         for directory in dirs:
             for path in sorted(directory.glob('*.jsonl')):
                 files += 1

@@ -38,26 +38,33 @@ def _parse_python(rel: str, path: Path):
     try:
         if path.stat().st_size > MAX_SOURCE_BYTES:
             return None
-        source = path.read_text(encoding='utf-8', errors='replace')
-        tree = ast.parse(source, filename=rel)
-    except (OSError, SyntaxError):
+        data = path.read_bytes()
+        source = data.decode('utf-8-sig', errors='replace')
+        try:
+            # Bytes honour a UTF-8 BOM and PEP 263 coding cookies; text fallback tolerates stray bytes.
+            tree = ast.parse(data, filename=rel)
+        except (SyntaxError, ValueError):
+            tree = ast.parse(source, filename=rel)
+        classes = [n.name for n in tree.body if isinstance(n, ast.ClassDef)]
+        functions = [n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+        imports = []
+        has_main = False
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    imports.append(alias.name)
+            elif isinstance(node, ast.ImportFrom):
+                mod = ('.' * node.level) + (node.module or '')
+                if node.module:
+                    imports.append(mod)
+                elif mod:  # ``from . import x``: the imported names are the modules
+                    imports.extend(mod + alias.name for alias in node.names if alias.name != '*')
+            elif isinstance(node, ast.If):
+                test = ast.unparse(node.test)
+                if '__name__' in test and '__main__' in test:
+                    has_main = True
+    except (OSError, SyntaxError, ValueError, RecursionError, MemoryError):
         return None
-    classes = [n.name for n in tree.body if isinstance(n, ast.ClassDef)]
-    functions = [n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
-    imports = []
-    has_main = False
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for alias in node.names:
-                imports.append(alias.name)
-        elif isinstance(node, ast.ImportFrom):
-            mod = ('.' * node.level) + (node.module or '')
-            if mod:
-                imports.append(mod)
-        elif isinstance(node, ast.If):
-            test = ast.unparse(node.test) if hasattr(ast, 'unparse') else ''
-            if '__name__' in test and '__main__' in test:
-                has_main = True
     return {
         'path': rel,
         'language': 'python',
@@ -99,23 +106,47 @@ def _manifest_summary(project: Path):
 
 
 def _internal_edges(modules):
-    by_stem = {}
+    paths = {mod['path'] for mod in modules}
+    # Every dotted-name suffix of a module path ("a/b/c.py" -> c, b.c, a.b.c) maps to that module.
+    by_suffix = {}
+    for path in sorted(paths):
+        parts = list(Path(path).with_suffix('').parts)
+        if parts[-1] == '__init__':
+            parts.pop()
+        for start in range(len(parts)):
+            by_suffix.setdefault(tuple(parts[start:]), []).append(path)
+
+    def relative_targets(source, imp):
+        level = len(imp) - len(imp.lstrip('.'))
+        base = Path(source).parent
+        for _ in range(level - 1):
+            base = base.parent
+        rest = imp[level:].split('.') if imp[level:] else []
+        stem = base.joinpath(*rest)
+        for candidate in (stem.with_suffix('.py') if rest else None, stem / '__init__.py'):
+            if candidate is not None and candidate.as_posix() in paths:
+                return [candidate.as_posix()]
+        return []
+
+    def absolute_targets(imp):
+        parts = tuple(imp.split('.'))
+        for size in range(len(parts), 0, -1):
+            hits = by_suffix.get(parts[:size])
+            if hits:
+                return hits
+        return []
+
+    edges, seen = [], set()
     for mod in modules:
-        stem = Path(mod['path']).stem
-        by_stem.setdefault(stem, []).append(mod['path'])
-    edges = []
-    for mod in modules:
-        src_pkg = Path(mod['path']).parent.as_posix()
+        source = mod['path']
         for imp in mod.get('imports', []):
-            target_name = imp.lstrip('.').split('.')[-1] if imp.startswith('.') else imp.split('.')[0]
-            if not target_name or target_name == Path(mod['path']).stem:
-                continue
-            for target_path in by_stem.get(target_name, []):
-                if imp.startswith('.') and Path(target_path).parent.as_posix() != src_pkg:
+            targets = relative_targets(source, imp) if imp.startswith('.') else absolute_targets(imp)
+            for target in targets:
+                key = (source, target, imp)
+                if target == source or key in seen:
                     continue
-                edge = {'from': mod['path'], 'to': target_path, 'import': imp}
-                if edge not in edges:
-                    edges.append(edge)
+                seen.add(key)
+                edges.append({'from': source, 'to': target, 'import': imp})
     return edges[:200]
 
 
