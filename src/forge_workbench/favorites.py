@@ -1,4 +1,9 @@
-"""Private favorites, separate from imported bookmarks and GitHub popularity."""
+"""Private favorites, separate from imported bookmarks and GitHub popularity.
+
+Resource favorites are matched by canonical ``key`` and opened through ``url``: the
+redacted original address, which keeps the case and route fragment the site needs.
+Older items without ``url`` fall back to ``key``.
+"""
 import json
 import os
 import tempfile
@@ -6,7 +11,7 @@ import webbrowser
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from .core import (canonical_url, catalog_write_lock, json_read, now, read_catalog,
+from .core import (atomic_replace, canonical_url, catalog_write_lock, json_read, now, read_catalog,
                    redact_url, sensitive_url_reason)
 from .workbench import CAPABILITIES, registry
 
@@ -28,13 +33,14 @@ def read_favorites(home):
     path = Path(home) / 'favorites.json'
     if not path.exists():
         return []
-    data = json.loads(path.read_text(encoding='utf-8'))
+    data = json_read(path)
     if not isinstance(data, dict) or data.get('version') != 1 or not isinstance(data.get('items'), list):
         raise ValueError(f'Invalid favorites file: {path}')
     items = data['items']
     if any(not isinstance(item, dict) or item.get('kind') not in KINDS
            or not all(isinstance(item.get(field), str) and item[field]
-                      for field in ('key', 'title', 'category', 'added_at')) for item in items):
+                      for field in ('key', 'title', 'category', 'added_at'))
+           or ('url' in item and not (isinstance(item['url'], str) and item['url'])) for item in items):
         raise ValueError(f'Invalid favorites item: {path}')
     if len({(item['kind'], item['key']) for item in items}) != len(items):
         raise ValueError(f'Duplicate favorites: {path}')
@@ -42,6 +48,7 @@ def read_favorites(home):
 
 
 def _resolve(kind, key, home, *, remove=False):
+    """(canonical key, title, open URL or None) for a favorite reference."""
     if kind not in KINDS or not isinstance(key, str) or not key.strip():
         raise ValueError('Favorite kind must be a supported item type; key must be nonempty')
     key = key.strip()
@@ -49,26 +56,27 @@ def _resolve(kind, key, home, *, remove=False):
         path = Path(key).expanduser().resolve(strict=not remove)
         if not remove and not path.is_dir():
             raise ValueError('Favorite project must be an existing directory')
-        return os.path.normcase(str(path)), path.name
+        return os.path.normcase(str(path)), path.name, None
     if kind not in {'project', 'resource'}:
         if not remove and key not in _capabilities(kind):
             raise ValueError(f'Unknown {kind}: {key}')
-        return key, key
+        return key, key, None
     catalog = read_catalog(home)
     match = next((item for item in catalog if item.get('id') == key), None)
     if match:
         key = match['url']
     if sensitive_url_reason(key):
         raise ValueError('Resource URL cannot contain private account data')
-    key = redact_url(key)
-    if urlsplit(key).username or urlsplit(key).password:
+    url = redact_url(key)
+    parts = urlsplit(url)
+    if parts.username or parts.password:
         raise ValueError('Resource URL cannot contain credentials')
-    key = canonical_url(key)
+    key = canonical_url(url)
     parts = urlsplit(key)
     if parts.scheme not in {'http', 'https'} or not parts.hostname or parts.username or parts.password:
         raise ValueError('Resource key must be a catalog ID or HTTP(S) URL')
     match = next((item for item in catalog if canonical_url(item.get('url')) == key), None)
-    return key, (match.get('title') or key) if match else key
+    return key, (match.get('title') or key) if match else key, url
 
 
 def _write(home, items):
@@ -80,18 +88,33 @@ def _write(home, items):
             json.dump({'version': 1, 'items': items}, stream, ensure_ascii=False, indent=2)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(temporary, home / 'favorites.json')
+        atomic_replace(temporary, home / 'favorites.json')
     finally:
         Path(temporary).unlink(missing_ok=True)
 
 
+def _legacy_key(canonical):
+    """Resource key as stored before route fragments were kept and GitHub paths kept their case."""
+    parts = urlsplit(canonical)
+    path = parts.path.lower() if parts.hostname == 'github.com' else parts.path
+    return parts._replace(path=path, fragment='').geturl()
+
+
+def _find(items, kind, canonical):
+    exact = next((item for item in items if item['kind'] == kind and item['key'] == canonical), None)
+    if exact is not None or kind != 'resource':
+        return exact
+    legacy = _legacy_key(canonical)
+    return next((item for item in items if item['kind'] == kind and item['key'] == legacy), None)
+
+
 def set_favorite(home, kind, key, *, category=None, remove=False):
-    canonical, title = _resolve(kind, key, home, remove=remove)
+    canonical, title, url = _resolve(kind, key, home, remove=remove)
     if category is not None and (not category.strip() or len(category) > 80):
         raise ValueError('Category must contain 1 to 80 characters')
     with catalog_write_lock(home):
         items = read_favorites(home)
-        current = next((item for item in items if item['kind'] == kind and item['key'] == canonical), None)
+        current = _find(items, kind, canonical)
         if remove:
             if current is None:
                 return False, None
@@ -106,6 +129,8 @@ def set_favorite(home, kind, key, *, category=None, remove=False):
             return True, current
         item = {'kind': kind, 'key': canonical, 'title': title,
                 'category': category.strip() if category else kind + 's', 'added_at': now()}
+        if url:
+            item['url'] = url
         items.append(item)
         _write(home, items)
         return True, item
@@ -125,11 +150,15 @@ def list_favorites(home, *, kind=None, category=None, sort='title'):
 
 
 def open_favorite(home, kind, key, *, launch=None):
-    canonical, _ = _resolve(kind, key, home, remove=True)
-    if not any(item['kind'] == kind and item['key'] == canonical for item in read_favorites(home)):
+    canonical, _, _ = _resolve(kind, key, home, remove=True)
+    favorite = _find(read_favorites(home), kind, canonical)
+    if favorite is None:
         raise ValueError(f'Favorite not found: {kind} {key}')
     if kind == 'resource':
-        target = canonical
+        # Open the stored (redacted) original address; older items only have the canonical key.
+        target = redact_url(favorite.get('url') or canonical)
+        if urlsplit(target).scheme not in {'http', 'https'}:
+            target = canonical
     elif kind == 'project':
         target = Path(canonical)
     else:

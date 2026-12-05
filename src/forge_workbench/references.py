@@ -20,7 +20,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from .core import canonical_url, md_target, md_text, repo_key, sensitive_url_reason
+from .core import (atomic_replace, canonical_url, catalog_write_lock, json_read, md_target, md_text,
+                   redact_url, repo_key, sensitive_url_reason, url_privacy_issue)
 from .handoff_checks import parse_day
 from .workbench import CAPABILITIES, ROOT
 
@@ -31,6 +32,12 @@ REFERENCE_KEYS = {'title', 'url', 'category', 'kind', 'areas', 'risk', 'group', 
 DESCRIPTION_LIMIT = 300
 DEFAULT_LIMIT = 10
 DEFAULT_DOCUMENT = ROOT / 'docs' / 'REFERENCES.md'
+_CONTROL = re.compile(r'[\x00-\x1f\x7f-\x9f]')
+
+
+def _one_line(value):
+    """Whitespace-collapsed single line without control characters."""
+    return ' '.join(_CONTROL.sub(' ', str(value or '')).split())
 
 
 def _string_list(key, name, value):
@@ -64,8 +71,8 @@ def _validate_compatibility(key, evidence):
 
 
 def reference_catalog():
-    data = json.loads(CATALOG_PATH.read_text(encoding='utf-8'))
-    if data.get('schema_version') != 1:
+    data = json_read(CATALOG_PATH)
+    if not isinstance(data, dict) or data.get('schema_version') != 1:
         raise ValueError(f'Unsupported reference catalog version: {CATALOG_PATH}')
     return data
 
@@ -94,6 +101,14 @@ def validate_references(data=None):
         url = ref.get('url', '')
         if not url.startswith('https://'):
             raise ValueError(f'Reference {key} must use an https URL')
+        if any(char.isspace() for char in url) or _CONTROL.search(url):
+            raise ValueError(f'Reference {key} URL must not contain whitespace or control characters')
+        privacy = url_privacy_issue(url)
+        if privacy:
+            # Privacy gate for the public catalog: `references --check` fails before anything is published.
+            raise ValueError(f'Reference {key} URL is not publishable: {privacy}')
+        if _CONTROL.search(ref.get('title', '')):
+            raise ValueError(f'Reference {key} title must be one line without control characters')
         if ref.get('category') not in categories:
             raise ValueError(f'Reference {key} has unknown category {ref.get("category")}')
         if ref.get('kind') not in KINDS:
@@ -135,39 +150,63 @@ def local_references_path(home):
     return Path(home) / 'local-references.json'
 
 
-def read_local_references(home):
-    """Read optional private overlay references from ``<home>/local-references.json``."""
+def read_local_references(home, *, catalog=None):
+    """Read optional private overlay references from ``<home>/local-references.json``.
+
+    Entries are validated with the same rules as the public catalog (against ``catalog``'s
+    categories, areas and risk labels), so a malformed overlay fails with a ValueError
+    naming the reference instead of a traceback later.
+    """
     if home is None:
         return {}
     path = local_references_path(home)
     if not path.is_file():
         return {}
-    data = json.loads(path.read_text(encoding='utf-8'))
+    data = json_read(path)
     if not isinstance(data, dict) or data.get('schema_version', 1) != 1:
         raise ValueError(f'Unsupported local references schema: {path}')
     refs = data.get('references', {})
     if not isinstance(refs, dict):
         raise ValueError(f'Local references must map IDs to objects: {path}')
+    if refs:
+        base = catalog if catalog is not None else reference_catalog()
+        try:
+            validate_references({**base, 'references': refs})
+        except ValueError as error:
+            raise ValueError(f'Invalid local reference overlay {path}: {error}') from error
     return refs
 
 
-def write_local_references(home, references):
-    """Atomically write private overlay references to ``<home>/local-references.json``."""
+def _write_json_atomic(path, payload):
+    path = Path(path)
+    descriptor, temporary = tempfile.mkstemp(prefix=f'.{path.stem}-', suffix='.tmp', dir=path.parent)
+    try:
+        with open(descriptor, 'w', encoding='utf-8', newline='\n') as stream:
+            stream.write(json.dumps(payload, indent=2, ensure_ascii=False) + '\n')
+        atomic_replace(temporary, path)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+
+
+def write_local_references(home, references, *, catalog=None, catalog_path=None):
+    """Atomically write private overlay references to ``<home>/local-references.json``.
+
+    Validation runs against ``catalog`` (or the file at ``catalog_path``, or the canonical
+    public catalog) merged with the overlay, before anything is written.
+    """
     home = Path(home)
     home.mkdir(parents=True, exist_ok=True)
     path = local_references_path(home)
-    canonical = reference_catalog()
-    merged_check = {**canonical, 'references': {**canonical['references'], **references}}
+    if catalog is None:
+        catalog = json_read(catalog_path) if catalog_path is not None else reference_catalog()
+    merged_check = {**catalog, 'references': {**catalog.get('references', {}), **references}}
     validate_references(merged_check)
     payload = {
         'schema_version': 1,
         'description': 'Private local reference overlay. Never committed to Git; merged at runtime for search, recommendations and HTML reports.',
         'references': references,
     }
-    with tempfile.TemporaryDirectory(prefix='.local-refs-', dir=home) as directory:
-        temporary = Path(directory) / path.name
-        temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
-        temporary.replace(path)
+    _write_json_atomic(path, payload)
     return path
 
 
@@ -194,8 +233,8 @@ def export_local_references(home, *, category=None, risk=None, prune=False, cata
     if not category and not risk:
         raise ValueError('export_local_references requires category or risk filter')
     path = Path(catalog_path or CATALOG_PATH)
-    data = json.loads(path.read_text(encoding='utf-8'))
-    existing_local = read_local_references(home)
+    data = json_read(path)
+    existing_local = read_local_references(home, catalog=data)
     matched = {}
     remaining = {}
     for key, ref in data.get('references', {}).items():
@@ -206,10 +245,12 @@ def export_local_references(home, *, category=None, risk=None, prune=False, cata
         else:
             remaining[key] = ref
     updated_local = {**existing_local, **matched}
+    # Validate and write the private overlay first; prune the public catalog only after it is safe,
+    # so a failure leaves entries in both places rather than in neither.
+    local_path = write_local_references(home, updated_local, catalog=data)
     if prune and matched:
         new_public = {**data, 'references': remaining}
         _write_catalog(path, new_public)
-    local_path = write_local_references(home, updated_local)
     return {'moved': len(matched), 'local_total': len(updated_local), 'pruned': bool(prune and matched),
             'local_path': str(local_path)}
 
@@ -272,12 +313,13 @@ def references_markdown():
         lines += ['', f'## {entry["label"]}', '', f'Areas: {", ".join(f"`{a}`" for a in entry["areas"])}', '',
                   '| Reference | Kind | Areas | Risk | Reviewed |', '|---|---|---|---|---|']
         for ref in sorted(rows, key=lambda r: (r.get('group') or '', r['title'].lower())):
-            title = ref['title'].replace('|', '\\|')
-            group = f'{ref["group"]}: ' if ref.get('group') else ''
+            title = md_text(ref['title']).replace('|', '\\|')
+            group = f'{_one_line(ref["group"]).replace("|", chr(92) + "|")}: ' if ref.get('group') else ''
             review = ref.get('reviewed', '-')
             if ref.get('license'):
                 review += ' (' + license_markdown(ref).replace('|', r'\|') + ')'
-            lines.append(f'| {group}[{title}]({ref["url"]}) | {ref["kind"]} | {", ".join(ref["areas"])} | '
+            target = md_target(ref['url']).replace('|', '%7C')
+            lines.append(f'| {group}[{title}]({target}) | {ref["kind"]} | {", ".join(ref["areas"])} | '
                          f'{", ".join(ref.get("risk", [])) or "-"} | {review} |')
     documented = [ref for ref in data['references'].values() if 'compatibility' in ref]
     if documented:
@@ -479,16 +521,13 @@ def _today():
 
 def _write_catalog(path, data):
     validate_references(data)
-    with tempfile.TemporaryDirectory(prefix='.references-', dir=path.parent) as directory:
-        temporary = Path(directory) / path.name
-        temporary.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
-        temporary.replace(path)
+    _write_json_atomic(path, data)
 
 
 def review_reference(key, *, claim, source, license_note=None, license_source=None, catalog_path=None, today=None):
     """Set upstream compatibility evidence on an existing public reference."""
     path = Path(catalog_path or CATALOG_PATH)
-    data = json.loads(path.read_text(encoding='utf-8'))
+    data = json_read(path)
     if key not in data['references']:
         raise ValueError(f'Unknown reference ID: {key}')
     date = today or _today()
@@ -512,22 +551,21 @@ def accept_reference(entry, *, catalog_path=None, today=None):
     kind to ``repository`` for GitHub and ``site`` otherwise. Raises ValueError on
     duplicates or invalid fields; the file is only written after validation passes.
     """
-    from .core import redact_url
     path = Path(catalog_path or CATALOG_PATH)
-    data = json.loads(path.read_text(encoding='utf-8'))
-    url = str(entry.get('url', '')).strip()
+    data = json_read(path)
+    url = str(entry.get('url') or '').strip()
     if not url:
         raise ValueError('accept needs a url')
-    reason = sensitive_url_reason(url)
+    reason = url_privacy_issue(url)
     if reason:
-        raise ValueError(f'Refusing to add {url[:80]}: {reason}')
-    url = redact_url(url)
+        # Never silently publish a redacted variant: credentials in the input mean the source needs review.
+        raise ValueError(f'Refusing to add {redact_url(url)[:80]}: {reason}')
     wanted = repo_key(url)
     for key, ref in data['references'].items():
         if repo_key(ref['url']) == wanted:
             raise ValueError(f'Already in catalog as {key}')
     slug = _github_slug(url)
-    ref = {'title': entry.get('title') or slug or url,
+    ref = {'title': _one_line(entry.get('title')) or slug or url,
            'url': url,
            'category': entry.get('category'),
            'kind': entry.get('kind') or ('repository' if slug else 'site'),
@@ -536,7 +574,7 @@ def accept_reference(entry, *, catalog_path=None, today=None):
            'reviewed': entry.get('reviewed') or today or _today()}
     for optional in ('group', 'license', 'description'):
         if entry.get(optional):
-            value = ' '.join(str(entry[optional]).split())
+            value = _one_line(entry[optional])
             ref[optional] = value[:DESCRIPTION_LIMIT] if optional == 'description' else value
     if 'compatibility' in entry:
         ref['compatibility'] = entry['compatibility']
@@ -557,12 +595,11 @@ def load_decisions(path):
     ``decision: accept|reject`` (accept is the default).
     """
     path = Path(path)
-    text = path.read_text(encoding='utf-8')
     if path.suffix.lower() in {'.yaml', '.yml'}:
         import yaml
-        data = yaml.safe_load(text)
+        data = yaml.safe_load(path.read_text(encoding='utf-8-sig'))
     else:
-        data = json.loads(text)
+        data = json_read(path)
     if isinstance(data, list):
         if not all(isinstance(d, dict) for d in data):
             raise ValueError(f'{path}: every decision must be a mapping')
@@ -570,7 +607,12 @@ def load_decisions(path):
                 'reject': [d for d in data if d.get('decision') == 'reject']}
     if not isinstance(data, dict):
         raise ValueError(f'{path}: expected a list or a mapping with accept/reject')
-    return {'accept': list(data.get('accept') or []), 'reject': list(data.get('reject') or [])}
+    result = {'accept': list(data.get('accept') or []), 'reject': list(data.get('reject') or [])}
+    for action, entries in result.items():
+        for index, entry in enumerate(entries, 1):
+            if not isinstance(entry, dict) or not isinstance(entry.get('url'), str) or not entry['url'].strip():
+                raise ValueError(f'{path}: {action} entry {index} needs a non-empty url')
+    return result
 
 
 def rejections_path(home):
@@ -581,22 +623,31 @@ def read_rejections(home):
     path = rejections_path(home)
     if not path.exists():
         return {}
-    data = json.loads(path.read_text(encoding='utf-8'))
-    return data.get('rejected', {}) if isinstance(data, dict) else {}
+    data = json_read(path)
+    rejected = data.get('rejected', {}) if isinstance(data, dict) else {}
+    return rejected if isinstance(rejected, dict) else {}
+
+
+def rejection_key(url):
+    """Private rejection key: the comparable key of the redacted URL (never raw credentials)."""
+    return repo_key(redact_url(url))
 
 
 def reject_reference(home, url, reason='', today=None):
     """Record a private rejection so curate stops listing the URL; returns its key."""
+    url = str(url or '').strip()
+    if not url:
+        raise ValueError('reject needs a url')
+    problem = sensitive_url_reason(url)
+    if problem:
+        raise ValueError(f'Refusing to record {redact_url(url)[:80]}: {problem}')
     home = Path(home)
     home.mkdir(parents=True, exist_ok=True)
-    rejected = read_rejections(home)
-    key = repo_key(url)
-    rejected[key] = {'reason': ' '.join(str(reason or '').split()), 'at': today or _today()}
-    path = rejections_path(home)
-    tmp = path.with_name(path.name + '.tmp')
-    tmp.write_text(json.dumps({'version': 1, 'rejected': dict(sorted(rejected.items()))},
-                              indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    tmp.replace(path)
+    key = rejection_key(url)
+    with catalog_write_lock(home):
+        rejected = read_rejections(home)
+        rejected[key] = {'reason': _one_line(reason), 'at': today or _today()}
+        _write_json_atomic(rejections_path(home), {'version': 1, 'rejected': dict(sorted(rejected.items()))})
     return key
 
 
@@ -638,8 +689,8 @@ def curate(incoming, *, baseline=(), known=None, rejected=()):
     from .core import sanitize_resources
     known = known if known is not None else known_urls()
     incoming, _ = sanitize_resources(incoming)
-    skip = ({repo_key(url) for url in known} | {repo_key(item.get('url')) for item in baseline}
-            | {repo_key(url) for url in rejected})
+    skip = ({repo_key(url) for url in known} | {rejection_key(item.get('url')) for item in baseline}
+            | {rejection_key(url) for url in rejected})
     candidates, seen = [], set()
     for item in incoming:
         url = repo_key(item.get('url'))

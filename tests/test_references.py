@@ -344,11 +344,10 @@ class AcceptReferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Refusing'):
             refs.accept_reference(_entry(url='https://tokenized.play.google.com/x'), catalog_path=path)
 
-    def test_credential_params_are_stripped(self):
+    def test_credential_params_are_refused(self):
         path = _tmp_catalog(self)
-        key = refs.accept_reference(_entry(url='https://example.org/g?token=abc&q=1'), catalog_path=path)
-        self.assertEqual(json.loads(path.read_text(encoding='utf-8'))['references'][key]['url'],
-                         'https://example.org/g?q=1')
+        with self.assertRaisesRegex(ValueError, 'Refusing'):
+            refs.accept_reference(_entry(url='https://example.org/g?token=abc&q=1'), catalog_path=path)
 
     def test_invalid_entry_does_not_write(self):
         path = _tmp_catalog(self)
