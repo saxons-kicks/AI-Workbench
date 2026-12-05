@@ -4,7 +4,7 @@ Forge Workbench continues the standalone repository consolidated from the previo
 
 ## Current baseline
 
-- Version 0.4.0rc1. Python CLI (`src/forge_workbench`) with `init`, `resume`, `audit`, `handoff`, `managed`, `profiles`, `areas`, `recommend`, `capabilities`, `skills`, `mcp`, `game-port`, `inspect`, `spec`, `cleanroom`, `sync`, `curate`, `references`, `catalog`, `favorite`, `attach`, `report`, `doctor` and `global-integration`. Use `forge-workbench --help` and command-specific `--help` for current options.
+- Version 0.4.0rc2. Python CLI (`src/forge_workbench`) with `init`, `resume`, `audit`, `handoff`, `managed`, `profiles`, `areas`, `recommend`, `capabilities`, `skills`, `mcp`, `game-port`, `inspect`, `spec`, `cleanroom`, `sync`, `curate`, `references`, `catalog`, `favorite`, `attach`, `report`, `doctor` and `global-integration`. Use `forge-workbench --help` and command-specific `--help` for current options.
 - Canonical library in `capabilities/`; use `forge-workbench capabilities` and `forge-workbench areas` for current counts and identifiers rather than relying on cached totals.
 - CLI installs only relevant project skills; private handoffs and optional bookmark/GitHub catalogs are not committed.
 - Project file adapters for Codex, Claude Code, Google Antigravity, Hermes and OpenClaude have synthetic path tests, not real-runtime certification. See [adapter evidence](docs/AGENTS.md).

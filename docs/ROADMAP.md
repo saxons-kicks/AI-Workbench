@@ -6,7 +6,7 @@ Make Forge Workbench the portable, local-first preparation and continuity layer 
 
 Prioritize trustworthy bootstrap and handoffs over catalog size, autonomous orchestration, or a graphical interface. Success means less repeated setup, fewer lost decisions, and explainable recommendations, not more installed tools.
 
-This is the canonical development queue. The historical baseline is v0.3.0. The current package declaration, `0.4.0rc1`, is a candidate for local review. Target versions below are provisional release boundaries. Reconcile them with package metadata before tagging.
+This is the canonical development queue. The historical baseline is v0.3.0. The current package declaration, `0.4.0rc2`, is a candidate for local review (`0.4.0rc1` was the reviewed pre-rebrand `ai-workbench` bundle). Target versions below are provisional release boundaries. Reconcile them with package metadata before tagging.
 
 ## Delivered baseline: v0.3.0
 

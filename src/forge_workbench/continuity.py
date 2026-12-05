@@ -960,12 +960,37 @@ def state_lock(folder, *, wait=None, stale_after=None):
     try:
         yield lock_path
     finally:
-        raw, _, _ = _lock_owner(lock_path)
-        if raw == token:
-            try:
-                os.unlink(lock_path)
-            except OSError:
-                pass
+        _release_state_lock(lock_path, token)
+
+
+def _release_state_lock(lock_path, token, attempts=100, delay=0.01):
+    """Delete our lock, retrying transient Windows sharing violations.
+
+    A waiter reading the lock file makes ``unlink`` (and sometimes the read itself)
+    fail with ``PermissionError`` on Windows; swallowing that once would leak the lock
+    until it is judged stale and stall every other writer.
+    """
+    for _ in range(attempts):
+        try:
+            raw = lock_path.read_text(encoding='utf-8', errors='replace')
+        except FileNotFoundError:
+            return
+        except PermissionError:
+            time.sleep(delay)
+            continue
+        except OSError:
+            return
+        if raw != token:
+            return  # not ours (broken as stale and re-taken): leave it alone
+        try:
+            os.unlink(lock_path)
+            return
+        except FileNotFoundError:
+            return
+        except PermissionError:
+            time.sleep(delay)
+        except OSError:
+            return
 
 
 def ensure_private_folder(folder):

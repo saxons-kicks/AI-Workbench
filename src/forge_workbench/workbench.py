@@ -328,6 +328,13 @@ def _bootstrap(file_plan, project, *, agent, profiles, areas, goal, auto_areas, 
                                 if name not in excluded))
     roles = list(dict.fromkeys(name for p in chosen for name in reg['profiles'][p].get('agents', [])))
     mcps = list(dict.fromkeys(name for p in chosen for name in reg['profiles'][p].get('mcps', [])))
+    if use_areas:
+        # Areas may list capabilities beyond their profiles (e.g. reverse-engineering MCPs);
+        # install and suggest them too instead of silently dropping them.
+        skills = list(dict.fromkeys(skills + [name for name in recommendation['skills']
+                                              if name not in excluded and name in reg['skills']]))
+        roles = list(dict.fromkeys(roles + [name for name in recommendation['agents'] if name in reg['agents']]))
+        mcps = list(dict.fromkeys(mcps + [name for name in recommendation['mcps'] if name in reg['mcps']]))
     operations = file_plan.operations
 
     # Phase 1: compute every desired content before touching the project, so decoding,
@@ -379,7 +386,9 @@ def _bootstrap(file_plan, project, *, agent, profiles, areas, goal, auto_areas, 
         except ValueError as error:
             conflicts.append((path, str(error)))
             continue
-        allow_merge = BEGIN not in original and END not in original
+        # `attach` writes its own pointer block before any init; adopt it instead of
+        # treating the marked block as foreign forever.
+        allow_merge = (BEGIN not in original and END not in original) or ATTACH_BLOCK_HEADING in original
         writes.append((path, content, {'allow_unowned_merge': allow_merge}))
     # Private catalog attachments are intentionally not version controlled. Keep the
     # existing .gitignore entries verbatim and append only if no equivalent rule exists.
@@ -432,6 +441,8 @@ def _bootstrap(file_plan, project, *, agent, profiles, areas, goal, auto_areas, 
             'operations': [vars(op) for op in operations], 'managed_files': managed_files,
             'dry_run': dry_run}
 
+
+ATTACH_BLOCK_HEADING = '## Forge Workbench (local recommendations)'
 
 GLOBAL_ADAPTERS = {
     'codex': '.codex/AGENTS.md',

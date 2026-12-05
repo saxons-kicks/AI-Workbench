@@ -134,9 +134,9 @@ class RollbackTests(AuditCase):
         attachment = self.project / '.ai-workbench/attachment.json'
         attachment.write_text('[]', encoding='utf-8')
         result = self.init()
-        # The user-changed file is preserved and reported, not a traceback.
-        self.assertEqual(attachment.read_text(encoding='utf-8'), '[]')
-        self.assertIn('.ai-workbench/attachment.json', result['managed_files']['conflicting'])
+        # attachment.json is regenerated private output: it is rebuilt, not a traceback/conflict.
+        self.assertIsInstance(json.loads(attachment.read_text(encoding='utf-8')), dict)
+        self.assertNotIn('.ai-workbench/attachment.json', result['managed_files']['conflicting'])
         self.assertFalse((self.project / TRANSACTION).exists())
 
     def test_corrupt_catalog_fails_before_any_write(self):
@@ -457,3 +457,29 @@ class HelperTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AttachInteropTests(AuditCase):
+    ITEMS = [{'id': 'abc', 'url': 'https://example.com/tool', 'title': 'Tool',
+              'categories': ['devops'], 'sources': ['test']}]
+
+    def attach(self):
+        from forge_workbench.core import attach
+        return attach(self.project, self.ITEMS, profiles=['devops'])
+
+    def test_attach_then_init_adopts_attach_output(self):
+        self.attach()
+        result = self.init()
+        self.assertEqual(result['managed_files']['conflicting'], [])
+        agents = (self.project / 'AGENTS.md').read_text(encoding='utf-8')
+        self.assertIn('## Forge Workbench project context', agents)
+        self.assertEqual(agents.count('<!-- AIWH:BEGIN -->'), 1)
+
+    def test_init_attach_init_and_remove_have_no_conflicts(self):
+        self.init()
+        self.attach()
+        self.assertEqual(self.init()['managed_files']['conflicting'], [])
+        self.attach()
+        removed = workbench.remove_managed(self.project)
+        self.assertEqual(removed['conflicting'], [])
+        self.assertFalse((self.project / '.ai-workbench' / 'RESOURCES.md').exists())

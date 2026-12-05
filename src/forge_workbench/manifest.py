@@ -20,6 +20,9 @@ APPENDED_IGNORE_NOTE = IGNORE_NOTE + ' (appended)'
 INSTRUCTION_FILES = ('AGENTS.md', 'CLAUDE.md')
 # The ignore file is managed by rule presence only, never by whole-file hash.
 IGNORE_FILE = '.gitignore'
+# Private outputs that `attach` and `init` both regenerate; overwriting or removing
+# them never loses user work, so they are owned without whole-file hash checks.
+REGENERATED_FILES = frozenset({'.ai-workbench/RESOURCES.md', '.ai-workbench/attachment.json'})
 LOCK_FILE = '.ai-workbench/managed-files.lock'
 DIRECTORIES_FILE = '.ai-workbench/managed-dirs.json'
 RECOVER_HINT = ('run `forge-workbench managed recover PROJECT --abandon` to keep the current files '
@@ -251,12 +254,18 @@ class ProjectLock:
             return
         token, self.token = self.token, None
         _ACTIVE_LOCKS.discard(token)
-        try:
-            info = json.loads(self.path.read_text(encoding='utf-8'))
-            if info.get('token') == token:
-                self.path.unlink()
-        except (OSError, ValueError):
-            pass
+        # Retry Windows sharing violations (another process reading the lock): swallowing
+        # one would leak the lock and block every later operation until it goes stale.
+        for _ in range(100):
+            try:
+                info = json.loads(self.path.read_text(encoding='utf-8'))
+                if isinstance(info, dict) and info.get('token') == token:
+                    self.path.unlink()
+                break
+            except PermissionError:
+                time.sleep(0.01)
+            except (OSError, ValueError):
+                break
         if self.created_directory:
             self.created_directory = False
             try:
@@ -789,6 +798,8 @@ class ManagedFilePlan:
         elif name == IGNORE_FILE and (allow_unowned_merge or desired.startswith(current)):
             # Only the presence of the ignore rule is managed; user edits never conflict.
             category, action = 'changed', 'update'
+        elif name in REGENERATED_FILES:
+            category, action = 'changed', 'update'
         elif previous_hash is not None and _owned(name, current, previous_hash):
             category, action = 'changed', 'update'
         elif allow_unowned_merge and previous_hash is None:
@@ -829,7 +840,7 @@ class ManagedFilePlan:
                 relative = PurePosixPath(name)
                 target = self.project / Path(*relative.parts)
                 unsafe = self._has_symlink_component(relative)
-                if not unsafe and target.is_file() and name == IGNORE_FILE:
+                if not unsafe and target.is_file() and (name == IGNORE_FILE or name in REGENERATED_FILES):
                     self.categories['unchanged'].append(name)
                     continue
                 if (unsafe or not target.is_file()
@@ -925,7 +936,7 @@ class ManagedFilePlan:
                 self.operations.append(Operation('preserve', str(target), 'Private Workbench files remain on disk'))
                 self.next.pop(name, None)
                 continue
-            if not _owned(name, content, expected_hash):
+            if name not in REGENERATED_FILES and not _owned(name, content, expected_hash):
                 conflicting.append(name)
                 self.operations.append(Operation('skip-conflict', str(target), 'Content hash differs from manifest'))
                 continue
