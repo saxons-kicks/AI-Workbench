@@ -143,7 +143,8 @@ def export_handoff(project, fmt, output=None):
     name = Path(data['project']).name
     if fmt in ('json', 'toon'):
         payload = {'schema': 'aiwh-handoff/1', 'project': name, 'generated_at': data['generated_at'],
-                   'observed': data, 'tasks': state['tasks'], 'decisions': state['decisions'],
+                   # Never export the absolute local path (it can carry the user name).
+                   'observed': {**data, 'project': name}, 'tasks': state['tasks'], 'decisions': state['decisions'],
                    'resources': state['resources'], 'rejections': state['rejections'],
                    'gaps': state_gaps(data, state), 'latest_delta': state['latest_delta']}
         if fmt == 'toon':

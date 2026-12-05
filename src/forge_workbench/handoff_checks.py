@@ -65,6 +65,11 @@ def handoff_gaps(data, state, documented_ids, scanned_documents, today=None):
     """What this handoff does not know, as short sentences for the next agent."""
     today = _today(data, today)
     gaps = []
+    git_errors = [e for e in data.get('git_errors') or [] if isinstance(e, dict)]
+    if git_errors:
+        details = '; '.join(f'git {e.get("command", "?")}: {e.get("error", "failed")}' for e in git_errors)
+        gaps.append(f'Git commands failed ({details}); branch, revision, working-tree and history '
+                    'observations are incomplete and are not compared with the previous handoff.')
     if not data.get('head_commit'):
         gaps.append('No Git revision is readable; drift since this handoff cannot be checked.')
     changes = len(data.get('working_tree_changes', []))

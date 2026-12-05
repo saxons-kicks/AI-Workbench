@@ -9,22 +9,27 @@ Safety properties:
 - ``build_plan``, ``check_drift`` and ``lint_handoff`` never write to the project.
 - ``claim_task`` changes only one task record in an existing private state file,
   with the same atomic replace used by ``forge-workbench resume``.
+- Every writer holds ``.ai-workbench/state.lock`` and re-reads ``state.json`` under
+  it, so concurrent claims and record updates cannot overwrite each other.
 """
 from __future__ import annotations
 
 import json
 import re
+from contextlib import nullcontext
 from pathlib import Path
 
-from .continuity import compact_markdown
+from .continuity import _documented_tasks, _git_result, compact_markdown, git_snapshot, state_lock
 from .core import now
 from .handoff_checks import OPEN_STATUSES, lint_state, orphaned_tasks
 from .handoff_export import build_handoff
-from .workbench import (CAPABILITIES, PENDING_DOCUMENTS, _STATE_SCHEMA_VERSION, _documented_pairs, _git,
-                        _validate_records, _write_private_state, documented_task_ids, state_gaps)
+from .workbench import (CAPABILITIES, PENDING_DOCUMENTS, _STATE_SCHEMA_VERSION, _documented_pairs,
+                        _validate_records, _write_private_state, documented_task_ids, inspect_project,
+                        state_gaps)
 
 PLAN_SCHEMA = 'aiwh-plan/1'
 _REVISION_LINE = re.compile(r'^Source revision: `([0-9a-f]{7,64})`\s*$', re.MULTILINE)
+_REVISION = re.compile(r'[0-9a-fA-F]{7,64}')
 DRIFT_FILE_LIMIT = 50
 
 
@@ -199,14 +204,23 @@ def plan_markdown(plan, *, max_tokens=None):
     return compact_markdown('\n'.join(lines), max_tokens)
 
 
+def _state_path(project):
+    return Path(project).expanduser().resolve() / '.ai-workbench' / 'state.json'
+
+
+def _write_lock(project, dry_run):
+    """The state lock for a writer; a dry run reads only and takes no lock."""
+    return nullcontext() if dry_run else state_lock(_state_path(project).parent)
+
+
 def _read_state(project):
-    path = Path(project).expanduser().resolve() / '.ai-workbench' / 'state.json'
+    path = _state_path(project)
     if path.is_symlink():
         raise ValueError(f'Refusing symlinked state file: {path}')
     if not path.exists():
         return path, None
     try:
-        state = json.loads(path.read_text(encoding='utf-8'))
+        state = json.loads(path.read_text(encoding='utf-8-sig'))
     except (OSError, json.JSONDecodeError) as error:
         raise ValueError(f'Cannot read private state file: {path}') from error
     if not isinstance(state, dict):
@@ -227,21 +241,33 @@ def check_drift(project, plan=None):
         observed = state.get('observed') if state else None
         baseline = observed.get('head_commit') if isinstance(observed, dict) else None
         origin = 'last handoff (.ai-workbench/state.json)'
-    current = _git(project, 'rev-parse', '--verify', 'HEAD') or None
-    dirty = len(_git(project, 'status', '--porcelain=v1', '-uno').splitlines())
-    result = {'origin': origin, 'baseline': baseline, 'current': current, 'uncommitted_changes': dirty,
+    snapshot = git_snapshot(project)
+    current = snapshot['head']
+    result = {'origin': origin, 'baseline': baseline, 'current': current,
+              'uncommitted_changes': len(snapshot['changes'] or []),
               'commits_since': None, 'changed_files': [], 'changed_files_truncated': False}
-    if not baseline or not current:
+    # The baseline may come from a hand-edited state file: accept only a hex revision,
+    # never a prefix shorter than 7 characters or anything Git could read as an option.
+    valid_baseline = isinstance(baseline, str) and _REVISION.fullmatch(baseline) is not None
+    if not baseline or not valid_baseline or not current:
         result['status'] = 'unknown'
-        result['reason'] = ('No recorded revision to compare with.' if not baseline
-                            else 'No readable Git revision in the project.')
-    elif current.startswith(baseline) or baseline.startswith(current):
+        if not baseline:
+            result['reason'] = 'No recorded revision to compare with.'
+        elif not valid_baseline:
+            result['reason'] = 'The recorded revision is not a 7-64 character hexadecimal commit ID.'
+        elif snapshot['error']:
+            result['reason'] = f'Git could not read the project: {snapshot["error"]}'
+        else:
+            result['reason'] = 'No readable Git revision in the project.'
+    elif current.startswith(baseline.lower()) or baseline.lower().startswith(current):
         result['status'] = 'current'
     else:
+        baseline = baseline.lower()
         result['status'] = 'drifted'
-        count = _git(project, 'rev-list', '--count', f'{baseline}..{current}')
-        result['commits_since'] = int(count) if count.isdigit() else None
-        files = _git(project, 'diff', '--name-only', baseline, current).splitlines()
+        count, _ = _git_result(project, 'rev-list', '--count', '--end-of-options', f'{baseline}..{current}')
+        result['commits_since'] = int(count) if count and count.isdigit() else None
+        files, _ = _git_result(project, 'diff', '--name-only', '--end-of-options', baseline, current)
+        files = (files or '').splitlines()
         result['changed_files'] = files[:DRIFT_FILE_LIMIT]
         result['changed_files_truncated'] = len(files) > DRIFT_FILE_LIMIT
         if result['commits_since'] is None:
@@ -271,13 +297,25 @@ def claim_task(project, task_id, by, *, release=False, dry_run=False):
     by = (by or '').strip()
     if not by:
         raise ValueError('A claim needs a non-empty owner name')
-    path, state = _read_state(project)
-    if state is None or state.get('schema_version') != _STATE_SCHEMA_VERSION:
-        raise ValueError('No current private state; run `forge-workbench resume` first')
-    _validate_records(state.get('tasks'), 'tasks')
-    task = next((t for t in state['tasks'] if t['id'] == task_id), None)
-    if task is None:
-        raise ValueError(f'Unknown task: {task_id}')
+    _, preview = _require_current_state(project)
+    documented = {}
+    if not any(isinstance(t, dict) and t.get('id') == task_id for t in preview.get('tasks') or []):
+        # A plan also offers tasks documented since the last resume. Scan before taking the
+        # lock (it runs Git); the record is inserted under the lock if still missing.
+        documented = {t['id']: t for t in _documented_tasks(inspect_project(project))}
+    with _write_lock(project, dry_run):
+        path, state = _require_current_state(project)  # re-read under the lock
+        _validate_records(state.get('tasks'), 'tasks')
+        task = next((t for t in state['tasks'] if t['id'] == task_id), None)
+        if task is None:
+            if task_id not in documented:
+                raise ValueError(f'Unknown task: {task_id}')
+            task = documented[task_id]
+            state['tasks'] = [*state['tasks'], task]
+        return _apply_claim(path, state, task, task_id, by, release, dry_run)
+
+
+def _apply_claim(path, state, task, task_id, by, release, dry_run):
     owner = task.get('claimed_by')
     if release:
         if owner is None:
@@ -299,6 +337,7 @@ def claim_task(project, task_id, by, *, release=False, dry_run=False):
         action = 'claimed'
     written = action != 'unchanged' and not dry_run
     if written:
+        _validate_records(state['tasks'], 'tasks')
         _write_private_state(path, state)
     return {'task': task_id, 'action': action, 'claimed_by': task.get('claimed_by'), 'written': written}
 
@@ -333,119 +372,124 @@ def read_resource_feedback(project):
 def record_decision(project, decision_id, *, text=None, rationale=None, source=None,
                     confidence=None, last_verified=None, retract_reason=None, dry_run=False):
     """Add, update, or retract an approved decision in private state."""
-    path, state = _require_current_state(project)
-    decisions = list(state.get('decisions', []))
-    existing = next((d for d in decisions if d.get('id') == decision_id), None)
-    if retract_reason is not None:
-        if existing is None:
-            raise ValueError(f'Unknown decision: {decision_id}')
-        updated = {**existing, 'retracted': True, 'retraction_reason': retract_reason}
-        decisions = [updated if d.get('id') == decision_id else d for d in decisions]
-        action = 'retracted'
-    else:
-        entry = dict(existing) if existing else {'id': decision_id, 'approved': True}
-        if text is not None:
-            entry['text'] = text
-        if rationale is not None:
-            entry['rationale'] = rationale
-        if source is not None:
-            entry['source'] = source
-        if confidence is not None:
-            entry['confidence'] = confidence
-        if last_verified is not None:
-            entry['last_verified'] = last_verified
-        decisions = [entry if d.get('id') == decision_id else d for d in decisions] if existing else [*decisions, entry]
-        action = 'updated' if existing else 'added'
-    _validate_records(decisions, 'decisions')
-    state['decisions'] = decisions
-    if not dry_run:
-        _write_private_state(path, state)
-    return {'id': decision_id, 'action': action, 'written': not dry_run}
+    with _write_lock(project, dry_run):
+        path, state = _require_current_state(project)  # re-read under the lock
+        decisions = list(state.get('decisions', []))
+        existing = next((d for d in decisions if d.get('id') == decision_id), None)
+        if retract_reason is not None:
+            if existing is None:
+                raise ValueError(f'Unknown decision: {decision_id}')
+            updated = {**existing, 'retracted': True, 'retraction_reason': retract_reason}
+            decisions = [updated if d.get('id') == decision_id else d for d in decisions]
+            action = 'retracted'
+        else:
+            entry = dict(existing) if existing else {'id': decision_id, 'approved': True}
+            if text is not None:
+                entry['text'] = text
+            if rationale is not None:
+                entry['rationale'] = rationale
+            if source is not None:
+                entry['source'] = source
+            if confidence is not None:
+                entry['confidence'] = confidence
+            if last_verified is not None:
+                entry['last_verified'] = last_verified
+            decisions = [entry if d.get('id') == decision_id else d for d in decisions] if existing else [*decisions, entry]
+            action = 'updated' if existing else 'added'
+        _validate_records(decisions, 'decisions')
+        state['decisions'] = decisions
+        if not dry_run:
+            _write_private_state(path, state)
+        return {'id': decision_id, 'action': action, 'written': not dry_run}
 
 
 def record_rejection(project, rejection_id, *, text, rationale, dry_run=False):
     """Record a rejected finding in private state so it is not re-raised."""
-    path, state = _require_current_state(project)
-    rejections = list(state.get('rejections', []))
-    entry = {'id': rejection_id, 'text': text, 'rationale': rationale}
-    existing = any(r.get('id') == rejection_id for r in rejections)
-    rejections = [entry if r.get('id') == rejection_id else r for r in rejections] if existing else [*rejections, entry]
-    _validate_records(rejections, 'rejections')
-    state['rejections'] = rejections
-    if not dry_run:
-        _write_private_state(path, state)
-    return {'id': rejection_id, 'action': 'updated' if existing else 'added', 'written': not dry_run}
+    with _write_lock(project, dry_run):
+        path, state = _require_current_state(project)  # re-read under the lock
+        rejections = list(state.get('rejections', []))
+        entry = {'id': rejection_id, 'text': text, 'rationale': rationale}
+        existing = any(r.get('id') == rejection_id for r in rejections)
+        rejections = [entry if r.get('id') == rejection_id else r for r in rejections] if existing else [*rejections, entry]
+        _validate_records(rejections, 'rejections')
+        state['rejections'] = rejections
+        if not dry_run:
+            _write_private_state(path, state)
+        return {'id': rejection_id, 'action': 'updated' if existing else 'added', 'written': not dry_run}
 
 
 def record_resource_feedback(project, resource_id, *, selection, rationale, usefulness=None, goal=None, dry_run=False):
     """Record a resource selection and optional user-confirmed usefulness in private state."""
-    path, state = _require_current_state(project)
-    resources = list(state.get('resources', []))
-    entry = {'id': resource_id, 'selection': selection, 'rationale': rationale}
-    if usefulness is not None:
-        entry['usefulness'] = usefulness
-    if goal is not None:
-        entry['goal'] = goal
-    existing = any(r.get('id') == resource_id for r in resources)
-    resources = [entry if r.get('id') == resource_id else r for r in resources] if existing else [*resources, entry]
-    _validate_records(resources, 'resources')
-    state['resources'] = resources
-    if not dry_run:
-        _write_private_state(path, state)
-    return {'id': resource_id, 'action': 'updated' if existing else 'added', 'written': not dry_run}
+    with _write_lock(project, dry_run):
+        path, state = _require_current_state(project)  # re-read under the lock
+        resources = list(state.get('resources', []))
+        entry = {'id': resource_id, 'selection': selection, 'rationale': rationale}
+        if usefulness is not None:
+            entry['usefulness'] = usefulness
+        if goal is not None:
+            entry['goal'] = goal
+        existing = any(r.get('id') == resource_id for r in resources)
+        resources = [entry if r.get('id') == resource_id else r for r in resources] if existing else [*resources, entry]
+        _validate_records(resources, 'resources')
+        state['resources'] = resources
+        if not dry_run:
+            _write_private_state(path, state)
+        return {'id': resource_id, 'action': 'updated' if existing else 'added', 'written': not dry_run}
 
 
 def update_task(project, task_id, *, status=None, add_blockers=None, clear_blockers=None,
                 add_deps=None, clear_deps=None, dry_run=False):
     """Update status, blockers, or depends_on for a task in private state."""
-    path, state = _require_current_state(project)
-    tasks = [dict(t) for t in state.get('tasks', [])]
-    task = next((t for t in tasks if t.get('id') == task_id), None)
-    if task is None:
-        raise ValueError(f'Unknown task: {task_id}')
-    if status is not None:
-        task['status'] = status
-    blockers = list(task.get('blockers', []))
-    for b in add_blockers or []:
-        if b not in blockers:
-            blockers.append(b)
-    for b in clear_blockers or []:
-        blockers = [item for item in blockers if item != b]
-    task['blockers'] = blockers
-    deps = list(task.get('depends_on', []))
-    for d in add_deps or []:
-        if d not in deps:
-            deps.append(d)
-    for d in clear_deps or []:
-        deps = [item for item in deps if item != d]
-    if deps:
-        task['depends_on'] = deps
-    else:
-        task.pop('depends_on', None)
-    _validate_records(tasks, 'tasks')
-    state['tasks'] = tasks
-    if not dry_run:
-        _write_private_state(path, state)
-    return {'id': task_id, 'status': task['status'], 'blockers': task['blockers'],
-            'depends_on': task.get('depends_on', []), 'written': not dry_run}
+    with _write_lock(project, dry_run):
+        path, state = _require_current_state(project)  # re-read under the lock
+        tasks = [dict(t) for t in state.get('tasks', [])]
+        task = next((t for t in tasks if t.get('id') == task_id), None)
+        if task is None:
+            raise ValueError(f'Unknown task: {task_id}')
+        if status is not None:
+            task['status'] = status
+        blockers = list(task.get('blockers', []))
+        for b in add_blockers or []:
+            if b not in blockers:
+                blockers.append(b)
+        for b in clear_blockers or []:
+            blockers = [item for item in blockers if item != b]
+        task['blockers'] = blockers
+        deps = list(task.get('depends_on', []))
+        for d in add_deps or []:
+            if d not in deps:
+                deps.append(d)
+        for d in clear_deps or []:
+            deps = [item for item in deps if item != d]
+        if deps:
+            task['depends_on'] = deps
+        else:
+            task.pop('depends_on', None)
+        _validate_records(tasks, 'tasks')
+        state['tasks'] = tasks
+        if not dry_run:
+            _write_private_state(path, state)
+        return {'id': task_id, 'status': task['status'], 'blockers': task['blockers'],
+                'depends_on': task.get('depends_on', []), 'written': not dry_run}
 
 
 def record_hypothesis(project, hypothesis_id, *, text=None, status='open', evidence=None, dry_run=False):
     """Add or update an investigation hypothesis in private state."""
-    path, state = _require_current_state(project)
-    hypotheses = list(state.get('hypotheses', []))
-    existing = next((h for h in hypotheses if h.get('id') == hypothesis_id), None)
-    entry = dict(existing) if existing else {'id': hypothesis_id, 'status': status}
-    if text is not None:
-        entry['text'] = text
-    if status is not None:
-        entry['status'] = status
-    if evidence is not None:
-        entry['evidence'] = evidence
-    hypotheses = [entry if h.get('id') == hypothesis_id else h for h in hypotheses] if existing else [*hypotheses, entry]
-    _validate_records(hypotheses, 'hypotheses')
-    state['hypotheses'] = hypotheses
-    if not dry_run:
-        _write_private_state(path, state)
-    return {'id': hypothesis_id, 'status': entry['status'],
-            'action': 'updated' if existing else 'added', 'written': not dry_run}
+    with _write_lock(project, dry_run):
+        path, state = _require_current_state(project)  # re-read under the lock
+        hypotheses = list(state.get('hypotheses', []))
+        existing = next((h for h in hypotheses if h.get('id') == hypothesis_id), None)
+        entry = dict(existing) if existing else {'id': hypothesis_id, 'status': status}
+        if text is not None:
+            entry['text'] = text
+        if status is not None:
+            entry['status'] = status
+        if evidence is not None:
+            entry['evidence'] = evidence
+        hypotheses = [entry if h.get('id') == hypothesis_id else h for h in hypotheses] if existing else [*hypotheses, entry]
+        _validate_records(hypotheses, 'hypotheses')
+        state['hypotheses'] = hypotheses
+        if not dry_run:
+            _write_private_state(path, state)
+        return {'id': hypothesis_id, 'status': entry['status'],
+                'action': 'updated' if existing else 'added', 'written': not dry_run}
