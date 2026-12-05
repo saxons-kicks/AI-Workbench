@@ -20,9 +20,15 @@ def run_project_command(args, home):
                            create=args.create, dry_run=args.dry_run, home=home,
                            exclude_skills=args.exclude_skill, preset=args.preset)
         print(json.dumps(report, indent=2, ensure_ascii=False))
-        return 0
+        # Exit 1 when any managed path was left untouched as a conflict (also on --dry-run).
+        return 1 if report['managed_files']['conflicting'] else 0
     if cmd == 'managed' and args.managed_action == 'remove':
         result = remove_managed(args.path, dry_run=args.dry_run)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0
+    if cmd == 'managed' and args.managed_action == 'recover':
+        from .manifest import abandon_transaction, recover_transaction
+        result = abandon_transaction(args.path) if args.abandon else recover_transaction(args.path)
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
     if cmd == 'resume':

@@ -14,6 +14,7 @@ from forge_workbench.workbench import (ManagedFilePlan, ManagedFileTransaction, 
                             global_integration, managed_text, registry, remove_managed,
                             resume, skill_paths)
 from forge_workbench.cli import main
+from forge_workbench.manifest import block_digest
 
 
 class PackageVerificationTests(unittest.TestCase):
@@ -199,7 +200,11 @@ class ManagedManifestTests(unittest.TestCase):
             self.assertEqual(set(manifest['files']), set(plan['added']))
             for relative, expected_hash in manifest['files'].items():
                 content = (project / relative).read_bytes()
-                self.assertEqual(hashlib.sha256(content).hexdigest(), expected_hash)
+                if relative in ('AGENTS.md', 'CLAUDE.md'):
+                    # Instruction files are owned by their managed block only.
+                    self.assertEqual(block_digest(content), expected_hash)
+                else:
+                    self.assertEqual(hashlib.sha256(content).hexdigest(), expected_hash)
             self.assertEqual(applied['managed_files']['added'], plan['added'])
 
             next_preview = bootstrap(project, agent='codex', profiles=['devops'],
@@ -240,7 +245,8 @@ class ManagedManifestTests(unittest.TestCase):
             preview = bootstrap(project, agent='codex', profiles=['devops'],
                                 home=private, dry_run=True)
 
-            self.assertIn('.gitignore', preview['managed_files']['conflicting'])
+            # .gitignore is managed by rule presence only, so user edits are not conflicts.
+            self.assertNotIn('.gitignore', preview['managed_files']['conflicting'])
             self.assertIn('# User change', ignore.read_text(encoding='utf-8'))
 
     def test_changed_managed_file_is_previewed_and_updated(self):
@@ -398,7 +404,9 @@ class ManagedTransactionTests(unittest.TestCase):
                 if writes == 1:
                     raise OSError('injected partial write')
 
-            with patch.object(ManagedFilePlan, '_transactional_write', fail_after_first_write):
+            # Simulate a hard crash: the in-process rollback does not get to run.
+            with patch.object(ManagedFilePlan, '_transactional_write', fail_after_first_write), \
+                    patch.object(ManagedFileTransaction, 'rollback', lambda transaction: None):
                 with self.assertRaisesRegex(OSError, 'injected partial write'):
                     bootstrap(project, agent='codex', profiles=['frontend'], home=private)
 
@@ -448,7 +456,8 @@ class ManagedTransactionTests(unittest.TestCase):
                 if removals == 1:
                     raise OSError('injected partial removal')
 
-            with patch.object(ManagedFilePlan, '_transactional_remove', fail_after_first_remove):
+            with patch.object(ManagedFilePlan, '_transactional_remove', fail_after_first_remove), \
+                    patch.object(ManagedFileTransaction, 'rollback', lambda transaction: None):
                 with self.assertRaisesRegex(OSError, 'injected partial removal'):
                     remove_managed(project)
 
