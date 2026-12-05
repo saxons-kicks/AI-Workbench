@@ -23,6 +23,7 @@ MAX_BODY_CHARS = 20_000
 SKIP_DIRS = {'.git', 'node_modules', '__pycache__', '.venv', 'venv'}
 TEXT_EXTS = {'.md', '.txt', '.rst', '.json', '.yaml', '.yml', '.csv', '.html', '.htm'}
 OPTIONAL_EXTS = {'.pdf', '.pptx', '.xlsx', '.epub', '.odt', '.rtf'}
+INDEXABLE_EXTS = TEXT_EXTS | {'.docx'} | OPTIONAL_EXTS
 BACKENDS = ('docling', 'markitdown', 'unstructured', 'pypdf')
 _W_NS = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 
@@ -200,6 +201,16 @@ def _iter_files(root):
                 yield e
 
 
+def iter_indexable_files(root):
+    """Yield every file under ``root`` that ``extract_documents`` would try to index."""
+    root = Path(root).expanduser()
+    if not root.exists():
+        return
+    for f in _iter_files(root):
+        if f.suffix.lower() in INDEXABLE_EXTS:
+            yield f
+
+
 def extract_documents(paths, *, max_bytes=MAX_BYTES, max_chars=MAX_BODY_CHARS, skipped=None):
     """Extract searchable docs from explicit files/dirs.
 
@@ -218,7 +229,7 @@ def extract_documents(paths, *, max_bytes=MAX_BYTES, max_chars=MAX_BODY_CHARS, s
             continue
         for f in _iter_files(root):
             ext = f.suffix.lower()
-            if ext not in TEXT_EXTS and ext != '.docx' and ext not in OPTIONAL_EXTS:
+            if ext not in INDEXABLE_EXTS:
                 if root.is_file():
                     skip(f, f'unsupported extension {ext or "(none)"}')
                 continue

@@ -7,43 +7,70 @@ is explicitly passed.
 from __future__ import annotations
 
 import os
-import re
 import shlex
-import subprocess
 import time
 from pathlib import Path
 
 from .continuity import _continuity_state, _git, _write_private_state, inspect_project
 from .core import now
+from .proc import run_command
+from .secret_scan import redact_text
 
 MAX_OUTPUT_CHARS = 4000
 MAX_VALIDATION_HISTORY = 10
 
-_SECRET_PATTERNS = (
-    (re.compile(r'(?i)(bearer\s+)[A-Za-z0-9._\-+/=]{8,}'), r'\1[REDACTED]'),
-    (re.compile(r'\b(gh[pousr]_[A-Za-z0-9_]{12,}|github_pat_[A-Za-z0-9_]{16,})'), '[REDACTED]'),
-    (re.compile(r'\b(sk-[A-Za-z0-9_\-]{12,}|AIza[0-9A-Za-z_\-]{20,}|AKIA[0-9A-Z]{16})'), '[REDACTED]'),
-    (re.compile(r'(?i)(\b(?:api[_-]?key|token|secret|password|passwd|pwd)\s*[:=]\s*["\']?)([^\s"\';,]{4,})'),
-     r'\1[REDACTED]'),
-)
-
 
 def redact_secrets(text, *, limit=MAX_OUTPUT_CHARS):
-    """Redact common credential patterns and bound output length."""
-    cleaned = str(text or '')
-    for pattern, replacement in _SECRET_PATTERNS:
-        cleaned = pattern.sub(replacement, cleaned)
+    """Redact common credential patterns (see ``secret_scan``) and bound output length."""
+    cleaned = redact_text(text)
     if len(cleaned) > limit:
         half = (limit - 40) // 2
         cleaned = cleaned[:half] + '\n... [output truncated] ...\n' + cleaned[-half:]
     return cleaned
 
 
+def _split_windows(command):
+    r"""Split a Windows command line accepting both quote styles.
+
+    Backslashes are literal (``C:\Program Files\...`` keeps working); inside double
+    quotes ``\"`` yields a literal quote. Adjacent quoted/unquoted text is joined.
+    """
+    parts, current, quote, has_token = [], [], None, False
+    i = 0
+    while i < len(command):
+        ch = command[i]
+        if quote:
+            if ch == quote:
+                quote = None
+            elif quote == '"' and ch == '\\' and command[i + 1:i + 2] == '"':
+                current.append('"')
+                i += 1
+            else:
+                current.append(ch)
+        elif ch in '"\'':
+            quote, has_token = ch, True
+        elif ch.isspace():
+            if has_token:
+                parts.append(''.join(current))
+                current, has_token = [], False
+        else:
+            current.append(ch)
+            has_token = True
+        i += 1
+    if quote:
+        raise ValueError('Unterminated quote in validation command')
+    if has_token:
+        parts.append(''.join(current))
+    return [p for p in parts if p]
+
+
 def _split_command(command):
     if isinstance(command, (list, tuple)):
         parts = [str(x) for x in command if str(x)]
+    elif os.name == 'nt':
+        parts = _split_windows(str(command or ''))
     else:
-        parts = [part.strip('"\'') for part in shlex.split(str(command or ''), posix=(os.name != 'nt'))]
+        parts = shlex.split(str(command or ''), posix=True)
     if not parts:
         raise ValueError('Validation command must not be empty')
     return parts
@@ -108,19 +135,15 @@ def run_validation(project, command=None, *, timeout=120, approve=False):
     started = time.monotonic()
     exit_code = None
     try:
-        proc = subprocess.run(
-            plan['argv'], cwd=root, shell=False, capture_output=True,
-            text=True, encoding='utf-8', errors='replace', timeout=timeout, check=False,
-        )
-        exit_code = proc.returncode
-        status = 'passed' if exit_code == 0 else 'failed'
-        raw_output = (proc.stdout or '') + (('\n' + proc.stderr) if proc.stderr else '')
-    except subprocess.TimeoutExpired as exc:
-        status = 'timed_out'
-        raw_output = ((exc.stdout or '') if isinstance(exc.stdout, str) else '') + \
-                     (('\n' + exc.stderr) if isinstance(exc.stderr, str) and exc.stderr else '')
-        if not raw_output.strip():
-            raw_output = f'Command timed out after {timeout}s'
+        proc = run_command(plan['argv'], cwd=root, timeout=timeout)
+        raw_output = (proc['stdout'] or '') + (('\n' + proc['stderr']) if proc['stderr'] else '')
+        if proc['timed_out']:
+            status = 'timed_out'
+            raw_output = (raw_output.rstrip() + '\n' if raw_output.strip() else '') + \
+                f'Command timed out after {timeout}s (process tree terminated)'
+        else:
+            exit_code = proc['returncode']
+            status = 'passed' if exit_code == 0 else 'failed'
     except KeyboardInterrupt:
         status = 'cancelled'
         raw_output = 'Validation cancelled by user.'
